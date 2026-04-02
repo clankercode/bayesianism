@@ -78,19 +78,19 @@ Four agents are run with catch-all likelihoods of 0.05, 0.30, 0.60, and 0.90.
 Final posteriors (after all evidence):
 P(E|Hc)      Newtonian    Modified     Catch-all    Verdict
 ------------------------------------------------------------
-0.05         0.7620       0.2380       0.0000       Confident in Newton (WRONG)
-0.30         0.7578       0.2367       0.0056       Confident in Newton (WRONG)
-0.60         0.6994       0.2184       0.0822       Confident in Newton (WRONG)
-0.90         0.5242       0.1637       0.3120       Confident in Newton (WRONG)
+0.05         0.7620       0.2380       0.0000       Favors Newton
+0.30         0.7578       0.2367       0.0056       Favors Newton
+0.60         0.6994       0.2184       0.0822       Favors Newton
+0.90         0.5242       0.1637       0.3120       Favors Newton
 ```
 
-Every agent ends up most confident in Newtonian gravity --- the wrong theory. The differences between agents are matters of degree, not direction. When P(E|H_c) = 0.05, Newton gets 76% of the posterior and the catch-all is effectively invisible at 0%. When P(E|H_c) = 0.90, Newton still leads with 52% and the catch-all has risen to 31%. But in none of the four cases does any agent come close to assigning substantial probability to the hypothesis space that contains the correct answer.
+Every agent ends up most confident in Newtonian gravity. Given the available theories, this was a reasonable conclusion --- no one could have been expected to endorse general relativity before it was conceived. The problem is not that agents endorse Newton; endorsing the best available theory is what any reasonable framework would deliver. The problem is that the posterior $P(\text{Newton}) = 76\%$ purports to be an *absolute credence* about truth --- a 76% probability that Newtonian gravity is the correct theory of the universe --- rather than a mere relative ranking among available options. And the degree of this misplaced confidence depends entirely on the catch-all parameter: when $P(E \mid H_c) = 0.05$, Newton gets 76% and the catch-all is effectively invisible at 0%; when $P(E \mid H_c) = 0.90$, Newton still leads but at 52%, with the catch-all at 31%. The 24-percentage-point difference in absolute credence assigned to Newton is governed entirely by the unassignable parameter.
 
-This is not a criticism of historical scientists. Given what they knew, it would have been unreasonable to assign the catch-all a much higher likelihood than the named theories. The point is rather that reasonable catch-all assignments, across the full range from skeptical (0.05) to generous (0.90), all lead to confident endorsement of Newtonian gravity. The differences between the agents are real, but they do not track the truth: the agent who correctly assigns high probability to the catch-all does so for reasons internal to her assumptions about P(E|H_c), not because she has any independent access to the content of general relativity.
+In none of the four cases does any agent come close to assigning substantial probability to the hypothesis space that contains the correct answer. The agent who assigns high probability to the catch-all does so for reasons internal to her assumptions about $P(E \mid H_c)$, not because she has any independent access to the content of general relativity.
 
-The Bayesian machinery, applied in good faith with reasonable parameters, leads every agent to the wrong conclusion --- and the only thing determining how wrong is an arbitrary parameter.
+The Bayesian machinery, applied in good faith with reasonable parameters, delivers absolute credences whose values depend on an arbitrary parameter --- and in this historical case, the credences were confidently assigned to the wrong theory.
 
-**Takeaway.** Historical cases of radical theory change are precisely the situations Bayesian epistemology is supposed to illuminate. But in those cases, the true theory is by definition in the catch-all. This demonstration shows what happens: the machinery pumps probability into the wrong theories, with the degree of error depending on an unassignable parameter. Appropriate epistemic humility (high P(H_c)) helps at the margins but does not change the qualitative conclusion.
+**Takeaway.** Historical cases of radical theory change are precisely the situations Bayesian epistemology is supposed to illuminate. But in those cases, the true theory is by definition in the catch-all. This demonstration shows what happens: the machinery assigns absolute credences to theories --- credences that purport to measure the probability of truth, not merely relative standing --- and the values of those credences depend on the unassignable catch-all parameter. Appropriate epistemic humility (high $P(H_c)$) helps at the margins but does not change the qualitative conclusion: the framework delivers confident-seeming numbers whose reliability cannot be assessed.
 
 **Reproduce:** `demos/demo3_historical_reconstruction.py`
 
@@ -147,7 +147,7 @@ Taken together, the four demonstrations establish:
 
 2. **Dynamics:** The indeterminacy grows with evidence. Agents differing only in their catch-all assignment diverge further with each update, reaching a 75-percentage-point gap after eight items (Demo 2).
 
-3. **Historical validity:** Every reasonable catch-all assignment leads to confident endorsement of the wrong theory in exactly the kind of real scientific episode Bayesian epistemology is supposed to illuminate (Demo 3).
+3. **Historical validity:** The posterior assigns absolute credences that purport to measure the probability of truth; in a historical episode where the true theory was unconceived, every reasonable catch-all assignment produces confident credences in the wrong theory, with the degree of confidence governed by the unassignable parameter (Demo 3).
 
 4. **Reformulation instability:** Conceiving a new theory shifts confidence in existing theories by up to 10 percentage points, with direction and magnitude governed by unjustified redistribution choices (Demo 4).
 

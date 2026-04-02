@@ -18,6 +18,8 @@ The arbitrariness in the prior ($p_c$) and the arbitrariness in the likelihood (
 
 <!-- Verified numerically: see verification/check_equivalences.py, verify_priors_equivalence() -->
 
+**Note on the table below.** The three rows share the same product $p_c \cdot \lambda = 0.150$, yet they yield different posteriors. The reason is that the named priors must sum to $1 - p_c$: when $p_c$ changes, the named priors $P(H_1), P(H_2), \ldots$ are rescaled to preserve their relative proportions while summing to the new value of $1 - p_c$. Thus, holding the product $p_c \cdot \lambda$ constant while changing $p_c$ forces a redistribution of prior mass among the named hypotheses, which is why the posteriors differ across rows.
+
 | $p_c$ | $\lambda$ | Product | $P(H_1 \mid E)$ | $P(H_c \mid E)$ |
 |:---:|:---:|:---:|:---:|:---:|
 | 0.15 | 1.00 | 0.150 | 0.596 | 0.244 |
@@ -65,7 +67,7 @@ When $P(E \mid H_3)$ differs from $\lambda$, the posteriors shift -- and the shi
 | 0.9 | 0.2 | 0.659 | 0.528 | **-13.1pp** |
 | 0.1 | 0.8 | 0.441 | 0.528 | +8.7pp |
 
-The largest shift is 13.1 percentage points -- driven solely by extracting a hypothesis from the catch-all and assigning it a different likelihood. The direction and magnitude of the change are determined by $P(E \mid H_3)$, a parameter that was previously buried in the catch-all and had no definite value. Demo 4 (hypothesis space refinement) illustrates this instability across a range of redistribution strategies: whether $H_3$ receives 5%, 30%, or 60% of the original catch-all's prior, the posterior of $H_1$ shifts in ways that depend entirely on the arbitrary redistribution.
+The largest shift is 13.1 percentage points -- driven solely by extracting a hypothesis from the catch-all and assigning it a different likelihood. The direction and magnitude of the change are determined by $P(E \mid H_3)$, a parameter that was previously buried in the catch-all and had no definite value. Demo 4 (Section 6.4) illustrates this instability across a range of redistribution strategies using a slightly different scenario (varying how much prior mass $H_3$ inherits from the catch-all); there, the one-directional shift reaches up to 10 percentage points and the full swing spans up to 17 percentage points, depending on the redistribution strategy and $H_3$'s likelihood. The precise numbers vary across scenarios, but the qualitative conclusion is robust: hypothesis-space refinement produces substantial, arbitrary posterior shifts.
 
 The implications are significant. "Discovering" a new hypothesis -- conceiving of a theory that was always logically possible -- should not, by itself, change your confidence in existing hypotheses. The new theory was always part of the possibility space, always contributing to $P(E)$. But in the Bayesian framework, extracting $H_3$ from $H_c$ forces you to assign $H_3$ a specific likelihood, and this retroactively changes what you should have believed about $H_1$ and $H_2$. The refinement does not add information; it exposes the indeterminacy that was always present in the catch-all.
 
