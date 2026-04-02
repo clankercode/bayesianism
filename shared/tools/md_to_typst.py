@@ -38,7 +38,7 @@ from typing import Callable
 # Configuration
 # ---------------------------------------------------------------------------
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
+REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 
 
 @dataclass
@@ -60,13 +60,13 @@ class Config:
 
 DEFAULT_CONFIG = Config(
     input_files=sorted(
-        glob.glob(str(REPO_ROOT / "paper" / "[0-9][0-9]-*.md"))
+        glob.glob(str(REPO_ROOT / "papers" / "catch-all-collapse" / "paper" / "[0-9][0-9]-*.md"))
     ),
-    output_path=str(REPO_ROOT / "paper" / "catch-all-collapse.typ"),
-    template_path=str(REPO_ROOT / "paper" / "template.typ"),
+    output_path=str(REPO_ROOT / "papers" / "catch-all-collapse" / "paper" / "catch-all-collapse.typ"),
+    template_path=str(REPO_ROOT / "papers" / "catch-all-collapse" / "paper" / "template.typ"),
     title="The Catch-All Collapse",
     subtitle="Why Bayesian Epistemology Cannot Be the Logic of Science",
-    author="Max Kaye",
+    author="Max Kaye, Claude Opus 4.6 (Anthropic), GPT-5.4 (OpenAI)",
     date="2026",
     abstract=(
         "Bayesian epistemology, applied to open-world scientific reasoning, "

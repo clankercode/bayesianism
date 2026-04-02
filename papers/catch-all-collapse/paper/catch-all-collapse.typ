@@ -3,7 +3,7 @@
 #show: paper-template.with(
   title: "The Catch-All Collapse",
   subtitle: "Why Bayesian Epistemology Cannot Be the Logic of Science",
-  author: "Max Kaye",
+  author: "Max Kaye, Claude Opus 4.6 (Anthropic), GPT-5.4 (OpenAI)",
   date: "2026",
   abstract: [
     Bayesian epistemology, applied to open-world scientific reasoning, requires a catch-all hypothesis representing \"none of the above.\" We argue that the likelihood of this catch-all is irreducibly arbitrary, and that the resulting indeterminacy undermines Bayesianism's claim to be the \"logic of science.\"

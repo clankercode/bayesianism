@@ -14,7 +14,7 @@ def extract(input_path: str, output_path: str, start: int, end: int):
     print(f"  {output_path}: pages {start}-{end} ({min(end, len(reader.pages)) - start + 1} pages)")
 
 if __name__ == '__main__':
-    resources = Path("resources")
+    resources = Path(__file__).resolve().parent.parent / "resources"
     extracts = resources / "extracts"
     extracts.mkdir(exist_ok=True)
 

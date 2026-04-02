@@ -1,4 +1,6 @@
 .venv/
 __pycache__/
 *.pyc
-proofs/lean/.lake/
+**/.lake/
+shared/resources/*.pdf
+shared/resources/extracts/
