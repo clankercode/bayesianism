@@ -291,7 +291,7 @@ The objection is correct that unconceived alternatives are a problem for everyon
 
 Critical Rationalism and its descendants (including Critical Fallibilism) provide one example: they evaluate theories by subjecting them to criticism and attempted refutation, without ever requiring a probability assignment to "all unconceived alternatives." The question "how probable is $H_1$, accounting for all hypotheses you haven't thought of?" never arises, because the framework does not traffic in probabilities of theories. This does not mean Critical Rationalism has solved the problem of unconceived alternatives -- it faces its own challenges in handling novelty and theory change. But it is not subject to _this_ trilemma, because it does not require the inputs that the trilemma shows to be unavailable.
 
-The point is not that alternatives to Bayesianism are problem-free. The point is that the catch-all trilemma is a _structural_ problem arising from Bayesianism's specific commitment to quantifying belief over an exhaustive partition. Epistemologies that do not share this commitment do not inherit this problem, whatever other problems they may have.
+The point is not that alternatives to Bayesianism are problem-free. The point is that the catch-all trilemma is a _structural_ problem arising from Bayesianism's specific commitment to quantifying belief over an exhaustive partition. Epistemologies that do not share this commitment do not inherit this problem, whatever other problems they may have. (The natural follow-up --- "but what does CR do about _decisions_ under uncertainty?" --- is addressed in the thorough treatment at Section 4.15.)
 
 === 2.5 Looking Ahead
 
@@ -515,6 +515,8 @@ Section 4 examines whether the standard Bayesian defenses --- convergence theore
 
 The catch-all trilemma (Section 2) and the propagation results (Section 3) present a structural challenge to Bayesian epistemology: in open-world reasoning, posteriors depend on an unassignable parameter, and this dependence is not small. This section considers fourteen defenses a Bayesian might offer. We present each at its strongest before showing why it fails against the specific problem of the catch-all likelihood. Where a defense has partial validity --- where it succeeds in a restricted domain or establishes something genuinely useful --- we say so.
 
+_Sections 4.1--4.4: Framework-internal repairs_ --- convergence, coherence, MaxEnt, and Solomonoff induction. These attempt to fix Bayesianism from within, using the framework's own resources to resolve or dissolve the catch-all problem.
+
 === 4.1 "Priors Wash Out" --- The Convergence Defense
 
 ==== The Defense, Steelmanned
@@ -605,7 +607,7 @@ _Third, even if MaxEnt yielded a unique answer, it would be a default, not knowl
 
 ==== Partial Validity
 
-MaxEnt is a powerful tool in constrained inference problems. When the outcome space is well-defined, the constraints are genuine, and the parameterization is natural, MaxEnt provides a principled and often excellent default distribution. Its successes in statistical mechanics, where the microstate space is defined by physics and the constraints are conserved quantities, are not in dispute. The problem is specifically that the catch-all lacks the structure that MaxEnt needs to operate: a defined outcome space, a natural parameterization, and constraints that reflect knowledge rather than the absence of it.
+MaxEnt is a powerful tool in constrained inference problems. When the outcome space is well-defined, the constraints are genuine, and the parameterization is natural, MaxEnt provides a principled and often excellent default distribution. Its successes in statistical mechanics, where the microstate space is defined by physics and the constraints are conserved quantities, are not in dispute. A related objective Bayesian approach --- reference priors, including Jeffreys priors (Jeffreys 1961) and Bernardo's reference priors (Bernardo 1979) --- faces the same difficulty: these priors are defined for parametric models with a well-defined Fisher information matrix, and the catch-all over unconceived hypotheses is not a parametric model. #margin-note[CITATION NEEDED: Jeffreys 1961, _Theory of Probability_, 3rd ed.; Bernardo 1979, "Reference Posterior Distributions for Bayesian Inference"] The problem is specifically that the catch-all lacks the structure that MaxEnt and reference priors alike need to operate: a defined outcome space, a natural parameterization, and constraints that reflect knowledge rather than the absence of it.
 
 === 4.4 "Use Solomonoff Induction"
 
@@ -636,6 +638,8 @@ _Fifth, the catch-all problem recurs at a higher level of abstraction._ Even wit
 ==== Partial Validity
 
 Solomonoff induction is a genuine contribution to the theory of induction: a prior that is universal over all computable measures with optimal convergence properties. #margin-note[CITATION NEEDED: Solomonoff convergence theorem, see Hutter 2005 or Li and Vitányi 2008] The failure is not that the construction is uninteresting but that its idealizations --- computability, UTM choice, uncomputability of the prior --- are precisely what the catch-all problem targets. Solomonoff induction reveals what a complete Bayesian epistemology would require: infinite computation and a uniquely correct language for describing hypotheses. The absence of both is the catch-all problem restated in its strongest form.
+
+_Sections 4.5--4.6: Scope restrictions_ --- model conditioning and calibration. These retreat to domains where the catch-all does not bite, conceding the open-world problem by restricting Bayesianism's scope.
 
 === 4.5 "Just Condition on the Model Class"
 
@@ -691,6 +695,8 @@ The incompleteness analogy is instructive but cuts the wrong way. Bayesian metho
 
 Bayesian methods are genuinely useful, and their track record in well-defined domains is genuinely impressive. This paper does not dispute this. The track-record defense succeeds in establishing that Bayesianism is a powerful statistical toolkit. It fails to establish that Bayesianism is a complete epistemology of science, because the domains of success are precisely the domains where the catch-all problem does not arise.
 
+_Sections 4.7--4.8: Generalized frameworks_ --- imprecise probabilities and hierarchical Bayes. These extend the Bayesian framework to handle indeterminacy, either by widening credences to intervals or by absorbing uncertainty into the model hierarchy.
+
 === 4.7 Imprecise Probabilities / Robust Bayesianism
 
 ==== The Defense, Steelmanned
@@ -715,7 +721,7 @@ _Fourth, when the intervals are wide enough to be honest, they are typically too
 
 ==== Partial Validity
 
-Imprecise probability theory is the most intellectually honest version of Bayesian epistemology in the face of the catch-all problem. It correctly diagnoses the deficiency of precise posteriors in open-world settings, provides a mathematically rigorous framework for reasoning with indeterminate credences, and has genuine applications in robust statistics and decision-making under ambiguity. The paper's results are _compatible_ with imprecise Bayesianism --- indeed, the Posterior Indeterminacy Theorem can be read as computing the credal set that the imprecise Bayesian should adopt. The critique is not that imprecise Bayesianism is wrong but that it represents a significant weakening of the Bayesian epistemological program. It abandons the claim that evidence yields determinate rational credences, which is the claim that made Bayesian epistemology distinctive and ambitious. What remains --- "evidence yields interval-valued credences whose width depends on structural ignorance" --- is true, but it is not "the logic of science." It is an honest accounting of the limits of formal epistemology in open-world reasoning.
+We recognize that imprecise Bayesianism represents the most sophisticated and honest response to the catch-all problem. Our claim is not that it fails, but that it succeeds by conceding the indeterminacy thesis rather than resolving it. Imprecise probability theory correctly diagnoses the deficiency of precise posteriors in open-world settings, provides a mathematically rigorous framework for reasoning with indeterminate credences, and has genuine applications in robust statistics and decision-making under ambiguity. The paper's results are _compatible_ with imprecise Bayesianism --- indeed, the Posterior Indeterminacy Theorem can be read as computing the credal set that the imprecise Bayesian should adopt. The critique is not that imprecise Bayesianism is wrong but that it represents a significant weakening of the Bayesian epistemological program. It abandons the claim that evidence yields determinate rational credences, which is the claim that made Bayesian epistemology distinctive and ambitious. What remains --- "evidence yields interval-valued credences whose width depends on structural ignorance" --- is true, but it is not "the logic of science." It is an honest accounting of the limits of formal epistemology in open-world reasoning.
 
 === 4.8 Hierarchical Bayes / Hyperpriors on $lambda$
 
@@ -744,6 +750,8 @@ _Fourth, this is essentially Horn A in distributional clothing._ Horn A's core p
 ==== Partial Validity
 
 Hierarchical Bayesian modeling is a powerful and well-motivated technique when applied to parameters that are informed by data at some level of the hierarchy. In multi-level models where group-level data constrains the hyperprior, the approach is genuinely informative and represents real learning. The failure is specific to the catch-all, where no level of the hierarchy has access to data about what unconceived theories predict. The technique's legitimacy in other domains does not transfer to this one, because the epistemic access problem --- the core of the catch-all trilemma --- persists at every level of the hierarchy.
+
+_Sections 4.9--4.10: Dynamic approaches_ --- nonparametrics and iterative expansion. These let the Bayesian framework grow with the data, but the catch-all reappears at every stage of growth.
 
 === 4.9 Bayesian Nonparametrics
 
@@ -793,6 +801,8 @@ _Fourth, the iterative process has no convergence guarantee toward the true theo
 
 The iterative workflow is how good Bayesian practice actually operates, and its successes are real. But the epistemological burden is carried by the extra-Bayesian steps --- the anomaly detection, the creative act of conceiving new hypotheses, the judgment about when and how to expand. The Bayesian updating within each snapshot is bookkeeping. The defense inadvertently reveals that the epistemological work in science is done by the parts that are _not_ Bayesian.
 
+_Sections 4.11--4.14: External defenses_ --- the Bayesian brain, PAC-Bayes, the pragmatic defense, and falsificationist Bayesianism. These appeal beyond the formal Bayesian framework, seeking validation from neuroscience, learning theory, decision theory, or scientific practice.
+
 === 4.11 The Bayesian Brain / Free Energy Principle
 
 ==== The Defense, Steelmanned
@@ -809,7 +819,7 @@ _First, the Bayesian brain hypothesis is empirical and contested._ Whether the b
 
 _Second, the free energy framework operates in effectively closed worlds._ Friston's generative models have fixed structure within an inference episode. The brain's "hypothesis space" for perceptual inference is defined by model architecture --- hierarchical Gaussian models of sensory input, fixed sensory modalities. There is no catch-all in the epistemologically relevant sense: the brain is not doing open-world theory choice among scientific hypotheses. It is doing closed-world inference within a neurally implemented model class --- exactly the domain where the paper concedes Bayesian methods work (Section 4.5).
 
-_Third, it commits the naturalistic fallacy._ Even if the brain is Bayesian, it does not follow that Bayesian epistemology is normatively correct. The brain has many biases and failure modes. "The brain does X, therefore X is rational" is not a valid inference. Bayesian epistemology is supposed to be a normative theory of rational belief, not a description of what brains happen to do.
+_Third, it commits the naturalistic fallacy._ Even if the brain is Bayesian, it does not follow that Bayesian epistemology is normatively correct. The brain has many biases and failure modes. "The brain does X, therefore X is rational" is not a valid inference. Bayesian epistemology is supposed to be a normative theory of rational belief, not a description of what brains happen to do. Even if the brain implements approximate Bayesian inference over perceptual hypotheses, this does not establish that explicit Bayesian reasoning over scientific theories is normatively correct. The hypothesis spaces in perception are constrained by sensory architecture; the hypothesis spaces in science are not.
 
 ==== Partial Validity
 
@@ -907,9 +917,26 @@ The objection correctly notes that unconceived alternatives are a general proble
 
 The argument is not that Bayesianism is uniquely flawed. It is that the catch-all problem is a specific structural defect arising from Bayesianism's specific commitments --- exhaustive partitions, precise likelihoods, conditionalization --- and that defenses operating within those commitments cannot resolve it.
 
+==== The Decision-Making Gap: A Thorough Treatment
+
+We owe the reader an honest treatment of the strongest remaining objection. A Bayesian may grant everything above and still ask: "You have shown that our numbers are indeterminate. But your preferred alternative --- Critical Rationalism --- produces _no_ numbers. Any agent who must act under uncertainty (fund this research program? deploy this treatment?) needs some form of quantitative guidance. How is 'no answer' better than 'an answer whose indeterminacy is visible'?"
+
+This objection has real force, and we acknowledge it without evasion: _Critical Rationalism does not deliver quantitative decision guidance under uncertainty, and developing such guidance remains an open problem for the CR program._ We do not pretend otherwise. But four considerations show that this gap does not rescue Bayesian epistemology.
+
+_First, acknowledged inability to quantify is epistemically preferable to false precision from indeterminate posteriors._ The Bayesian apparatus produces a definite-looking number --- $P(H_1  |  E) = 0.42$ --- that depends on a parameter ($lambda$) the agent cannot determine. A different agent, equally rational, gets $P(H_1  |  E) = 0.67$. Both numbers _look_ like they carry epistemic authority. The danger is not that the numbers are meaningless, but that they _appear_ more informative than they are. A framework that honestly says "I cannot quantify this" is epistemically cleaner than one that says "the answer is 0.42" while suppressing the fact that 0.67 was equally available. False precision is not better than acknowledged ignorance; it is worse, because it masquerades as knowledge.
+
+**Second, decision-making under genuine uncertainty is a hard problem for _all_ frameworks, not just CR.** The Bayesian who uses indeterminate posteriors in expected utility calculations inherits the indeterminacy: the "optimal" action depends on which value of $lambda$ is assumed. Robust decision theory (minimax regret, $Gamma$-maximin) can handle this, but these methods often recommend hedging or suspension of judgment --- the same outputs a non-Bayesian framework would suggest without the apparatus. The decision problem is genuinely hard, and no framework has a clean solution. But this shared difficulty does not vindicate Bayesian epistemology's claim to be "the logic of science." It shows that the epistemological question (what should I believe?) and the decision question (what should I do?) are partially separable, and that getting the epistemology wrong does not help with the decision.
+
+_Third, the catch-all problem is specific to Bayesianism; the decision problem is general._ Every agent who must act under uncertainty faces the decision problem, regardless of their epistemological framework. A critical rationalist can use Bayesian _tools_ for decision-making within well-specified model classes --- computing expected utilities over named hypotheses, running sensitivity analyses, employing minimax strategies --- without endorsing Bayesian _epistemology_. The decision to use a particular model for a particular decision is a pragmatic choice, not an epistemological commitment. One can be a critical rationalist in epistemology and a Bayesian in statistics, just as one can reject logical positivism while using formal logic.
+
+_Fourth, CR-adjacent frameworks handle decision-making through conjecture, criticism, and error correction rather than probability assignments._ When a critical rationalist must decide, she asks: "What is my best current theory of the consequences of each action? What are the strongest criticisms of that theory? Is there a better theory available?" This process does not yield a number, but it does yield a decision --- and it is transparent about its grounds. The decision can be revisited when new criticisms arise, without the false stability that a definite posterior provides.
+
+We emphasize: the claim is not that CR has solved the decision problem. The claim is that Bayesianism has not solved it either, despite appearances. Indeterminate posteriors yield indeterminate expected utilities. The Bayesian machinery adds formalism but not genuine guidance in open-world settings. The decision problem remains open, and it remains open for everyone. What the catch-all problem uniquely establishes is that Bayesianism's _epistemological_ claims --- its claim to deliver rational degrees of belief --- fail in open-world settings. The decision problem is a separate challenge that does not rescue the epistemology.
+
 === References
 
 - Berger, J. O. (1985). _Statistical Decision Theory and Bayesian Analysis_, 2nd ed. Springer. #margin-note[CITATION NEEDED: verify edition and year]
+- Bernardo, J. M. (1979). "Reference Posterior Distributions for Bayesian Inference." _Journal of the Royal Statistical Society: Series B_, 41(2), 113--147. #margin-note[CITATION NEEDED: verify exact volume and pages]
 - Box, G. E. P. (1976). "Science and Statistics." _Journal of the American Statistical Association_, 71(356), 791--799.
 - Catoni, O. (2007). _PAC-Bayesian Supervised Classification: The Thermodynamics of Statistical Learning_. Institute of Mathematical Statistics. #margin-note[CITATION NEEDED: verify publisher and year]
 - Colombo, M. and Seriès, P. (2012). "Bayes in the Brain --- On Bayesian Modelling in Neuroscience." _The British Journal for the Philosophy of Science_, 63(3), 697--723. #margin-note[CITATION NEEDED: verify exact volume and pages]
@@ -923,6 +950,7 @@ The argument is not that Bayesianism is uniquely flawed. It is that the catch-al
 - Howson, C. and Urbach, P. (2006). _Scientific Reasoning: The Bayesian Approach_, 3rd ed. Open Court.
 - Hutter, M. (2005). _Universal Artificial Intelligence: Sequential Decisions Based on Algorithmic Probability_. Springer.
 - Jaynes, E. T. (2003). _Probability Theory: The Logic of Science_. Cambridge University Press.
+- Jeffreys, H. (1961). _Theory of Probability_, 3rd ed. Oxford University Press. #margin-note[CITATION NEEDED: verify edition and publisher]
 - Joyce, J. M. (2010). "A Defense of Imprecise Credences in Inference and Decision Making." _Philosophical Perspectives_, 24(1), 281--323. #margin-note[CITATION NEEDED: verify exact volume and pages for Joyce 2010]
 - Knill, D. C. and Pouget, A. (2004). "The Bayesian Brain: The Role of Uncertainty in Neural Coding and Computation." _Trends in Neurosciences_, 27(12), 712--719. #margin-note[CITATION NEEDED: verify exact volume and pages]
 - McAllester, D. A. (1999). "PAC-Bayesian Model Averaging." _Proceedings of the Twelfth Annual Conference on Computational Learning Theory (COLT)_, 164--170. #margin-note[CITATION NEEDED: verify exact pages]
@@ -1038,7 +1066,7 @@ A Bayesian might reply that the catch-all problem afflicts _every_ epistemologic
 
 The objection correctly identifies that unconceived alternatives are a universal problem. But the three-faces argument targets something specific to Bayesianism: the formalism _requires_ definite quantitative values where none can be supplied.
 
-Consider the contrast. A critical rationalist evaluates theories by asking whether they survive severe tests, not by assigning probabilities. When confronted with unconceived alternatives, she can say: "My current best theory has survived all tests I can devise. It may be wrong, but I have no specific criticism of it, and I will hold it tentatively until I do." #margin-note[CITATION NEEDED: Popper 1963, _Conjectures and Refutations_, on tentative theory acceptance] This response does not require quantifying the probability of unconceived alternatives. Bayesianism, by contrast, cannot remain agnostic: the formalism requires $P(H_c)$ and $P(E  |  H_c)$ as inputs, and without them the posterior is undefined. The catch-all problem is everyone's problem in the loose sense that unconceived alternatives exist. It is specifically Bayesianism's problem in the precise sense that the formalism demands quantitative answers to questions that have no quantitative answers. The three-faces argument sharpens this by showing that priors, language dependence, and catch-all assignment are all manifestations of this same structural mismatch.
+Consider the contrast. A critical rationalist evaluates theories by asking whether they survive severe tests, not by assigning probabilities. When confronted with unconceived alternatives, she can say: "My current best theory has survived all tests I can devise. It may be wrong, but I have no specific criticism of it, and I will hold it tentatively until I do." #margin-note[CITATION NEEDED: Popper 1963, _Conjectures and Refutations_, on tentative theory acceptance] This response does not require quantifying the probability of unconceived alternatives. Bayesianism, by contrast, cannot remain agnostic: the formalism requires $P(H_c)$ and $P(E  |  H_c)$ as inputs, and without them the posterior is undefined. The catch-all problem is everyone's problem in the loose sense that unconceived alternatives exist. It is specifically Bayesianism's problem in the precise sense that the formalism demands quantitative answers to questions that have no quantitative answers. The three-faces argument sharpens this by showing that priors, language dependence, and catch-all assignment are all manifestations of this same structural mismatch. (For a thorough treatment of the related question --- whether CR's inability to deliver quantitative decision guidance undermines this critique --- see Section 4.15.)
 
 === 5.4 What This Section Establishes
 
@@ -1226,7 +1254,7 @@ None of these demonstrations depend on adversarial parameter choices. The scenar
 
 Bayesian epistemology, applied to open-world scientific reasoning, requires a catch-all hypothesis --- "none of the theories I have considered is correct." This is a mathematical precondition for Bayes' theorem whenever the hypothesis space might be incomplete, which is to say, whenever the reasoning is interesting. The catch-all carries a likelihood $P(E  |  H_c)$: how probable is the evidence, given that the true theory is something I have not conceived? This parameter has no principled value. It is a function of the content of unconceived theories --- content that is, by definition, inaccessible.
 
-The Bayesian faces a trilemma (Section 2). Assign $P(E  |  H_c)$ a definite value --- but any value is arbitrary, and different assignments produce different posteriors with no fact of the matter between them. Leave it unspecified --- but then posteriors are functions of a free parameter, and the framework has restated the question rather than answered it. Eliminate the catch-all by claiming exhaustiveness --- but this is either a logical maneuver that relocates the problem or a substantive claim the history of science repeatedly falsifies. Each horn is independently fatal to Bayesian inference as an epistemology of open-world reasoning.
+The Bayesian faces a trilemma (Section 2). Assign $P(E  |  H_c)$ a definite value --- but any value is arbitrary, and different assignments produce different posteriors with no fact of the matter between them. Leave it unspecified --- but then posteriors are functions of a free parameter, and the framework has restated the question rather than answered it. Eliminate the catch-all by claiming exhaustiveness --- but this is either a logical maneuver that relocates the problem or a substantive claim the history of science repeatedly falsifies. Each horn is independently incompatible with Bayesian epistemology's strongest claims about open-world scientific reasoning.
 
 The Posterior Indeterminacy Theorem (Section 3) makes the damage quantitative. The posterior of the leading hypothesis ranges from 22% to 59% --- a 37-percentage-point spread --- depending solely on the catch-all likelihood. The relative ranking of named hypotheses is $lambda$-invariant (Corollary 4), a structural constraint we have stated honestly. But absolute confidence and catch-all dominance are not. Under sequential updating, agents differing only in their catch-all assignment diverge to a 75-percentage-point gap (Demo 2). Fourteen standard Bayesian defenses each succeed in restricted domains but fail where the catch-all is present (Section 4). And the catch-all problem, the problem of the priors, and hypothesis-space reformulation are one structural problem in three guises (Section 5).
 
