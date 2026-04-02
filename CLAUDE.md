@@ -8,6 +8,13 @@ for all typst papers/documents.
 
 You should regularly commit your work to git.
 
+## Python Environment
+
+Use the project venv: `source .venv/bin/activate` (Python 3.14, managed by uv).
+Run Python scripts with `.venv/bin/python` if not activating the venv.
+Install packages with `uv pip install <pkg>` (not bare pip).
+This is an Arch Linux system.
+
 ## Research Approach
 
 You should readily embark on exploratory research (this can ofc be done with subagents or a new agent in an agent team).
