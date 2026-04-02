@@ -4,7 +4,7 @@
 
 A Bayesian agent holds a hypothesis space $\mathcal{H}$ with prior distribution $P$ and updates on evidence $E$ via Bayes' theorem.
 
-**Definition (Winner).** Hypothesis $H_i$ *wins* given evidence $E$ if $P(H_i \mid E) > P(H_j \mid E)$ for all $j \neq i$.
+**Definition (Winner).** Hypothesis $H_i$ *wins* given evidence $E$ if $P(H_i \mid E) > P(H_j \mid E)$ for all $j \neq i$. (We set aside the measure-zero case of exact ties.)
 
 **Definition (Winner Reversal).** Suppose an agent with hypothesis space $\{H_1, H_2\}$ updates on $E$ and $H_1$ wins. A *winner reversal* occurs if expanding the space to $\{H_1, H_2, H_3\}$ (with some prior redistribution) causes $H_2$ to win — not $H_3$, but the original loser.
 
@@ -158,6 +158,8 @@ However, the *individual* sub-hypothesis $H_{1A}$ can still lose to $H_2$ even u
 
 Under Case B, the reversal is genuine. The refinement reveals that "Disease" was never a single hypothesis with likelihood $0.80$ — it was a mixture of two very different situations, and the composite likelihood was an artefact of coarse-grained thinking. Once decomposed, the disease prior is split while the healthy prior remains intact, and the better-informed likelihoods no longer support the disease hypothesis as strongly.
 
+A Bayesian may respond: if the disease likelihood was an overestimate due to ignorance, why not suspect the same of $H_2$'s likelihood? Perhaps "Healthy" also conceals variants with different likelihoods. This is a fair point, but it strengthens the critique rather than weakening it: if *all* composite likelihoods are suspect, then *all* Bayesian conclusions drawn from coarse-grained hypothesis spaces are provisional — and refinement of *any* hypothesis can overturn them. The Bayesian cannot know in advance which refinements will be benign and which will reverse the winner.
+
 ### What happened
 
 Subdivision split the disease prior in half but kept the healthy prior intact. The prior ratio changed from $P(H_1)/P(H_2) = 0.667$ to $P'(H_{1A})/P'(H_2) = 0.333$ — halved. The likelihood advantage of $H_{1A}$ over $H_2$ ($0.85/0.30 \approx 2.83$) was not large enough to compensate for this prior shift.
@@ -286,23 +288,26 @@ Now consider subdivision of $H_k$ in a space with at least three hypotheses $\{H
 
 $$\frac{P'(H_k')}{P'(H_1)} = \frac{P(H_k) - P'(H_{n+1})}{P(H_1)} < \frac{P(H_k)}{P(H_1)}$$
 
-By Theorem 1', this change in the prior ratio means there exists evidence $E$ for which the ordering between $H_k'$ and $H_1$ reverses.
+By Theorem 1', this change in the prior ratio means there exists evidence $E$ for which the ordering between $H_k'$ and $H_1$ reverses. (Since axiom (a) requires preservation *for all* evidence, a single such $E$ suffices to show that axiom (a) is violated if it were applied to subdivision.)
 
-Now the key tension: axiom (a) requires proportional redistribution for addition, but axiom (b) requires non-proportional redistribution for subdivision. A single rule $R$ must handle both. But a hypothesis that is a sub-part of an existing hypothesis is simultaneously "new" (it wasn't in the space before) and "a subdivision product" (it carves up an existing hypothesis). Any rule that treats it as an addition must redistribute proportionally (by axiom a), but any rule that treats it as a subdivision must redistribute non-proportionally (by axiom b). These are contradictory unless $P'(H_{n+1}) = 0$ (violating axiom c) or all hypotheses have equal priors (a degenerate case). **QED.** $\square$
+Now the key tension. A Bayesian might respond: "Axiom (a) governs additions, axiom (b) governs subdivisions. These are different operations, so I can accept both without conflict — proportional redistribution for additions, natural redistribution for subdivisions."
 
-**Remark on the scope of axiom (a).** Axiom (a) applies only to hypotheses that *survive unchanged* in the expanded space — it does not claim that $H_k'$ should preserve $H_k$'s ordering, since $H_k'$ is a different hypothesis with potentially different likelihoods. The impossibility arises from the conflict between proportional redistribution (required by axiom a for the surviving hypotheses $H_i, H_j$ where $i,j \neq k$) and the non-proportional redistribution forced by subdivision (axiom b). Even the ordering among hypotheses *unrelated* to the subdivided one can be disrupted.
+But this escape requires a *sharp, principled distinction* between "addition" and "subdivision" — and no such distinction exists in general. When a biologist discovers that what was classified as one species is actually two, is the second species a "genuinely new hypothesis" or a "subdivision of the old species hypothesis"? When a physicist proposes that dark matter consists of two particle types rather than one, is each type "new" or a "subdivision"? In practice, many hypothesis-birth events are simultaneously describable as additions and subdivisions.
+
+If the agent classifies the event as an addition, axiom (a) requires proportional redistribution. If the agent classifies it as a subdivision, axiom (b) requires non-proportional redistribution. Different classifications produce different prior distributions, and by Theorem 1', different classifications can produce different winners. The *classification itself* — addition or subdivision — is a non-evidential choice that determines the outcome.
+
+More precisely: consider two Bayesian agents who agree on all priors, likelihoods, and evidence, but disagree on whether $H_{n+1}$ is a "new hypothesis" or a "subdivision of $H_k$." By axioms (a) and (b) respectively, they will assign different priors and can reach opposite conclusions about which existing hypothesis wins. The same framework that demands they agree on the update rule (Bayes' theorem) provides no guidance on this prior classification. **QED.** $\square$
+
+**Remark on the quantifier in axiom (a).** Axiom (a) requires ordering preservation *for all evidence $E$*, which is what makes Theorem 1' applicable (a single counterexample $E$ suffices to violate the "for all" quantifier). A Bayesian might prefer a weaker axiom requiring preservation only for the *actually observed* evidence. Under this weaker version, Theorem 3 does not hold — there may exist non-proportional redistribution rules that preserve ordering for particular evidence. We adopt the "for all" version because a hypothesis-birth rule must be specified *before* seeing the evidence; a rule that preserves ordering for some evidence but not others is not a general principle but an ad hoc adjustment.
 
 **Remark.** Each axiom is individually reasonable:
 - **(a)** says that adding a genuinely new hypothesis shouldn't reverse your ranking of existing, unchanged theories — a natural stability requirement.
 - **(b)** says that subdivision is a refinement, not new information — the total prior mass for the subdivided hypothesis should be conserved, and unrelated hypotheses should be untouched.
 - **(c)** says the new hypothesis is genuinely entertained.
 
-Yet no rule satisfies all three. The Bayesian must choose which to abandon:
-- Abandoning **(a)** means accepting that conceiving a new hypothesis can reverse your existing conclusions — the winner reversal problem.
-- Abandoning **(b)** means treating subdivision as if it provides new evidence about unrelated hypotheses — epistemically bizarre.
-- Abandoning **(c)** means refusing to entertain new possibilities — dogmatic.
+The result is not a strict logical impossibility (since the axioms have non-overlapping domains), but rather a **classification dilemma**: the axioms are jointly satisfiable only if every hypothesis-birth event can be unambiguously classified as "addition" or "subdivision," and different classifications yield different winners. The Bayesian framework provides no guidance on this classification, adding yet another non-evidential, framework-external choice on which the winner depends.
 
-This is a trilemma with no good exit, analogous to the way Arrow's theorem forces a choice between desirable properties of voting systems. The Bayesian framework, which works beautifully in a closed world with a fixed hypothesis space, has no principled way to handle the open-world operation of hypothesis birth.
+This dilemma is analogous to the way Arrow's theorem forces a choice between desirable properties of voting systems. The Bayesian framework, which works beautifully in a closed world with a fixed hypothesis space, has no principled way to handle the open-world operation of hypothesis birth.
 
 ### Connection to Social Choice Theory
 
