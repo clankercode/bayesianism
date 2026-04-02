@@ -33,6 +33,13 @@ The page states that:
 
 ## Data Quality and Measurement Difficulty
 
+### Dyson, Eddington and Davidson, "A determination of the deflection of light by the Sun's gravitational field" (1920)
+
+- **Work type:** Primary paper
+- **Available at:** https://zenodo.org/records/1432106
+- **Key relevance:** original result paper for the Principe and Sobral plate reductions
+- **Confidence:** VERIFIED
+
 ### NASA Eclipse 2017 page, "Testing General Relativity"
 
 - **Work type:** Institutional educational overview
@@ -76,6 +83,17 @@ Longair reports that:
   one sparse-but-supportive Principe result, one stronger Sobral 4-inch result, and one unreliable controversial Sobral 16-inch result
 - `H_SYS` is not just a generic skeptic bucket; it is directly motivated by the actual structure of the dataset
 
+### Main systematic worries now source-backed
+
+Across the original paper, Longair's commentary, NASA's overview, and the immediate Nature correspondence, the main systematic worries are:
+
+- Principe cloud cover and very small effective star count
+- Sobral astrographic / 16-inch focus problems
+- possible scale change from solar heating
+- atmospheric-refraction style objections raised immediately after the announcement
+
+This is enough to justify keeping `H_SYS` explicit rather than burying it inside `H_c`.
+
 ## Why 1919 Was Seen as the Right Eclipse
 
 ### Eclipse1919 / Royal Observatory Greenwich historical overview
@@ -97,6 +115,71 @@ The page states that:
 
 - the 1919 case should not be modeled as overwhelmingly decisive from the start
 - the observational setup was better than earlier attempts, but still not clean enough to remove skepticism
+
+## Source-Constrained Modeling Lessons
+
+The current source base now supports five stronger modeling claims than the first scaffold had.
+
+### 1. Sobral 4-inch should carry the most pro-GR weight
+
+Why:
+
+- it had the clearest images
+- it used seven stars
+- both Longair and the original paper treat it as the most reliable subset
+
+Modeling consequence:
+
+- `P(E_S4 | H_GR)` should be high
+- `P(E_S4 | H_SYS)` should be lower than it was in the first exploratory bands
+- `P(E_S4 | H_N)` should stay materially below `P(E_S4 | H_GR)`
+
+### 2. Principe should help GR, but less strongly
+
+Why:
+
+- the result points toward GR
+- but most plates were unusable and most weight fell on only two stars
+
+Modeling consequence:
+
+- `P(E_P | H_GR)` should still exceed `P(E_P | H_N)`
+- but `P(E_P | H_SYS)` must remain substantial
+
+### 3. Sobral astrographic / 16-inch should strongly sustain `H_SYS`
+
+Why:
+
+- focus and scale-change worries were central to the dispute
+- the same plates could yield a near-Newtonian or intermediate result depending on reduction assumptions
+
+Modeling consequence:
+
+- `P(E_S16 | H_SYS)` should be high
+- `P(E_S16 | H_N)` should be nontrivial
+- `P(E_S16 | H_GR)` should be clearly lower than for the accepted Sobral 4-inch subset
+
+### 4. `H_SYS` must stay explicit in the priors
+
+Why:
+
+- the case was publicly contested in technically specific ways immediately after the announcement
+- the accepted result did not erase the systematic issue; it won despite it
+
+Modeling consequence:
+
+- a source-constrained prior should not drive `p_SYS` down to a negligible value
+
+### 5. A heroic pro-GR envelope is not currently justified
+
+Why:
+
+- the source base supports a strong accepted result, not a measurement beyond serious methodological criticism
+
+Modeling consequence:
+
+- the current source base supports a cautious and a trust-accepted envelope
+- it does not yet support a Mercury-style aggressive `Envelope C`
 
 ## Immediate Systematic-Error Debate
 
@@ -150,6 +233,46 @@ They are structured interpretations of the current source base:
 - `Envelope B`: trust in the accepted reduction is higher, but systematics still remain important
 
 The current source base is not yet strong enough to justify a more aggressive pro-GR envelope analogous to Mercury's Envelope C.
+
+## Strongest Current Narrowing Recommendation
+
+The current best non-overclaiming narrowing is:
+
+- keep only two envelopes
+- keep `u` moderate rather than large
+- keep `p_SYS` explicitly substantial
+- make `E_S4` clearly the strongest pro-GR component
+- make `E_S16` clearly the strongest pro-`H_SYS` component
+
+Current suggested envelope shift:
+
+- `Envelope A`
+  - `u in [0.10, 0.14]`
+  - `p_GR in [0.48, 0.56]`
+  - `p_N in [0.07, 0.12]`
+  - `p_SYS in [0.22, 0.30]`
+- `Envelope B`
+  - `u in [0.09, 0.12]`
+  - `p_GR in [0.58, 0.66]`
+  - `p_N in [0.05, 0.10]`
+  - `p_SYS in [0.15, 0.22]`
+
+And current suggested likelihood bands:
+
+- `H_GR`
+  - `E_P in [0.60, 0.78]`
+  - `E_S4 in [0.80, 0.92]`
+  - `E_S16 in [0.22, 0.40]`
+- `H_N`
+  - `E_P in [0.18, 0.35]`
+  - `E_S4 in [0.05, 0.14]`
+  - `E_S16 in [0.45, 0.70]`
+- `H_SYS`
+  - `E_P in [0.25, 0.45]`
+  - `E_S4 in [0.12, 0.28]`
+  - `E_S16 in [0.70, 0.90]`
+
+These are still not direct measurements, but they are now much more tightly constrained by the source base than the original exploratory bands.
 
 ## What the First Likelihood Bands Mean
 

@@ -83,22 +83,22 @@ Interpretation:
 - Mercury does not currently look fragile by default
 - domain-constrained catch-all work matters mainly if the history lands nearer Mercury Envelope A than B
 
-### Eddington: exploratory Scenario A
+### Eddington: source-constrained Envelope A
 
-- posterior interval for GR: `(0.3781, 0.7586)`
-- `u` threshold: `0.0668`
-- `q` threshold: `0.5140`
+- posterior interval for GR: `(0.3720, 0.8088)`
+- `u` threshold: `0.0631`
+- `q` threshold: `0.5259`
 - result: not robust above `0.5`
 
 Interpretation:
 
 - a systematics-heavy reading keeps the 1919 confirmation fragile
 
-### Eddington: exploratory Scenario B
+### Eddington: source-constrained Envelope B
 
-- posterior interval for GR: `(0.4748, 0.8842)`
-- `u` threshold: `0.1069`
-- `q` threshold: `0.8911`
+- posterior interval for GR: `(0.4672, 0.9196)`
+- `u` threshold: `0.0953`
+- `q` threshold: `0.8666`
 - result: still not robust above `0.5`
 
 Interpretation:
@@ -170,7 +170,7 @@ That is a better project thesis than a blanket "Bayesian confirmation always col
 
 ### Eddington
 
-- replace exploratory numbers with tighter historical bands
+- keep tightening the announcement-slice source base
 - decide whether to keep the bundled evidence treatment or model `E_P`, `E_S4`, and `E_S16` stage by stage
 - decide how much of `H_SYS` should remain explicit rather than relegated to `H_c`
 

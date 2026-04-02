@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from itertools import product as cartesian_product
+
 
 def product(values: list[float]) -> float:
     out = 1.0
@@ -25,6 +27,35 @@ def print_threshold_band(name: str, *, threshold_min: float, threshold_max: floa
     print(f"  u-threshold band at 0.5 = ({threshold_min:.7f}, {threshold_max:.7f})")
     print(f"  q-threshold band at 0.5 = ({threshold_min / u:.7f}, {threshold_max / u:.7f})")
     print()
+
+
+def threshold_band_from_component_ranges(
+    *,
+    p_gr: float,
+    p_n: float,
+    p_sys: float,
+    u: float,
+    likes_gr_band: list[tuple[float, float]],
+    likes_n_band: list[tuple[float, float]],
+    likes_sys_band: list[tuple[float, float]],
+) -> tuple[float, float, float, float]:
+    thresholds = []
+    worsts = []
+    bests = []
+    for likes_gr in cartesian_product(*likes_gr_band):
+        for likes_n in cartesian_product(*likes_n_band):
+            for likes_sys in cartesian_product(*likes_sys_band):
+                ell_gr = product(list(likes_gr))
+                ell_n = product(list(likes_n))
+                ell_sys = product(list(likes_sys))
+                target_mass = ell_gr * p_gr
+                conceived_mass = target_mass + ell_n * p_n + ell_sys * p_sys
+                threshold = robust_threshold_half(target_mass, conceived_mass)
+                worst, best = posterior_interval(target_mass, conceived_mass, u)
+                thresholds.append(threshold)
+                worsts.append(worst)
+                bests.append(best)
+    return min(thresholds), max(thresholds), min(worsts), max(bests)
 
 
 def check_exploratory_scenario(
@@ -61,56 +92,69 @@ def check_exploratory_scenario(
 
 
 def main() -> None:
-    print("Exploratory Eddington scenarios")
-    print("-------------------------------")
+    print("Source-constrained Eddington scenarios")
+    print("--------------------------------------")
     print("Evidence components:")
     print("  E_P  = sparse but supportive Principe result")
     print("  E_S4 = stronger Sobral 4-inch supportive result")
-    print("  E_S16 = unreliable Sobral 16-inch result")
+    print("  E_S16 = unreliable Sobral astrographic/16-inch result")
     print()
 
     check_exploratory_scenario(
-        "Scenario A: systematics-heavy but pro-GR data package",
-        p_gr=0.50,
-        p_n=0.12,
-        p_sys=0.25,
-        u=0.13,
-        likes_gr=[0.70, 0.80, 0.35],
-        likes_n=[0.25, 0.10, 0.55],
-        likes_sys=[0.45, 0.35, 0.75],
-    )
-
-    check_exploratory_scenario(
-        "Scenario B: stronger trust in accepted reduction",
-        p_gr=0.58,
+        "Scenario A: cautious acceptance with explicit systematics still heavy",
+        p_gr=0.52,
         p_n=0.10,
-        p_sys=0.20,
+        p_sys=0.26,
         u=0.12,
-        likes_gr=[0.78, 0.85, 0.32],
-        likes_n=[0.20, 0.08, 0.50],
-        likes_sys=[0.38, 0.28, 0.72],
+        likes_gr=[0.66, 0.86, 0.28],
+        likes_n=[0.28, 0.10, 0.58],
+        likes_sys=[0.42, 0.20, 0.82],
     )
 
-    print("First Eddington threshold bands")
-    print("-------------------------------")
+    check_exploratory_scenario(
+        "Scenario B: accepted reduction trusted, but not treated as overwhelming",
+        p_gr=0.62,
+        p_n=0.08,
+        p_sys=0.19,
+        u=0.11,
+        likes_gr=[0.72, 0.90, 0.26],
+        likes_n=[0.24, 0.08, 0.56],
+        likes_sys=[0.34, 0.16, 0.80],
+    )
+
+    print("Narrowed Eddington threshold bands")
+    print("---------------------------------")
     print("Likelihood component bands:")
-    print("  H_GR : E_P in [0.65, 0.85], E_S4 in [0.75, 0.90], E_S16 in [0.20, 0.45]")
-    print("  H_N  : E_P in [0.15, 0.35], E_S4 in [0.05, 0.20], E_S16 in [0.40, 0.65]")
-    print("  H_SYS: E_P in [0.30, 0.55], E_S4 in [0.20, 0.45], E_S16 in [0.65, 0.85]")
+    print("  H_GR : E_P in [0.60, 0.78], E_S4 in [0.80, 0.92], E_S16 in [0.22, 0.40]")
+    print("  H_N  : E_P in [0.18, 0.35], E_S4 in [0.05, 0.14], E_S16 in [0.45, 0.70]")
+    print("  H_SYS: E_P in [0.25, 0.45], E_S4 in [0.12, 0.28], E_S16 in [0.70, 0.90]")
     print()
 
-    print_threshold_band(
-        "Envelope A representative point",
-        threshold_min=-0.0093044,
-        threshold_max=0.1620150,
-        u=0.13,
-    )
-    print_threshold_band(
-        "Envelope B representative point",
-        threshold_min=0.0099250,
-        threshold_max=0.1915650,
+    threshold_min, threshold_max, worst_min, best_max = threshold_band_from_component_ranges(
+        p_gr=0.52,
+        p_n=0.10,
+        p_sys=0.26,
         u=0.12,
+        likes_gr_band=[(0.60, 0.78), (0.80, 0.92), (0.22, 0.40)],
+        likes_n_band=[(0.18, 0.35), (0.05, 0.14), (0.45, 0.70)],
+        likes_sys_band=[(0.25, 0.45), (0.12, 0.28), (0.70, 0.90)],
     )
+    print_threshold_band("Envelope A representative point", threshold_min=threshold_min, threshold_max=threshold_max, u=0.12)
+    print(f"  posterior interval band for GR = ({worst_min:.7f}, {best_max:.7f})")
+    print()
+
+    threshold_min, threshold_max, worst_min, best_max = threshold_band_from_component_ranges(
+        p_gr=0.62,
+        p_n=0.08,
+        p_sys=0.19,
+        u=0.11,
+        likes_gr_band=[(0.60, 0.78), (0.80, 0.92), (0.22, 0.40)],
+        likes_n_band=[(0.18, 0.35), (0.05, 0.14), (0.45, 0.70)],
+        likes_sys_band=[(0.25, 0.45), (0.12, 0.28), (0.70, 0.90)],
+    )
+    print_threshold_band("Envelope B representative point", threshold_min=threshold_min, threshold_max=threshold_max, u=0.11)
+    print(f"  posterior interval band for GR = ({worst_min:.7f}, {best_max:.7f})")
+    print()
 
 
 if __name__ == "__main__":

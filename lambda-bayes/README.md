@@ -23,9 +23,11 @@ That is more defensible and more original than claiming a brand-new Bayesian fra
 - `research-plan.md`: current plan for the main paper-sized contribution
 - `current-findings.md`: current best reading across the active cases
 - `paper-thesis.md`: current best paper-level thesis and limits of the result
+- `split-discipline.md`: current explicit standard for disciplined hypothesis splitting in longitudinal traces
 - `cases/`: static dossiers and longitudinal scaffolds
 - `checks/`: reproducible arithmetic and sensitivity scripts
 - `longitudinal-trace-plan.md`: rules for stage-by-stage dynamic cases
+- `split-discipline.md`: minimum admissible rules for event-based hypothesis splitting and batch invariance
 
 ## Near-term priority
 

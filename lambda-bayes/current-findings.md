@@ -48,12 +48,15 @@ Current best reading:
 
 - the main rival is not the Newtonian prediction
 - the main rival is explicit `H_SYS` systematics
-- even pro-GR exploratory scenarios remain non-robust above `0.5`
+- even the current source-constrained representative scenarios remain non-robust above `0.5`
 
 Current practical implication:
 
 - Eddington is the project's best current fragile case
 - it shows how explicit systematics can matter as much as, or more than, a broad catch-all
+- the tightened representative points are still non-robust:
+  Envelope A gives GR `(0.3720, 0.8088)` with `u` threshold `0.0631`
+  and Envelope B gives GR `(0.4672, 0.9196)` with `u` threshold `0.0953`
 
 ## Comparative Thesis
 
@@ -92,11 +95,14 @@ Current checked end-to-end result:
   - sourced steelman `dm_split in [0.2770, 0.6293]`
   - sourced acceptable `dm_split in [0.3333, 0.6961]`
   - so the source-tightened steelman still survives with non-empty overlap
+- the current split-discipline standard is now explicit in [split-discipline.md](/home/xertrov/src/bayesian-inconsistencies/lambda-bayes/split-discipline.md)
+- its clearest current lower-bound failure is numerical:
+  delaying a distinct-likelihood split past the event threshold changes the representative galaxy state by about `0.3272` in max norm
 
 ## What Is Most Important Now
 
 1. tighten Mercury Envelope A versus B
-2. tighten Eddington's prior and likelihood bands
+2. deepen the Eddington source base around the November 1919 slice
 3. keep the paper-level claim disciplined: mixed result, not universal collapse
 4. use galaxy rotation as the dynamic stress test, not as a forced anti-Bayesian showpiece
 

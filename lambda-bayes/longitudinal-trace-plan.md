@@ -10,6 +10,8 @@ The motivating example is galaxy rotation evidence, where:
 
 The goal is to keep the project consistent about priors, catch-alls, and hypothesis splitting across time.
 
+The current explicit split standard is summarized in [split-discipline.md](/home/xertrov/src/bayesian-inconsistencies/lambda-bayes/split-discipline.md).
+
 ## Why This Matters
 
 The current Mercury and Eddington notes mostly take a **time slice** and ask:
@@ -40,6 +42,8 @@ This prevents a common error:
 - silently replacing the entire hypothesis space between stages
 
 If the explicit space changes, the trace must say how.
+
+The current minimum admissible discipline for doing this is recorded in [split-discipline.md](/home/xertrov/src/bayesian-inconsistencies/lambda-bayes/split-discipline.md).
 
 ## Working State Variables
 
@@ -101,6 +105,29 @@ Until then, it stays in the catch-all.
 
 This keeps the model historically disciplined.
 
+## Minimum Discipline For Batch Invariance
+
+If a longitudinal model is going to claim that `1 x 20` and `20 x 1` are equivalent presentations of the same evidence, it must satisfy all of these:
+
+- one posterior state is carried forward
+- new explicit mass is taken from the currently evolved `H_c`
+- any batch that crosses a split event is subdivided at that event
+- distinct post-split likelihoods are applied only after the split event
+
+If those conditions fail, batching can change the answer.
+
+The current explicit demonstration is in [split_discipline_demo.py](/home/xertrov/src/bayesian-inconsistencies/lambda-bayes/checks/split_discipline_demo.py).
+
+## Failure Boundary
+
+Less discipline is still safe only when:
+
+- there is no split
+- the split lands exactly on every batch boundary being compared
+- or the new explicit hypothesis inherits the same likelihood as its parent residual bucket
+
+Once a new explicit hypothesis gets a distinct likelihood and the split event sits inside a batch, undisciplined cycle-based splitting fails.
+
 ## How To Track Priors Across Time
 
 Default rule:
@@ -112,6 +139,30 @@ This is the same basic discipline already motivating the `lambda-bayes` work:
 
 - do not pretend the old explicit priors were never there
 - do not silently rewrite the whole prior state when a new option is conceived
+
+## Current Discipline Standard
+
+The project's current minimum discipline standard is:
+
+1. pure evidence updates must be batch-invariant
+2. split events must be tied to historical or evidential thresholds, not loop counts
+3. if a split falls inside a large batch, the batch must be subdivided there
+4. new explicit mass must come from the previous `H_c` or a visible parent bucket
+5. residual uncertainty should remain unless there is a positive argument for exhausting it
+6. derived split ranges must overlap the acceptable explicit-trace range for the case
+
+This is the strongest current rule set the project can defend without pretending to have a full theory of concept formation.
+
+## Limit Of Under-Discipline
+
+The current numerical limit is already visible in the galaxy checks.
+
+When descendants have distinct post-split likelihoods:
+
+- a disciplined event-based split remains batch-invariant
+- a delayed split tied to coarse loop structure can change the state by about `0.3272` in max norm in the representative galaxy setup
+
+So "less disciplined than that" is not a harmless simplification. It can materially change the result.
 
 ## Longitudinal Output Targets
 

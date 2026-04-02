@@ -1,8 +1,8 @@
-# Eddington / 1919 Eclipse Case Study Scaffold
+# Eddington / 1919 Eclipse Case Study
 
 ## Status
 
-Historical scaffold `v0.1`.
+Historical dossier `v0.2`.
 
 This is the second contrast case for the `lambda-bayes` project.
 
@@ -49,7 +49,7 @@ Current source-backed claims:
 - the accepted result combined:
   a sparse Principe result (`1.61 +/- 0.31 arcsec`),
   a stronger Sobral 4-inch result (`1.98 +/- 0.12 arcsec`),
-  and an unreliable Sobral 16-inch result with controversial reductions (`0.93` or `1.52 arcsec`)
+  and an unreliable Sobral astrographic / 16-inch result with controversial reductions (`0.93` or `1.52 arcsec`)
 
 ## Provisional Hypothesis Roster
 
@@ -160,61 +160,59 @@ That is a substantive difference from Mercury, where the main issue was open-wor
 
 ## Exploratory Quantitative Scaffold
 
-This case now has a deliberately exploratory check script:
+This case now has a source-constrained check script:
 
 - `lambda-bayes/checks/eddington_case_checks.py`
 
-It does **not** claim sourced numerical likelihoods yet.
+It does **not** claim exact historical numerical likelihoods.
 
-Instead, it encodes two explicit exploratory scenarios built around the mixed-evidence structure:
+Instead, it encodes two explicit source-constrained scenarios built around the mixed-evidence structure:
 
-- `Scenario A`: systematics-heavy but still pro-GR
-- `Scenario B`: stronger trust in the accepted reduction
+- `Scenario A`: cautious acceptance with explicit systematics still heavy
+- `Scenario B`: accepted reduction trusted, but not treated as overwhelming
 
 The reason to do this before final sourcing is simple:
 
 - it tests whether the structure of the case really makes `H_SYS` the key rival
 - it shows what sort of robustness questions will matter once we narrow the numbers
 
-### Current exploratory result
+### Current source-constrained result
 
-On the first exploratory scenarios, the main rival to `GR` is indeed `H_SYS`, not `H_N`.
+On the current source-constrained scenarios, the main rival to `GR` is indeed `H_SYS`, not `H_N`.
 
 That is the core structural claim this case was supposed to test.
 
-The numerical details are provisional, but the qualitative lesson already looks stable:
+The numerical details remain provisional, but the qualitative lesson now looks fairly stable:
 
 - Eddington is not mainly a `GR` vs `Newtonian` case
 - it is mainly a `GR` vs `systematics` case, with the catch-all as a further layer on top
-- in both first exploratory scenarios, `GR` is not robust above `0.5` once the explicit `H_SYS` bucket and the catch-all are included
+- in both source-constrained representative scenarios, `GR` is not robust above `0.5` once the explicit `H_SYS` bucket and the catch-all are included
 
-Checked exploratory intervals:
+Checked source-constrained representative intervals:
 
 - Scenario A:
-  posterior interval for `GR = (0.3781, 0.7586)`,
-  `u` threshold `0.0668`,
-  `q` threshold `0.5140`
+  posterior interval for `GR = (0.3720, 0.8088)`,
+  `u` threshold `0.0631`,
+  `q` threshold `0.5259`
 - Scenario B:
-  posterior interval for `GR = (0.4748, 0.8842)`,
-  `u` threshold `0.1069`,
-  `q` threshold `0.8911`
+  posterior interval for `GR = (0.4672, 0.9196)`,
+  `u` threshold `0.0953`,
+  `q` threshold `0.8666`
 
-So the first exploratory lesson is stronger than expected:
+So the current lesson is stronger than expected:
 
 - the main rival is `H_SYS`
-- and the case may be more fragile than Mercury even under a fairly pro-GR exploratory setup
+- and the case may be more fragile than Mercury even under a fairly trustful but source-constrained setup
 
-## First Prior Envelopes
+## Narrowed Prior Envelopes
 
-These are the first disciplined prior envelopes for the early-November-1919 slice.
-
-They are still provisional, but they are better than using one-off toy priors.
+These are the current source-constrained prior envelopes for the early-November-1919 slice.
 
 All envelope constraints are understood subject to normalization:
 
 `p_GR + p_N + p_SYS + u = 1`.
 
-### Envelope A: systematics-heavy acceptance
+### Envelope A: cautious acceptance with heavy explicit systematics
 
 Interpretation:
 
@@ -225,19 +223,19 @@ Interpretation:
 
 Constraints:
 
-- `u in [0.10, 0.17]`
-- `p_GR in [0.45, 0.55]`
-- `p_N in [0.08, 0.16]`
-- `p_SYS in [0.20, 0.30]`
+- `u in [0.10, 0.14]`
+- `p_GR in [0.48, 0.56]`
+- `p_N in [0.07, 0.12]`
+- `p_SYS in [0.22, 0.30]`
 
 Representative point:
 
-- `p_GR = 0.50`
-- `p_N = 0.12`
-- `p_SYS = 0.25`
-- `u = 0.13`
+- `p_GR = 0.52`
+- `p_N = 0.10`
+- `p_SYS = 0.26`
+- `u = 0.12`
 
-### Envelope B: trust-accepted reduction
+### Envelope B: accepted reduction trusted, but not heroic
 
 Interpretation:
 
@@ -247,19 +245,19 @@ Interpretation:
 
 Constraints:
 
-- `u in [0.08, 0.14]`
-- `p_GR in [0.55, 0.65]`
-- `p_N in [0.05, 0.12]`
-- `p_SYS in [0.15, 0.25]`
+- `u in [0.09, 0.12]`
+- `p_GR in [0.58, 0.66]`
+- `p_N in [0.05, 0.10]`
+- `p_SYS in [0.15, 0.22]`
 
 Representative point:
 
-- `p_GR = 0.58`
-- `p_N = 0.10`
-- `p_SYS = 0.20`
-- `u = 0.12`
+- `p_GR = 0.62`
+- `p_N = 0.08`
+- `p_SYS = 0.19`
+- `u = 0.11`
 
-## First Likelihood Bands
+## Narrowed Likelihood Bands
 
 These bands are structured from the current source base and the mixed-evidence decomposition.
 
@@ -269,9 +267,9 @@ They remain provisional and should not be read as final historical estimates.
 
 Use per-component bands:
 
-- `P(E_P | H_GR) in [0.65, 0.85]`
-- `P(E_S4 | H_GR) in [0.75, 0.90]`
-- `P(E_S16 | H_GR) in [0.20, 0.45]`
+- `P(E_P | H_GR) in [0.60, 0.78]`
+- `P(E_S4 | H_GR) in [0.80, 0.92]`
+- `P(E_S16 | H_GR) in [0.22, 0.40]`
 
 Reason:
 
@@ -282,9 +280,9 @@ Reason:
 
 Use per-component bands:
 
-- `P(E_P | H_N) in [0.15, 0.35]`
-- `P(E_S4 | H_N) in [0.05, 0.20]`
-- `P(E_S16 | H_N) in [0.40, 0.65]`
+- `P(E_P | H_N) in [0.18, 0.35]`
+- `P(E_S4 | H_N) in [0.05, 0.14]`
+- `P(E_S16 | H_N) in [0.45, 0.70]`
 
 Reason:
 
@@ -295,9 +293,9 @@ Reason:
 
 Use per-component bands:
 
-- `P(E_P | H_SYS) in [0.30, 0.55]`
-- `P(E_S4 | H_SYS) in [0.20, 0.45]`
-- `P(E_S16 | H_SYS) in [0.65, 0.85]`
+- `P(E_P | H_SYS) in [0.25, 0.45]`
+- `P(E_S4 | H_SYS) in [0.12, 0.28]`
+- `P(E_S16 | H_SYS) in [0.70, 0.90]`
 
 Reason:
 
@@ -309,16 +307,20 @@ Reason:
 Using the representative points above and these first likelihood bands:
 
 - Envelope A:
-  `u-threshold in [-0.0093, 0.1620]`,
-  `q-threshold in [-0.0716, 1.2463]`
+  `u-threshold in [0.0220, 0.1434]`,
+  `q-threshold in [0.1833, 1.1950]`,
+  posterior interval band for `GR in [0.2642, 0.9622]`
 - Envelope B:
-  `u-threshold in [0.0099, 0.1916]`,
-  `q-threshold in [0.0827, 1.5964]`
+  `u-threshold in [0.0412, 0.1737]`,
+  `q-threshold in [0.3744, 1.5786]`,
+  posterior interval band for `GR in [0.3278, 0.9763]`
 
 Interpretation:
 
-- Envelope A remains fragile under pessimistic readings and only becomes robust under the more favorable side of the current bands
-- Envelope B is still not overwhelmingly secure, but it is materially less fragile than A
+- both envelopes now have positive `u`-threshold bands, which is better than the first exploratory pass
+- but the representative points for both envelopes remain non-robust above `0.5`
+- Envelope A remains clearly fragile under pessimistic readings
+- Envelope B is materially less fragile than A, but still not overwhelmingly secure
 - in both envelopes, `H_SYS` remains the key pressure point
 
 This is a useful contrast with Mercury:
@@ -334,8 +336,7 @@ Provisional expectation:
 - the main reason will be evidence quality, not necessarily larger prior catch-all mass
 - the role of `H_SYS` may be as important as the role of `H_c`
 - the accepted result may still be strong enough that `H_N` is not the main surviving rival; `H_SYS` may be the real competitor
-- the first exploratory script already points in that direction
-- the first envelope-and-band pass confirms that `H_SYS` is the main pressure point
+- the source-constrained script confirms that `H_SYS` is the main pressure point
 
 That makes this case important even if Mercury ultimately leans robust.
 
@@ -343,6 +344,6 @@ That makes this case important even if Mercury ultimately leans robust.
 
 1. Tighten the exact early-November-1919 announcement context.
 2. Decide how to model `H_SYS` without double-counting it inside `H_c`.
-3. Narrow the current likelihood bands with better historical justification.
+3. Decide whether the final presentation should keep the current narrowed bands or split them into separate sub-bands for Principe and Sobral-era trust levels.
 4. Decide whether the final Eddington presentation should keep one bundled update or show the multi-stage `E_P` / `E_S4` / `E_S16` structure explicitly.
 5. Compare the resulting Eddington thresholds directly with the current Mercury baseline.

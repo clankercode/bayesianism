@@ -38,6 +38,7 @@ Current state of the active cases:
 - Eddington presently leans fragile, mainly because explicit systematics remain a serious rival.
 - The project therefore currently supports a mixed comparative thesis rather than a uniform anti-Bayesian verdict.
 - The longitudinal track now has a sourced galaxy-rotation dossier with a checked end-to-end trace, a first stability sweep, a narrower sourced box, and a historically tightened split-steelman check that still leaves non-empty overlap.
+- The longitudinal side now also has an explicit minimum-discipline rule for event-based hypothesis splitting and a checked failure boundary for less disciplined batching policies.
 
 That is a good place to be. It is historically and philosophically stronger than forcing every case to come out the same way.
 

@@ -51,19 +51,19 @@ def main() -> None:
     )
 
     print_case(
-        "Eddington: Envelope A exploratory point",
-        target_mass=0.0980,
-        conceived_mass=0.12918125,
-        catch_all_mass=0.13,
-        note="Systematics-heavy acceptance",
+        "Eddington: Envelope A source-constrained point",
+        target_mass=0.08264256,
+        conceived_mass=0.10217536,
+        catch_all_mass=0.12,
+        note="Cautious acceptance with explicit systematics still heavy",
     )
 
     print_case(
-        "Eddington: Envelope B exploratory point",
-        target_mass=0.1230528,
-        conceived_mass=0.1391744,
-        catch_all_mass=0.12,
-        note="Greater trust in accepted reduction",
+        "Eddington: Envelope B source-constrained point",
+        target_mass=0.1044576,
+        conceived_mass=0.11358656,
+        catch_all_mass=0.11,
+        note="Accepted reduction trusted, but not treated as overwhelming",
     )
 
     print("Galaxy rotation: representative longitudinal baseline")
@@ -80,7 +80,7 @@ def main() -> None:
     print("Summary")
     print("-------")
     print("Mercury representative baseline is robust above 0.5.")
-    print("Both current Eddington representative scenarios are non-robust above 0.5.")
+    print("Both current Eddington source-constrained representative scenarios are non-robust above 0.5.")
     print("Galaxy rotation is dynamically tractable from pre-anomaly background to later explicit competition.")
     print("The structural differences are:")
     print("  Mercury: open-world alternatives dominate the pressure.")
