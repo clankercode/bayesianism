@@ -186,6 +186,33 @@ These are inferences from the sources, not direct quotations from them:
 - a very large catch-all prior such as `u = 0.4` should be treated as a stress test, not as a baseline historical prior, unless stronger historical evidence for it is found
 - some prior mass that older sketches buried in `H_c` should instead be reassigned to explicit conceived buckets such as `H_NM`, `H_IL`, and `H_NR`
 
+## Provisional Envelope Ranking
+
+Based on the current source memo, the envelopes do not look equally plausible.
+
+### Most plausible current candidates: Envelope A or B
+
+Why:
+
+- Norton shows that Nordstrom was still a genuine competitor and even had identifiable adherents in October 1915
+- that pushes against a near-consensus GR reconstruction
+- but Einstein's Mercury success was real and immediate, which pushes against a very weak-GR reconstruction
+
+### Currently less plausible as a baseline: Envelope C
+
+Why:
+
+- even by 1917, Laue could still say there were no decisive grounds for accepting Einstein's theory, while treating Nordstrom's theory as underappreciated
+- if that was still a live stance in 1917, then a strongly GR-favorable late-1915 baseline is hard to justify without more evidence
+
+### Current working verdict
+
+The most defensible present stance is:
+
+- treat `Envelope C` as a useful upper-end pro-GR sensitivity case
+- treat `Envelope A` and `Envelope B` as the real historical contenders
+- focus the next research pass on whether the evidence better supports the cautious plurality of `A` or the GR-led transition of `B`
+
 ## First Prior Envelopes
 
 These are the first disciplined prior envelopes for the late-1915 slice.
@@ -295,6 +322,7 @@ What this already shows:
 - once prior mass is redistributed into explicit conceived alternatives rather than hidden in `H_c`, Mercury does not automatically look fragile
 - but a cautious late-1915 envelope can still leave GR below robust-majority status under a nontrivial catch-all
 - the case is now sensitive in a historically interesting way, rather than only because of an obviously loaded `u = 0.4` toy setup
+- because `Envelope C` is probably too favorable as a baseline, the real live comparison is now mostly `A` versus `B`
 
 ## First Likelihood Bands
 
@@ -378,10 +406,56 @@ Interpretation:
 - Envelope B is robust across the whole first banded calculation
 - Envelope C is comfortably robust across the whole first banded calculation
 
+Given the current source base, this shifts the practical research question to:
+
+> is late November 1915 better modeled as a cautious plurality (`A`) or as a GR-led transition (`B`)?
+
 This is the first point where the Mercury case starts to look genuinely informative:
 
 - the late-1915 conclusion is no longer driven mainly by the toy `u = 0.4` assumption
 - instead it depends on a historically meaningful fork between a cautious-plurality reconstruction and a GR-led transition reconstruction
+
+## Thresholds On `q`
+
+For fixed representative prior points, we can also ask:
+
+> how small does the catch-all likelihood `q = P(E | H_c)` need to be for GR to remain above `0.5`?
+
+The condition is:
+
+`q < (2 ell_GR p_GR - D) / u`
+
+Using the placeholder likelihood profile and the representative points:
+
+- Envelope A:
+  `q < 0.4542`
+- Envelope B:
+  `q < 1.8767`
+- Envelope C:
+  `q < 4.3525`
+
+Since `q` is always in `[0, 1]`, this means:
+
+- Envelope A is the only representative point that still needs a meaningful upper bound on `q`
+- Envelope B and C are already robust even if the catch-all is allowed the full unconstrained range
+
+Under the first likelihood bands, the corresponding `q`-threshold bands are:
+
+- Envelope A:
+  `q-threshold in [-0.5167, 1.3688]`
+- Envelope B:
+  `q-threshold in [1.0917, 2.6092]`
+- Envelope C:
+  `q-threshold in [3.3313, 5.3138]`
+
+Interpretation:
+
+- for Envelope B and C, domain-constraining `q` is not doing the main work
+- for Envelope A, domain constraints on `q` could be decisive, because a sufficiently low `q` can rescue robustness even when unconstrained `q` cannot
+
+So the catch-all-likelihood program now has a much clearer target:
+
+- it matters primarily if the historical prior reconstruction lands near Envelope A
 
 ## Numerical Scenarios
 
@@ -509,6 +583,7 @@ That script now checks both:
 - the inherited toy scenarios
 - the new prior-envelope representative points under the placeholder likelihood profile
 - the `u`-threshold bands for the representative points under the first likelihood bands
+- the `q` thresholds for the representative points
 
 The note should not carry unchecked numerical claims.
 
@@ -543,11 +618,13 @@ Current expectation, to be tested rather than assumed:
 - historically defensible lower `u` values may further restore robust confirmation
 - the new envelope probe suggests the main live issue is likely to be the boundary between Envelope A and Envelope B style reconstructions
 - the first likelihood-band pass suggests Envelope B and C are already fairly stable, while Envelope A remains the real stress point
+- the current sources tentatively demote Envelope C from baseline candidate to upper-end sensitivity case
+- the first `q` thresholds suggest the future domain-constrained catch-all project is mainly relevant if the historical priors land near Envelope A
 - the most important remaining question will then be whether realistic domain constraints strengthen that robustness further or still leave meaningful fragility
 
 ## Next Steps
 
-1. Tighten the historical argument for why the real late-1915 reconstruction should land closer to Envelope A, B, or C.
+1. Tighten the historical argument for whether the real late-1915 reconstruction lands closer to Envelope A or B.
 2. Decide whether `H_NM` and `H_IL` stay as coarse families or need finer splitting.
 3. Replace the first provisional likelihood bands with narrower, better-sourced bands.
 4. Add a first constrained-catch-all band with explicit scientific justification.

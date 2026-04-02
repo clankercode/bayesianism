@@ -111,6 +111,28 @@ Norton reports that:
 - whether `H_NR` should include only Nordstrom in the first numerical model
 - whether Abraham or Mie deserve non-negligible explicit mass in the late-1915 slice
 
+## Envelope Ranking Pressure
+
+The current source base already bears on the envelope ranking.
+
+### Pressure against treating Envelope C as baseline
+
+Norton reports that:
+
+- Nordstrom had identifiable sympathizers through the 1915 period
+- Laue's 1917 review still held that there were no decisive grounds for accepting Einstein's theory, even while acknowledging its influence
+
+This does not refute a GR-favorable reconstruction outright. But it does make a strongly pro-GR late-1915 baseline look harder to defend.
+
+### Pressure against collapsing back to the old toy fragility result
+
+Will's historical summary says the older ad hoc proposals were unsuccessful while GR explained the anomaly naturally.
+
+Combined with the explicit conceived buckets in the dossier, this supports two constraints:
+
+- a very large `u` like `0.4` is unlikely to be a good historical baseline
+- some version of a GR-led transition case like Envelope B is a serious live possibility
+
 ## Current Research Standard
 
 The Mercury dossier should distinguish three levels of claim:

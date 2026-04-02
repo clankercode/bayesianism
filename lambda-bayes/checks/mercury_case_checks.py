@@ -32,6 +32,18 @@ def print_threshold_band(name: str, *, threshold_min: float, threshold_max: floa
     print()
 
 
+def print_q_threshold(name: str, *, q_threshold: float) -> None:
+    print(name)
+    print(f"  q-threshold at 0.5 = {q_threshold:.7f}")
+    print()
+
+
+def print_q_threshold_band(name: str, *, q_threshold_min: float, q_threshold_max: float) -> None:
+    print(name)
+    print(f"  q-threshold band at 0.5 = ({q_threshold_min:.7f}, {q_threshold_max:.7f})")
+    print()
+
+
 def check_toy_scenario(name: str, *, p_gr: float, p_n: float, p_v: float, u: float, ell_gr: float, ell_n: float, ell_v: float) -> None:
     target_mass = ell_gr * p_gr
     conceived_mass = target_mass + ell_n * p_n + ell_v * p_v
@@ -85,6 +97,17 @@ def check_threshold_band(
         - ell_nr_low * p_nr
     )
     print_threshold_band(name, threshold_min=threshold_min, threshold_max=threshold_max)
+
+
+def check_q_threshold(name: str, *, target_mass: float, conceived_mass: float, catch_all_mass: float) -> None:
+    q_threshold = robust_threshold_half(target_mass, conceived_mass) / catch_all_mass
+    print_q_threshold(name, q_threshold=q_threshold)
+
+
+def check_q_threshold_band(name: str, *, threshold_min: float, threshold_max: float, catch_all_mass: float) -> None:
+    q_threshold_min = threshold_min / catch_all_mass
+    q_threshold_max = threshold_max / catch_all_mass
+    print_q_threshold_band(name, q_threshold_min=q_threshold_min, q_threshold_max=q_threshold_max)
 
 
 def main() -> None:
@@ -212,6 +235,48 @@ def main() -> None:
         ell_il_high=0.45,
         ell_nr_low=0.05,
         ell_nr_high=0.25,
+    )
+
+    print("Late-1915 q-thresholds")
+    print("----------------------")
+    check_q_threshold(
+        "Envelope A representative point",
+        target_mass=0.2475,
+        conceived_mass=0.4405,
+        catch_all_mass=0.12,
+    )
+    check_q_threshold(
+        "Envelope B representative point",
+        target_mass=0.3762,
+        conceived_mass=0.5272,
+        catch_all_mass=0.12,
+    )
+    check_q_threshold(
+        "Envelope C representative point",
+        target_mass=0.4752,
+        conceived_mass=0.6022,
+        catch_all_mass=0.08,
+    )
+
+    print("Late-1915 q-threshold bands from first likelihood bands")
+    print("-------------------------------------------------------")
+    check_q_threshold_band(
+        "Envelope A representative point",
+        threshold_min=-0.0620,
+        threshold_max=0.16425,
+        catch_all_mass=0.12,
+    )
+    check_q_threshold_band(
+        "Envelope B representative point",
+        threshold_min=0.1310,
+        threshold_max=0.3131,
+        catch_all_mass=0.12,
+    )
+    check_q_threshold_band(
+        "Envelope C representative point",
+        threshold_min=0.2665,
+        threshold_max=0.4251,
+        catch_all_mass=0.08,
     )
 
 
