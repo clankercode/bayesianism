@@ -476,6 +476,7 @@ We emphasize: the claim is not that CR has solved the decision problem. The clai
 - Ramsey, F. P. (1926). "Truth and Probability." Written 1926; published posthumously in R. B. Braithwaite (ed.), *The Foundations of Mathematics and Other Logical Essays*, Ch. VII, pp. 156--198. London: Kegan Paul, Trench, Trubner & Co., 1931.
 - Savage, L. J. (1954). *The Foundations of Statistics*. John Wiley & Sons.
 - Shore, J. E. and Johnson, R. W. (1980). "Axiomatic Derivation of the Principle of Maximum Entropy and the Principle of Minimum Cross-Entropy." *IEEE Transactions on Information Theory*, IT-26(1), 26--37. DOI: 10.1109/TIT.1980.1056144.
+- Royall, R. M. (1997). *Statistical Evidence: A Likelihood Paradigm*. London: Chapman and Hall.
 - Sober, E. (2008). *Evidence and Evolution: The Logic Behind the Science*. Cambridge University Press.
 - Solomonoff, R. J. (1964). "A Formal Theory of Inductive Inference." *Information and Control*, 7: Part I, 7(1), 1--22; Part II, 7(2), 224--254.
 - Szolovits, P. and Pauker, S. G. (1978). "Categorical and Probabilistic Reasoning in Medical Diagnosis." *Artificial Intelligence*, 11(1--2), 115--144.
