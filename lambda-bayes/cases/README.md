@@ -31,3 +31,37 @@ Each case note should include:
 - `Next steps`
 
 Where possible, pair the note with a small reproducible check script under `lambda-bayes/checks/`.
+
+## Current case map
+
+### Static dossiers
+
+- `mercury-gr-1915-1919.md`
+  Current best-developed case. Late-1915 Mercury confirmation with source-backed priors, envelopes, and threshold checks.
+
+- `eddington-1919.md`
+  Contrast case. Novel evidence plus explicit systematics pressure.
+
+- `comparison-mercury-eddington.md`
+  Cross-case synthesis note.
+
+### Longitudinal dossiers
+
+- `galaxy-rotation-longitudinal.md`
+  Source-backed end-to-end case for tracing Bayesian belief across anomaly growth and hypothesis splitting.
+
+### Source memos
+
+- `mercury-gr-sources.md`
+- `eddington-1919-sources.md`
+- `galaxy-rotation-sources.md`
+
+## Static vs Longitudinal
+
+Use a static dossier when the question is:
+
+- "Was the confirmation robust at time `t`?"
+
+Use a longitudinal case when the question is:
+
+- "How should Bayesian belief evolve across `t0 ... tn` as evidence accumulates and new hypotheses become explicit?"

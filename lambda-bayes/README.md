@@ -21,10 +21,15 @@ That is more defensible and more original than claiming a brand-new Bayesian fra
 
 - `prior-work/`: archived drafts, critiques, and handoff notes from the earlier exploratory phase
 - `research-plan.md`: current plan for the main paper-sized contribution
+- `current-findings.md`: current best reading across the active cases
 - `cases/`: static dossiers and longitudinal scaffolds
 - `checks/`: reproducible arithmetic and sensitivity scripts
 - `longitudinal-trace-plan.md`: rules for stage-by-stage dynamic cases
 
 ## Near-term priority
 
-Build a flagship case study around Mercury / General Relativity, extend to one or two additional cases to show whether catch-all fragility is exceptional or systematic, and then use the same notation and update rules for a longitudinal case such as galaxy rotation.
+Current priority is now:
+
+- preserve Mercury and Eddington as the headline static comparison
+- use the sourced galaxy-rotation dossier as the first end-to-end dynamic test
+- tighten the historical envelopes rather than widening the project into more unfinished cases

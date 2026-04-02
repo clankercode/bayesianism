@@ -30,6 +30,17 @@ Best current thesis:
 
 That thesis allows strong results in either direction.
 
+## Current Snapshot
+
+Current state of the active cases:
+
+- Mercury presently leans robust under the best current baseline reconstruction.
+- Eddington presently leans fragile, mainly because explicit systematics remain a serious rival.
+- The project therefore currently supports a mixed comparative thesis rather than a uniform anti-Bayesian verdict.
+- The longitudinal track now has a sourced galaxy-rotation dossier with a checked end-to-end trace and a first stability sweep.
+
+That is a good place to be. It is historically and philosophically stronger than forcing every case to come out the same way.
+
 ## Best Paper Shape
 
 The main paper should have one flagship claim and one support claim.
@@ -236,6 +247,11 @@ The purpose is not to replace the static cases. It is to show that the same proj
 - prior transport across time
 - hypothesis splitting from the catch-all
 - residual uncertainty that remains in `H_c` even after new hypotheses become explicit
+
+That extension is now partially realized in the galaxy dossier:
+
+- one initial prior state plus a catch-all can be carried from pre-anomaly background to later dark-matter versus modified-gravity competition
+- the current sweep finds a broad stability region rather than a knife-edge path
 
 ## Concrete 4-Stage Work Plan
 

@@ -1,0 +1,103 @@
+# Current Findings
+
+This note records the present state of the `lambda-bayes` research line.
+
+It is intentionally temporary and revision-prone. The point is to capture the current best reading without forcing readers to reconstruct it from multiple dossiers and check scripts.
+
+## Main Project Direction
+
+Current best direction:
+
+- use `lambda-Bayesianism` as computational scaffolding
+- do not lead with it as the main contribution
+- focus on quantitative robustness of confirmation under unconceived alternatives
+
+## Best Current Cross-Case Result
+
+The project no longer points toward a uniform verdict about Bayesian confirmation.
+
+Current cross-case reading:
+
+- Mercury currently leans robust
+- Eddington currently leans fragile
+
+That is not a defect. It is the strongest current result.
+
+Why:
+
+- it shows variation across cases
+- it blocks the lazy claim that every Bayesian confirmation episode either always survives or always collapses
+- it supports a more believable mixed thesis
+
+## Mercury
+
+Current best reading:
+
+- the old `u = 0.4` fragility story is not the best baseline
+- the best present baseline is Mercury Envelope B
+- Mercury fragility remains live mainly if the history lands near Envelope A
+
+Current practical implication:
+
+- domain-constrained catch-all work matters mainly if Envelope A turns out to be the better historical reconstruction
+
+## Eddington
+
+Current best reading:
+
+- the main rival is not the Newtonian prediction
+- the main rival is explicit `H_SYS` systematics
+- even pro-GR exploratory scenarios remain non-robust above `0.5`
+
+Current practical implication:
+
+- Eddington is the project's best current fragile case
+- it shows how explicit systematics can matter as much as, or more than, a broad catch-all
+
+## Comparative Thesis
+
+The best current mixed thesis is:
+
+> Bayesian confirmation under open-world science is not uniformly fragile. Robustness depends on case structure. Cleaner cases with manageable explicit rivals can remain robust, while noisy, systematics-heavy cases can remain fragile even when the headline theory is better supported than its classical rival.
+
+## Longitudinal Extension
+
+The project now also has a dynamic extension path:
+
+- static dossiers answer whether confirmation was robust at a chosen time slice
+- longitudinal traces answer how Bayesian belief should evolve as evidence accumulates and hypotheses become explicit
+
+The first planned longitudinal target is:
+
+- galaxy rotation evidence
+
+Current dynamic lesson from the sourced longitudinal dossier:
+
+- early anomaly pressure can increase the catch-all before any successor family is explicit
+- later explicit hypotheses should then be modeled as splitting mass out of that historically elevated catch-all
+
+That gives the project a concrete answer to the consistency problem about priors and hypothesis growth across time.
+
+Current checked end-to-end result:
+
+- one initial prior state plus a catch-all is enough to run a full galaxy-rotation trace from pre-anomaly background to later dark-matter versus modified-gravity competition
+- the first sweep finds `138 / 144` qualitatively stable combinations
+- the unstable corner appears only when the initial catch-all is small, the initial systematics bucket is already high, and the later dark-matter split is weak
+- the stronger steelmanned split model also passes:
+  evidence-derived `dm_split` and `mg_split` ranges remain batch-invariant and still overlap the acceptable final-state ranges
+
+## What Is Most Important Now
+
+1. tighten Mercury Envelope A versus B
+2. tighten Eddington's prior and likelihood bands
+3. preserve the Mercury/Eddington comparison as the current headline result
+4. only then push hard into the first sourced longitudinal case
+
+## Current Warning
+
+The project should resist two temptations:
+
+1. going back to a blanket anti-Bayesian slogan
+2. drifting back into framework-building for its own sake
+
+The current material is strongest when it stays concrete, comparative, and historically disciplined.

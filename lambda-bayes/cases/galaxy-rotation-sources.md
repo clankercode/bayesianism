@@ -1,0 +1,161 @@
+# Galaxy Rotation Source Memo
+
+This memo records the source base for the longitudinal galaxy-rotation case.
+
+The goal is not a complete history of dark matter. It is to anchor an end-to-end Bayesian trace in a small number of historically important milestones, then separate sourced stage boundaries from present modeling inferences.
+
+## Main Source
+
+### Sofue and Rubin, "Rotation Curves of Spiral Galaxies" (2001)
+
+- **Work type:** Review article
+- **Available at:** https://ned.ipac.caltech.edu/level5/Sept05/Sofue/Sofue_contents.html
+- **Key relevance:** gives a compact historical arc from the earliest galactic rotation observations to flat halo rotation curves and dark-halo interpretation
+- **Confidence:** VERIFIED
+
+### Milgrom, "Modification of the Newtonian dynamics as a possible alternative to the hidden mass hypothesis" (1983)
+
+- **Work type:** Primary paper
+- **Available at:** https://www.osti.gov/biblio/5668018
+- **Key relevance:** marks the point where a modified-gravity family is clearly explicit rather than merely living inside the catch-all
+- **Confidence:** VERIFIED
+
+## Early Rotation Work
+
+### What the source says
+
+In the historical introduction, Sofue and Rubin report that:
+
+- galaxy rotation was detected in 1914 by Slipher and Wolf
+- Pease's work in 1918 showed a steep nuclear velocity rise in M31
+- Babcock (1939) and Mayall (1951) extended M31 rotation measurements far outward
+- Oort's 1940 discussion of NGC 3115 already noted that the mass distribution seemed to bear little relation to the light
+
+### What this means for the longitudinal case
+
+- there is a genuine Stage 0 before the later dark-matter framing
+- early evidence did not yet force a clean explicit unseen-mass hypothesis
+- substantial explanatory work could still remain in the catch-all or in broad mass-to-light uncertainty
+
+### Why this matters for the trace
+
+This is the crucial reason the longitudinal case can start before a dark-halo family is explicit.
+
+The stage-0 problem is not:
+
+- standard theory versus dark matter
+
+It is:
+
+- standard luminous-matter expectations
+- ordinary systematics and mass-to-light uncertainty
+- a residual catch-all for not-yet-explicit alternatives
+
+## Early Flat-Curve Signals
+
+### What the source says
+
+Sofue and Rubin report that:
+
+- early HI work showed a slowly falling rotation curve for M31 and a flat rotation curve for M33
+- the flatness of M33 could initially be dismissed as a beam-effect issue
+- by the 1970s flat rotation curves were routinely detected
+- even then, worries about instrumental effects and alternative explanations persisted
+
+### What this means for the longitudinal case
+
+- there is a distinct stage where anomalous-looking evidence is present but not yet fully stabilized
+- this stage should not immediately be modeled as "dark matter already explicit and dominant"
+- it is exactly the kind of stage where a catch-all and a systematics bucket both matter
+
+### Why this matters for the trace
+
+This is the stage where anomaly pressure can rationally increase `H_c` before a successor family is clearly explicit.
+
+That is the key dynamic feature the project wanted to preserve from the start.
+
+## Emergence of the Dark-Halo Interpretation
+
+### What the source says
+
+In the halo section, Sofue and Rubin report that:
+
+- Rubin and Ford (1970) found that the inferred mass of M31 kept rising out to the last measured region
+- by 1978 Rubin et al. could say that high-luminosity spiral rotation curves were flat at large radii
+- Roberts and Rots (1973) noticed flat HI rotation curves with a single-dish telescope
+- during the 1973-1974 period, observers and theorists collectively asserted that disk galaxies are embedded in extended dark halos
+- deeper HI synthesis work in the 1980s reinforced the flat-curve picture well beyond optical disks
+
+### What this means for the longitudinal case
+
+- a plausible Stage 2 / Stage 3 boundary lies in the 1973-1974 period
+- before that, unseen-mass or dark-halo interpretations should be treated as less consolidated
+- after that, an explicit unseen-mass family is clearly warranted in the modeled hypothesis set
+
+### Why this matters for the trace
+
+This is the point where a dark-halo or unseen-mass family should no longer remain buried in `H_c`.
+
+The disciplined Bayesian move is:
+
+- split an explicit `H_DM` out of the then-current catch-all
+- keep the residual catch-all positive rather than using all of it up
+
+## Modified-Gravity Alternative
+
+### What the source says
+
+Sofue and Rubin note that the dark-halo conclusion assumes Newtonian gravity remains valid at galactic scales, and they explicitly mention Milgrom (1983) and related alternatives.
+
+Milgrom's 1983 paper is itself explicit about the target: it presents modified dynamics "as a possible alternative to the hidden mass hypothesis."
+
+### What this means for the longitudinal case
+
+- modified-gravity families do not belong as explicit hypotheses in the earliest stages
+- but by the early 1980s they should be split out from the catch-all as live explicit competitors
+
+## First Longitudinal Stage Boundaries
+
+The current source base supports a stage structure like this:
+
+### Stage 0: early rotation observations without a stabilized anomaly
+
+- 1914 to mid-20th century
+- rotation measurements exist
+- mass-light tension is visible in places
+- no stable explicit dark-halo family yet
+
+### Stage 1: anomalous outer-rotation indications with live measurement worries
+
+- late 1950s to early 1970s
+- HI and optical work increasingly reveal non-Keplerian behavior
+- beam/systematics worries remain salient
+- an explicit systematics bucket is needed
+- unseen-mass may still be partly catch-all rather than a consolidated explicit family
+
+### Stage 2: dark-halo family becomes explicit
+
+- roughly 1973-1974 onward
+- flat curves and dark-halo interpretation become a recognized explicit framework
+- unseen-mass family should now be explicit
+
+### Stage 3: later explicit competition between unseen mass and modified gravity
+
+- from Milgrom 1983 onward
+- modified-gravity family should now be explicit too
+- residual uncertainty still remains in `H_c`
+
+## Current Modeling Standard
+
+The galaxy-rotation case should distinguish:
+
+1. source-backed stage boundaries
+2. structural inferences about when hypotheses become explicit
+3. later numerical assumptions
+
+The case now has levels 1 and 2 fully in place and a first representative numerical trace for level 3.
+
+The key methodological constraint is:
+
+- the numbers may be illustrative or envelope-based
+- but the stage boundaries and the explicit-hypothesis transitions must stay source-backed
