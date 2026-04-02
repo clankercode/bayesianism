@@ -2,5 +2,5 @@
 __pycache__/
 *.pyc
 **/.lake/
-shared/resources/*.pdf
-shared/resources/extracts/
+;shared/resources/*.pdf
+;shared/resources/extracts/
