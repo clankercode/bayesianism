@@ -875,7 +875,7 @@ The pragmatic defense is the most honest retreat position short of abandoning Ba
 
 ==== The Defense, Steelmanned
 
-Some Bayesians --- notably Gelman, who describes himself as a "falsificationist" --- argue that Bayesian tools should be used for model checking and criticism, not as the final word on what to believe. #margin-note[CITATION NEEDED: Gelman's self-description as "falsificationist Bayesian," see e.g. Gelman and Shalizi 2013, "Philosophy and the practice of Bayesian statistics"] On this view, the catch-all posterior is not meant to quantify belief in unconceived alternatives but to serve as a _diagnostic signal_. If the posterior predictive distribution fails to match the data, this signals model inadequacy. The precise value of $P(H_c  |  E)$ does not matter; what matters is whether it is "high enough" to trigger concern.
+Some Bayesians --- notably Gelman, who describes himself as a "falsificationist" --- argue that Bayesian tools should be used for model checking and criticism, not as the final word on what to believe (see Gelman and Shalizi 2013, pp. 8--38, which argues that the most successful forms of Bayesian statistics accord with hypothetico-deductivism rather than Bayesian inductivism). On this view, the catch-all posterior is not meant to quantify belief in unconceived alternatives but to serve as a _diagnostic signal_. If the posterior predictive distribution fails to match the data, this signals model inadequacy. The precise value of $P(H_c  |  E)$ does not matter; what matters is whether it is "high enough" to trigger concern.
 
 The strongest version: "We agree that $P(E  |  H_c)$ is imprecise. But we don't use it for precise inference. We use the catch-all posterior as a qualitative check: if it's uncomfortably high, we go back to the drawing board. This is how good science works."
 
@@ -937,34 +937,38 @@ We emphasize: the claim is not that CR has solved the decision problem. The clai
 
 === References
 
-- Berger, J. O. (1985). _Statistical Decision Theory and Bayesian Analysis_, 2nd ed. Springer. #margin-note[CITATION NEEDED: verify edition and year]
-- Bernardo, J. M. (1979). "Reference Posterior Distributions for Bayesian Inference." _Journal of the Royal Statistical Society: Series B_, 41(2), 113--147. #margin-note[CITATION NEEDED: verify exact volume and pages]
-- Box, G. E. P. (1976). "Science and Statistics." _Journal of the American Statistical Association_, 71(356), 791--799.
-- Catoni, O. (2007). _PAC-Bayesian Supervised Classification: The Thermodynamics of Statistical Learning_. Institute of Mathematical Statistics. #margin-note[CITATION NEEDED: verify publisher and year]
-- Colombo, M. and Seriès, P. (2012). "Bayes in the Brain --- On Bayesian Modelling in Neuroscience." _The British Journal for the Philosophy of Science_, 63(3), 697--723. #margin-note[CITATION NEEDED: verify exact volume and pages]
+- Berger, J. O. (1985). _Statistical Decision Theory and Bayesian Analysis_, 2nd ed. Springer. ISBN: 978-0-387-96098-2.
+- Bernardo, J. M. (1979). "Reference Posterior Distributions for Bayesian Inference." _Journal of the Royal Statistical Society: Series B (Methodological)_, 41(2), 113--147.
+- Blackwell, D. and Dubins, L. (1962). "Merging of Opinions with Increasing Information." _The Annals of Mathematical Statistics_, 33(3), 882--886. DOI: 10.1214/aoms/1177704456.
+- Box, G. E. P. (1976). "Science and Statistics." _Journal of the American Statistical Association_, 71(356), 791--799. DOI: 10.1080/01621459.1976.10480949.
+- Catoni, O. (2007). _PAC-Bayesian Supervised Classification: The Thermodynamics of Statistical Learning_. IMS Lecture Notes---Monograph Series, Vol. 56. Institute of Mathematical Statistics.
+- Colombo, M. and Seriès, P. (2012). "Bayes in the Brain --- On Bayesian Modelling in Neuroscience." _The British Journal for the Philosophy of Science_, 63(3), 697--723. DOI: 10.1093/bjps/axr043.
 - de Finetti, B. (1937). "La prévision: ses lois logiques, ses sources subjectives." _Annales de l'Institut Henri Poincaré_, 7(1), 1--68.
+- Doob, J. L. (1949). "Application of the Theory of Martingales." In _Le calcul des probabilités et ses applications_ (Lyon, 28 June--3 July 1948), pp. 23--27. CNRS International Colloquia 13. Paris: CNRS.
 - Earman, J. (1992). _Bayes or Bust? A Critical Examination of Bayesian Confirmation Theory_. MIT Press.
-- Ferguson, T. S. (1973). "A Bayesian Analysis of Some Nonparametric Problems." _The Annals of Statistics_, 1(2), 209--230. #margin-note[CITATION NEEDED: verify exact volume and pages]
-- Friston, K. (2010). "The Free-Energy Principle: A Unified Brain Theory?" _Nature Reviews Neuroscience_, 11(2), 127--138. #margin-note[CITATION NEEDED: verify exact volume and pages]
-- Edwards, W., Lindman, H., and Savage, L. J. (1963). "Bayesian Statistical Inference for Psychological Research." _Psychological Review_, 70(3), 193--242. #margin-note[CITATION NEEDED: verify exact volume and pages for Edwards, Lindman, and Savage 1963]
+- Ferguson, T. S. (1973). "A Bayesian Analysis of Some Nonparametric Problems." _The Annals of Statistics_, 1(2), 209--230. DOI: 10.1214/aos/1176342360.
+- Friston, K. (2010). "The Free-Energy Principle: A Unified Brain Theory?" _Nature Reviews Neuroscience_, 11(2), 127--138. DOI: 10.1038/nrn2787.
+- Edwards, W., Lindman, H., and Savage, L. J. (1963). "Bayesian Statistical Inference for Psychological Research." _Psychological Review_, 70(3), 193--242. DOI: 10.1037/h0044139.
 - Gelman, A., Carlin, J. B., Stern, H. S., Dunson, D. B., Vehtari, A., and Rubin, D. B. (2013). _Bayesian Data Analysis_, 3rd ed. CRC Press.
-- Gelman, A. and Shalizi, C. R. (2013). "Philosophy and the Practice of Bayesian Statistics." _British Journal of Mathematical and Statistical Psychology_, 66(1), 8--38. #margin-note[CITATION NEEDED: verify exact volume and pages]
+- Gelman, A. and Shalizi, C. R. (2013). "Philosophy and the Practice of Bayesian Statistics." _British Journal of Mathematical and Statistical Psychology_, 66(1), 8--38. DOI: 10.1111/j.2044-8317.2011.02037.x.
 - Howson, C. and Urbach, P. (2006). _Scientific Reasoning: The Bayesian Approach_, 3rd ed. Open Court.
 - Hutter, M. (2005). _Universal Artificial Intelligence: Sequential Decisions Based on Algorithmic Probability_. Springer.
 - Jaynes, E. T. (2003). _Probability Theory: The Logic of Science_. Cambridge University Press.
-- Jeffreys, H. (1961). _Theory of Probability_, 3rd ed. Oxford University Press. #margin-note[CITATION NEEDED: verify edition and publisher]
-- Joyce, J. M. (2010). "A Defense of Imprecise Credences in Inference and Decision Making." _Philosophical Perspectives_, 24(1), 281--323. #margin-note[CITATION NEEDED: verify exact volume and pages for Joyce 2010]
-- Knill, D. C. and Pouget, A. (2004). "The Bayesian Brain: The Role of Uncertainty in Neural Coding and Computation." _Trends in Neurosciences_, 27(12), 712--719. #margin-note[CITATION NEEDED: verify exact volume and pages]
-- McAllester, D. A. (1999). "PAC-Bayesian Model Averaging." _Proceedings of the Twelfth Annual Conference on Computational Learning Theory (COLT)_, 164--170. #margin-note[CITATION NEEDED: verify exact pages]
-- Levi, I. (1980). _The Enterprise of Knowledge: An Essay on Knowledge, Credal Probability, and Chance_. MIT Press. #margin-note[CITATION NEEDED: verify publisher and year]
+- Jeffreys, H. (1961). _Theory of Probability_, 3rd ed. Oxford: Clarendon Press.
+- Joyce, J. M. (2010). "A Defense of Imprecise Credences in Inference and Decision Making." _Philosophical Perspectives_, 24(1), 281--323. DOI: 10.1111/j.1520-8583.2010.00194.x.
+- Knill, D. C. and Pouget, A. (2004). "The Bayesian Brain: The Role of Uncertainty in Neural Coding and Computation." _Trends in Neurosciences_, 27(12), 712--719. DOI: 10.1016/j.tins.2004.10.007.
+- McAllester, D. A. (1999). "PAC-Bayesian Model Averaging." _Proceedings of the Twelfth Annual Conference on Computational Learning Theory (COLT)_, 164--170. ACM.
+- Levi, I. (1980). _The Enterprise of Knowledge: An Essay on Knowledge, Credal Probability, and Chance_. MIT Press. ISBN: 978-0-262-12082-1.
 - Li, M. and Vitányi, P. (2008). _An Introduction to Kolmogorov Complexity and Its Applications_, 3rd ed. Springer.
-- Ramsey, F. P. (1926). "Truth and Probability." In _The Foundations of Mathematics and Other Logical Essays_, R. B. Braithwaite (ed.), 156--198. Routledge and Kegan Paul, 1931. #margin-note[CITATION NEEDED: verify publication history of Ramsey 1926]
+- Ramsey, F. P. (1926). "Truth and Probability." Written 1926; published posthumously in R. B. Braithwaite (ed.), _The Foundations of Mathematics and Other Logical Essays_, Ch. VII, pp. 156--198. London: Kegan Paul, Trench, Trubner & Co., 1931.
 - Savage, L. J. (1954). _The Foundations of Statistics_. John Wiley & Sons.
-- Shore, J. E. and Johnson, R. W. (1980). "Axiomatic Derivation of the Principle of Maximum Entropy and the Principle of Minimum Cross-Entropy." _IEEE Transactions on Information Theory_, 26(1), 26--37. #margin-note[CITATION NEEDED: verify exact volume and pages]
-- Solomonoff, R. J. (1964). "A Formal Theory of Inductive Inference." _Information and Control_, 7(1--2), 1--22, 224--254. #margin-note[CITATION NEEDED: verify the split page ranges for Solomonoff 1964]
-- Tetlock, P. E. and Gardner, D. (2015). _Superforecasting: The Art and Science of Prediction_. Crown.
+- Shore, J. E. and Johnson, R. W. (1980). "Axiomatic Derivation of the Principle of Maximum Entropy and the Principle of Minimum Cross-Entropy." _IEEE Transactions on Information Theory_, IT-26(1), 26--37. DOI: 10.1109/TIT.1980.1056144.
+- Sober, E. (2008). _Evidence and Evolution: The Logic Behind the Science_. Cambridge University Press.
+- Solomonoff, R. J. (1964). "A Formal Theory of Inductive Inference." _Information and Control_, 7: Part I, 7(1), 1--22; Part II, 7(2), 224--254.
+- Szolovits, P. and Pauker, S. G. (1978). "Categorical and Probabilistic Reasoning in Medical Diagnosis." _Artificial Intelligence_, 11(1--2), 115--144.
+- Tetlock, P. E. and Gardner, D. (2015). _Superforecasting: The Art and Science of Prediction_. Crown. ISBN: 978-0-8041-3669-3.
 - van Fraassen, B. C. (1989). _Laws and Symmetry_. Oxford University Press.
-- Walley, P. (1991). _Statistical Reasoning with Imprecise Probabilities_. Chapman and Hall. #margin-note[CITATION NEEDED: verify publisher]
+- Walley, P. (1991). _Statistical Reasoning with Imprecise Probabilities_. London: Chapman and Hall. ISBN: 0-412-28660-2.
 - Williamson, J. (2010). _In Defence of Objective Bayesianism_. Oxford University Press.
 
 
@@ -974,7 +978,7 @@ The catch-all problem, the problem of the priors, and the language-dependence of
 
 === 5.1 The Priors Problem Is the Catch-All Problem
 
-The "problem of the priors" is among the oldest objections to Bayesianism: how should an agent choose their initial probability distribution? Subjectivists answer that any coherent prior is permissible; objectivists seek constraints from symmetry, entropy, or other formal principles. The debate has generated an enormous literature and remains unresolved. #margin-note[CITATION NEEDED: general reference for the problem of the priors debate, e.g., Howson and Urbach 2006, Ch. 12] We argue that, in open-world settings, this debate reduces to the catch-all problem.
+The "problem of the priors" is among the oldest objections to Bayesianism: how should an agent choose their initial probability distribution? Subjectivists answer that any coherent prior is permissible; objectivists seek constraints from symmetry, entropy, or other formal principles. The debate has generated an enormous literature and remains unresolved (see, e.g., Howson and Urbach 2006, 3rd ed., for a comprehensive treatment from the subjectivist perspective; Earman 1992, Chs. 3--6, for a critical survey). We argue that, in open-world settings, this debate reduces to the catch-all problem.
 
 Consider an agent choosing a prior over the extended hypothesis space $\{H_1, ..., H_n, H_c\}$, where $H_c$ is the catch-all. She must distribute unit probability mass across these hypotheses. Whatever she assigns to the named hypotheses, the remainder goes to $H_c$: $P(H_c) = 1 -  sum _(i=1)^n P(H_i)$. The question "what prior should I assign to $H_1$?" is therefore inseparable from "how much prior mass should $H_c$ get?" -- and the latter is the catch-all problem applied to priors rather than likelihoods.
 
@@ -1002,7 +1006,7 @@ The standard framing of the priors debate obscures this coupling. Discussions of
 
 === 5.2 Hypothesis-Space Reformulation Is the Catch-All Problem
 
-A second classical difficulty for Bayesianism is language dependence: different ways of carving up the hypothesis space yield different posteriors. If I partition the space into $\{H_1, H_2, H_c\}$ and you partition it into $\{H_1, H_2, H_3, H_c'\}$ -- where $H_3$ is a hypothesis you have extracted from my catch-all, so $H_c' = H_c  without  H_3$ -- we will generally reach different conclusions from the same evidence, even if we agree on everything else. This is the problem of hypothesis-space reformulation, and it is standardly presented as a problem about _partitioning_: the Bayesian formalism treats partitions as given, but different partitions produce different answers. #margin-note[CITATION NEEDED: van Fraassen 1989 on partitioning and language dependence in Bayesian reasoning]
+A second classical difficulty for Bayesianism is language dependence: different ways of carving up the hypothesis space yield different posteriors. If I partition the space into $\{H_1, H_2, H_c\}$ and you partition it into $\{H_1, H_2, H_3, H_c'\}$ -- where $H_3$ is a hypothesis you have extracted from my catch-all, so $H_c' = H_c  without  H_3$ -- we will generally reach different conclusions from the same evidence, even if we agree on everything else. This is the problem of hypothesis-space reformulation, and it is standardly presented as a problem about _partitioning_: the Bayesian formalism treats partitions as given, but different partitions produce different answers (see van Fraassen 1989, esp. Chs. 12--13, on symmetry, indifference, and language dependence in probabilistic reasoning).
 
 We argue that the root cause is not partitioning per se but the catch-all. Different partitions create different catch-alls, and catch-all likelihoods are arbitrary. The reformulation problem _reduces to_ the catch-all problem.
 
@@ -1068,7 +1072,7 @@ A Bayesian might reply that the catch-all problem afflicts _every_ epistemologic
 
 The objection correctly identifies that unconceived alternatives are a universal problem. But the three-faces argument targets something specific to Bayesianism: the formalism _requires_ definite quantitative values where none can be supplied.
 
-Consider the contrast. A critical rationalist evaluates theories by asking whether they survive severe tests, not by assigning probabilities. When confronted with unconceived alternatives, she can say: "My current best theory has survived all tests I can devise. It may be wrong, but I have no specific criticism of it, and I will hold it tentatively until I do." #margin-note[CITATION NEEDED: Popper 1963, _Conjectures and Refutations_, on tentative theory acceptance] This response does not require quantifying the probability of unconceived alternatives. Bayesianism, by contrast, cannot remain agnostic: the formalism requires $P(H_c)$ and $P(E  |  H_c)$ as inputs, and without them the posterior is undefined. The catch-all problem is everyone's problem in the loose sense that unconceived alternatives exist. It is specifically Bayesianism's problem in the precise sense that the formalism demands quantitative answers to questions that have no quantitative answers. The three-faces argument sharpens this by showing that priors, language dependence, and catch-all assignment are all manifestations of this same structural mismatch. (For a thorough treatment of the related question --- whether CR's inability to deliver quantitative decision guidance undermines this critique --- see Section 4.15.)
+Consider the contrast. A critical rationalist evaluates theories by asking whether they survive severe tests, not by assigning probabilities. When confronted with unconceived alternatives, she can say: "My current best theory has survived all tests I can devise. It may be wrong, but I have no specific criticism of it, and I will hold it tentatively until I do." (cf. Popper 1963, esp. Chs. 1 and 10, on conjectural knowledge and the growth of scientific knowledge through conjecture and refutation). This response does not require quantifying the probability of unconceived alternatives. Bayesianism, by contrast, cannot remain agnostic: the formalism requires $P(H_c)$ and $P(E  |  H_c)$ as inputs, and without them the posterior is undefined. The catch-all problem is everyone's problem in the loose sense that unconceived alternatives exist. It is specifically Bayesianism's problem in the precise sense that the formalism demands quantitative answers to questions that have no quantitative answers. The three-faces argument sharpens this by showing that priors, language dependence, and catch-all assignment are all manifestations of this same structural mismatch. (For a thorough treatment of the related question --- whether CR's inability to deliver quantitative decision guidance undermines this critique --- see Section 4.15.)
 
 === 5.4 What This Section Establishes
 
@@ -1086,9 +1090,9 @@ We have argued for three claims and gestured toward a fourth:
 
 - Earman, J. (1992). _Bayes or Bust? A Critical Examination of Bayesian Confirmation Theory_. MIT Press.
 - Jaynes, E. T. (2003). _Probability Theory: The Logic of Science_. Cambridge University Press.
-- Popper, K. R. (1963). _Conjectures and Refutations: The Growth of Scientific Knowledge_. Routledge. #margin-note[CITATION NEEDED: verify edition and publisher]
+- Popper, K. R. (1963). _Conjectures and Refutations: The Growth of Scientific Knowledge_. London: Routledge and Kegan Paul.
 - Stanford, P. K. (2006). _Exceeding Our Grasp: Science, History, and the Problem of Unconceived Alternatives_. Oxford University Press.
-- van Fraassen, B. C. (1989). _Laws and Symmetry_. Oxford University Press. #margin-note[CITATION NEEDED: verify this is the right van Fraassen source for partitioning and language dependence]
+- van Fraassen, B. C. (1989). _Laws and Symmetry_. Oxford: Clarendon Press. ISBN: 978-0-19-824860-6.
 
 
 == 6. Computational Demonstrations
@@ -1278,7 +1282,7 @@ The key distinction is between Bayesianism as a _statistical tool_ and Bayesiani
 
 If Bayesianism is a consistency constraint and statistical tool rather than a complete epistemology, what fills the gap?
 
-We do not propose to answer this question fully here, but epistemological frameworks exist that handle open-world reasoning without requiring prior probability assignments over unconceived alternatives. Critical Rationalism, in the tradition of Popper (1963) and extended by Deutsch (2011) --- who argues that good explanations are hard to vary without losing their explanatory power --- and others in the Critical Fallibilism community, evaluates theories by subjecting them to criticism and attempted refutation rather than by computing posterior probabilities. #margin-note[CITATION NEEDED: Deutsch 2011, _The Beginning of Infinity_, relevant chapters on epistemology] The question "how probable is the evidence given that all my current theories are wrong?" never arises, because the framework does not traffic in probabilities of theories. Instead: "does my current best theory survive the criticisms I can devise, and do I have a competing theory that survives better?"
+We do not propose to answer this question fully here, but epistemological frameworks exist that handle open-world reasoning without requiring prior probability assignments over unconceived alternatives. Critical Rationalism, in the tradition of Popper (1963) and extended by Deutsch (2011, esp. Chs. 1--2) --- who argues that good explanations are hard to vary without losing their explanatory power --- and others in the Critical Fallibilism community, evaluates theories by subjecting them to criticism and attempted refutation rather than by computing posterior probabilities. The question "how probable is the evidence given that all my current theories are wrong?" never arises, because the framework does not traffic in probabilities of theories. Instead: "does my current best theory survive the criticisms I can devise, and do I have a competing theory that survives better?"
 
 This is not to say these alternatives are problem-free. Critical Rationalism does not directly deliver quantitative decision guidance under uncertainty, and developing such guidance remains an open problem for the CR program. But CR's inability to assign numbers should not be counted as a disadvantage relative to a framework that assigns numbers which turn out to be indeterminate. Every epistemology faces unconceived alternatives in some form. But the catch-all _trilemma_ is specific to frameworks that require quantitative likelihoods over an exhaustive partition. Frameworks that do not share this requirement do not inherit this particular defect. The catch-all problem is not a problem with epistemology in general; it is a problem with epistemologies that demand numerical answers to questions that admit no numerical answer.
 
@@ -1296,6 +1300,6 @@ The aspiration behind Bayesian epistemology is admirable: a single, mathematical
 
 === References
 
-- Deutsch, D. (2011). _The Beginning of Infinity: Explanations That Transform the World_. Viking. #margin-note[CITATION NEEDED: verify publisher and year]
+- Deutsch, D. (2011). _The Beginning of Infinity: Explanations That Transform the World_. New York: Viking (Penguin). ISBN: 978-0-670-02275-5.
 - Jaynes, E. T. (2003). _Probability Theory: The Logic of Science_. Cambridge University Press.
 - Popper, K. R. (1963). _Conjectures and Refutations: The Growth of Scientific Knowledge_. Routledge.
