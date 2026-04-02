@@ -56,6 +56,26 @@ Large trees should get a folder:
 
 The primary artifact should stay human-editable Markdown. Rendered diagrams are optional extras, not the source of truth.
 
+## Rendering
+
+To render the latest dated debate tree to HTML and open it in a browser or desktop viewer:
+
+```bash
+scripts/show-debate-tree.sh
+```
+
+To render without opening:
+
+```bash
+scripts/show-debate-tree.sh --no-open
+```
+
+To render a specific tree:
+
+```bash
+scripts/show-debate-tree.sh debate-trees/2026-04-02-catch-all-collapse-tree.md
+```
+
 ## Required Sections
 
 Every saved tree should contain:
