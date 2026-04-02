@@ -152,7 +152,15 @@ This objection deserves a direct response. There are two cases to consider:
 
 **Case A: Consistent decomposition.** If the sub-likelihoods are constrained to average to $0.80$ (e.g., $P(E \mid H_{1A}) = 0.95$, $P(E \mid H_{1B}) = 0.65$), then the aggregated posterior $P'(H_{1A} \mid E) + P'(H_{1B} \mid E)$ is *mathematically guaranteed* to equal the original $P(H_1 \mid E) = 0.640$. No reversal at the composite level. The Bayesian can always "undo" the subdivision by re-aggregating.
 
-However, the *individual* sub-hypothesis $H_{1A}$ can still lose to $H_2$ even under consistent decomposition — and for decisions that distinguish between variants (e.g., which treatment to prescribe), the individual comparison is what matters. The composite may win, but the best specific explanation may lose. This is a granularity-dependence problem: the answer depends on the level of description.
+However, the *individual* sub-hypothesis $H_{1A}$ can still lose to $H_2$ even under consistent decomposition. Concretely: with $P(E \mid H_{1A}) = 0.85$ and $P(E \mid H_{1B}) = 0.75$ (averaging to $0.80$):
+
+$$P'(H_{1A} \mid E) = \frac{0.85 \times 0.20}{0.85 \times 0.20 + 0.75 \times 0.20 + 0.30 \times 0.60} = \frac{0.170}{0.500} = 0.340$$
+
+$$P'(H_{1B} \mid E) = \frac{0.150}{0.500} = 0.300, \quad P'(H_2 \mid E) = \frac{0.180}{0.500} = 0.360$$
+
+**Healthy wins at the individual level** ($0.360 > 0.340 > 0.300$), even though the composite Disease posterior is exactly $0.340 + 0.300 = 0.640$ — unchanged from the original. The likelihoods are fully consistent, the composite is preserved, and yet no individual disease variant beats Healthy.
+
+For decisions that distinguish between variants (e.g., which treatment to prescribe), the individual comparison is what matters. A doctor who must choose between "treat for Variant A," "treat for Variant B," or "no treatment" faces a situation where the best specific disease explanation loses to Healthy — even though "Disease" in the abstract still leads. This is a granularity-dependence problem: the answer depends on the level of description, and the Bayesian framework provides no guidance on which level is appropriate.
 
 **Case B: Refinement supersedes the old composite.** The more realistic case is that the original $P(E \mid H_1) = 0.80$ was an *estimate made under ignorance* of the disease's internal structure. Once the doctor learns there are two variants — one that causes exactly these symptoms, one that causes different symptoms — the fine-grained likelihoods ($0.85$ and $0.15$) are the more accurate assessments. The old composite $0.80$ was a blurred average that reflected the doctor's ignorance, not a fact that should constrain future reasoning. Demanding that the sub-likelihoods average to the old composite gets the epistemology backwards: it would require calibrating new, better-informed estimates to match an old, less-informed one.
 
@@ -223,7 +231,13 @@ $$P'(H_2 \mid E) = \frac{0.225}{0.4675} \approx 0.481$$
 
 As in the medical example, the sub-likelihoods here are inconsistent with the original composite. The weighted average is approximately $(0.35 \times 0.30 + 0.55 \times 0.25) / 0.55 \approx 0.44$, not the stated $0.70$. The same two cases from Section 5 apply:
 
-**Consistent decomposition:** With sub-likelihoods that average to 0.70 (e.g., $P(E \mid H_{1A}) = 0.60$, $P(E \mid H_{1B}) = 0.82$), the composite predator posterior $P'(H_{1A} \mid E) + P'(H_{1B} \mid E)$ is guaranteed to equal the original $0.631$. No reversal at the composite level. However, at the individual level, each sub-mechanism can still lose to climate — and in many practical contexts (conservation policy, funding allocation), the individual comparison is what matters.
+**Consistent decomposition:** With sub-likelihoods that average to 0.70 — specifically $P(E \mid H_{1A}) = 0.60$ and $P(E \mid H_{1B}) = 0.82$ (weighted average: $0.60 \times \frac{30}{55} + 0.82 \times \frac{25}{55} = 0.70$) — the composite predator posterior is guaranteed to equal the original $0.631$. No reversal at the composite level.
+
+But at the individual level, **both** sub-mechanisms lose to climate:
+
+$$P'(H_{1A} \mid E) = \frac{0.60 \times 0.30}{0.610} = 0.295, \quad P'(H_{1B} \mid E) = \frac{0.82 \times 0.25}{0.610} = 0.336, \quad P'(H_2 \mid E) = \frac{0.50 \times 0.45}{0.610} = 0.369$$
+
+Climate wins over every individual predator mechanism ($0.369 > 0.336 > 0.295$), even though the likelihoods are fully consistent with the original composite and the "Invasive Predator" composite posterior ($0.295 + 0.336 = 0.631$) is unchanged. In conservation policy — where funding decisions target specific mechanisms, not abstract composites — this individual-level reversal is decision-relevant.
 
 **Refinement view (inconsistent decomposition):** The original 0.70 was an overconfident estimate blending a mechanism that fits the data poorly (direct predation, 0.35) with one that fits moderately (competition, 0.55). The decomposition reveals the composite was inflated by ignorance. Under this view the reversal is genuine.
 
@@ -252,9 +266,45 @@ Theorem 1 shows that winner reversal is impossible under proportional redistribu
 
 This connects to the catch-all hypothesis problem (Shimony 1970; Earman 1992): the catch-all absorbs all unconceived alternatives, and when a new hypothesis is "extracted" from it, the redistribution of the catch-all's mass is underdetermined. Winner reversal is the concrete, decision-relevant consequence of that underdetermination.
 
+5. **Consistent decomposition does not escape the problem.** Even when the sub-likelihoods are constrained to average to the original composite — neutralising the objection that the decomposition "changed the evidence" — individual sub-hypotheses can still lose to the competing hypothesis (as demonstrated in the consistent-decomposition examples in Sections 5 and 6). The composite wins, but no specific mechanism within it does. A Bayesian who insists on aggregating back to the composite is refusing to reason at the level of description that matters for decisions.
+
 ---
 
-## 8. A Converse to Theorem 1
+## 8. Preempting Bayesian Objections
+
+Beyond the rebuttals addressed in the examples above, three important Bayesian responses deserve explicit treatment.
+
+### 8.1 The Dutch Book Argument
+
+**Objection:** A Bayesian might argue that any prior redistribution inconsistent with the agent's genuine beliefs exposes her to a Dutch book — a set of bets that guarantees loss. If her genuine comparative assessment is $P(H_1)/P(H_2) = 1.5$, then setting it to $0.5$ to "fund" $H_3$ is irrational by the agent's own lights. Winner reversal only occurs when the agent irrationally changes her comparative assessment.
+
+**Response:** The Dutch book argument (de Finetti 1937) assumes a *fixed* algebra of events. It establishes that, given a fixed set of propositions, the agent's credences must satisfy the probability axioms on pain of sure loss. But it says nothing about what happens when the algebra *changes* — i.e., when new propositions (hypotheses) are added. The very question at issue — how to set priors over an expanded hypothesis space — is one the Dutch book framework does not address. De Finetti's coherence theorem tells the agent that her new priors must sum to 1 and be non-negative; it does not tell her how to distribute mass among the hypotheses.
+
+Moreover, the Dutch book argument presupposes that the agent *has* genuine beliefs about the expanded space. But in the case of a genuinely new hypothesis — one the agent has never considered — there is no pre-existing credence to be coherent with. The agent must form new beliefs from scratch, and the Dutch book framework provides no constraint on how this is done. Winner reversal exploits exactly this gap: the step from a closed-world prior to an open-world prior is unconstrained by coherence.
+
+### 8.2 The Likelihoodist Comparison
+
+**Objection:** Every framework for theory choice faces framing effects. The sensitivity of the winner to the hypothesis space is not unique to Bayesianism.
+
+**Response:** This is false for at least one prominent alternative. In a likelihoodist framework (Royall 1997; Sober 2008), the evidence for $H_1$ over $H_2$ is measured by the likelihood ratio $P(E \mid H_1) / P(E \mid H_2)$. This ratio is a property of the two hypotheses and the evidence alone — it does not depend on the hypothesis space, the priors, or the existence of any other hypothesis. Adding $H_3$ cannot change the likelihood ratio between $H_1$ and $H_2$.
+
+In the Bayesian framework, by contrast, the posterior ratio $P(H_1 \mid E) / P(H_2 \mid E)$ depends on the prior ratio, which depends on how mass is distributed across the full hypothesis space. Winner reversal is a *specifically Bayesian* pathology, not a generic framing effect. It arises because Bayesianism requires priors that sum to 1 over the full space, creating a coupling between the assessment of $H_1$ vs $H_2$ and the treatment of $H_3$.
+
+A Bayesian may counter that likelihoodism cannot support decisions — it says which hypothesis the evidence *favours*, but not which to *believe* or *act on*. This is fair, but it concedes the point: the Bayesian posterior, which is supposed to provide precisely this decision-relevant output, is sensitive to hypothesis-space choices in a way that the evidential input (the likelihood ratio) is not. The winner reversal is introduced by the Bayesian machinery, not by the evidence.
+
+### 8.3 "Revision, Not Paradox"
+
+**Objection:** In the subdivision examples (especially ecology), the reversal reflects a *correct* epistemic revision. The original composite likelihood of 0.70 was an overconfident estimate that blended a bad mechanism with a mediocre one. The subdivision revealed this error. The reversal is Bayesian reasoning working as designed — learning that a hypothesis was weaker than previously thought.
+
+**Response:** This objection is strongest in the inconsistent-decomposition case (Case B), where the sub-likelihoods genuinely supersede the old composite. In this framing, the reversal is desirable: the agent has learned something and updated accordingly.
+
+But the objection fails for the consistent-decomposition case (Case A). When the sub-likelihoods are constrained to average to the original composite — so the total evidential weight of the disease/predator hypothesis is *unchanged* — the reversal at the individual level cannot be explained as "learning the hypothesis was weaker." The evidence is the same, the total weight is the same, and yet the winner at the decision-relevant level has changed. What changed is only the *internal structure* of one hypothesis, which should be irrelevant to the comparison with an unrelated alternative.
+
+The consistent-decomposition examples in Sections 5 and 6 are the crucial response to this objection: they show winner reversal that *cannot* be explained away as epistemic improvement, because no likelihood has been revised.
+
+---
+
+## 9. A Converse to Theorem 1
 
 Theorem 1 shows that preserving the prior ratio is *sufficient* to prevent winner reversal. The converse — that preserving the prior ratio is *necessary* — is also true:
 
@@ -266,7 +316,7 @@ Together, Theorems 1 and 1' establish: **the prior ratio is preserved if and onl
 
 ---
 
-## 9. An Impossibility Theorem for Hypothesis Birth
+## 10. An Impossibility Theorem for Hypothesis Birth
 
 The tension between ordering preservation and natural subdivision can be stated as a formal impossibility, analogous in structure to Arrow's impossibility theorem for social choice.
 

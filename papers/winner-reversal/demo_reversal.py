@@ -376,6 +376,101 @@ def plot_ecology():
     print("  Plot D complete.\n")
 
 
+# ── Plot E: Consistent Decomposition Comparison ─────────────────────
+
+def plot_consistent_decomposition():
+    """Side-by-side: consistent vs inconsistent decomposition for ecology.
+
+    Shows that even with consistent likelihoods (averaging to 0.70),
+    both individual sub-mechanisms lose to climate.
+    """
+    # Before decomposition
+    priors_before = np.array([0.55, 0.45])
+    lik_before = np.array([0.70, 0.50])
+    post_before = posteriors(priors_before, lik_before)
+
+    # Consistent decomposition
+    priors_after = np.array([0.30, 0.25, 0.45])
+    lik_consistent = np.array([0.60, 0.82, 0.50])
+    post_consistent = posteriors(priors_after, lik_consistent)
+
+    # Inconsistent decomposition (original)
+    lik_inconsistent = np.array([0.35, 0.55, 0.50])
+    post_inconsistent = posteriors(priors_after, lik_inconsistent)
+
+    fig, axes = plt.subplots(1, 3, figsize=(18, 6), sharey=True)
+
+    # Panel 1: Before
+    ax = axes[0]
+    labels = ['Invasive\nPredator', 'Climate\nChange']
+    colors = [COLORS['H1'], COLORS['H2']]
+    bars = ax.bar(labels, post_before, color=colors, width=0.5,
+                  edgecolor='black', linewidth=0.8)
+    for bar, val in zip(bars, post_before):
+        ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 0.01,
+                f'{val:.3f}', ha='center', va='bottom', fontsize=11, fontweight='bold')
+    bars[0].set_edgecolor('red')
+    bars[0].set_linewidth(3)
+    ax.set_title('Before Decomposition', fontsize=12)
+    ax.set_ylabel('Posterior $P(H_i | E)$', fontsize=11)
+    ax.set_ylim(0, 0.70)
+    ax.text(0.02, 0.95, 'Winner: Invasive',
+            transform=ax.transAxes, fontsize=10, fontweight='bold',
+            verticalalignment='top',
+            bbox=dict(boxstyle='round', facecolor=COLORS['H1'], alpha=0.3))
+
+    # Panel 2: Consistent decomposition
+    ax = axes[1]
+    labels = ['Predation\n(0.60)', 'Competition\n(0.82)', 'Climate\n(0.50)']
+    colors = [COLORS['H1'], COLORS['H3'], COLORS['H2']]
+    bars = ax.bar(labels, post_consistent, color=colors, width=0.4,
+                  edgecolor='black', linewidth=0.8)
+    for bar, val in zip(bars, post_consistent):
+        ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 0.01,
+                f'{val:.3f}', ha='center', va='bottom', fontsize=11, fontweight='bold')
+    bars[2].set_edgecolor('red')
+    bars[2].set_linewidth(3)
+    ax.set_title('Consistent Decomposition\n(sub-liks avg to 0.70)', fontsize=12)
+    ax.text(0.02, 0.95, 'Winner: Climate',
+            transform=ax.transAxes, fontsize=10, fontweight='bold',
+            verticalalignment='top',
+            bbox=dict(boxstyle='round', facecolor=COLORS['H2'], alpha=0.3))
+    # Show composite
+    composite = post_consistent[0] + post_consistent[1]
+    ax.axhline(y=composite, color='gray', linestyle=':', linewidth=1, alpha=0.5)
+    ax.text(0.98, composite + 0.01, f'Composite: {composite:.3f}',
+            transform=ax.get_yaxis_transform(), ha='right', fontsize=9, color='gray')
+
+    # Panel 3: Inconsistent decomposition
+    ax = axes[2]
+    labels = ['Predation\n(0.35)', 'Competition\n(0.55)', 'Climate\n(0.50)']
+    bars = ax.bar(labels, post_inconsistent, color=colors, width=0.4,
+                  edgecolor='black', linewidth=0.8)
+    for bar, val in zip(bars, post_inconsistent):
+        ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 0.01,
+                f'{val:.3f}', ha='center', va='bottom', fontsize=11, fontweight='bold')
+    bars[2].set_edgecolor('red')
+    bars[2].set_linewidth(3)
+    ax.set_title('Inconsistent Decomposition\n(sub-liks avg to 0.44)', fontsize=12)
+    ax.text(0.02, 0.95, 'Winner: Climate',
+            transform=ax.transAxes, fontsize=10, fontweight='bold',
+            verticalalignment='top',
+            bbox=dict(boxstyle='round', facecolor=COLORS['H2'], alpha=0.3))
+    composite_inc = post_inconsistent[0] + post_inconsistent[1]
+    ax.axhline(y=composite_inc, color='gray', linestyle=':', linewidth=1, alpha=0.5)
+    ax.text(0.98, composite_inc + 0.01, f'Composite: {composite_inc:.3f}',
+            transform=ax.get_yaxis_transform(), ha='right', fontsize=9, color='gray')
+
+    fig.suptitle('Consistent vs Inconsistent Decomposition\n'
+                 'Climate wins individually in BOTH cases — consistent decomposition '
+                 'is not an escape',
+                 fontsize=13, y=1.02)
+    fig.tight_layout()
+    save_figure(fig, 'plot_e_consistent_vs_inconsistent')
+    plt.close()
+    print("  Plot E complete.\n")
+
+
 # ── Terminal summary ────────────────────────────────────────────────
 
 def print_summary():
@@ -426,6 +521,24 @@ def print_summary():
     print(f"  {'Winner':>20}:  Climate  (ratio Predation/Climate = {post_eco3[0]/post_eco3[2]:.3f})")
     print(f"  {'REVERSAL':>20}:  Invasive → Climate  ✓")
 
+    print("\n─── Consistent Decomposition (Medical) ───")
+    priors_cd = np.array([0.20, 0.20, 0.60])
+    lik_cd = np.array([0.85, 0.75, 0.30])
+    post_cd = posteriors(priors_cd, lik_cd)
+    print(f"  {'Consistent':>20}:  P(VarA|E) = {post_cd[0]:.4f},  P(VarB|E) = {post_cd[1]:.4f},  P(Healthy|E) = {post_cd[2]:.4f}")
+    print(f"  {'Composite':>20}:  {post_cd[0]+post_cd[1]:.4f}  (unchanged from original)")
+    print(f"  {'Winner':>20}:  Healthy  (VarA/Healthy = {post_cd[0]/post_cd[2]:.3f})")
+    print(f"  {'':>20}   Sub-liks avg: {0.85*0.5+0.75*0.5:.2f} = 0.80 ✓")
+
+    print("\n─── Consistent Decomposition (Ecology) ───")
+    priors_ecd = np.array([0.30, 0.25, 0.45])
+    lik_ecd = np.array([0.60, 0.82, 0.50])
+    post_ecd = posteriors(priors_ecd, lik_ecd)
+    print(f"  {'Consistent':>20}:  P(Predation|E) = {post_ecd[0]:.4f},  P(Competition|E) = {post_ecd[1]:.4f},  P(Climate|E) = {post_ecd[2]:.4f}")
+    print(f"  {'Composite':>20}:  {post_ecd[0]+post_ecd[1]:.4f}  (unchanged from original)")
+    print(f"  {'Winner':>20}:  Climate beats BOTH  ✓")
+    print(f"  {'':>20}   Sub-liks weighted avg: {0.60*30/55+0.82*25/55:.4f} = 0.70 ✓")
+
     print("\n─── Theorem 1 check (proportional redistribution) ───")
     # Take 40% of mass proportionally: P'(H1) = 0.6*0.6 = 0.36, P'(H2) = 0.4*0.6 = 0.24
     priors_prop = np.array([0.36, 0.24, 0.40])
@@ -447,6 +560,7 @@ def main():
     plot_redistribution_sweep()
     plot_subdivision()
     plot_ecology()
+    plot_consistent_decomposition()
     print("All plots saved to:", OUTPUT_DIR)
 
 
