@@ -138,7 +138,7 @@ The objection is correct that unconceived alternatives are a problem for everyon
 
 Critical Rationalism and its descendants (including Critical Fallibilism) provide one example: they evaluate theories by subjecting them to criticism and attempted refutation, without ever requiring a probability assignment to "all unconceived alternatives." The question "how probable is $H_1$, accounting for all hypotheses you haven't thought of?" never arises, because the framework does not traffic in probabilities of theories. This does not mean Critical Rationalism has solved the problem of unconceived alternatives -- it faces its own challenges in handling novelty and theory change. But it is not subject to *this* trilemma, because it does not require the inputs that the trilemma shows to be unavailable.
 
-The point is not that alternatives to Bayesianism are problem-free. The point is that the catch-all trilemma is a *structural* problem arising from Bayesianism's specific commitment to quantifying belief over an exhaustive partition. Epistemologies that do not share this commitment do not inherit this problem, whatever other problems they may have.
+The point is not that alternatives to Bayesianism are problem-free. The point is that the catch-all trilemma is a *structural* problem arising from Bayesianism's specific commitment to quantifying belief over an exhaustive partition. Epistemologies that do not share this commitment do not inherit this problem, whatever other problems they may have. (The natural follow-up --- "but what does CR do about *decisions* under uncertainty?" --- is addressed in the thorough treatment at Section 4.15.)
 
 ### 2.5 Looking Ahead
 
