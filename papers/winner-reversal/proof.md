@@ -10,6 +10,8 @@ A Bayesian agent holds a hypothesis space $\mathcal{H}$ with prior distribution 
 
 We ask: under what conditions is winner reversal possible?
 
+**Thesis.** Bayesian epistemology claims that an agent's posterior beliefs are uniquely determined by her prior beliefs and the evidence. We show this claim is false when the hypothesis space is open to expansion. The posterior ranking of existing hypotheses depends on an additional input — how prior mass is redistributed when new hypotheses enter the space — that the Bayesian framework does not constrain. Different redistribution choices yield different winners for the same evidence, making the winning hypothesis an artefact of a non-evidential modelling decision rather than a consequence of the evidence.
+
 ---
 
 ## 2. Impossibility Theorem (Fixed Prior Ratio)
@@ -60,49 +62,76 @@ $$\frac{R^2 \varepsilon}{\varepsilon + R\delta} < 1 \quad \iff \quad \delta > \f
 
 ---
 
-## 4. Example 1: New Hypothesis with Asymmetric Redistribution
+## 4. Example 1: Ecological Mechanism Decomposition
+
+This example demonstrates winner reversal through a subdivision that is routine scientific practice — decomposing a causal hypothesis into its constituent mechanisms.
 
 ### Setup
 
-A scientist is deciding between two theories about a phenomenon:
+Ecologists are investigating a sharp decline in a native bird population concentrated in lowland areas. Two competing hypotheses:
 
-| | $H_1$ (Theory A) | $H_2$ (Theory B) |
+| | $H_1$ (Invasive predator) | $H_2$ (Climate-driven habitat loss) |
 |---|---|---|
-| Prior | 0.60 | 0.40 |
-| $P(E \mid H_i)$ | 0.50 | 0.30 |
+| Prior | 0.55 | 0.45 |
+| $P(E \mid H_i)$ | 0.70 | 0.50 |
+
+where $E$ = "decline is sharply concentrated in lowland areas."
 
 ### Case 1: Two Hypotheses
 
-$$P(H_1 \mid E) = \frac{0.50 \times 0.60}{0.50 \times 0.60 + 0.30 \times 0.40} = \frac{0.30}{0.42} \approx 0.714$$
+$$P(H_1 \mid E) = \frac{0.70 \times 0.55}{0.70 \times 0.55 + 0.50 \times 0.45} = \frac{0.385}{0.610} \approx 0.631$$
 
-$$P(H_2 \mid E) = \frac{0.30 \times 0.40}{0.42} = \frac{0.12}{0.42} \approx 0.286$$
+$$P(H_2 \mid E) = \frac{0.225}{0.610} \approx 0.369$$
 
-**Winner: $H_1$ (Theory A), with posterior ratio 2.5.**
+**Winner: $H_1$ (Invasive predator), posterior ratio ≈ 1.71.**
 
-### Case 2: Add $H_3$ with Asymmetric Redistribution
+### Case 2: Decompose the Predation Mechanism
 
-A colleague suggests a third theory $H_3$. The scientist reconsiders and assigns:
+The ecologists refine their understanding: the invasive predator could cause decline via two distinct mechanisms:
 
-| | $H_1$ | $H_2$ | $H_3$ |
+- $H_{1A}$ — **Direct predation** (predator eats the birds)
+- $H_{1B}$ — **Nesting competition** (predator occupies nesting sites)
+
+This is standard ecology — distinguishing predation from competition is one of the most basic causal decompositions in the field. The sub-priors split $H_1$'s mass: $P'(H_{1A}) = 0.30$, $P'(H_{1B}) = 0.25$. $H_2$ keeps its prior of 0.45.
+
+The key insight is that these mechanisms predict *different spatial patterns*:
+
+- **Direct predation** predicts *uniform* decline across elevations (predators range widely), so lowland concentration is surprising: $P(E \mid H_{1A}) = 0.35$.
+- **Nesting competition** somewhat fits lowland concentration (nesting sites may be more contested at lower elevations): $P(E \mid H_{1B}) = 0.55$.
+- **Climate/habitat loss** continues to predict lowland concentration moderately well: $P(E \mid H_2) = 0.50$.
+
+| | $H_{1A}$ (Predation) | $H_{1B}$ (Competition) | $H_2$ (Climate) |
 |---|---|---|---|
-| Prior | 0.20 | 0.40 | 0.40 |
-| $P(E \mid H_i)$ | 0.50 | 0.30 | 0.10 |
+| Prior | 0.30 | 0.25 | 0.45 |
+| $P(E \mid H_i)$ | 0.35 | 0.55 | 0.50 |
 
-The scientist took most of $H_3$'s prior mass from $H_1$ (perhaps reasoning that $H_3$ competes more with $H_1$ than with $H_2$).
+$$P'(H_{1A} \mid E) = \frac{0.35 \times 0.30}{0.35 \times 0.30 + 0.55 \times 0.25 + 0.50 \times 0.45} = \frac{0.105}{0.4675} \approx 0.225$$
 
-$$P'(H_1 \mid E) = \frac{0.50 \times 0.20}{0.50 \times 0.20 + 0.30 \times 0.40 + 0.10 \times 0.40} = \frac{0.10}{0.26} \approx 0.385$$
+$$P'(H_{1B} \mid E) = \frac{0.1375}{0.4675} \approx 0.294$$
 
-$$P'(H_2 \mid E) = \frac{0.12}{0.26} \approx 0.462$$
+$$P'(H_2 \mid E) = \frac{0.225}{0.4675} \approx 0.481$$
 
-$$P'(H_3 \mid E) = \frac{0.04}{0.26} \approx 0.154$$
+**Winner: $H_2$ (Climate). Neither predation mechanism wins. The winner has reversed.**
 
-**Winner: $H_2$ (Theory B). $H_3$ loses. The winner has reversed.**
+### The consistency question
+
+The sub-likelihoods here are inconsistent with the original composite. The weighted average is approximately $(0.35 \times 0.30 + 0.55 \times 0.25) / 0.55 \approx 0.44$, not the stated $0.70$. A Bayesian may object that the "reversal" is partly an artefact of changing the evidence, not just the structure. We address this objection with two cases.
+
+**Consistent decomposition:** With sub-likelihoods that average to 0.70 — specifically $P(E \mid H_{1A}) = 0.60$ and $P(E \mid H_{1B}) = 0.82$ (weighted average: $0.60 \times \frac{30}{55} + 0.82 \times \frac{25}{55} = 0.70$) — the composite predator posterior is guaranteed to equal the original $0.631$. No reversal at the composite level.
+
+But at the individual level, **both** sub-mechanisms lose to climate:
+
+$$P'(H_{1A} \mid E) = \frac{0.60 \times 0.30}{0.610} = 0.295, \quad P'(H_{1B} \mid E) = \frac{0.82 \times 0.25}{0.610} = 0.336, \quad P'(H_2 \mid E) = \frac{0.50 \times 0.45}{0.610} = 0.369$$
+
+Climate wins over every individual predator mechanism ($0.369 > 0.336 > 0.295$), even though the likelihoods are fully consistent with the original composite and the "Invasive Predator" composite posterior ($0.295 + 0.336 = 0.631$) is unchanged. In conservation policy — where funding decisions target specific mechanisms, not abstract composites — this individual-level reversal is decision-relevant.
+
+**Refinement view (inconsistent decomposition):** The original 0.70 was an overconfident estimate blending a mechanism that fits the data poorly (direct predation, 0.35) with one that fits moderately (competition, 0.55). The decomposition reveals the composite was inflated by ignorance. Under this view the reversal is genuine.
 
 ### What happened
 
-The prior ratio flipped from $P(H_1)/P(H_2) = 1.5$ to $P'(H_1)/P'(H_2) = 0.5$. The likelihood ratio $P(E \mid H_1) / P(E \mid H_2) = 5/3 \approx 1.67$ was not strong enough to overcome this change. The Bayes factor was overwhelmed by the prior shift.
+The prior ratio $P'(H_{1A})/P'(H_2)$ dropped from $0.55/0.45 = 1.22$ to $0.30/0.45 = 0.67$ — a decrease by a factor of about $1.8$ — while the best sub-mechanism's likelihood advantage over climate ($0.55/0.50 = 1.1$) was nowhere near enough to compensate.
 
-The evidence did not change. The likelihoods did not change. Only the *decision about how to allocate prior mass to a new hypothesis* changed the winner.
+The ecologists didn't choose to penalise the predator hypothesis. They performed a routine scientific refinement — asking *how* the predator causes decline — and the answer changed *whether* the predator is the leading explanation at all.
 
 ---
 
@@ -176,76 +205,51 @@ The deeper lesson: this redistribution is not arbitrary. It follows directly fro
 
 ---
 
-## 6. Example 3: Ecological Mechanism Decomposition
+## 6. Example 3: New Hypothesis with Asymmetric Redistribution
 
-This example demonstrates winner reversal through a subdivision that is routine scientific practice — decomposing a causal hypothesis into its constituent mechanisms.
+This example strips away the complexity of subdivision to show the reversal mechanism in its purest form: a genuinely new hypothesis enters the space, and the redistribution of prior mass determines the winner.
 
 ### Setup
 
-Ecologists are investigating a sharp decline in a native bird population concentrated in lowland areas. Two competing hypotheses:
+A scientist is deciding between two theories about a phenomenon:
 
-| | $H_1$ (Invasive predator) | $H_2$ (Climate-driven habitat loss) |
+| | $H_1$ (Theory A) | $H_2$ (Theory B) |
 |---|---|---|
-| Prior | 0.55 | 0.45 |
-| $P(E \mid H_i)$ | 0.70 | 0.50 |
-
-where $E$ = "decline is sharply concentrated in lowland areas."
+| Prior | 0.60 | 0.40 |
+| $P(E \mid H_i)$ | 0.50 | 0.30 |
 
 ### Case 1: Two Hypotheses
 
-$$P(H_1 \mid E) = \frac{0.70 \times 0.55}{0.70 \times 0.55 + 0.50 \times 0.45} = \frac{0.385}{0.610} \approx 0.631$$
+$$P(H_1 \mid E) = \frac{0.50 \times 0.60}{0.50 \times 0.60 + 0.30 \times 0.40} = \frac{0.30}{0.42} \approx 0.714$$
 
-$$P(H_2 \mid E) = \frac{0.225}{0.610} \approx 0.369$$
+$$P(H_2 \mid E) = \frac{0.30 \times 0.40}{0.42} = \frac{0.12}{0.42} \approx 0.286$$
 
-**Winner: $H_1$ (Invasive predator), posterior ratio ≈ 1.71.**
+**Winner: $H_1$ (Theory A), with posterior ratio 2.5.**
 
-### Case 2: Decompose the Predation Mechanism
+### Case 2: Add $H_3$ with Asymmetric Redistribution
 
-The ecologists refine their understanding: the invasive predator could cause decline via two distinct mechanisms:
+A colleague suggests a third theory $H_3$. The scientist reconsiders and assigns:
 
-- $H_{1A}$ — **Direct predation** (predator eats the birds)
-- $H_{1B}$ — **Nesting competition** (predator occupies nesting sites)
-
-This is standard ecology — distinguishing predation from competition is one of the most basic causal decompositions in the field. The sub-priors split $H_1$'s mass: $P'(H_{1A}) = 0.30$, $P'(H_{1B}) = 0.25$. $H_2$ keeps its prior of 0.45.
-
-The key insight is that these mechanisms predict *different spatial patterns*:
-
-- **Direct predation** predicts *uniform* decline across elevations (predators range widely), so lowland concentration is surprising: $P(E \mid H_{1A}) = 0.35$.
-- **Nesting competition** somewhat fits lowland concentration (nesting sites may be more contested at lower elevations): $P(E \mid H_{1B}) = 0.55$.
-- **Climate/habitat loss** continues to predict lowland concentration moderately well: $P(E \mid H_2) = 0.50$.
-
-| | $H_{1A}$ (Predation) | $H_{1B}$ (Competition) | $H_2$ (Climate) |
+| | $H_1$ | $H_2$ | $H_3$ |
 |---|---|---|---|
-| Prior | 0.30 | 0.25 | 0.45 |
-| $P(E \mid H_i)$ | 0.35 | 0.55 | 0.50 |
+| Prior | 0.20 | 0.40 | 0.40 |
+| $P(E \mid H_i)$ | 0.50 | 0.30 | 0.10 |
 
-$$P'(H_{1A} \mid E) = \frac{0.35 \times 0.30}{0.35 \times 0.30 + 0.55 \times 0.25 + 0.50 \times 0.45} = \frac{0.105}{0.4675} \approx 0.225$$
+The scientist took most of $H_3$'s prior mass from $H_1$ (perhaps reasoning that $H_3$ competes more with $H_1$ than with $H_2$).
 
-$$P'(H_{1B} \mid E) = \frac{0.1375}{0.4675} \approx 0.294$$
+$$P'(H_1 \mid E) = \frac{0.50 \times 0.20}{0.50 \times 0.20 + 0.30 \times 0.40 + 0.10 \times 0.40} = \frac{0.10}{0.26} \approx 0.385$$
 
-$$P'(H_2 \mid E) = \frac{0.225}{0.4675} \approx 0.481$$
+$$P'(H_2 \mid E) = \frac{0.12}{0.26} \approx 0.462$$
 
-**Winner: $H_2$ (Climate). Neither predation mechanism wins. The winner has reversed.**
+$$P'(H_3 \mid E) = \frac{0.04}{0.26} \approx 0.154$$
 
-### The consistency question (same issue as Example 2)
-
-As in the medical example, the sub-likelihoods here are inconsistent with the original composite. The weighted average is approximately $(0.35 \times 0.30 + 0.55 \times 0.25) / 0.55 \approx 0.44$, not the stated $0.70$. The same two cases from Section 5 apply:
-
-**Consistent decomposition:** With sub-likelihoods that average to 0.70 — specifically $P(E \mid H_{1A}) = 0.60$ and $P(E \mid H_{1B}) = 0.82$ (weighted average: $0.60 \times \frac{30}{55} + 0.82 \times \frac{25}{55} = 0.70$) — the composite predator posterior is guaranteed to equal the original $0.631$. No reversal at the composite level.
-
-But at the individual level, **both** sub-mechanisms lose to climate:
-
-$$P'(H_{1A} \mid E) = \frac{0.60 \times 0.30}{0.610} = 0.295, \quad P'(H_{1B} \mid E) = \frac{0.82 \times 0.25}{0.610} = 0.336, \quad P'(H_2 \mid E) = \frac{0.50 \times 0.45}{0.610} = 0.369$$
-
-Climate wins over every individual predator mechanism ($0.369 > 0.336 > 0.295$), even though the likelihoods are fully consistent with the original composite and the "Invasive Predator" composite posterior ($0.295 + 0.336 = 0.631$) is unchanged. In conservation policy — where funding decisions target specific mechanisms, not abstract composites — this individual-level reversal is decision-relevant.
-
-**Refinement view (inconsistent decomposition):** The original 0.70 was an overconfident estimate blending a mechanism that fits the data poorly (direct predation, 0.35) with one that fits moderately (competition, 0.55). The decomposition reveals the composite was inflated by ignorance. Under this view the reversal is genuine.
+**Winner: $H_2$ (Theory B). $H_3$ loses. The winner has reversed.**
 
 ### What happened
 
-The prior ratio $P'(H_{1A})/P'(H_2)$ dropped from $0.55/0.45 = 1.22$ to $0.30/0.45 = 0.67$ — a decrease by a factor of about $1.8$ — while the best sub-mechanism's likelihood advantage over climate ($0.55/0.50 = 1.1$) was nowhere near enough to compensate.
+The prior ratio flipped from $P(H_1)/P(H_2) = 1.5$ to $P'(H_1)/P'(H_2) = 0.5$. The likelihood ratio $P(E \mid H_1) / P(E \mid H_2) = 5/3 \approx 1.67$ was not strong enough to overcome this change.
 
-The ecologists didn't choose to penalise the predator hypothesis. They performed a routine scientific refinement — asking *how* the predator causes decline — and the answer changed *whether* the predator is the leading explanation at all.
+The evidence did not change. The likelihoods did not change. Only the *decision about how to allocate prior mass to a new hypothesis* changed the winner. This is winner reversal in its purest form: two agents who agree on all likelihoods and on the original priors for $H_1$ and $H_2$, but disagree on how to fund $H_3$, reach opposite conclusions from the same evidence.
 
 ---
 
@@ -266,7 +270,7 @@ Theorem 1 shows that winner reversal is impossible under proportional redistribu
 
 This connects to the catch-all hypothesis problem (Shimony 1970; Earman 1992): the catch-all absorbs all unconceived alternatives, and when a new hypothesis is "extracted" from it, the redistribution of the catch-all's mass is underdetermined. Winner reversal is the concrete, decision-relevant consequence of that underdetermination.
 
-5. **Consistent decomposition does not escape the problem.** Even when the sub-likelihoods are constrained to average to the original composite — neutralising the objection that the decomposition "changed the evidence" — individual sub-hypotheses can still lose to the competing hypothesis (as demonstrated in the consistent-decomposition examples in Sections 5 and 6). The composite wins, but no specific mechanism within it does. A Bayesian who insists on aggregating back to the composite is refusing to reason at the level of description that matters for decisions.
+5. **Consistent decomposition does not escape the problem.** Even when the sub-likelihoods are constrained to average to the original composite — neutralising the objection that the decomposition "changed the evidence" — individual sub-hypotheses can still lose to the competing hypothesis (as demonstrated in the consistent-decomposition examples in Sections 4 and 5). The composite wins, but no specific mechanism within it does. A Bayesian who insists on aggregating back to the composite is refusing to reason at the level of description that matters for decisions.
 
 ---
 
@@ -300,7 +304,29 @@ A Bayesian may counter that likelihoodism cannot support decisions — it says w
 
 But the objection fails for the consistent-decomposition case (Case A). When the sub-likelihoods are constrained to average to the original composite — so the total evidential weight of the disease/predator hypothesis is *unchanged* — the reversal at the individual level cannot be explained as "learning the hypothesis was weaker." The evidence is the same, the total weight is the same, and yet the winner at the decision-relevant level has changed. What changed is only the *internal structure* of one hypothesis, which should be irrelevant to the comparison with an unrelated alternative.
 
-The consistent-decomposition examples in Sections 5 and 6 are the crucial response to this objection: they show winner reversal that *cannot* be explained away as epistemic improvement, because no likelihood has been revised.
+The consistent-decomposition examples in Sections 4 and 5 are the crucial response to this objection: they show winner reversal that *cannot* be explained away as epistemic improvement, because no likelihood has been revised.
+
+### 8.4 The Hierarchical Bayesian Defense
+
+**Objection:** A hierarchical Bayesian can absorb subdivision as internal structure within a hypothesis. Model the situation with a top-level parameter $\theta \in \{\text{Disease}, \text{Healthy}\}$ and, conditional on Disease, a lower-level parameter $\phi \in \{A, B\}$ selecting the variant. The top-level posterior $P(\theta = \text{Disease} \mid E)$ is computed by marginalizing over $\phi$, recovering the original composite posterior. The ranking of Disease vs. Healthy is immune to how the sub-hypotheses are structured.
+
+**Response:** This objection is correct about the mathematics but misses the point in three ways.
+
+First, hierarchical modeling *is* the aggregation strategy — it does not resolve the granularity-dependence problem but merely embeds it in standard Bayesian machinery. The consistent-decomposition examples in Sections 4 and 5 already concede that re-aggregating preserves the original ranking. The problem is that the composite level is not always the decision-relevant level. A doctor choosing between "treat for Variant A," "treat for Variant B," and "no treatment" cannot act on the marginal $P(\theta = \text{Disease} \mid E)$; she needs the sub-hypothesis posteriors, where the reversal persists.
+
+Second, the hierarchical model must itself specify a prior over the lower-level parameter: $P(\phi = A \mid \theta = \text{Disease})$. This is precisely the underdetermined redistribution problem, relocated one level down. Different choices of this conditional prior yield different sub-hypothesis posteriors and different treatment decisions. The hierarchy does not eliminate the non-evidential degree of freedom — it renames it.
+
+Third, deciding *what counts* as the top level is itself a modelling choice. A different analyst might place Variant A and Variant B at the top level alongside Healthy, treating them as three competing explanations rather than two-with-internal-structure. Both analysts are hierarchical Bayesians in good standing; they simply chose different hierarchies, and their winners can differ.
+
+### 8.5 "The Agent Has Simply Changed Her Mind"
+
+**Objection:** Winner reversal requires altering the prior ratio $P(H_1)/P(H_2)$. But a different prior ratio just *is* a different epistemic state: the agent has revised her view of the relative plausibility of $H_1$ versus $H_2$. Different epistemic states yielding different posteriors is not a paradox — it is Bayesianism working as intended.
+
+This is perhaps the most natural first response, and it is partly right. But the two cases must be distinguished.
+
+**New-hypothesis case (Example 3).** Grant that introducing $H_3$ changes the agent's state. The critique's point is not that the prior ratio changes, but that the *direction* of change is unconstrained by anything in the evidence or the original assessment of $H_1$ versus $H_2$. Two agents who agree on all likelihoods, agree on $P(H_1)/P(H_2)$, and even agree that $H_3$ deserves consideration can reach *opposite* winners depending solely on how they distribute prior mass to $H_3$. The evidence does not adjudicate between them. The winner is determined by a modelling choice orthogonal to the data — precisely the prior-dependence the paper diagnoses.
+
+**Subdivision case (Examples 1 and 2).** Here the defence does not apply at all. The agent has *not* changed her mind about $H_1$ versus $H_2$. She still assigns Disease prior 0.40 and Healthy prior 0.60 — her relative assessment is unchanged. She has merely refined Disease into clinical variants, a purely representational act. Yet the individual-level winner reverses. No belief revision has occurred; the reversal is an artefact of the partition, not of any new conviction.
 
 ---
 
@@ -364,3 +390,17 @@ This dilemma is analogous to the way Arrow's theorem forces a choice between des
 The structural parallel to Arrow's Independence of Irrelevant Alternatives (IIA) is direct: adding a "candidate" ($H_3$) that does not win can change which of the existing "candidates" wins. In social choice, Arrow showed this is unavoidable for any voting rule satisfying certain axioms. Here, we show the analogous phenomenon is unavoidable for any hypothesis-birth rule satisfying ordering preservation, naturality, and non-triviality.
 
 The key disanalogy is that Arrow's theorem concerns *aggregation* of multiple preference orderings, while Theorem 3 concerns *expansion* of a single probability space. The impossibility arises not from the difficulty of combining different perspectives, but from the under-determination of how to redistribute credence when the possibility space grows. The impossibility is upstream of Bayes' theorem — in the input (the prior), not the rule.
+
+---
+
+## References
+
+- de Finetti, Bruno (1937). "La prévision: ses lois logiques, ses sources subjectives." *Annales de l'Institut Henri Poincaré* 7: 1–68. English translation: "Foresight: Its Logical Laws, Its Subjective Sources," in H. E. Kyburg Jr. and H. E. Smokler (eds.), *Studies in Subjective Probability*, Wiley, 1964, pp. 93–158. [DOI (reprint): 10.1007/978-1-4612-0919-5_10](https://doi.org/10.1007/978-1-4612-0919-5_10)
+
+- Earman, John (1992). *Bayes or Bust? A Critical Examination of Bayesian Confirmation Theory*. MIT Press. ISBN: 0-262-05046-3. Ch. 1 (the catch-all problem), Ch. 3 (prior probabilities).
+
+- Royall, Richard (1997). *Statistical Evidence: A Likelihood Paradigm*. Chapman & Hall. [DOI: 10.1201/9780203738665](https://doi.org/10.1201/9780203738665)
+
+- Shimony, Abner (1970). "Scientific Inference." In R. G. Colodny (ed.), *The Nature and Function of Scientific Theories*, pp. 79–172. University of Pittsburgh Press. [DOI: 10.2307/jj.12570393.7](https://doi.org/10.2307/jj.12570393.7)
+
+- Sober, Elliott (2008). *Evidence and Evolution: The Logic Behind the Science*. Cambridge University Press. [DOI: 10.1017/CBO9780511806285](https://doi.org/10.1017/CBO9780511806285)
