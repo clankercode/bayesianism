@@ -114,7 +114,7 @@ The open-world nature of scientific reasoning is not an abstract philosophical w
 
 *Classical vs. quantum mechanics.* The transition from classical to quantum mechanics was not a case of choosing between well-specified alternatives. Quantum mechanics introduced a new mathematical framework (Hilbert spaces, operator algebras, the Born rule) that was not obtainable by modifying classical mechanics in any obvious way. A classical physicist's catch-all was supposed to cover _this_ --- a theory with a categorically different structure from anything in the existing space.
 
-Stanford (2006) documents this pattern systematically in _Exceeding Our Grasp: Science, History, and the Problem of Unconceived Alternatives_, arguing that the history of science provides inductive evidence for what he calls the "problem of unconceived alternatives" --- his term of art, introduced in this book --- according to which past scientists have repeatedly failed to conceive of the successors to their best theories, and we have no reason to think we are different. His argument does not depend on any particular philosophy of science --- it is a historical observation that the hypothesis spaces of working scientists have routinely been incomplete.
+Stanford (2006, pp. 17--23) documents this pattern systematically in _Exceeding Our Grasp: Science, History, and the Problem of Unconceived Alternatives_, arguing that the history of science provides inductive evidence for what he calls the "problem of unconceived alternatives" --- his term of art, introduced on p. 18 of this book --- according to which past scientists have repeatedly failed to conceive of the successors to their best theories, and we have no reason to think we are different. His argument does not depend on any particular philosophy of science --- it is a historical observation that the hypothesis spaces of working scientists have routinely been incomplete.
 
 Shimony (1970, pp. 79--172) recognized a version of this problem early and proposed what he called the "tempering condition" to address it: the catch-all should always retain non-negligible prior probability so that the agent remains open to unconceived alternatives. This is wise counsel about $P(H_c)$, but it makes the $P(E  |  H_c)$ problem worse, not better. The higher $P(H_c)$ is, the more the posteriors of the named hypotheses depend on $P(E  |  H_c)$ --- a parameter that, as we have seen, has no principled value.
 
@@ -149,7 +149,7 @@ We have not yet argued that $P(E  |  H_c)$ is truly unassignable --- that is the
 - Earman, James (1992). _Bayes or Bust? A Critical Examination of Bayesian Confirmation Theory_. MIT Press.
 - Jaynes, Edwin T. (2003). _Probability Theory: The Logic of Science_. Cambridge University Press.
 - Shimony, Abner (1970). "Scientific Inference." In R. G. Colodny (ed.), _The Nature and Function of Scientific Theories: Essays in Contemporary Science and Philosophy_. University of Pittsburgh Press, pp. 79--172.
-- Stanford, P. Kyle (2006). _Exceeding Our Grasp: Science, History, and the Problem of Unconceived Alternatives_. Oxford University Press.
+- Stanford, P. K. (2006). _Exceeding Our Grasp: Science, History, and the Problem of Unconceived Alternatives_. Oxford University Press.
 
 
 == 2. The Catch-All Trilemma
@@ -241,7 +241,7 @@ The second version claims that we can, in favorable cases, list _all_ the releva
 
 The catch-all trilemma does not deny this. Closed-world problems exist, and Bayesian inference handles them well. The argument is about _scope_: the interesting cases for Bayesian epistemology -- the cases where it claims to guide scientific reasoning, theory choice, and inquiry -- are open-world. The history of science provides a robust inductive base for this claim. At every stage of inquiry, the space of conceived hypotheses has proven non-exhaustive:
 
-- Pre-Lavoisier chemists choosing between phlogiston theories had no slot for oxygen-based chemistry (Stanford 2006, Ch. 1).
+- Pre-Lavoisier chemists choosing between phlogiston theories had no slot for oxygen-based chemistry (Stanford 2006, p. 20).
 - Nineteenth-century physicists debating wave versus particle theories of light could not have included quantum electrodynamics in their hypothesis space.
 - The standard model of cosmology did not include dark energy until the late 1990s.
 
@@ -306,7 +306,7 @@ The trilemma establishes that the catch-all problem is not a minor technical inc
 - Sober, E. (2008). _Evidence and Evolution: The Logic Behind the Science_. Cambridge University Press.
 // Sprenger (2020) reference removed: the body no longer attributes a specific claim to this paper. If a correct source for sensitivity analysis applied to catch-all likelihoods is found, add it here.
 - Stanford, P. K. (2006). _Exceeding Our Grasp: Science, History, and the Problem of Unconceived Alternatives_. Oxford University Press.
-- Walley, P. (1991). _Statistical Reasoning with Imprecise Probabilities_. London: Chapman and Hall. ISBN: 0-412-28660-2.
+- Walley, P. (1991). _Statistical Reasoning with Imprecise Probabilities_. London: Chapman and Hall. ISBN: 0-412-28660-5.
 
 
 == 3. Propagation: The Arbitrariness Isn't Small
@@ -506,7 +506,7 @@ Section 4 examines whether the standard Bayesian defenses --- convergence theore
 
 - Earman, J. (1992). _Bayes or Bust? A Critical Examination of Bayesian Confirmation Theory_. MIT Press.
 - Edwards, W., Lindman, H., and Savage, L. J. (1963). "Bayesian Statistical Inference for Psychological Research." _Psychological Review_, 70(3), 193--242. DOI: 10.1037/h0044139.
-- Savage, L. J. (1954). _The Foundations of Statistics_. Wiley.
+- Savage, L. J. (1954). _The Foundations of Statistics_. John Wiley & Sons.
 - Shimony, A. (1970). "Scientific Inference." In R. G. Colodny (ed.), _The Nature and Function of Scientific Theories_, 79--172. Pittsburgh: University of Pittsburgh Press.
 - Stanford, P. K. (2006). _Exceeding Our Grasp: Science, History, and the Problem of Unconceived Alternatives_. Oxford University Press.
 
@@ -601,7 +601,7 @@ One might try defining the outcome space as $\{E,  not  E\}$, yielding $P(E  |  
 
 *Second, MaxEnt is language-dependent.* This is the lesson of Bertrand's paradox and van Fraassen's cube factory (van Fraassen 1989, Ch. 12). In Bertrand's paradox, asking "what is the probability that a random chord of a circle exceeds the side of the inscribed equilateral triangle?" yields different answers depending on whether randomness is defined over the chord's midpoint, its endpoints, or its distance from the center. Each parameterization satisfies MaxEnt but gives a different answer.
 
-Van Fraassen's cube factory sharpens the point: MaxEnt over a cube's side length (uniform on $[0,1]$) differs from MaxEnt over its face area (uniform on $[0,1]$), though the two are deterministically related. For the catch-all, $P(E  |  H_c)$ can be parameterized in many ways --- over binary outcomes, continuous measurements, likelihood ratios, or predictive distributions --- and each yields a different MaxEnt value. Jaynes acknowledges the problem of transformation groups and proposes invariance arguments (Jaynes 2003, Ch. 12, "Ignorance Priors and Transformation Groups"), but these require structural information that the catch-all, by its nature, does not provide.
+Van Fraassen's cube factory sharpens the point: a factory produces cubes with edge length $ <=  2$ cm; applying the Principle of Indifference to the edge length, face area, or volume yields answers of $(1)/(2)$, $(1)/(4)$, and $(1)/(8)$ respectively for the probability of a cube with edge $ <=  1$ cm, though these are just reparameterizations of the same problem. For the catch-all, $P(E  |  H_c)$ can be parameterized in many ways --- over binary outcomes, continuous measurements, likelihood ratios, or predictive distributions --- and each yields a different MaxEnt value. Jaynes acknowledges the problem of transformation groups and proposes invariance arguments (Jaynes 2003, Ch. 12, "Ignorance Priors and Transformation Groups"), but these require structural information that the catch-all, by its nature, does not provide.
 
 *Third, even if MaxEnt yielded a unique answer, it would be a default, not knowledge.* The catch-all likelihood $P(E  |  H_c)$ is a substantive empirical claim about what unconceived theories predict. Setting it to 0.5 (or any other MaxEnt value) is not a statement about the world --- it is a statement about our ignorance. But Bayesian updating treats it as a genuine likelihood, weighting it against the named hypotheses' likelihoods to determine the posterior. The MaxEnt value thus plays an epistemic role (determining belief revision) that its epistemic status (a default assumption reflecting ignorance) does not support. Using a "know-nothing" default as though it were a substantive likelihood is a category error that MaxEnt does not acknowledge, let alone resolve.
 
@@ -982,8 +982,8 @@ We emphasize: the claim is not that CR has solved the decision problem. The clai
 - Solomonoff, R. J. (1964). "A Formal Theory of Inductive Inference." _Information and Control_, 7: Part I, 7(1), 1--22; Part II, 7(2), 224--254.
 - Szolovits, P. and Pauker, S. G. (1978). "Categorical and Probabilistic Reasoning in Medical Diagnosis." _Artificial Intelligence_, 11(1--2), 115--144.
 - Tetlock, P. E. and Gardner, D. (2015). _Superforecasting: The Art and Science of Prediction_. Crown. ISBN: 978-0-8041-3669-3.
-- van Fraassen, B. C. (1989). _Laws and Symmetry_. Oxford University Press.
-- Walley, P. (1991). _Statistical Reasoning with Imprecise Probabilities_. London: Chapman and Hall. ISBN: 0-412-28660-2.
+- van Fraassen, B. C. (1989). _Laws and Symmetry_. Oxford: Clarendon Press.
+- Walley, P. (1991). _Statistical Reasoning with Imprecise Probabilities_. London: Chapman and Hall. ISBN: 0-412-28660-5.
 - Williamson, J. (2010). _In Defence of Objective Bayesianism_. Oxford University Press.
 
 

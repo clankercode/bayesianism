@@ -51,7 +51,7 @@ class Config:
     subtitle: str = (
         "Why Bayesian Epistemology Cannot Be the Logic of Science"
     )
-    author: str = "Max Kaye"
+    author: str = "Max Kaye, Claude Opus 4.6 (Anthropic), GPT-5.4 (OpenAI)"
     date: str = "2026"
     abstract: str = ""
     show_toc: bool = True
