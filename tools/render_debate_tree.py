@@ -266,6 +266,12 @@ def render_html(source_path: Path, frontmatter: dict[str, str], body: str) -> st
       --warning-soft: #f8e7bc;
       --support: #375a7f;
       --support-soft: #dde8f5;
+      --side-support: #1d6b57;
+      --side-support-soft: #d9efe8;
+      --side-challenge: #8c3a1b;
+      --side-challenge-soft: #f5ddd4;
+      --side-ambiguous: #5f5b7d;
+      --side-ambiguous-soft: #e7e4f6;
       --shadow: 0 18px 50px rgba(34, 44, 58, 0.12);
     }}
 
@@ -456,7 +462,20 @@ def render_html(source_path: Path, frontmatter: dict[str, str], body: str) -> st
       border-radius: 16px;
       background: var(--paper);
       border: 1px solid rgba(216, 208, 194, 0.95);
+      border-left: 5px solid rgba(55, 90, 127, 0.22);
       box-shadow: 0 8px 20px rgba(34, 44, 58, 0.08);
+    }}
+
+    ul.tree li.side-supports-root > .node {{
+      border-left-color: var(--side-support);
+    }}
+
+    ul.tree li.side-challenges-root > .node {{
+      border-left-color: var(--side-challenge);
+    }}
+
+    ul.tree li.side-ambiguous > .node {{
+      border-left-color: var(--side-ambiguous);
     }}
 
     .node-content {{
@@ -534,6 +553,36 @@ def render_html(source_path: Path, frontmatter: dict[str, str], body: str) -> st
     .node-text {{
       display: inline;
       font-size: 1rem;
+    }}
+
+    .side-badge {{
+      display: inline-block;
+      margin: 0 0.45rem 0.45rem 0;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      font: 700 0.72rem/1 "Avenir Next", "Gill Sans", "Trebuchet MS", sans-serif;
+      letter-spacing: 0.03em;
+      vertical-align: middle;
+    }}
+
+    .side-badge.side-supports-root {{
+      background: var(--side-support-soft);
+      color: var(--side-support);
+    }}
+
+    .side-badge.side-challenges-root {{
+      background: var(--side-challenge-soft);
+      color: var(--side-challenge);
+    }}
+
+    .side-badge.side-ambiguous {{
+      background: var(--side-ambiguous-soft);
+      color: var(--side-ambiguous);
+    }}
+
+    .side-badge.side-root {{
+      background: #e8edf2;
+      color: #32414d;
     }}
 
     ul.tree li.collapsed > ul.tree {{
@@ -644,6 +693,100 @@ def render_html(source_path: Path, frontmatter: dict[str, str], body: str) -> st
       const resolvedBranches = treeItems.filter((item) => item.classList.contains('resolved-branch'));
       const collapsibleItems = treeItems.filter((item) => item.classList.contains('has-children'));
 
+      function nodeKind(node) {{
+        const chips = Array.from(node.querySelectorAll(':scope .chip'));
+        for (const chip of chips) {{
+          if (chip.classList.contains('chip-id')) {{
+            continue;
+          }}
+          const text = chip.textContent.trim();
+          if (['topic', 'D', 'R', 'S', 'Q', 'Alt'].includes(text)) {{
+            return text;
+          }}
+        }}
+        return '';
+      }}
+
+      function inferRootChildSide(item) {{
+        const node = item.querySelector(':scope > .node');
+        const kind = node ? nodeKind(node) : '';
+        const text = (node?.querySelector('.node-text')?.textContent || '').trim().toLowerCase();
+
+        if (kind === 'D') {{
+          return 'side-challenges-root';
+        }}
+        if (kind === 'R' || kind === 'S' || kind === 'Q') {{
+          return 'side-supports-root';
+        }}
+        if (kind === 'Alt') {{
+          if (text.startsWith('yes')) {{
+            return 'side-supports-root';
+          }}
+          if (text.startsWith('no')) {{
+            return 'side-challenges-root';
+          }}
+          return 'side-ambiguous';
+        }}
+        return 'side-ambiguous';
+      }}
+
+      function toggleSide(side) {{
+        if (side === 'side-supports-root') {{
+          return 'side-challenges-root';
+        }}
+        if (side === 'side-challenges-root') {{
+          return 'side-supports-root';
+        }}
+        return side;
+      }}
+
+      function deriveChildSide(parentSide, kind) {{
+        if (kind === 'D' || kind === 'Alt') {{
+          return toggleSide(parentSide);
+        }}
+        if (kind === 'R' || kind === 'S' || kind === 'Q') {{
+          return parentSide;
+        }}
+        return parentSide;
+      }}
+
+      function sideLabel(side) {{
+        if (side === 'side-supports-root') {{
+          return 'Supports root';
+        }}
+        if (side === 'side-challenges-root') {{
+          return 'Challenges root';
+        }}
+        if (side === 'side-root') {{
+          return 'Root node';
+        }}
+        return 'Ambiguous side';
+      }}
+
+      function applySide(item, side) {{
+        item.classList.remove('side-root', 'side-supports-root', 'side-challenges-root', 'side-ambiguous');
+        item.classList.add(side);
+
+        const node = item.querySelector(':scope > .node');
+        if (!node) {{
+          return;
+        }}
+
+        let badge = node.querySelector(':scope > .node-content > .side-badge');
+        if (!badge) {{
+          badge = document.createElement('span');
+          badge.className = 'side-badge';
+          const content = node.querySelector(':scope > .node-content');
+          if (content) {{
+            content.prepend(badge);
+          }}
+        }}
+
+        badge.className = `side-badge ${{side}}`;
+        badge.textContent = sideLabel(side);
+        badge.title = sideLabel(side);
+      }}
+
       function markOpenBranches(item) {{
         const node = item.querySelector(':scope > .node');
         const childItems = Array.from(item.querySelectorAll(':scope > ul.tree > li'));
@@ -659,7 +802,30 @@ def render_html(source_path: Path, frontmatter: dict[str, str], body: str) -> st
       treeRoots.forEach((root) => {{
         Array.from(root.children).forEach((item) => {{
           if (item.matches('li')) {{
+            applySide(item, 'side-root');
             markOpenBranches(item);
+          }}
+        }});
+      }});
+
+      function assignSides(item, parentSide) {{
+        const children = Array.from(item.querySelectorAll(':scope > ul.tree > li'));
+        children.forEach((child) => {{
+          const childNode = child.querySelector(':scope > .node');
+          const kind = childNode ? nodeKind(childNode) : '';
+          const side =
+            parentSide === 'side-root'
+              ? inferRootChildSide(child)
+              : deriveChildSide(parentSide, kind);
+          applySide(child, side);
+          assignSides(child, side);
+        }});
+      }}
+
+      treeRoots.forEach((root) => {{
+        Array.from(root.children).forEach((item) => {{
+          if (item.matches('li')) {{
+            assignSides(item, 'side-root');
           }}
         }});
       }});
