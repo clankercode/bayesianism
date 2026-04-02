@@ -23,13 +23,54 @@ The immediate goal is not full historical coverage. It is to anchor the case in 
 The page states that:
 
 - the eclipse occurred on `29 May 1919`
-- favorable results were announced in London on `8 November 1919`
+- favorable results were publicly framed in London on `8 November 1919`
 - the event was widely treated as marking the replacement of Newton's theory by GR
 
 ### What the dossier infers
 
-- a November 1919 slice is a natural first modeling point
+- an early-November-1919 slice is a natural first modeling point
 - the case needs to distinguish evidence itself from the rapid prestige effect that followed the announcement
+
+### Eclipse1919, "Announcing the results"
+
+- **Work type:** historical overview
+- **Available at:** https://eclipse1919.org/index.php/the-expeditions/11-announcing-the-results
+- **Key relevance:** fixes the internal sequence between the joint scientific meeting and the broader public uptake
+- **Confidence:** VERIFIED
+
+### What the source says
+
+The page states that:
+
+- the combined results were announced at the joint Royal Society / Royal Astronomical Society meeting on `6 November 1919`
+- the Royal Observatory Greenwich contribution, especially the Sobral 4-inch plates, was central to the accepted result
+- barriers to ready acceptance still remained even at the moment of announcement
+
+### What the dossier infers
+
+- the sharpest evidential slice is the interval from the `6 November 1919` joint meeting through the first week of public uptake
+- `6 November 1919` is the right epistemic anchor for the scientific announcement itself
+- `8 November 1919` belongs more to the prestige/public-reception phase than to a distinct new body of evidence
+
+### Nature, "The Deflection of Light during a Solar Eclipse" (13 November 1919)
+
+- **Work type:** contemporary announcement / news summary
+- **Available at:** https://www.nature.com/articles/104280a0
+- **Key relevance:** shows that the official post-meeting framing itself still foregrounded observational limitations
+- **Confidence:** VERIFIED
+
+### What the source says
+
+The announcement emphasizes:
+
+- that the Sobral setup was constrained by wartime compromises
+- that the 4-inch backup was crucial because the main arrangement was not well suited to the needed precision
+- that the accepted result depended on giving much more weight to the better subset of the observations
+
+### What the dossier infers
+
+- the official public framing did not present the result as systematics-free
+- `H_SYS` was live in the official story from the start, not just in later philosophical reconstruction
 
 ## Data Quality and Measurement Difficulty
 
@@ -82,6 +123,26 @@ Longair reports that:
 - the accepted 1919 evidence is really a mixed bundle:
   one sparse-but-supportive Principe result, one stronger Sobral 4-inch result, and one unreliable controversial Sobral 16-inch result
 - `H_SYS` is not just a generic skeptic bucket; it is directly motivated by the actual structure of the dataset
+
+### Gilmore and Tausch-Pebody, "No Shadow of a Doubt" (2025)
+
+- **Work type:** historical review
+- **Available at:** https://www.repository.cam.ac.uk/items/b89ca158-7c72-41aa-9c63-65785e31ac94
+- **Key relevance:** supports the nuanced claim that the astronomical community accepted the result while still treating one data subset as defective
+- **Confidence:** VERIFIED
+
+### What the source says
+
+The review argues that:
+
+- the expert astronomical community did accept the 1919 result at the time
+- but the third data set was discarded as defective rather than treated as an equally trustworthy measurement
+
+### What the dossier infers
+
+- the source base supports a nuanced reading:
+  systematics remained explicit and serious, but they did not prevent acceptance of the reported GR result
+- this supports a modeling stance where `H_SYS` stays substantial without becoming the default winner
 
 ### Main systematic worries now source-backed
 
@@ -169,6 +230,9 @@ Why:
 Modeling consequence:
 
 - a source-constrained prior should not drive `p_SYS` down to a negligible value
+- the cleanest modeling rule is:
+  keep articulated measurement-error concerns inside `H_SYS`, and reserve `H_c` for unconceived alternatives beyond that articulated systematic family
+- that avoids double counting the same concern inside both `H_SYS` and `H_c`
 
 ### 5. A heroic pro-GR envelope is not currently justified
 
@@ -207,6 +271,10 @@ Even without full-text access to all letters here, the publication sequence itse
 - systematic-error challenges were not a retrospective invention
 - the eclipse result was publicly contested in technically specific ways almost immediately
 - the 1919 announcement did not instantly close the measurement discussion
+- Anderson raised atmospheric-refraction concerns on `4 December 1919`
+- Eddington and Crommelin replied on `11 December 1919`
+- Dines and Richardson continued the exchange on `18 December 1919`
+- Anderson returned on `1 January 1920`, and Schuster replied on `8 January 1920`
 
 ### What the dossier infers
 

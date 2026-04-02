@@ -57,6 +57,10 @@ Current practical implication:
 - the tightened representative points are still non-robust:
   Envelope A gives GR `(0.3720, 0.8088)` with `u` threshold `0.0631`
   and Envelope B gives GR `(0.4672, 0.9196)` with `u` threshold `0.0953`
+- the full narrowed boxes remain fragile too:
+  Envelope A still allows GR as low as `0.2260`, and Envelope B as low as `0.2931`
+- the final presentation should now be sequential rather than bundled,
+  because `E_P`, `E_S4`, and `E_S16` make the role of `H_SYS` much clearer while preserving the same posterior under the current factorization assumptions
 
 ## Comparative Thesis
 
@@ -102,7 +106,7 @@ Current checked end-to-end result:
 ## What Is Most Important Now
 
 1. tighten Mercury Envelope A versus B
-2. deepen the Eddington source base around the November 1919 slice
+2. deepen the Eddington source base around the exact post-`6 November 1919` slice
 3. keep the paper-level claim disciplined: mixed result, not universal collapse
 4. use galaxy rotation as the dynamic stress test, not as a forced anti-Bayesian showpiece
 

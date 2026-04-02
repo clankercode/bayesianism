@@ -14,13 +14,14 @@ Its role is not to replace the Mercury dossier. Its role is to test a different 
 
 ## Time Slice
 
-Working default: `early November 1919`, around the London announcement of the eclipse results.
+Working default: `6-13 November 1919`, centered on the London announcement and its first official public framing.
 
 Reason:
 
 - the measurement campaign happened on `29 May 1919`
-- the favorable results were announced publicly in London in early November 1919
-- this gives a clean first-pass confirmation slice after the observational and reduction work, but before later retrospective mythologizing
+- the combined results were announced at the joint Royal Society / Royal Astronomical Society meeting on `6 November 1919`
+- the first official public framing followed immediately after, including the `13 November 1919` Nature summary
+- this gives a cleaner confirmation slice after the observational and reduction work, but before later retrospective mythologizing
 
 ## Root Question
 
@@ -83,9 +84,16 @@ Unconceived theories or explanations outside the live explicit space.
 In this case, `H_c` may include both:
 
 - unconceived gravitational theories
-- unconceived measurement/systematic structures
+- unconceived measurement/systematic structures not already represented in `H_SYS`
 
 That makes the catch-all interpretation more heterogeneous than in Mercury and may itself become a methodological issue.
+
+Current modeling rule:
+
+- `H_SYS` contains the live articulated measurement-error family
+- `H_c` contains unconceived alternatives beyond that articulated family
+
+That is the current best way to avoid double counting.
 
 ## Evidence
 
@@ -163,6 +171,7 @@ That is a substantive difference from Mercury, where the main issue was open-wor
 This case now has a source-constrained check script:
 
 - `lambda-bayes/checks/eddington_case_checks.py`
+- `lambda-bayes/checks/eddington_sequential_checks.py`
 
 It does **not** claim exact historical numerical likelihoods.
 
@@ -175,6 +184,7 @@ The reason to do this before final sourcing is simple:
 
 - it tests whether the structure of the case really makes `H_SYS` the key rival
 - it shows what sort of robustness questions will matter once we narrow the numbers
+- it also checks whether the final presentation should be bundled or multi-stage
 
 ### Current source-constrained result
 
@@ -203,6 +213,29 @@ So the current lesson is stronger than expected:
 
 - the main rival is `H_SYS`
 - and the case may be more fragile than Mercury even under a fairly trustful but source-constrained setup
+
+## Bundled Versus Sequential Presentation
+
+The repo now contains a direct check in [eddington_sequential_checks.py](/home/xertrov/src/bayesian-inconsistencies/lambda-bayes/checks/eddington_sequential_checks.py).
+
+Current result:
+
+- if the hypothesis set stays fixed
+- and the likelihood structure is factorized over `E_P`, `E_S4`, and `E_S16`
+
+then:
+
+- a bundled update
+- and a sequential update through the three components
+
+agree up to numerical precision.
+
+That means the final choice is interpretive, not mathematical.
+
+Current recommendation:
+
+- present Eddington sequentially in the main text because it makes the role of `H_SYS` visible
+- keep the bundled form as a compressed summary or appendix calculation
 
 ## Narrowed Prior Envelopes
 
@@ -323,6 +356,29 @@ Interpretation:
 - Envelope B is materially less fragile than A, but still not overwhelmingly secure
 - in both envelopes, `H_SYS` remains the key pressure point
 
+## Envelope-Level Range Scan
+
+The current narrowed box can also be scanned at the envelope level instead of only at the representative points.
+
+Across the current prior-envelope corners and the current likelihood-band corners:
+
+- Envelope A:
+  - `u in [0.10, 0.14]`
+  - `u-threshold in [0.0126, 0.1557]`
+  - `q-threshold in [0.1103, 1.5564]`
+  - posterior interval band for `GR in [0.2260, 0.9697]`
+- Envelope B:
+  - `u in [0.09, 0.12]`
+  - `u-threshold in [0.0329, 0.1860]`
+  - `q-threshold in [0.2796, 2.0655]`
+  - posterior interval band for `GR in [0.2931, 0.9820]`
+
+So the case remains structurally fragile even after tightening:
+
+- the representative points are non-robust
+- and the full source-constrained boxes still include subregions where `GR` falls well below `0.5`
+- though they also include more favorable corners than the original exploratory pass suggested
+
 This is a useful contrast with Mercury:
 
 - Mercury's current live issue is mostly whether the prior state lands near A or B
@@ -342,8 +398,6 @@ That makes this case important even if Mercury ultimately leans robust.
 
 ## Open Tasks
 
-1. Tighten the exact early-November-1919 announcement context.
-2. Decide how to model `H_SYS` without double-counting it inside `H_c`.
-3. Decide whether the final presentation should keep the current narrowed bands or split them into separate sub-bands for Principe and Sobral-era trust levels.
-4. Decide whether the final Eddington presentation should keep one bundled update or show the multi-stage `E_P` / `E_S4` / `E_S16` structure explicitly.
-5. Compare the resulting Eddington thresholds directly with the current Mercury baseline.
+1. Decide whether the current narrowed bands should be split further into separate trust regimes for Principe versus Sobral.
+2. Decide whether the final presentation should emphasize the representative points or the full envelope-level range scan.
+3. Deepen the exact post-`6 November 1919` slice if we want to distinguish scientific acceptance from newspaper prestige more finely.

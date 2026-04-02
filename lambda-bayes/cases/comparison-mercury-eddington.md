@@ -105,6 +105,23 @@ Interpretation:
 
 - even a more trustful reading of the accepted reduction remains more fragile than Mercury
 
+### Eddington: full narrowed boxes
+
+- Envelope A full box:
+  - `u in [0.10, 0.14]`
+  - `u-threshold in [0.0126, 0.1557]`
+  - posterior interval band for `GR in [0.2260, 0.9697]`
+- Envelope B full box:
+  - `u in [0.09, 0.12]`
+  - `u-threshold in [0.0329, 0.1860]`
+  - posterior interval band for `GR in [0.2931, 0.9820]`
+
+Interpretation:
+
+- the full source-constrained boxes still contain clearly fragile subregions
+- the representative-point verdict was not an artifact of one cherry-picked setup
+- and a sequential `E_P / E_S4 / E_S16` presentation is now preferred because it makes the role of `H_SYS` transparent while remaining mathematically equivalent to the bundled update under the current factorization assumptions
+
 ### Galaxy rotation: sourced longitudinal box
 
 - source-backed stage boundaries from `1914` through `1983+`
@@ -170,9 +187,9 @@ That is a better project thesis than a blanket "Bayesian confirmation always col
 
 ### Eddington
 
-- keep tightening the announcement-slice source base
-- decide whether to keep the bundled evidence treatment or model `E_P`, `E_S4`, and `E_S16` stage by stage
-- decide how much of `H_SYS` should remain explicit rather than relegated to `H_c`
+- keep tightening the exact post-`6 November 1919` source slice
+- decide whether the final writeup should foreground representative points or the full envelope scan
+- keep `H_SYS` explicit and avoid double counting it inside `H_c`
 
 ## Reproducible Summary
 
