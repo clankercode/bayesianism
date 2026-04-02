@@ -117,6 +117,11 @@ def describe(node: Node) -> str:
     return f"{node.node_id} ({node.kind}, {node.status}, line {node.line_no})"
 
 
+def is_explicitly_decisive_question(node: Node) -> bool:
+    text = node.text.lower()
+    return "decisive question" in text or "resolution-blocking" in text
+
+
 def main() -> int:
     args = parse_args()
     repo_root = Path(__file__).resolve().parent.parent
@@ -151,6 +156,10 @@ def main() -> int:
         if node and node.status != "open":
             errors.append(
                 f"Root-Resolving Frontier references {describe(node)}, but frontier nodes should be `open`."
+            )
+        if node and node.kind == "Q" and not is_explicitly_decisive_question(node):
+            warnings.append(
+                f"Root-Resolving Frontier references {describe(node)}. By the CF standard in this repo, `Q` should only be in the frontier if it is explicitly a decisive question."
             )
 
     for node_id in sorted(secondary_ids):

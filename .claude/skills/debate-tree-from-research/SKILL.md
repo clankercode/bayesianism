@@ -54,6 +54,7 @@ If the tree becomes too large, convert it to:
 - Do not keep a branch just because it is interesting. Keep it only if it is decisive or needed to evaluate a decisive branch.
 - Do not leave a node marked `open` if its replies already resolve it for the purpose of the root question.
 - Make the root-resolving frontier explicit; do not make the reader infer it from scattered `open` tags.
+- Do not treat a `Q` as root-blocking by default. A `Q` belongs in the frontier only if lack of an answer would refute the parent or leave a decisive criticism unresolved.
 - Split paragraph-length nodes into smaller parts.
 - Keep the saved file readable by both humans and agents.
 

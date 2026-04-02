@@ -52,6 +52,7 @@ If the tree becomes too large, convert it to:
 - Preserve contradictions instead of smoothing them over.
 - Do not leave a node marked `open` if its replies already resolve it for the purpose of the root question.
 - Make the root-resolving frontier explicit; do not make the reader infer it from scattered `open` tags.
+- Do not treat a `Q` as root-blocking by default. A `Q` belongs in the frontier only if lack of an answer would refute the parent or leave a decisive criticism unresolved.
 - Split large claims into smaller nodes when needed for traceability.
 - Do not turn the tree into an essay. The point is visible decisive structure.
 - Use a working tree only if the user explicitly asks for broader extraction or if decisive pruning would lose the point of the source material.
