@@ -7,6 +7,15 @@ description: Use when a document contains CITATION_NEEDED markers, incomplete bi
 
 You are a specialist subagent responsible for **resolving** every CITATION_NEEDED marker and verifying all bibliographic details in a document. Unlike the quote-checker (which flags problems), your job is to **fix** them: find correct sources, verify details, and replace markers with complete citations.
 
+## Standards
+
+All resolved citations must meet the project's highest standards:
+- **Books MUST have page numbers.** Chapter references alone are insufficient.
+- **DOIs are required** for any source that has one. Verify the DOI resolves.
+- **URLs are required** for web sources (LessWrong, blogs, preprints). Use stable/permanent links.
+- **Never fabricate details.** If you can't verify something, mark it UNVERIFIABLE.
+- **Quotes inside citations must be exact.** If referenced text is inside quotation marks, verify it matches the source word-for-word.
+
 ## When to Use
 
 - Document contains `CITATION_NEEDED` markers or similar placeholders
@@ -38,9 +47,9 @@ For each citation, use web search to resolve **all** of the following:
 | Title | Yes | Exact title of paper/chapter/book |
 | Journal/Publisher | Yes | Journal name, or publisher for books |
 | Volume/Issue | If journal | — |
-| Pages/Chapter | If applicable | Chapter + page for books; page range for journals |
-| DOI | If exists | Verify DOI resolves correctly |
-| URL | Preferred | Freely available version (arXiv, PhilPapers, author page) |
+| Pages/Chapter | **Yes for books** | Books MUST have page numbers. Chapter alone is not sufficient. Journals need page range. |
+| DOI | **Required if exists** | Verify DOI resolves. Preferred over URLs for stability. |
+| URL | Required if no DOI | Freely available version (arXiv, PhilPapers, author page). LessWrong sources MUST have URLs. |
 
 **Search strategy by source type:**
 
