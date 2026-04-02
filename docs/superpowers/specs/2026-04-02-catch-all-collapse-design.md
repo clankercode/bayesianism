@@ -238,6 +238,17 @@ As part of the writing/research process, code up numerical simulations and mathe
 - When a proof step feels non-obvious, implement the scenario computationally and check the result matches the analytic claim.
 - These working scripts may later be cleaned up into the final demos, but their primary purpose is epistemic: catching errors early.
 
+### Formal Proofs and Theorem Proving
+
+Key formal results should be presented as rigorous mathematical proofs in the paper, and where feasible, mechanically verified using a theorem prover. Specifically:
+
+- **Section 3 (Propagation):** The theorem on posterior indeterminacy as a function of P(E|H_c) should have a full proof. This is the paper's central formal contribution.
+- **Section 5 (Connections):** The equivalence results (priors problem ↔ catch-all, reformulation ↔ catch-all) should be proved, not just argued informally.
+- **Theorem prover targets:** Lean 4 is the preferred theorem prover (large community, good mathlib). Coq or Isabelle are acceptable alternatives. The goal is to have at least the core propagation theorem machine-checked.
+- **Workflow:** Write the proof on paper first → formalize in Lean 4 → if formalization reveals gaps, fix the paper proof. The formalization is a verification tool, not the presentation format.
+- **Scope:** Not every claim needs machine verification. Focus on: (1) the propagation theorem, (2) any result where the proof has subtle steps that a reviewer might challenge. Informal but rigorous arguments are fine for straightforward claims.
+- **Directory structure:** Formal proofs go in `proofs/lean/` (or `proofs/coq/`, etc.). Each proof file should reference the corresponding paper section.
+
 ---
 
 ## 6. Success Criteria
