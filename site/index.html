@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Catch-All Collapse: How Residual Hypotheses Undermine Bayesian Epistemology</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============================================================
+     NAV
+     ============================================================ -->
+<nav class="top-nav" role="navigation">
+  <a href="#problem">The Problem</a>
+  <a href="#sensitivity">Sensitivity</a>
+  <a href="#divergence">Divergence</a>
+  <a href="#historical">Historical</a>
+  <a href="#refinement">Refinement</a>
+  <a href="#defenses">Defenses</a>
+  <a href="#conclusion">Conclusion</a>
+  <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">&#9790;/&#9788;</button>
+</nav>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<header class="hero">
+  <h1>The Catch-All Collapse</h1>
+  <p class="subtitle">
+    Bayes' theorem needs exhaustive hypotheses. Science never has them.<br>
+    The resulting gap is not small, not temporary, and not fixable.
+  </p>
+  <p class="meta">
+    An interactive companion to
+    <a href="#">"How Residual Hypotheses Undermine Bayesian Epistemology"</a>
+  </p>
+  <div class="scroll-cue">Scroll to explore &#8595;</div>
+</header>
+
+<!-- ============================================================
+     SECTION 1 — THE PROBLEM
+     ============================================================ -->
+<section id="problem">
+  <div class="content-wrap">
+    <h2>The Problem</h2>
+    <p>
+      Bayes' theorem computes how evidence changes your beliefs. It is one of the
+      most powerful tools in probability theory. But it has a precondition that
+      is rarely examined: <strong>the hypotheses must be exhaustive</strong>.
+    </p>
+    <p>
+      In a formula: $P(H_i \mid E) = \frac{P(E \mid H_i)\,P(H_i)}{P(E)}$, where
+      $P(E) = \sum_j P(E \mid H_j)\,P(H_j)$. That sum equals $P(E)$ <em>only if</em>
+      the $H_j$ cover every possibility. If you have missed a hypothesis, the denominator
+      is wrong, and every posterior is wrong with it.
+    </p>
+    <p>
+      In science, the hypothesis space is almost never exhaustive. The true theory
+      may not yet have been conceived. So the honest Bayesian must include a
+      <strong>catch-all hypothesis</strong> $H_c$ = "none of my theories is correct."
+      This forces a new term into the denominator:
+    </p>
+    <div class="math-block">
+      $$P(E) = \underbrace{\sum_{j=1}^{n} P(E \mid H_j)\,P(H_j)}_{S\;\text{(named)}} + \underbrace{P(E \mid H_c)\,P(H_c)}_{\text{catch-all term}}$$
+    </div>
+    <p>
+      The catch-all likelihood $P(E \mid H_c)$ asks: <em>how probable is the evidence,
+      given that the true theory is something I have not thought of?</em> This quantity
+      has no principled value. It depends on the content of unconceived theories --
+      content that is, by definition, inaccessible. And yet every posterior depends on it.
+    </p>
+
+    <h3>The Trilemma</h3>
+    <p>There are exactly three things you can do with $P(E \mid H_c)$, and each one fails.</p>
+
+    <div class="trilemma-grid">
+      <div class="trilemma-card">
+        <div class="horn-label">Horn A</div>
+        <h4>Assign It a Value</h4>
+        <p>
+          Pick a number and compute posteriors. But any number is arbitrary --
+          it encodes assumptions about theories you cannot describe. Different values
+          yield different posteriors with no fact of the matter between them.
+        </p>
+        <span class="fatal">Fatal: arbitrary input &rarr; arbitrary output</span>
+      </div>
+      <div class="trilemma-card">
+        <div class="horn-label">Horn B</div>
+        <h4>Leave It Unspecified</h4>
+        <p>
+          Treat it as a free parameter. Posteriors become functions of $\lambda = P(E \mid H_c)$
+          rather than definite numbers. Intellectually honest, but Bayesian inference
+          was supposed to produce <em>degrees of belief</em>, not parametric families.
+        </p>
+        <span class="fatal">Fatal: no definite posteriors</span>
+      </div>
+      <div class="trilemma-card">
+        <div class="horn-label">Horn C</div>
+        <h4>Eliminate the Catch-All</h4>
+        <p>
+          Claim your hypotheses <em>are</em> exhaustive. This is either a logical
+          trick (defining $H_c = \neg(H_1 \lor \cdots)$, which still needs a likelihood)
+          or the claim that you have thought of everything -- historically falsified
+          at every major juncture of science.
+        </p>
+        <span class="fatal">Fatal: false certainty</span>
+      </div>
+    </div>
+
+    <p>
+      The trilemma is exhaustive: you must assign $P(E \mid H_c)$, leave it open,
+      or remove it. Each path undermines Bayesian epistemology in open-world reasoning.
+      The next four demos show <em>how much</em> this matters.
+    </p>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 2 — POSTERIOR SENSITIVITY (Demo 1)
+     ============================================================ -->
+<section id="sensitivity">
+  <div class="content-wrap">
+    <h2>Interactive: Posterior Sensitivity</h2>
+    <p>
+      Consider three competing scientific theories. $H_1$ (Established) has prior 0.45 and
+      likelihood 0.6. $H_2$ (Rival) has prior 0.20 and likelihood 0.85. $H_3$ (Older) has
+      prior 0.10 and likelihood 0.15. The catch-all $H_c$ gets the remaining prior mass.
+    </p>
+    <p>
+      Adjust the catch-all prior and likelihood below and watch
+      the posteriors shift. The orange band on $H_1$ shows the full range of
+      possible posteriors as $P(E \mid H_c)$ varies -- the <em>indeterminacy range</em>.
+    </p>
+
+    <div class="demo-container">
+      <h3>Posteriors with Catch-All</h3>
+      <div class="controls">
+        <div class="control-group">
+          <label>$P(H_c)$ — catch-all prior: <span id="demo1-pc-val" class="value-display">0.25</span></label>
+          <input type="range" id="demo1-pc" min="0.01" max="0.60" step="0.01" value="0.25">
+        </div>
+        <div class="control-group">
+          <label>$P(E \mid H_c)$ — catch-all likelihood: <span id="demo1-lc-val" class="value-display">0.50</span></label>
+          <input type="range" id="demo1-lc" min="0" max="1" step="0.01" value="0.50">
+        </div>
+      </div>
+
+      <div class="legend">
+        <div class="legend-item"><span class="legend-swatch" style="background:#c25450"></span> H1 (Established)</div>
+        <div class="legend-item"><span class="legend-swatch" style="background:#3b82f6"></span> H2 (Rival)</div>
+        <div class="legend-item"><span class="legend-swatch" style="background:#8b5cf6"></span> H3 (Older)</div>
+        <div class="legend-item"><span class="legend-swatch" style="background:#64748b"></span> Catch-all (Hc)</div>
+        <div class="legend-item"><span class="legend-swatch" style="background:rgba(245,158,11,0.3)"></span> H1 indeterminacy range</div>
+      </div>
+
+      <div class="chart-area">
+        <canvas id="demo1-chart"></canvas>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-box">
+          <div class="stat-value" id="demo1-stat-min">--</div>
+          <div class="stat-label">H1 Minimum<br>(at $P(E|H_c)=1$)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" id="demo1-stat-max">--</div>
+          <div class="stat-label">H1 Maximum<br>(at $P(E|H_c)=0$)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" id="demo1-stat-range">--</div>
+          <div class="stat-label">Indeterminacy Range</div>
+        </div>
+      </div>
+    </div>
+
+    <p class="footnote">
+      At the default $P(H_c) = 0.25$, the indeterminacy range is about 21pp. Increase the
+      catch-all prior to 0.50 (rescaling named priors proportionally) and it grows to
+      <span class="range-highlight">37pp</span> -- from 22% to 59%. This is not a rounding
+      error. It is the difference between "the established theory is a clear frontrunner"
+      and "the field is unsettled."
+    </p>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 3 — DIVERGENT AGENTS (Demo 2)
+     ============================================================ -->
+<section id="divergence">
+  <div class="content-wrap">
+    <h2>Interactive: Divergent Agents</h2>
+    <p>
+      "Priors wash out" is the standard Bayesian defense against sensitivity to initial
+      assumptions. With enough evidence, agents converge. But the catch-all likelihood
+      is not a prior -- it is a <em>likelihood</em> that enters every update.
+      Do agents converge? Step through the evidence to find out.
+    </p>
+    <p>
+      Two agents start with identical priors and identical named-hypothesis likelihoods.
+      They differ in exactly one parameter: Agent 1 sets $P(E \mid H_c) = 0.1$
+      (unconceived theories unlikely to predict evidence); Agent 2 sets $P(E \mid H_c) = 0.8$
+      (unconceived theories likely to predict it).
+    </p>
+
+    <div class="demo-container">
+      <h3>P(H1 | E) Over Sequential Evidence</h3>
+
+      <div class="legend">
+        <div class="legend-item"><span class="legend-swatch" style="background:#10b981"></span> Agent 1 ($P(E|H_c) = 0.1$)</div>
+        <div class="legend-item"><span class="legend-swatch" style="background:#f59e0b"></span> Agent 2 ($P(E|H_c) = 0.8$)</div>
+        <div class="legend-item"><span class="legend-swatch" style="background:rgba(239,68,68,0.15)"></span> Disagreement zone</div>
+      </div>
+
+      <div class="step-controls">
+        <button class="step-btn" id="demo2-prev">&larr; Previous</button>
+        <button class="step-btn" id="demo2-next">Next &rarr;</button>
+        <button class="step-btn" id="demo2-all">All 8 steps</button>
+        <button class="step-btn" id="demo2-reset">Reset</button>
+        <span class="step-indicator" id="demo2-step">Prior</span>
+      </div>
+
+      <div class="chart-area">
+        <canvas id="demo2-chart"></canvas>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-box">
+          <div class="stat-value" id="demo2-gap">0.0pp</div>
+          <div class="stat-label">Current H1 Disagreement</div>
+        </div>
+      </div>
+    </div>
+
+    <p class="footnote">
+      After 8 evidence items, the gap reaches <strong>75pp</strong>. Agent 1 is 96% confident
+      in $H_1$; Agent 2 assigns it 21% and gives 78% to the catch-all. Same evidence,
+      same named likelihoods, same priors. The only difference: one unknowable parameter.
+      The convergence theorems do not apply because the agents differ in a <em>likelihood</em>,
+      not a <em>prior</em>.
+    </p>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 4 — HISTORICAL RECONSTRUCTION (Demo 3)
+     ============================================================ -->
+<section id="historical">
+  <div class="content-wrap">
+    <h2>Interactive: Historical Reconstruction</h2>
+    <p>
+      Place yourself in the shoes of a pre-1915 physicist. You have two theories:
+      Newtonian gravity (prior 0.65, excellent fit) and a modified Newtonian theory
+      (prior 0.15, Le Verrier-style fix). The remaining 20% goes to the catch-all --
+      which <em>contains general relativity</em>, the theory that will turn out to be correct.
+    </p>
+    <p>
+      Four pieces of evidence arrive: planetary orbits, Mercury's perihelion anomaly,
+      more precise Mercury data, and additional anomalies. Adjust the catch-all likelihood
+      to see how the unknown parameter shapes the physicist's evolving beliefs.
+    </p>
+
+    <div class="demo-container">
+      <h3>Posterior Evolution: Pre-Relativistic Physics</h3>
+      <div class="controls">
+        <div class="control-group">
+          <label>$P(E \mid H_c)$ — how well do unconceived theories predict the evidence: <span id="demo3-lc-val" class="value-display">0.50</span></label>
+          <input type="range" id="demo3-lc" min="0" max="1" step="0.01" value="0.50">
+        </div>
+      </div>
+
+      <div class="legend">
+        <div class="legend-item"><span class="legend-swatch" style="background:#c25450"></span> Newtonian Gravity</div>
+        <div class="legend-item"><span class="legend-swatch" style="background:#3b82f6"></span> Modified Newtonian</div>
+        <div class="legend-item"><span class="legend-swatch" style="background:#64748b"></span> Catch-all (contains GR)</div>
+      </div>
+
+      <div class="chart-area">
+        <canvas id="demo3-chart"></canvas>
+      </div>
+
+      <table class="evidence-table">
+        <thead>
+          <tr>
+            <th style="text-align:left;">Evidence</th>
+            <th>Newtonian</th>
+            <th>Modified</th>
+            <th>Catch-all</th>
+          </tr>
+        </thead>
+        <tbody id="demo3-table-body"></tbody>
+      </table>
+    </div>
+
+    <p class="footnote">
+      At $P(E \mid H_c) = 0.1$, the catch-all (containing the true theory) is driven
+      below 1%. At $P(E \mid H_c) = 0.9$, it holds 31% -- the physicist might take
+      unconceived alternatives seriously. Same evidence; same named theories. The catch-all
+      likelihood alone determines whether the true theory gets a hearing.
+    </p>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 5 — HYPOTHESIS REFINEMENT (Demo 4)
+     ============================================================ -->
+<section id="refinement">
+  <div class="content-wrap">
+    <h2>Interactive: Hypothesis Refinement</h2>
+    <p>
+      When a scientist "discovers" a new hypothesis $H_3$, they pull it out of the catch-all.
+      The catch-all's prior shrinks, and $H_3$ gets a share. But <em>how much</em> of
+      the catch-all's probability does $H_3$ inherit? And what likelihood does $H_3$ get?
+    </p>
+    <p>
+      There is no principled answer. The result: "discovering" $H_3$ changes your posterior
+      for $H_1$ -- even though $H_1$'s evidence and prior are unchanged. The shift
+      depends entirely on the arbitrary redistribution strategy.
+    </p>
+
+    <div class="demo-container">
+      <h3>Before vs. After Refinement</h3>
+      <div class="controls">
+        <div class="control-group">
+          <label>Redistribution strategy:</label>
+          <select id="demo4-strategy">
+            <option value="conservative">Conservative (H3 gets 5% of Hc)</option>
+            <option value="moderate" selected>Moderate (H3 gets 30% of Hc)</option>
+            <option value="aggressive">Aggressive (H3 gets 60% of Hc)</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label>$P(E \mid H_3)$ — new hypothesis likelihood: <span id="demo4-lik-h3-val" class="value-display">0.50</span></label>
+          <input type="range" id="demo4-lik-h3" min="0" max="1" step="0.01" value="0.50">
+        </div>
+        <div class="control-group">
+          <label>$P(E \mid H_c)$ — residual catch-all likelihood: <span id="demo4-lc-val" class="value-display">0.50</span></label>
+          <input type="range" id="demo4-lc" min="0" max="1" step="0.01" value="0.50">
+        </div>
+      </div>
+
+      <p style="font-family: var(--font-head); font-size: 0.85rem; margin-bottom: 0.5rem;">
+        Shift in P(H1|E) from refinement: <strong id="demo4-shift" style="font-family: var(--font-mono);">--</strong>
+      </p>
+
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+        <div>
+          <div style="font-family: var(--font-head); font-size: 0.82rem; font-weight: 600; text-align: center; margin-bottom: 0.3rem; color: var(--text-muted);">BEFORE: {H1, H2, Hc}</div>
+          <div class="chart-area"><canvas id="demo4-before"></canvas></div>
+        </div>
+        <div>
+          <div style="font-family: var(--font-head); font-size: 0.82rem; font-weight: 600; text-align: center; margin-bottom: 0.3rem; color: var(--text-muted);">AFTER: {H1, H2, H3, Hc'}</div>
+          <div class="chart-area"><canvas id="demo4-after"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="footnote">
+      The instability reveals a deep problem: there are no principled rules for
+      redistributing catch-all probability when the hypothesis space changes.
+      Every redistribution strategy produces different posteriors for the
+      <em>existing</em> hypotheses -- hypotheses whose evidence and priors are unchanged.
+    </p>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 6 — FAILED DEFENSES
+     ============================================================ -->
+<section id="defenses">
+  <div class="content-wrap">
+    <h2>The Defenses (and Why They Fail)</h2>
+    <p>
+      Six standard responses have been offered to rescue Bayesian epistemology from the
+      catch-all problem. Each succeeds in a restricted domain -- and fails precisely where
+      it matters most. Click to expand.
+    </p>
+
+    <!-- Defense 1: Convergence -->
+    <div class="accordion-item">
+      <button class="accordion-header">
+        <span class="arrow">&#9654;</span>
+        <span class="defense-number">1</span>
+        "Priors Wash Out" -- The Convergence Defense
+      </button>
+      <div class="accordion-body"><div class="accordion-body-inner">
+        <h4>The defense</h4>
+        <p>
+          The convergence theorems (Edwards, Lindman &amp; Savage 1963; Earman 1992) guarantee
+          that agents with different priors but the same likelihood function converge as evidence
+          accumulates. Prior disagreements are swamped by the data. This is genuine and important.
+        </p>
+        <h4>Why it fails</h4>
+        <p>
+          The catch-all problem is about the <em>likelihood</em> $P(E \mid H_c)$, not
+          the prior. When two agents differ in their catch-all likelihood, they have different
+          likelihood functions. The convergence theorems' preconditions are violated.
+          As Demo 2 showed, agents diverge to a 75pp gap -- the opposite of convergence.
+        </p>
+        <div class="verdict">
+          <strong>Verdict:</strong> Convergence theorems address prior sensitivity, not likelihood
+          sensitivity. They succeed where the catch-all is absent and fail where it is present.
+        </div>
+      </div></div>
+    </div>
+
+    <!-- Defense 2: Subjective Bayes -->
+    <div class="accordion-item">
+      <button class="accordion-header">
+        <span class="arrow">&#9654;</span>
+        <span class="defense-number">2</span>
+        "Any Coherent Prior Is Fine" -- Subjective Coherence
+      </button>
+      <div class="accordion-body"><div class="accordion-body-inner">
+        <h4>The defense</h4>
+        <p>
+          Subjective Bayesianism (de Finetti, Savage) says rationality is coherence --
+          avoiding Dutch Books. Any value of $P(E \mid H_c) \in [0,1]$ is coherent.
+          Different agents may assign different values. This honestly represents uncertainty.
+        </p>
+        <h4>Why it fails</h4>
+        <p>
+          The defense concedes the point. If any value is coherent, then coherence
+          does not constrain the catch-all <em>at all</em>. Two "rational" Bayesians,
+          facing identical evidence, reach opposite conclusions -- and neither can accuse
+          the other of irrationality. Bayesianism reduces from an epistemology to a
+          <em>consistency constraint</em>. Useful, but not what was advertised.
+        </p>
+        <div class="verdict">
+          <strong>Verdict:</strong> Coherence is trivially satisfiable for the catch-all.
+          The defense saves consistency at the cost of epistemological content.
+        </div>
+      </div></div>
+    </div>
+
+    <!-- Defense 3: MaxEnt -->
+    <div class="accordion-item">
+      <button class="accordion-header">
+        <span class="arrow">&#9654;</span>
+        <span class="defense-number">3</span>
+        "Use Maximum Entropy" -- The Jaynesian Defense
+      </button>
+      <div class="accordion-body"><div class="accordion-body-inner">
+        <h4>The defense</h4>
+        <p>
+          Jaynes's MaxEnt principle says: assign the distribution that maximizes entropy
+          given your constraints. With no constraints on $P(E \mid H_c)$, the uniform
+          distribution gives $P(E \mid H_c) = 0.5$. Unique, principled, assumption-minimizing.
+        </p>
+        <h4>Why it fails</h4>
+        <p>
+          Three independent problems. (1) MaxEnt requires a well-defined outcome space --
+          but the catch-all's prediction space is undefined (we do not know what unconceived
+          theories predict). (2) MaxEnt is language-dependent (Bertrand's paradox, van Fraassen's
+          cube factory): different parameterizations yield different MaxEnt values.
+          (3) Even if it yielded a unique answer, it would be a <em>default reflecting ignorance</em>,
+          not knowledge -- yet Bayesian updating treats it as a substantive likelihood. Category error.
+        </p>
+        <div class="verdict">
+          <strong>Verdict:</strong> MaxEnt works for well-defined outcome spaces. The catch-all
+          lacks the structure MaxEnt needs to operate.
+        </div>
+      </div></div>
+    </div>
+
+    <!-- Defense 4: Solomonoff -->
+    <div class="accordion-item">
+      <button class="accordion-header">
+        <span class="arrow">&#9654;</span>
+        <span class="defense-number">4</span>
+        "Use Solomonoff Induction"
+      </button>
+      <div class="accordion-body"><div class="accordion-body-inner">
+        <h4>The defense</h4>
+        <p>
+          Solomonoff induction places a universal prior over all computable hypotheses,
+          weighted by $2^{-K(h)}$ (Kolmogorov complexity). Every computable hypothesis is
+          already in the prior. No catch-all needed -- unconceived alternatives are "conceived"
+          implicitly. In the rationalist community, this is often treated as the theoretical
+          ideal of induction.
+        </p>
+        <h4>Why it fails</h4>
+        <p>
+          (1) Uncomputability: $K(h)$ is not computable, so the prior is an unimplementable
+          ideal. (2) UTM-dependence: the prior depends on the choice of universal Turing machine,
+          reintroducing a free parameter. (3) The computability assumption is substantive:
+          non-computable hypotheses get prior zero and are permanently invisible -- the
+          catch-all problem in computational dress. (4) In practice, the "tail" of the
+          Solomonoff prior (programs not explicitly evaluated) functions as a catch-all, and
+          the problem recurs.
+        </p>
+        <div class="verdict">
+          <strong>Verdict:</strong> Solomonoff induction reveals what a complete Bayesian
+          epistemology would require: infinite computation and a uniquely correct language.
+          The absence of both <em>is</em> the catch-all problem.
+        </div>
+      </div></div>
+    </div>
+
+    <!-- Defense 5: Model conditioning -->
+    <div class="accordion-item">
+      <button class="accordion-header">
+        <span class="arrow">&#9654;</span>
+        <span class="defense-number">5</span>
+        "Just Condition on the Model Class"
+      </button>
+      <div class="accordion-body"><div class="accordion-body-inner">
+        <h4>The defense</h4>
+        <p>
+          In practice, Bayesian model comparison conditions on the model class: "given that
+          the true model is one of these, which is best supported?" This is explicit about
+          scope. It avoids the catch-all entirely. Gelman et al. (2013) embrace this:
+          "all models are wrong, but some are useful."
+        </p>
+        <h4>Why it fails</h4>
+        <p>
+          As <em>statistics</em>, this is legitimate, and we have no objection. As
+          <em>epistemology</em>, it is the claim that $P(H_c) = 0$ -- that unconceived
+          alternatives are impossible. Once $P(H_c) = 0$, no evidence can ever make
+          $P(H_c \mid E) > 0$. Unconceived alternatives are permanently invisible.
+          One cannot simultaneously claim "Bayesianism is the logic of science" and
+          "it only works when you condition on a correctly specified model class."
+        </p>
+        <div class="verdict">
+          <strong>Verdict:</strong> Conditioning on the model class is good statistics
+          and vacuous epistemology. The epistemological content is offloaded onto the
+          model specification step, which is entirely outside the Bayesian framework.
+        </div>
+      </div></div>
+    </div>
+
+    <!-- Defense 6: Calibration -->
+    <div class="accordion-item">
+      <button class="accordion-header">
+        <span class="arrow">&#9654;</span>
+        <span class="defense-number">6</span>
+        "Calibration and Track Record"
+      </button>
+      <div class="accordion-body"><div class="accordion-body-inner">
+        <h4>The defense</h4>
+        <p>
+          Bayesian methods work. Prediction markets outperform alternatives. Weather
+          forecasting is well-calibrated. Superforecasters use explicitly Bayesian reasoning.
+          The gap may be real in principle but negligible in practice.
+        </p>
+        <h4>Why it fails</h4>
+        <p>
+          The calibration successes are in <em>closed-world</em> or near-closed-world domains:
+          weather (well-specified physics), prediction markets (stipulated outcomes), clinical
+          trials (pre-specified models). The catch-all problem arises in <em>open-world</em>
+          reasoning. You cannot calibrate catch-all assignments by checking them against outcomes,
+          because you do not know what the catch-all contains until the true theory is discovered --
+          at which point the assignment is moot.
+        </p>
+        <div class="verdict">
+          <strong>Verdict:</strong> Bayesian methods are genuinely useful in well-defined domains.
+          But the domains of success are precisely the domains where the catch-all problem does not arise.
+        </div>
+      </div></div>
+    </div>
+
+    <p style="margin-top: 1.5rem;">
+      The pattern is clear. Each defense works where the catch-all is absent and fails where
+      it is present. This is not a coincidence. The catch-all problem is a <em>structural</em>
+      feature of Bayesian inference applied to open-world reasoning, and no defense operating
+      within the framework's own resources can eliminate it.
+    </p>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 7 — CONCLUSION
+     ============================================================ -->
+<section id="conclusion">
+  <div class="content-wrap">
+    <h2>Conclusion</h2>
+
+    <div class="takeaway-box">
+      <strong>The catch-all problem is not a rounding error.</strong>
+      In a representative scenario, the posterior of the leading hypothesis ranges from
+      22% to 59% -- a 37-percentage-point spread -- depending solely on an unknowable parameter.
+      Under sequential updating, agents differing only in catch-all likelihood diverge to
+      a 75pp gap. The relative ranking of named hypotheses is invariant (Corollary 4),
+      but absolute confidence and catch-all dominance are not -- and those are what matter
+      for decisions, theory acceptance, and calibration.
+    </div>
+
+    <p>
+      Bayesian inference is not useless. It is a powerful coherence constraint and statistical
+      tool. In closed-world settings -- clinical trials, model comparison within a defined class,
+      prediction markets -- it delivers calibrated, successful results.
+    </p>
+    <p>
+      But it is not a <em>general epistemology of science</em>. It demands numerical precision
+      about unconceived alternatives that the epistemic situation cannot supply. The aspiration
+      to be "the logic of science" requires handling cases where the true theory has not yet
+      been conceived. And in those cases, the machinery demands a number where no number exists.
+    </p>
+    <p>
+      Recognizing this clearly is not a counsel of despair. It is the first step toward
+      frameworks that can handle the open world honestly -- without requiring us to quantify
+      our ignorance of what we have not yet imagined.
+    </p>
+
+    <div class="link-row">
+      <a class="link-btn" href="https://github.com/XertroV/bayesian-inconsistencies" target="_blank">Source Code &amp; Full Paper</a>
+    </div>
+
+    <p class="footnote" style="margin-top: 2rem;">
+      All calculations verified against a Python Bayesian engine. Run
+      <code>BayesEngine.selfTest()</code> in the browser console to cross-validate
+      the JavaScript port.
+    </p>
+  </div>
+</section>
+
+<!-- Scripts -->
+<script src="engine.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
