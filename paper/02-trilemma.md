@@ -48,7 +48,7 @@ The Shimony-style tempering condition does not resolve this. It constrains $P(E 
 
 A more intellectually honest approach is to acknowledge that $P(E \mid H_c)$ is unknown and leave it as a free parameter. Posteriors become functions of $\lambda = P(E \mid H_c)$ rather than definite numbers. The Bayesian can then report: "If $P(E \mid H_c) = 0.2$, then $P(H_1 \mid E) = x$; if $P(E \mid H_c) = 0.5$, then $P(H_1 \mid E) = y$." This is the approach of sensitivity analysis, and it has genuine virtues: it is transparent about what the calculation depends on, and it allows readers to plug in their own assumptions.
 
-Sprenger (2020) develops a version of this approach, treating the catch-all likelihood as a parameter for sensitivity analysis rather than something that must be fixed <!-- CITATION_NEEDED: Sprenger 2020 specific treatment of catch-all sensitivity -->. This is arguably the most honest move available to the Bayesian -- it doesn't pretend to know what it cannot know.
+Recent work in subjective Bayesianism has explored sensitivity analysis approaches to the catch-all, treating its likelihood as a parameter range rather than something that must be fixed. <!-- CITATION_NEEDED: verify Sprenger 2020 "The Objectivity of Subjective Bayesianism" is the correct source for catch-all sensitivity -- the paper's focus may be on objectivity in subjective Bayesianism rather than catch-all sensitivity specifically; find the correct source. --> This is arguably the most honest move available to the Bayesian -- it doesn't pretend to know what it cannot know.
 
 #### Why It Fails
 
@@ -98,7 +98,7 @@ The Bayesian might respond that scientific revolutions are rare and that, in the
 
 The most pragmatically defensible version of Horn C accepts that the hypothesis space may not be exhaustive but proposes to *condition on it* regardless. That is: "Given that the true hypothesis is one of $H_1, \ldots, H_n$, which is most probable?" This is equivalent to setting $P(H_c) = 0$.
 
-Sober (2008) identifies this as the standard move in Bayesian model comparison and notes its philosophical costs clearly <!-- CITATION_NEEDED: Sober 2008 on conditioning on model class and catch-all -->. Fitelson (2007) similarly observes that the catch-all creates fundamental difficulties for Bayesian confirmation theory <!-- CITATION_NEEDED: Fitelson 2007 specific argument about catch-all and confirmation -->.
+Sober (2008) identifies this as the standard move in Bayesian model comparison and notes its philosophical costs clearly <!-- CITATION_NEEDED: Sober 2008 on conditioning on model class and catch-all -->. Fitelson (2007) notes difficulties at the boundary of Bayesian and likelihoodist approaches to confirmation that bear on the catch-all problem <!-- CITATION_NEEDED: verify Fitelson 2007 "Likelihoodism, Bayesianism, and Relational Confirmation" addresses the catch-all specifically -- the paper's primary focus is relational confirmation, not the catch-all; verify or find a more directly applicable source -->.
 
 This approach has real merits as statistical practice. It is explicit about its scope, it avoids the need for catch-all assignments, and it delivers definite posteriors. If Bayesianism is understood as a tool for *comparing specified models* -- a method for statistical inference within a given framework -- then conditioning on the model class is perfectly legitimate. This paper has no quarrel with Bayesian statistics so understood.
 
@@ -113,6 +113,8 @@ Third, it creates an asymmetry between Bayesian epistemology's advertised scope 
 ### 2.4 The Trilemma Is Exhaustive
 
 There is no fourth option. Any approach to $P(E \mid H_c)$ must either assign it a value (Horn A), leave it unassigned (Horn B), or eliminate it (Horn C). These are logically exhaustive: the likelihood is either a definite number, not a definite number, or absent from the calculation. Each horn, as argued above, is fatal to the use of Bayesian inference as an epistemology of open-world scientific reasoning.
+
+Two apparent escape routes deserve brief mention here. First, the *imprecise probability* tradition (Walley 1991, Levi 1980, Joyce 2010) proposes assigning $P(E \mid H_c)$ an interval rather than a point value, yielding interval-valued posteriors. <!-- CITATION_NEEDED: Walley 1991, *Statistical Reasoning with Imprecise Probabilities*; Levi 1980, *The Enterprise of Knowledge*; Joyce 2010, "A Defense of Imprecise Credences in Inference and Decision Making" --> This might seem like a fourth horn, but it is best understood as the honest acknowledgment that Horn B is where we end up: the posterior is not a definite number but a function of the unspecified catch-all likelihood, and the interval is the range of that function. Imprecise Bayesianism does not escape the trilemma; it accepts Horn B and provides a framework for living with it. Second, *hierarchical Bayes* proposes placing a hyperprior distribution on $P(E \mid H_c)$ and marginalizing, which might appear to be a sophisticated version of Horn A. But the hyperprior itself requires justification, and the regress it invites terminates in an arbitrary distributional choice --- Horn A at a higher level of abstraction. Both responses are addressed in detail in Section 4 (Sections 4.7 and 4.8).
 
 To be precise about what has and has not been established: the trilemma does *not* show that Bayesian inference is useless. It works in closed-world settings (Horn C2, favorably construed). It is valuable as a statistical tool for model comparison (Horn C3, understood modestly). It provides coherence constraints on belief (Horn B, understood as sensitivity analysis). What the trilemma shows is that Bayesian inference cannot serve as a *general epistemology of science* -- an epistemology that covers the open-world cases where unconceived alternatives are possible, which are precisely the cases that make epistemology hard and interesting.
 
@@ -136,7 +138,10 @@ The trilemma establishes that the catch-all problem is not a minor technical inc
 
 - Fitelson, B. (2007). "Likelihoodism, Bayesianism, and Relational Confirmation." *Synthese*, 156(3), 473--489. <!-- CITATION_NEEDED: verify exact pages and whether this is the right Fitelson 2007 for the catch-all point -->
 - Jaynes, E. T. (2003). *Probability Theory: The Logic of Science*. Cambridge University Press.
+- Joyce, J. M. (2010). "A Defense of Imprecise Credences in Inference and Decision Making." *Philosophical Perspectives*, 24(1), 281--323. <!-- CITATION_NEEDED: verify exact volume and pages for Joyce 2010 -->
+- Levi, I. (1980). *The Enterprise of Knowledge: An Essay on Knowledge, Credal Probability, and Chance*. MIT Press. <!-- CITATION_NEEDED: verify publisher and year -->
 - Shimony, A. (1970). "Scientific Inference." In R. G. Colodny (ed.), *The Nature and Function of Scientific Theories*, 79--172. Pittsburgh: University of Pittsburgh Press. <!-- CITATION_NEEDED: verify exact pages -->
 - Sober, E. (2008). *Evidence and Evolution: The Logic Behind the Science*. Cambridge University Press.
 - Sprenger, J. (2020). "The Objectivity of Subjective Bayesianism." *European Journal for Philosophy of Science*, 10(3), 32. <!-- CITATION_NEEDED: verify this is the right Sprenger 2020 paper for catch-all sensitivity -->
 - Stanford, P. K. (2006). *Exceeding Our Grasp: Science, History, and the Problem of Unconceived Alternatives*. Oxford University Press.
+- Walley, P. (1991). *Statistical Reasoning with Imprecise Probabilities*. Chapman and Hall. <!-- CITATION_NEEDED: verify publisher -->

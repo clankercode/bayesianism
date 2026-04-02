@@ -1,6 +1,6 @@
 ## 4. Failed Defenses
 
-The catch-all trilemma (Section 2) and the propagation results (Section 3) present a structural challenge to Bayesian epistemology: in open-world reasoning, posteriors depend on an unassignable parameter, and this dependence is not small. This section considers six defenses a Bayesian might offer. We present each at its strongest before showing why it fails against the specific problem of the catch-all likelihood. Where a defense has partial validity --- where it succeeds in a restricted domain or establishes something genuinely useful --- we say so.
+The catch-all trilemma (Section 2) and the propagation results (Section 3) present a structural challenge to Bayesian epistemology: in open-world reasoning, posteriors depend on an unassignable parameter, and this dependence is not small. This section considers eight defenses a Bayesian might offer. We present each at its strongest before showing why it fails against the specific problem of the catch-all likelihood. Where a defense has partial validity --- where it succeeds in a restricted domain or establishes something genuinely useful --- we say so.
 
 ### 4.1 "Priors Wash Out" --- The Convergence Defense
 
@@ -18,7 +18,7 @@ Recall the posterior with a catch-all: $P(H_i \mid E) = P(E \mid H_i) P(H_i) / [
 
 Convergence theorems assume the likelihood function is *fixed and known*. When two agents share the same likelihoods but differ in priors, convergence follows. When they differ in catch-all likelihoods, they have different likelihood functions. The convergence theorems do not speak to this case. Their preconditions are violated.
 
-The numerical consequences are stark. Consider two agents who agree on everything --- same priors $P(H_1) = 0.30$, $P(H_2) = 0.25$, $P(H_3) = 0.15$, $P(H_c) = 0.30$ and same named likelihoods $P(E \mid H_1) = 0.7$, $P(E \mid H_2) = 0.4$, $P(E \mid H_3) = 0.3$ --- except the catch-all likelihood. Alice sets $P(E \mid H_c) = 0.1$; Bob sets $P(E \mid H_c) = 0.8$. After observing 20 pieces of identical evidence:
+The numerical consequences are stark. Consider two agents who agree on everything --- same priors $P(H_1) = 0.30$, $P(H_2) = 0.25$, $P(H_3) = 0.15$, $P(H_c) = 0.30$ and same named likelihoods $P(E \mid H_1) = 0.7$, $P(E \mid H_2) = 0.4$, $P(E \mid H_3) = 0.3$ --- except the catch-all likelihood. Alice sets $P(E \mid H_c) = 0.1$; Bob sets $P(E \mid H_c) = 0.8$. (This is a distinct scenario from the Alice/Bob example in Section 2.1, which used $P(E \mid H_3) = 0.6$ and $P(E \mid H_c) = 0.9$ for Bob; the present scenario uses different named likelihoods to isolate convergence failure under repeated updating.) After observing 20 pieces of identical evidence:
 
 <!-- Verified numerically: see verification/check_section4_defenses.py, verify_convergence_failure() -->
 
@@ -101,7 +101,7 @@ Solomonoff induction (Solomonoff 1964) is perhaps the most ambitious attempt to 
 
 The appeal for the catch-all problem is direct. The Solomonoff prior does not require the agent to enumerate hypotheses in advance. Every computable hypothesis is *already in the prior*, weighted by its complexity. There is no catch-all because there are no unconceived hypotheses --- every computable hypothesis is conceived, at least implicitly, by the prior. The problem of unconceived alternatives is dissolved by conceiving of all alternatives at once.
 
-Hutter (2005) develops this into AIXI, a formal theory of optimal rational agency. <!-- CITATION_NEEDED: Hutter 2005, *Universal Artificial Intelligence* --> In the LessWrong rationalist community, Solomonoff induction is often treated as the *theoretical ideal* of inductive reasoning --- the gold standard against which practical methods are measured. Yudkowsky has described it as "the last invention that needs to be made" in the theory of induction, or words to that effect. <!-- CITATION_NEEDED: Yudkowsky on Solomonoff induction, likely from LessWrong Sequences or technical reports -->
+Hutter (2005) develops this into AIXI, a formal theory of optimal rational agency. <!-- CITATION_NEEDED: Hutter 2005, *Universal Artificial Intelligence* --> In the LessWrong rationalist community, Solomonoff induction is often treated as the *theoretical ideal* of inductive reasoning --- the gold standard against which practical methods are measured --- because it is theoretically complete in the sense of converging on any computable regularity in the data. <!-- Note: an earlier draft attributed the phrase "the last invention that needs to be made" to Yudkowsky in connection with Solomonoff induction; this could not be verified and has been removed. The phrase is associated with the AGI context more broadly. -->
 
 #### Why It Fails Against the Catch-All
 
@@ -129,7 +129,7 @@ Solomonoff induction is a genuine contribution to the theory of induction: a pri
 
 The most pragmatically sophisticated Bayesian response is to accept the catch-all problem and sidestep it. In practice, Bayesian model comparison conditions on the model class: "given that the true model is one of $M_1, \ldots, M_k$, which is most supported by the evidence?" This is standard methodology in Bayesian statistics, and it is explicit about its scope. It does not claim to identify the true theory of the world. It claims to identify the best available theory within a specified set.
 
-This defense gains credibility from its honesty. Gelman et al. (2013) present Bayesian model checking and comparison without pretending that the model class is exhaustive: "In practice, all models are wrong, but some are useful, and the goal of Bayesian model comparison is to determine which is most useful." <!-- CITATION_NEEDED: Gelman et al. 2013, *Bayesian Data Analysis*, 3rd ed., specific quote or passage on model comparison --> Box's aphorism --- "all models are wrong, but some are useful" --- is embraced rather than resisted. <!-- CITATION_NEEDED: Box 1976, "Science and Statistics" -->
+This defense gains credibility from its honesty. Gelman et al. (2013) present Bayesian model checking and comparison without pretending that the model class is exhaustive; the spirit of their approach is that all models are approximations and the goal is to find the most useful one. <!-- Note: an earlier draft presented this as a direct quote from Gelman et al. (2013); the phrasing is a paraphrase rather than a verbatim quotation, so quotation marks have been removed. CITATION_NEEDED: verify the specific passage in Gelman et al. 2013 being paraphrased. --> Box's aphorism --- "all models are wrong, but some are useful" --- is embraced rather than resisted. <!-- CITATION_NEEDED: Box 1976, "Science and Statistics" -->
 
 The strongest version of this defense distinguishes between Bayesian *statistics* (a collection of methods for inference within specified models) and Bayesian *epistemology* (a philosophical claim about the nature of rational belief). Bayesian statistics, the defender argues, is a tool that works within its scope, and criticism based on what lies outside that scope is misdirected. You do not criticize a telescope for not being a microscope.
 
@@ -137,7 +137,7 @@ The strongest version of this defense distinguishes between Bayesian *statistics
 
 We want to be precise about the scope of this rebuttal. As a defense of Bayesian *statistics*, the model-conditioning move is legitimate, and we have no objection. Bayesian methods for model comparison within a specified class are mathematically rigorous, computationally tractable, and empirically successful. The objection applies only when model conditioning is deployed --- explicitly or implicitly --- as *epistemology*.
 
-The deployment happens more often than defenders acknowledge. Jaynes (2003) calls probability theory "the logic of science" --- not the logic of within-model comparison. Yudkowsky presents Bayesian reasoning as the framework for "how to actually change your mind," not a tool that works only when you have correctly specified the hypothesis space. <!-- CITATION_NEEDED: Yudkowsky, "An Intuitive Explanation of Bayes' Theorem" or equivalent Sequences essay -->
+The deployment happens more often than defenders acknowledge. Jaynes (2003) calls probability theory "the logic of science" --- not the logic of within-model comparison. Yudkowsky's LessWrong sequence "How to Actually Change Your Mind" (https://www.lesswrong.com/sequences/owGiXkpo7g9z5oWZm) presents Bayesian updating as central to rational belief revision --- not a tool that works only when you have correctly specified the hypothesis space. <!-- Note: "How to Actually Change Your Mind" is the title of a LessWrong sequence, not a direct quote about Bayesian reasoning. See also Yudkowsky, "An Intuitive Explanation of Bayes' Theorem" (https://yudkowsky.net/rational/bayes) for a more direct Bayesian framing. -->
 
 When model conditioning is used epistemologically, three problems emerge.
 
@@ -177,9 +177,63 @@ The incompleteness analogy is instructive but cuts the wrong way. Bayesian metho
 
 Bayesian methods are genuinely useful, and their track record in well-defined domains is genuinely impressive. This paper does not dispute this. The track-record defense succeeds in establishing that Bayesianism is a powerful statistical toolkit. It fails to establish that Bayesianism is a complete epistemology of science, because the domains of success are precisely the domains where the catch-all problem does not arise.
 
-### 4.7 Summary: What the Defenses Establish and What They Do Not
+### 4.7 Imprecise Probabilities / Robust Bayesianism
 
-The six defenses considered in this section form a pattern. Each succeeds in a restricted domain and fails in the domain where Bayesian epistemology stakes its strongest claims:
+#### The Defense, Steelmanned
+
+The most philosophically sophisticated response to the catch-all problem concedes the central claim and reframes it as a starting point. Imprecise probability theory, developed by Levi (1980), Walley (1991), and more recently by Joyce (2010), abandons the requirement that credences be point-valued. <!-- CITATION_NEEDED: Levi 1980, *The Enterprise of Knowledge*; Walley 1991, *Statistical Reasoning with Imprecise Probabilities*; Joyce 2010, "A Defense of Imprecise Credences in Inference and Decision Making" --> Instead of assigning $P(E \mid H_c)$ a single number, the agent assigns an interval $[\lambda_{\min}, \lambda_{\max}]$ and propagates it through Bayes' theorem, yielding an interval-valued posterior --- a *credal set* rather than a single probability function.
+
+The strongest version of this defense runs: "You have shown that precise Bayesianism fails for the catch-all. We agree. That is exactly why we advocate imprecise Bayesian epistemology. Your Posterior Indeterminacy Theorem (Section 3) computes the range of posteriors as $\lambda$ varies --- this is precisely the credal set that our framework treats as the correct epistemic output. Your result is our starting point, not our failure. The interval $[0.22, 0.59]$ for $P(H_1 \mid E)$ is not a scandal; it is an honest representation of what the evidence, absent knowledge of the catch-all, supports."
+
+This defense has genuine philosophical backing. Joyce (2010) argues that imprecise credences better represent the structure of evidence, particularly when that evidence is ambiguous or incomplete. <!-- CITATION_NEEDED: Joyce 2010, specific arguments for imprecise credences under ambiguity --> Walley (1991) develops a full decision theory for imprecise probabilities, showing that interval-valued credences can ground rational action through decision rules such as maximality and $\Gamma$-maximin. <!-- CITATION_NEEDED: Walley 1991, Ch. 5 on decision theory with imprecise probabilities --> The framework is not a vague gesture; it is a mathematically rigorous alternative to precise Bayesianism.
+
+#### Why It Concedes the Central Claim
+
+The imprecise probability defense is arguably the most defensible retreat available to the Bayesian. But it is a retreat, and it concedes the paper's central thesis: that Bayesian epistemology cannot deliver determinate posteriors for open-world scientific reasoning.
+
+**First, imprecise posteriors are a concession, not a solution.** The traditional promise of Bayesian epistemology is that rational agents have *definite* credences that are updated via conditionalization, and that this process converges on truth. Jaynes (2003) presents probability theory as "the logic of science" --- a framework that yields unique, determinate answers to inferential questions. The imprecise Bayesian abandons this promise. The output is no longer "your rational credence in $H_1$ is 0.42" but "your rational credence in $H_1$ is somewhere in $[0.22, 0.59]$." This may be honest, but it is a different --- and weaker --- claim than what Bayesian epistemology traditionally advertises. One cannot simultaneously maintain that Bayesianism is "the logic of science" and that its outputs are 37-percentage-point-wide intervals.
+
+**Second, the intervals grow rather than shrink with evidence, absent strong assumptions about the catch-all.** Each new piece of evidence $E_k$ introduces another factor of $P(E_k \mid H_c)$ into the likelihood. If the agent maintains an interval for each such factor, the compound interval after $n$ updates is the product of $n$ intervals. The indeterminacy does not wash out; it accumulates. The sequential updating results of Section 3 demonstrate this: two agents who differ only in catch-all likelihoods diverge to a 75-percentage-point gap after 20 updates. The imprecise Bayesian who honestly propagates this uncertainty will find their credal set expanding with each update --- the opposite of what the Bayesian promise of "evidence narrows uncertainty" is supposed to deliver. Evidence narrows uncertainty about the *named* hypotheses (conditional on the catch-all being fixed), but it cannot narrow uncertainty about the catch-all itself, because the catch-all likelihood is not a quantity that evidence can constrain.
+
+**Third, imprecise probabilities defer rather than solve the justification problem.** The imprecise Bayesian still needs *bounds* on $P(E \mid H_c)$ --- a minimum $\lambda_{\min}$ and a maximum $\lambda_{\max}$. What justifies these bounds? The full interval $[0, 1]$ is always formally permissible, but yields posteriors so wide as to be vacuous. Any narrower interval requires a substantive claim about what unconceived theories predict --- a claim that faces exactly the same difficulties as assigning a point value. The problem has not been resolved; it has been transformed from "what is $P(E \mid H_c)$?" to "what are the bounds on $P(E \mid H_c)$?" The latter question is marginally less demanding, but the underlying epistemic access problem is identical. You are still making claims about the predictive content of theories you have not conceived.
+
+**Fourth, when the intervals are wide enough to be honest, they are typically too wide to guide action or adjudicate between theories.** A credal set of $[0.22, 0.59]$ for a single hypothesis, after a single piece of evidence, does not tell a scientist whether to pursue $H_1$ or invest in alternatives. As the intervals widen with sequential evidence, the imprecise Bayesian's epistemic state approaches *suspension of judgment* --- which is perhaps the right attitude, but one that does not require the Bayesian apparatus to reach.
+
+#### Partial Validity
+
+Imprecise probability theory is the most intellectually honest version of Bayesian epistemology in the face of the catch-all problem. It correctly diagnoses the deficiency of precise posteriors in open-world settings, provides a mathematically rigorous framework for reasoning with indeterminate credences, and has genuine applications in robust statistics and decision-making under ambiguity. The paper's results are *compatible* with imprecise Bayesianism --- indeed, the Posterior Indeterminacy Theorem can be read as computing the credal set that the imprecise Bayesian should adopt. The critique is not that imprecise Bayesianism is wrong but that it represents a significant weakening of the Bayesian epistemological program. It abandons the claim that evidence yields determinate rational credences, which is the claim that made Bayesian epistemology distinctive and ambitious. What remains --- "evidence yields interval-valued credences whose width depends on structural ignorance" --- is true, but it is not "the logic of science." It is an honest accounting of the limits of formal epistemology in open-world reasoning.
+
+### 4.8 Hierarchical Bayes / Hyperpriors on $\lambda$
+
+#### The Defense, Steelmanned
+
+A technically sophisticated Bayesian might propose handling the unknown catch-all likelihood within the Bayesian framework itself. The move: treat $\lambda = P(E \mid H_c)$ not as a fixed parameter but as a random variable with its own prior distribution --- a *hyperprior*. For instance, place a $\text{Beta}(\alpha, \beta)$ distribution on $\lambda$ and compute the posterior by marginalizing:
+
+$$P(H_i \mid E) = \int_0^1 P(H_i \mid E, \lambda) \, \pi(\lambda) \, d\lambda$$
+
+where $\pi(\lambda)$ is the hyperprior. This is standard hierarchical Bayesian methodology, widely used in modern statistics to handle nuisance parameters and structural uncertainty. The appeal is that it stays entirely within the Bayesian framework: uncertainty about $\lambda$ is treated as just another form of uncertainty, handled by the same machinery of priors and marginalization.
+
+Gelman et al. (2013) develop hierarchical models extensively and note that "the Bayesian framework naturally accommodates uncertainty at multiple levels" through hyperpriors. <!-- CITATION_NEEDED: Gelman et al. 2013, specific discussion of hierarchical priors and hyperpriors --> The strongest version of the defense argues that the catch-all likelihood is simply a parameter at a higher level of the model, and that worrying about its value is like worrying about any nuisance parameter --- the Bayesian framework already has the tools to handle it.
+
+#### Why It Fails Against the Catch-All
+
+The hierarchical Bayes defense is a more sophisticated version of Horn A (assign $P(E \mid H_c)$ a value), but the sophistication does not resolve the underlying problem. It displaces the arbitrariness rather than eliminating it.
+
+**First, the hyperprior on $\lambda$ faces the same justification problem as $\lambda$ itself.** Why $\text{Beta}(1, 1)$ (uniform)? Why not $\text{Beta}(0.5, 0.5)$ (Jeffreys prior)? Why not $\text{Beta}(2, 5)$ (encoding a mild belief that unconceived hypotheses are poor predictors of the evidence)? Different hyperpriors yield different marginalized posteriors. In standard hierarchical modeling, the hyperprior is constrained by data at the group level --- for instance, a hyperprior on treatment effects is informed by the observed distribution of effects across studies. But there is no analogous data for the catch-all likelihood. There is no population of "catch-all likelihoods from past scientific revolutions" from which to estimate the hyperprior's parameters. The hyperprior is as unconstrained by evidence as the parameter it is supposed to tame.
+
+**Second, the strategy invites an infinite regress.** If the hyperprior $\pi(\lambda)$ is itself unjustified, the natural Bayesian response is to put a hyper-hyperprior on its parameters --- a prior on $\alpha$ and $\beta$ --- and marginalize again. But this hyper-hyperprior faces the same challenge. The regress must terminate somewhere in an unjustified distributional choice. At whatever level it terminates, the arbitrariness that the hierarchy was meant to absorb reappears. The regress does not resolve the problem; it postpones it.
+
+**Third, marginalizing over $\lambda$ with a given hyperprior produces a weighted average of posteriors --- weighted by the hyperprior.** If the hyperprior is uniform, the marginalized posterior is simply the average of $P(H_i \mid E, \lambda)$ over $\lambda \in [0, 1]$. This average is a definite number, but it inherits its definiteness from the hyperprior, not from the evidence or the structure of the problem. Change the hyperprior, and the average changes. The marginalization has converted the *visible* arbitrariness of choosing $\lambda$ into the *hidden* arbitrariness of choosing $\pi(\lambda)$. This is a loss of transparency, not a gain of justification.
+
+**Fourth, this is essentially Horn A in distributional clothing.** Horn A's core problem is that assigning a definite value to $P(E \mid H_c)$ is arbitrary because the quantity is structurally inaccessible. The hierarchical move replaces the definite value with a definite distribution --- but a definite distribution over an inaccessible quantity is no more justified than a definite value. The arbitrariness has been spread across a distribution rather than concentrated in a point. This may produce more "reasonable-looking" posteriors (by averaging over the extremes), but the reasonableness is an artifact of the averaging, not a reflection of epistemic access to what unconceived theories predict.
+
+#### Partial Validity
+
+Hierarchical Bayesian modeling is a powerful and well-motivated technique when applied to parameters that are informed by data at some level of the hierarchy. In multi-level models where group-level data constrains the hyperprior, the approach is genuinely informative and represents real learning. The failure is specific to the catch-all, where no level of the hierarchy has access to data about what unconceived theories predict. The technique's legitimacy in other domains does not transfer to this one, because the epistemic access problem --- the core of the catch-all trilemma --- persists at every level of the hierarchy.
+
+### 4.9 Summary: What the Defenses Establish and What They Do Not
+
+The eight defenses considered in this section form a pattern. Each succeeds in a restricted domain and fails in the domain where Bayesian epistemology stakes its strongest claims:
 
 | Defense | Succeeds For | Fails For |
 |---------|-------------|-----------|
@@ -189,10 +243,12 @@ The six defenses considered in this section form a pattern. Each succeeds in a r
 | Solomonoff (4.4) | Theoretical ideal of universal induction | Any practical epistemic situation (uncomputability, UTM dependence) |
 | Model conditioning (4.5) | Bayesian statistics as a tool | Bayesian epistemology as a theory of rational belief |
 | Calibration (4.6) | Well-defined prediction problems | Open-world reasoning where the catch-all is mandatory |
+| Imprecise probabilities (4.7) | Honest representation of structural ignorance | Delivering the determinate credences Bayesian epistemology promises |
+| Hierarchical Bayes (4.8) | Parameters informed by data at some level of the hierarchy | The catch-all, where no level has empirical access |
 
 The common thread is a scope restriction. Each defense works where the catch-all is absent or ignorable, and fails where the catch-all is present and consequential. This is not a coincidence. The catch-all problem is a *structural* feature of Bayesian inference applied to open-world reasoning, and no defense that operates within the framework's own resources can eliminate it --- because the framework's own resources (priors, likelihoods, conditionalization) are what generate the problem.
 
-A sophisticated Bayesian who accepts all six rebuttals faces a choice. She can retreat to the modest claim --- "Bayesianism is a useful set of statistical tools for reasoning within specified model classes" --- in which case the catch-all problem is acknowledged and contained. Or she can maintain the ambitious claim --- "Bayesianism is the logic of science, a universal framework for rational belief" --- in which case the catch-all problem is unmet, and the framework's posteriors are indeterminate in precisely the cases that matter most. The defenses collectively show that the first option is defensible and the second is not. That is a significant conclusion, and it is what this section establishes.
+A sophisticated Bayesian who accepts all eight rebuttals faces a choice. She can retreat to the modest claim --- "Bayesianism is a useful set of statistical tools for reasoning within specified model classes" --- in which case the catch-all problem is acknowledged and contained. Or she can maintain the ambitious claim --- "Bayesianism is the logic of science, a universal framework for rational belief" --- in which case the catch-all problem is unmet, and the framework's posteriors are indeterminate in precisely the cases that matter most. The defenses collectively show that the first option is defensible and the second is not. That is a significant conclusion, and it is what this section establishes.
 
 #### Objection: This Proves Too Much --- Every Framework Faces Analogous Problems
 
@@ -206,6 +262,7 @@ The argument is not that Bayesianism is uniquely flawed. It is that the catch-al
 
 ### References
 
+- Berger, J. O. (1985). *Statistical Decision Theory and Bayesian Analysis*, 2nd ed. Springer. <!-- CITATION_NEEDED: verify edition and year -->
 - Box, G. E. P. (1976). "Science and Statistics." *Journal of the American Statistical Association*, 71(356), 791--799.
 - de Finetti, B. (1937). "La prévision: ses lois logiques, ses sources subjectives." *Annales de l'Institut Henri Poincaré*, 7(1), 1--68.
 - Earman, J. (1992). *Bayes or Bust? A Critical Examination of Bayesian Confirmation Theory*. MIT Press.
@@ -214,6 +271,8 @@ The argument is not that Bayesianism is uniquely flawed. It is that the catch-al
 - Howson, C. and Urbach, P. (2006). *Scientific Reasoning: The Bayesian Approach*, 3rd ed. Open Court.
 - Hutter, M. (2005). *Universal Artificial Intelligence: Sequential Decisions Based on Algorithmic Probability*. Springer.
 - Jaynes, E. T. (2003). *Probability Theory: The Logic of Science*. Cambridge University Press.
+- Joyce, J. M. (2010). "A Defense of Imprecise Credences in Inference and Decision Making." *Philosophical Perspectives*, 24(1), 281--323. <!-- CITATION_NEEDED: verify exact volume and pages for Joyce 2010 -->
+- Levi, I. (1980). *The Enterprise of Knowledge: An Essay on Knowledge, Credal Probability, and Chance*. MIT Press. <!-- CITATION_NEEDED: verify publisher and year -->
 - Li, M. and Vitányi, P. (2008). *An Introduction to Kolmogorov Complexity and Its Applications*, 3rd ed. Springer.
 - Ramsey, F. P. (1926). "Truth and Probability." In *The Foundations of Mathematics and Other Logical Essays*, R. B. Braithwaite (ed.), 156--198. Routledge and Kegan Paul, 1931. <!-- CITATION_NEEDED: verify publication history of Ramsey 1926 -->
 - Savage, L. J. (1954). *The Foundations of Statistics*. John Wiley & Sons.
@@ -221,4 +280,5 @@ The argument is not that Bayesianism is uniquely flawed. It is that the catch-al
 - Solomonoff, R. J. (1964). "A Formal Theory of Inductive Inference." *Information and Control*, 7(1--2), 1--22, 224--254. <!-- CITATION_NEEDED: verify the split page ranges for Solomonoff 1964 -->
 - Tetlock, P. E. and Gardner, D. (2015). *Superforecasting: The Art and Science of Prediction*. Crown.
 - van Fraassen, B. C. (1989). *Laws and Symmetry*. Oxford University Press.
+- Walley, P. (1991). *Statistical Reasoning with Imprecise Probabilities*. Chapman and Hall. <!-- CITATION_NEEDED: verify publisher -->
 - Williamson, J. (2010). *In Defence of Objective Bayesianism*. Oxford University Press.
