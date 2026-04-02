@@ -3,3 +3,4 @@ __pycache__/
 *.pyc
 proofs/lean/.lake/
 resources/*.pdf
+resources/extracts/
