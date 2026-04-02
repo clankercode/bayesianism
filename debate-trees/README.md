@@ -77,6 +77,13 @@ To render a specific tree:
 scripts/show-debate-tree.sh debate-trees/2026-04-02-catch-all-collapse-tree.md
 ```
 
+To check whether statuses and frontier sections are still consistent:
+
+```bash
+scripts/check-debate-tree.sh
+scripts/check-debate-tree.sh debate-trees/2026-04-02-catch-all-collapse-tree.md
+```
+
 ## Required Sections
 
 Every saved debate tree should contain:
@@ -85,9 +92,10 @@ Every saved debate tree should contain:
 2. A scope note saying what is in and out of scope.
 3. A legend for node tags and statuses.
 4. The tree itself.
-5. A short list of open leaves requiring more work.
-6. A sources section.
-7. A short change log when the tree is updated repeatedly.
+5. A `Root-Resolving Frontier` section listing the nodes that still need criticism or answering to resolve the root question.
+6. An optional `Secondary Open Questions` section for important open issues that do not block root resolution.
+7. A sources section.
+8. A short change log when the tree is updated repeatedly.
 
 Use [TEMPLATE.md](TEMPLATE.md) as the default starting point.
 

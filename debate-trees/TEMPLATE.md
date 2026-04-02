@@ -46,10 +46,14 @@ Unless explicitly marked `working`, this file should be a decisive-only debate t
   - [D2][D][open][src] <second decisive criticism of the root>
     - [R2.1][R][open][src] <reply to that criticism>
 
-## Open Leaves Requiring Work
+## Root-Resolving Frontier
 
 - [D1] <what evidence, reply, or subtree is still missing>
 - [D2] <what evidence, reply, or subtree is still missing>
+
+## Secondary Open Questions
+
+- [Q1] <important open issue that does not block root resolution>
 
 ## Provisional Resolutions
 
