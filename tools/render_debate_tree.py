@@ -223,6 +223,9 @@ def render_html(source_path: Path, frontmatter: dict[str, str], body: str) -> st
       --accent-soft: #d8f0eb;
       --danger: #a63b24;
       --danger-soft: #f6ddd6;
+      --branch-open: rgba(166, 59, 36, 0.55);
+      --branch-open-strong: rgba(166, 59, 36, 0.9);
+      --branch-muted: rgba(55, 90, 127, 0.22);
       --warning: #8b5e00;
       --warning-soft: #f8e7bc;
       --support: #375a7f;
@@ -371,7 +374,7 @@ def render_html(source_path: Path, frontmatter: dict[str, str], body: str) -> st
       list-style: none;
       margin: 0;
       padding-left: 1.35rem;
-      border-left: 2px solid rgba(55, 90, 127, 0.22);
+      border-left: 2px solid var(--branch-muted);
     }}
 
     ul.tree.depth-1 {{
@@ -389,7 +392,23 @@ def render_html(source_path: Path, frontmatter: dict[str, str], body: str) -> st
       top: 1.1rem;
       left: -1.35rem;
       width: 1rem;
-      border-top: 2px solid rgba(55, 90, 127, 0.22);
+      border-top: 2px solid var(--branch-muted);
+    }}
+
+    ul.tree li.open-branch::before {{
+      border-top-color: var(--branch-open);
+    }}
+
+    ul.tree li.open-branch > ul.tree {{
+      border-left-color: var(--branch-open);
+    }}
+
+    ul.tree li.open-node::before {{
+      border-top-color: var(--branch-open-strong);
+    }}
+
+    ul.tree li.open-node > ul.tree {{
+      border-left-color: var(--branch-open-strong);
     }}
 
     .node {{
@@ -588,6 +607,26 @@ def render_html(source_path: Path, frontmatter: dict[str, str], body: str) -> st
 
       const resolvedBranches = treeItems.filter((item) => item.classList.contains('resolved-branch'));
       const collapsibleItems = treeItems.filter((item) => item.classList.contains('has-children'));
+
+      function markOpenBranches(item) {{
+        const node = item.querySelector(':scope > .node');
+        const childItems = Array.from(item.querySelectorAll(':scope > ul.tree > li'));
+        const selfOpen = Boolean(node && node.querySelector('.chip-open'));
+        const descendantOpen = childItems.some((child) => markOpenBranches(child));
+        const leadsToOpen = selfOpen || descendantOpen;
+
+        item.classList.toggle('open-node', selfOpen);
+        item.classList.toggle('open-branch', leadsToOpen);
+        return leadsToOpen;
+      }}
+
+      treeRoots.forEach((root) => {{
+        Array.from(root.children).forEach((item) => {{
+          if (item.matches('li')) {{
+            markOpenBranches(item);
+          }}
+        }});
+      }});
 
       document.querySelectorAll('[data-tree-action]').forEach((button) => {{
         button.addEventListener('click', () => {{
