@@ -262,6 +262,8 @@ This connects to the catch-all hypothesis problem (Shimony 1970; Earman 1992): t
 
 5. **Consistent decomposition does not escape the problem.** Even when the sub-likelihoods are constrained to average to the original composite — neutralising the objection that the decomposition "changed the evidence" — individual sub-hypotheses can still lose to the competing hypothesis (as demonstrated in the consistent-decomposition examples in Sections 4 and 5). The composite wins, but no specific mechanism within it does. A Bayesian who insists on aggregating back to the composite is refusing to reason at the level of description that matters for decisions.
 
+**Related work.** The problem of how Bayesian agents should handle genuinely new hypotheses has been discussed under various headings. Shimony (1970) and Earman (1992, Ch. 1) identify the catch-all hypothesis problem. Henderson (2014) examines the relationship between Bayesianism and inference to the best explanation, discussing how hierarchical Bayesian models might accommodate new theories — though the redistribution problem we identify persists within those models (Section 8.4). Wenmackers and Romeijn (2016) address the interaction of new theories and old evidence, exploring how probability frameworks might handle theory change. Skyrms (1990) extends Dutch book arguments to dynamic settings but does not address hypothesis-space expansion specifically. Winner reversal contributes to this literature by identifying a specific, formally characterisable consequence of the open-world gap: not merely that absolute confidence is underdetermined (the catch-all result), but that the *relative ranking* of existing hypotheses — and the *decisions* that depend on it — can reverse.
+
 ---
 
 ## 8. Preempting Bayesian Objections
@@ -356,17 +358,13 @@ $$\frac{P'(H_k')}{P'(H_1)} = \frac{P(H_k) - P'(H_{n+1})}{P(H_1)} < \frac{P(H_k)}
 
 By Theorem 1', this change in the prior ratio means there exists evidence $E$ for which the ordering between $H_k'$ and $H_1$ reverses. (Since axiom (a) requires preservation *for all* evidence, a single such $E$ suffices to show that axiom (a) is violated if it were applied to subdivision.)
 
-Now the key tension. A Bayesian might respond: "Axiom (a) governs additions, axiom (b) governs subdivisions. These are different operations, so I can accept both without conflict — proportional redistribution for additions, natural redistribution for subdivisions."
+Therefore, a rule satisfying axiom (b) for subdivision necessarily violates the ordering-preservation property that axiom (a) requires for addition. The two redistribution strategies (proportional for addition, natural for subdivision) are formally incompatible when applied to the same hypothesis-birth event. **QED.** $\square$
 
-But this escape requires a *sharp, principled distinction* between "addition" and "subdivision" — and no such distinction exists in general.
+**Remark (the classification escape and why it fails).** A Bayesian might respond: "Axiom (a) governs additions, axiom (b) governs subdivisions. These are different operations, so I can accept both without conflict." This escape requires a *sharp, principled distinction* between "addition" and "subdivision" — and no such distinction exists in general.
 
-A Bayesian might propose *logical entailment* as the criterion: if the new hypothesis is a proper subset (in possible-worlds terms) of an existing hypothesis, it is a subdivision; otherwise it is an addition. This sounds principled, but it fails in practice. When a biologist discovers that what was classified as one species is actually two, the new species are *not* logical subsets of the old species concept — they have different essential properties, different diagnostic criteria, and different evolutionary histories. Yet the operation is naturally understood as subdivision: the old species hypothesis has been refined. Conversely, a genuinely new hypothesis (say, a novel disease mechanism) may logically entail a subset of the cases previously attributed to an existing hypothesis, making it look like a subdivision under the entailment criterion even though the scientist treats it as a new explanation. The entailment criterion cross-classifies in both directions.
+One might propose *logical entailment* as the criterion: if the new hypothesis is a proper subset (in possible-worlds terms) of an existing hypothesis, it is a subdivision; otherwise it is an addition. But this cross-classifies in both directions. When a biologist discovers that what was classified as one species is actually two, the new species are *not* logical subsets of the old species concept — they have different essential properties and diagnostic criteria. Yet the operation is naturally understood as subdivision. Conversely, a genuinely new hypothesis (say, a novel disease mechanism) may logically entail a subset of cases previously attributed to an existing hypothesis, making it look like a subdivision even though the scientist treats it as a new explanation.
 
-More broadly: when a physicist proposes that dark matter consists of two particle types rather than one, is each type "new" or a "subdivision"? In practice, many hypothesis-birth events are simultaneously describable as additions and subdivisions.
-
-If the agent classifies the event as an addition, axiom (a) requires proportional redistribution. If the agent classifies it as a subdivision, axiom (b) requires non-proportional redistribution. Different classifications produce different prior distributions, and by Theorem 1', different classifications can produce different winners. The *classification itself* — addition or subdivision — is a non-evidential choice that determines the outcome.
-
-More precisely: consider two Bayesian agents who agree on all priors, likelihoods, and evidence, but disagree on whether $H_{n+1}$ is a "new hypothesis" or a "subdivision of $H_k$." By axioms (a) and (b) respectively, they will assign different priors and can reach opposite conclusions about which existing hypothesis wins. The same framework that demands they agree on the update rule (Bayes' theorem) provides no guidance on this prior classification. **QED.** $\square$
+More broadly: when a physicist proposes that dark matter consists of two particle types rather than one, is each type "new" or a "subdivision"? In practice, many hypothesis-birth events are simultaneously describable as additions and subdivisions. Two Bayesian agents who agree on all priors, likelihoods, and evidence, but disagree on the classification, will assign different priors and can reach opposite conclusions about which existing hypothesis wins.
 
 **Remark on the quantifier in axiom (a).** Axiom (a) requires ordering preservation *for all evidence $E$*, which is what makes Theorem 1' applicable (a single counterexample $E$ suffices to violate the "for all" quantifier). A Bayesian might prefer a weaker axiom requiring preservation only for the *actually observed* evidence. Under this weaker version, Theorem 3 does not hold — there may exist non-proportional redistribution rules that preserve ordering for particular evidence. We adopt the "for all" version because a hypothesis-birth rule must be specified *before* seeing the evidence; a rule that preserves ordering for some evidence but not others is not a general principle but an ad hoc adjustment.
 
@@ -395,6 +393,12 @@ The key disanalogy is that Arrow's theorem concerns *aggregation* of multiple pr
 
 - Royall, Richard (1997). *Statistical Evidence: A Likelihood Paradigm*. Chapman & Hall. [DOI: 10.1201/9780203738665](https://doi.org/10.1201/9780203738665)
 
+- Henderson, Leah (2014). "Bayesianism and Inference to the Best Explanation." *The British Journal for the Philosophy of Science* 65 (4): 687–715. [DOI: 10.1093/bjps/axt020](https://doi.org/10.1093/bjps/axt020)
+
 - Shimony, Abner (1970). "Scientific Inference." In R. G. Colodny (ed.), *The Nature and Function of Scientific Theories*, pp. 79–172. University of Pittsburgh Press. [DOI: 10.2307/jj.12570393.7](https://doi.org/10.2307/jj.12570393.7)
 
+- Skyrms, Brian (1990). *The Dynamics of Rational Deliberation*. Harvard University Press. ISBN: 9780674218857.
+
 - Sober, Elliott (2008). *Evidence and Evolution: The Logic Behind the Science*. Cambridge University Press. [DOI: 10.1017/CBO9780511806285](https://doi.org/10.1017/CBO9780511806285)
+
+- Wenmackers, Sylvia, and Jan-Willem Romeijn (2016). "New Theory about Old Evidence." *Synthese* 193 (4): 1225–1250. [DOI: 10.1007/s11229-014-0632-x](https://doi.org/10.1007/s11229-014-0632-x)
