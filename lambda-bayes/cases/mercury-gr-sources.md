@@ -133,6 +133,19 @@ Combined with the explicit conceived buckets in the dossier, this supports two c
 - a very large `u` like `0.4` is unlikely to be a good historical baseline
 - some version of a GR-led transition case like Envelope B is a serious live possibility
 
+### Mild positive pressure for Envelope B over A
+
+Norton also reports that Laue's 1917 review conceded that Einstein's theory had attracted the most adherents of any relativistic gravitation theory.
+
+Combined with:
+
+- Einstein's late-1915 Mercury success
+- Will's summary that the older ad hoc proposals were unsuccessful
+
+this gives a modest reason to prefer a GR-led transition baseline over a fully cautious plurality baseline.
+
+This is not decisive, because the same Norton discussion also stresses that Laue still saw no decisive grounds for accepting Einstein's theory. But it is enough to make `B` the current working favorite over `A`.
+
 ## Current Research Standard
 
 The Mercury dossier should distinguish three levels of claim:

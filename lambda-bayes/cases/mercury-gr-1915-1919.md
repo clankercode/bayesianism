@@ -207,11 +207,23 @@ Why:
 
 ### Current working verdict
 
-The most defensible present stance is:
+The most defensible present stance is now:
 
 - treat `Envelope C` as a useful upper-end pro-GR sensitivity case
 - treat `Envelope A` and `Envelope B` as the real historical contenders
-- focus the next research pass on whether the evidence better supports the cautious plurality of `A` or the GR-led transition of `B`
+- give `Envelope B` a mild edge over `Envelope A` on the current source base
+
+Why `B` now gets a mild edge:
+
+- Norton reports that by Laue's 1917 review Einstein's theory had "attracted the most adherents of any relativistic gravitation theory"
+- Will's historical summary says the older ad hoc proposals were unsuccessful while GR explained the anomaly naturally
+- that combination makes a fully cautious-plurality baseline somewhat less attractive than a GR-led transition baseline
+
+Why `A` remains live:
+
+- Norton also reports that Laue still found no decisive grounds for accepting Einstein's theory in 1917
+- and Laue was still an adherent of Nordstrom's theory as late as October 10, 1915
+- so the evidence still pushes strongly against anything like near-consensus GR uptake in late 1915
 
 ## First Prior Envelopes
 
@@ -323,6 +335,7 @@ What this already shows:
 - but a cautious late-1915 envelope can still leave GR below robust-majority status under a nontrivial catch-all
 - the case is now sensitive in a historically interesting way, rather than only because of an obviously loaded `u = 0.4` toy setup
 - because `Envelope C` is probably too favorable as a baseline, the real live comparison is now mostly `A` versus `B`
+- on the current source base, `B` is now the provisional baseline favorite, though not decisively
 
 ## First Likelihood Bands
 
@@ -452,10 +465,12 @@ Interpretation:
 
 - for Envelope B and C, domain-constraining `q` is not doing the main work
 - for Envelope A, domain constraints on `q` could be decisive, because a sufficiently low `q` can rescue robustness even when unconstrained `q` cannot
+- importantly, the representative-point requirement for `A` is only `q < 0.4542`, which is a moderate bound rather than an extreme one
 
 So the catch-all-likelihood program now has a much clearer target:
 
 - it matters primarily if the historical prior reconstruction lands near Envelope A
+- and in that case it may not need a very aggressive bound to matter
 
 ## Numerical Scenarios
 
@@ -619,8 +634,22 @@ Current expectation, to be tested rather than assumed:
 - the new envelope probe suggests the main live issue is likely to be the boundary between Envelope A and Envelope B style reconstructions
 - the first likelihood-band pass suggests Envelope B and C are already fairly stable, while Envelope A remains the real stress point
 - the current sources tentatively demote Envelope C from baseline candidate to upper-end sensitivity case
+- the current sources now give Envelope B a mild lead over Envelope A as the best working baseline
 - the first `q` thresholds suggest the future domain-constrained catch-all project is mainly relevant if the historical priors land near Envelope A
 - the most important remaining question will then be whether realistic domain constraints strengthen that robustness further or still leave meaningful fragility
+
+## Interim Verdict
+
+If forced to give a present best reading of the Mercury case:
+
+- the old toy-fragility result is not the best current reading
+- `Envelope B` is the best current baseline
+- under that baseline, Mercury already looks robust above `0.5` before any special domain-constrained catch-all rescue is added
+- `Envelope A` remains a serious alternative, but it now looks more like the stress point than the default
+
+So the present state of the case is:
+
+> Mercury is no longer best understood as a demonstration that Bayesian confirmation was obviously catch-all-fragile in late 1915. It is better understood as a case where fragility remains live only under a relatively cautious historical reconstruction, while a slightly favored GR-led transition reconstruction already makes the confirmation fairly robust.
 
 ## Next Steps
 
