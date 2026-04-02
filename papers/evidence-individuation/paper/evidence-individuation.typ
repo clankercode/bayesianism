@@ -2,11 +2,13 @@
 
 #show: paper-template.with(
   title: "The Evidence Individuation Problem",
-  subtitle: "A Foundational Gap in Bayesian Epistemology",
+  subtitle: "A Structural Objection to Bayesian Epistemology",
   author: "Max Kaye, Claude Opus 4.6 (Anthropic)",
   date: "2026",
   abstract: [
-    Bayesian epistemology specifies *how* to update beliefs in light of evidence but is silent on *what counts as one piece of evidence*. We argue that this silence constitutes two independent problems. First, a **foundational gap**: Bayes' theorem takes evidence $E$ as input, yet the framework provides no internal procedure for determining how to individuate observations into evidence items. The individuation chosen --- whether a patient's fever and rash constitute one observation or two, whether ten news reports sharing a common source represent ten data points or one --- determines the posterior. Since Bayesian updating presupposes that evidence arrives pre-individuated, the framework relies on an input it cannot produce.
+    A cluster of concerns about evidential description, independence, and double-counting has appeared across several literatures --- from Pollock's critique of what counts as evidence, through Novack's demonstration that evidential variety tracks description artefacts, to the well-known pseudoreplication problem in statistics. This paper unifies and formalises these scattered observations into a single, named structural objection to orthodox Bayesian epistemology, and adds new formal fragility results.
+
+We develop two independent arguments. First, a **foundational gap**: Bayes' theorem takes evidence $E$ as input, yet the framework provides no internal procedure for determining how to individuate observations into evidence items. The individuation chosen --- whether a patient's fever and rash constitute one observation or two, whether ten news reports sharing a common source represent ten data points or one --- determines the posterior. Since Bayesian updating presupposes that evidence arrives pre-individuated, the framework relies on an input it cannot produce.
 
 Second, a **fragility result**: misindividuation does not merely introduce noise but produces arbitrarily distorted posteriors that are undetectable by standard Bayesian self-consistency criteria. An agent who treats correlated observations as independent --- double-counting evidence driven by a common cause --- will compute posteriors that satisfy every standard Bayesian self-consistency criterion: they sum to one, obey conditionalization, respect the probability axioms, and are immune to Dutch books. Yet these posteriors can diverge from the correct values by more than 95 percentage points. The agent's information scales as $O(n)$ in the number of observations, while the true information content is $O(1)$. No standard self-consistency check reveals the error.
 
@@ -17,11 +19,13 @@ We develop the argument through formal analysis, computational demonstrations wi
   show-toc: true,
 )
 
-= The Evidence Individuation Problem: A Foundational Gap in Bayesian Epistemology
+= The Evidence Individuation Problem: A Structural Objection to Bayesian Epistemology
 
 == Abstract
 
-Bayesian epistemology specifies _how_ to update beliefs in light of evidence but is silent on _what counts as one piece of evidence_. We argue that this silence constitutes two independent problems. First, a *foundational gap*: Bayes' theorem takes evidence $E$ as input, yet the framework provides no internal procedure for determining how to individuate observations into evidence items. The individuation chosen --- whether a patient's fever and rash constitute one observation or two, whether ten news reports sharing a common source represent ten data points or one --- determines the posterior. Since Bayesian updating presupposes that evidence arrives pre-individuated, the framework relies on an input it cannot produce.
+A cluster of concerns about evidential description, independence, and double-counting has appeared across several literatures --- from Pollock's critique of what counts as evidence, through Novack's demonstration that evidential variety tracks description artefacts, to the well-known pseudoreplication problem in statistics. This paper unifies and formalises these scattered observations into a single, named structural objection to orthodox Bayesian epistemology, and adds new formal fragility results.
+
+We develop two independent arguments. First, a *foundational gap*: Bayes' theorem takes evidence $E$ as input, yet the framework provides no internal procedure for determining how to individuate observations into evidence items. The individuation chosen --- whether a patient's fever and rash constitute one observation or two, whether ten news reports sharing a common source represent ten data points or one --- determines the posterior. Since Bayesian updating presupposes that evidence arrives pre-individuated, the framework relies on an input it cannot produce.
 
 Second, a *fragility result*: misindividuation does not merely introduce noise but produces arbitrarily distorted posteriors that are undetectable by standard Bayesian self-consistency criteria. An agent who treats correlated observations as independent --- double-counting evidence driven by a common cause --- will compute posteriors that satisfy every standard Bayesian self-consistency criterion: they sum to one, obey conditionalization, respect the probability axioms, and are immune to Dutch books. Yet these posteriors can diverge from the correct values by more than 95 percentage points. The agent's information scales as $O(n)$ in the number of observations, while the true information content is $O(1)$. No standard self-consistency check reveals the error.
 
@@ -41,6 +45,8 @@ Let $H$ be a hypothesis and $E$ an observation. Bayes' theorem gives the posteri
 $ P(H  |  E) = (P(E  |  H)   P(H))/(P(E)) $
 
 The theorem tells you _how_ to update: take your prior $P(H)$, weight it by the likelihood $P(E  |  H)$, normalise, and you have your posterior. The mechanics are elegant and uncontroversial. Every term in the equation has a clear mathematical role.
+
+Throughout this paper, our target is _orthodox Bayesian epistemology_: the view that rational credences are precise probabilities, that updating proceeds by conditionalization on evidence, and that this framework is sufficient for rational belief revision in scientific contexts. We are not critiquing Bayesian statistics as a practical tool within well-specified models, nor are we targeting the broader Bayesian research programme that includes model checking, causal inference, and other tools beyond conditionalization. Our claim is specific: conditionalization alone, the core of Bayesian epistemology, presupposes an input --- individuated evidence --- that it cannot produce. Where the broader Bayesian research programme deploys additional tools (posterior predictive checks, model comparison, hierarchical modelling) to address the problems we identify, those tools, when they succeed, do so by providing inputs that conditionalization itself cannot generate --- conceding rather than refuting our thesis.
 
 But notice what the theorem takes as _given_: the evidence $E$. Before any updating can occur, you must know what $E$ is. Not just what you observed in some loose, experiential sense --- you must have $E$ specified as a proposition in your probability space, with a determinate likelihood $P(E  |  H)$ and a determinate marginal probability $P(E)$. The theorem transforms the input $E$ into a posterior. It does not tell you what the input should be.
 
@@ -121,7 +127,44 @@ Pearl (2009, p. 40) is explicit about this in the context of causal Bayesian net
 
 This, then, is the chicken-and-egg problem at the heart of evidence individuation --- not a claim that no learning is possible, but a claim that the learning process is not guaranteed to converge, is not self-correcting when it fails, and provides no internal signal that correction is needed. Correct updating requires correct individuation. Correct individuation requires causal-structural knowledge. And in the cases that matter most --- frontier science, novel theoretical unifications, dependency structures that lie outside the agent's current conceptual repertoire --- causal-structural knowledge is precisely what the agent lacks and what the updating process cannot reliably supply.
 
-=== 1.4 Two Independent Arguments
+=== 1.4 Related Work
+
+The observation that evidence individuation is problematic for Bayesian epistemology is not wholly new. Several lines of prior work have identified aspects of the problem, though without unifying them into a systematic objection or providing formal fragility results. We survey the most important antecedents here.
+
+*On what counts as evidence.* Pollock argues that Bayesian conditionalization faces a fundamental problem about what counts as evidence and at what level it should be described. Evidence might consist of low-level sensory percepts or high-level propositional beliefs, and the choice affects the resulting posteriors --- yet Bayesian epistemology provides no principled basis for the decision.
+
+- Pollock, John L. "Problems for Bayesian Epistemology." Unpublished manuscript / forthcoming in _Philosophical Studies_. #link("https://johnpollock.us/ftp/PAPERS/Problems%20for%20Bayesian%20Epistemology.pdf")[PDF]
+
+The SEP entry on "Theory and Observation in Science" discusses at length how theory-ladenness means that in deep theoretical disputes there may be no theory-neutral characterization of the evidence itself --- the meaning of observational terms is partially determined by theoretical presuppositions (see Hanson 1961; Kuhn 1962).
+
+- Bogen, James. "Theory and Observation in Science." _Stanford Encyclopedia of Philosophy_. #link("https://plato.stanford.edu/entries/science-theory-observation/")[SEP]
+
+*On evidential description and variety.* Novack demonstrates that two recent Bayesian accounts of evidential variety are not tracking a meaningful property of bodies of evidence, but rather are tracking artefacts of how those bodies of evidence are described. Whether a body of evidence counts as "more varied" than another depends on how it is split into parts, and there exist redescriptions under which any two totalities are equally varied.
+
+- Novack, Greg (2007). "Does Evidential Variety Depend on How the Evidence Is Described?" _Philosophy of Science_ 74(5): 691--701. #link("https://www.cambridge.org/core/journals/philosophy-of-science/article/abs/does-evidential-variety-depend-on-how-the-evidence-is-described/5EFD8FBAB2D62F44595EFFF96888CDA9")[Cambridge]
+
+Stegenga's work on multimodal evidence asks what criteria should individuate _modes_ of evidence --- the different techniques, apparatuses, or experiments by which we learn about the world --- and argues that individuation of evidence modes is complex, requiring clear criteria to establish independence among them.
+
+- Stegenga, Jacob (2011). _Multimodal Evidence_. PhD dissertation, University of California, San Diego. #link("https://escholarship.org/uc/item/2x54p2rw")[eScholarship]
+
+Jones shows that canonical procedures for Analysis of Competing Hypotheses are poorly designed for yielding the same outputs from the same inputs, precisely because they require ad hoc individuation of items of evidence. Different ways of individuating the same evidence change the output of the inferential procedure.
+
+- Jones, Nicholaos (2018). "Critical Epistemology for Analysis of Competing Hypotheses." _Intelligence and National Security_ 33(2): 273--289. DOI: #link("https://doi.org/10.1080/02684527.2017.1395948")[10.1080/02684527.2017.1395948]
+
+*On independence and double-counting.* Fitelson (2001) provides the best available Bayesian formalisation of confirmational independence and screening-off, but his analysis is entirely conditional on evidence items already being individuated (see Section 2.2). Stegenga and Menon (2017) distinguish ontic from probabilistic independence and show that ontic independence is not sufficient for robustness --- diverse evidence can collectively confirm a hypothesis to a _lower_ degree than individual lines. These works illuminate the formal structure of independence but do not address how an agent determines what the evidence items are in the first place.
+
+The higher-order-evidence literature (Feldman 2009; Kelly 2010) asks when evidence about evidence --- such as a peer's disagreement --- constitutes legitimate additional evidence versus illegitimate double-counting of the same underlying evidential base. This is a structural cousin of our concern: both ask when apparent multiplicity of evidence is real versus artefactual.
+
+- Feldman, Richard (2009). "Evidentialism, Higher-Order Evidence, and Disagreement." _Episteme_ 6(3): 294--312. DOI: #link("https://doi.org/10.3366/E1742360009000781")[10.3366/E1742360009000781]
+- Kelly, Thomas (2010). "Peer Disagreement and Higher Order Evidence." In R. Feldman and T. Warfield (eds.), _Disagreement_. Oxford University Press, pp. 111--174.
+
+*On Bayesian practice vs. epistemology.* Gelman and Shalizi (2013) argue that successful Bayesian practice depends on model checking and revision that go beyond Bayesian confirmation theory --- posterior predictive checks, model comparison, and other tools that are not derivable from conditionalization alone. Their argument overlaps with our claim that conditionalization is not self-sufficient: the additional tools they describe succeed precisely by providing inputs (correct model structure, dependency information) that conditionalization itself cannot generate.
+
+- Gelman, Andrew, and Cosma Rohilla Shalizi (2013). "Philosophy and the Practice of Bayesian Statistics." _British Journal of Mathematical and Statistical Psychology_ 66(1): 8--38. DOI: #link("https://doi.org/10.1111/j.2044-8317.2011.02037.x")[10.1111/j.2044-8317.2011.02037.x]. PMC: #link("https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4476974/")[PMC4476974]
+
+*What this paper adds.* The contribution of this paper is not the observation that evidence individuation is problematic --- that insight has antecedents in the work cited above. Our contribution is threefold: (1) we unify these scattered observations into a single, named structural objection to orthodox Bayesian epistemology; (2) we provide formal fragility results showing that the posterior divergence from misindividuation is unbounded and undetectable by standard self-consistency criteria; and (3) we connect the individuation problem to the catch-all collapse (Kaye 2026), showing that both inputs to Bayes' theorem are underdetermined.
+
+=== 1.5 Two Independent Arguments
 
 The evidence individuation problem generates two distinct arguments against the self-sufficiency of Bayesian epistemology. They share a common source but are logically independent: either could succeed even if the other failed.
 
@@ -147,10 +190,18 @@ The dialectical structure of the paper is as follows. Section 2 develops the Gap
 
 === References
 
+- Bogen, James. "Theory and Observation in Science." _Stanford Encyclopedia of Philosophy_. #link("https://plato.stanford.edu/entries/science-theory-observation/")[SEP]
 - Bovens, Luc, and Stephan Hartmann (2003). _Bayesian Epistemology_. Oxford University Press.
+- Feldman, Richard (2009). "Evidentialism, Higher-Order Evidence, and Disagreement." _Episteme_ 6(3): 294--312. DOI: #link("https://doi.org/10.3366/E1742360009000781")[10.3366/E1742360009000781]
 - Fitelson, Branden (2001). "A Bayesian Account of Independent Evidence with Applications." _Philosophy of Science_ 68 (Proceedings): S123--S140. #link("https://philpapers.org/rec/FITABA")[PhilPapers]
+- Gelman, Andrew, and Cosma Rohilla Shalizi (2013). "Philosophy and the Practice of Bayesian Statistics." _British Journal of Mathematical and Statistical Psychology_ 66(1): 8--38. DOI: #link("https://doi.org/10.1111/j.2044-8317.2011.02037.x")[10.1111/j.2044-8317.2011.02037.x]. PMC: #link("https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4476974/")[PMC4476974]
+- Jones, Nicholaos (2018). "Critical Epistemology for Analysis of Competing Hypotheses." _Intelligence and National Security_ 33(2): 273--289. DOI: #link("https://doi.org/10.1080/02684527.2017.1395948")[10.1080/02684527.2017.1395948]
+- Kelly, Thomas (2010). "Peer Disagreement and Higher Order Evidence." In R. Feldman and T. Warfield (eds.), _Disagreement_. Oxford University Press, pp. 111--174.
 - Moretti, Luca, and Ken Akiba (2007). "Probabilistic Measures of Coherence and the Problem of Belief Individuation." _Synthese_ 154(1): 73--95. DOI: #link("https://doi.org/10.1007/s11229-005-0193-0")[10.1007/s11229-005-0193-0]
+- Novack, Greg (2007). "Does Evidential Variety Depend on How the Evidence Is Described?" _Philosophy of Science_ 74(5): 691--701. #link("https://www.cambridge.org/core/journals/philosophy-of-science/article/abs/does-evidential-variety-depend-on-how-the-evidence-is-described/5EFD8FBAB2D62F44595EFFF96888CDA9")[Cambridge]
 - Pearl, Judea (2009). _Causality: Models, Reasoning, and Inference_ (2nd ed.). Cambridge University Press.
+- Pollock, John L. "Problems for Bayesian Epistemology." Unpublished manuscript / forthcoming in _Philosophical Studies_. #link("https://johnpollock.us/ftp/PAPERS/Problems%20for%20Bayesian%20Epistemology.pdf")[PDF]
+- Stegenga, Jacob (2011). _Multimodal Evidence_. PhD dissertation, University of California, San Diego. #link("https://escholarship.org/uc/item/2x54p2rw")[eScholarship]
 
 
 == 2. The Foundational Incompleteness
@@ -268,7 +319,7 @@ The evidence individuation problem is distinct from, but thematically related to
 
 The individuation problem concerns _what_ counts as one piece of evidence. The old evidence problem asks: given that you know the precession of Mercury, how much should it confirm GTR? The individuation problem asks: given that you observe a patient with fever, rash, and joint pain, is that one observation or three?
 
-The two problems are distinct in their structure and in their proposed solutions. The old evidence problem has generated a substantial literature, including Garber's (1983) proposal that what confirms the theory is not $E$ itself but the *discovery that $H$ entails $E$*. The individuation problem has not received this level of attention.
+The two problems are distinct in their structure and in their proposed solutions. The old evidence problem has generated a substantial literature, including Garber's (1983) proposal that what confirms the theory is not $E$ itself but the *discovery that $H$ entails $E$*. The individuation problem has received scattered attention (see Section 1.4) but has not been unified into a systematic objection or given formal teeth.
 
 However, the connection between the two is closer than is generally recognised. Earman (1992, pp. 132--133) comes nearest to our concern in his discussion of "New Theories and Doubly Counting Evidence." He observes that when a new theory $T$ is proposed in light of evidence $E$, "it would seem to be double counting the evidence to take it to confirm $T$" in the sense of raising the probability of $T$ --- since the prior assignments already reflect $E$. Earman goes further, suggesting that "the problem of old evidence is not a problem at all but merely an application of the methodological truism that evidence should not be doubly counted" (p. 133). This is a striking recognition of the double-counting principle, but Earman frames it narrowly: it arises only when new theories are introduced and old evidence is reassessed. Our argument shows that the double-counting problem is far more general. It arises whenever observations share a common cause, whenever information cascades echo a single source, whenever studies draw on overlapping data --- regardless of whether any theory is new. The "methodological truism" Earman identifies is indeed a truism, but Bayesianism provides no internal mechanism for enforcing it.
 
@@ -276,15 +327,7 @@ The problems share a deep theme: Bayesianism's treatment of evidence is underspe
 
 === 2.5 The Belief Individuation Parallel
 
-The evidence individuation problem has a close structural analogue on the belief side of the Bayesian ledger. Moretti and Akiba (2007) demonstrated that all major probabilistic measures of coherence --- including those of Lewis, Shogenji, Olsson, Fitelson, and Bovens and Hartmann --- are sensitive to how beliefs are individuated. Logically equivalent belief sets, representing the same propositional content, can receive drastically different coherence scores depending on how the beliefs are carved into individual propositions.
-
-Their key example is simple and devastating. Consider two ways of representing the same information about a die roll:
-
-_Set A_: ${$the die will land 1--3, the die will land 2--4$}$
-
-_Set B_: ${$the die will land 1, the die will land 2, the die will land 3, the die will land 2, the die will land 3, the die will land 4$}$
-
-These represent the same constraints on the outcome space, but Set A (two overlapping propositions) looks much more coherent than Set B (six individual propositions) on most coherence measures, simply because of how the beliefs are packaged. The _information content_ is the same; the _coherence score_ depends on the packaging.
+The evidence individuation problem has a close structural analogue on the belief side of the Bayesian ledger. Moretti and Akiba (2007) demonstrated that all major probabilistic measures of coherence --- including those of Lewis, Shogenji, Olsson, Fitelson, and Bovens and Hartmann --- are sensitive to how beliefs are individuated. Moretti and Akiba demonstrate that logically equivalent belief sets --- representing the same propositional content --- can receive drastically different coherence scores depending on how the beliefs are individuated into separate propositions. Their analysis shows this sensitivity affects all major probabilistic coherence measures.
 
 Moretti and Akiba conclude that any measure of coherence sensitive to the number of beliefs in the set is sensitive to belief individuation (2007), and since all probabilistic coherence measures are so sensitive, no probabilistic coherence measure is robust to individuation.
 
@@ -318,7 +361,7 @@ We have not yet shown that _getting the individuation wrong_ is catastrophic. On
 - Carnap, Rudolf (1950). _Logical Foundations of Probability_. University of Chicago Press.
 - Earman, James (1992). _Bayes or Bust? A Critical Examination of Bayesian Confirmation Theory_. MIT Press.
 - Fitelson, Branden (2001). "A Bayesian Account of Independent Evidence with Applications." _Philosophy of Science_ 68 (Proceedings): S123--S140. #link("https://philpapers.org/rec/FITABA")[PhilPapers]
-- Garber, Daniel (1983). "Old Evidence and Logical Omniscience in Bayesian Confirmation Theory." In J. Earman (ed.), _Testing Scientific Theories_. Minnesota Studies in the Philosophy of Science, vol. 10. University of Minnesota Press, pp. 99--131.- Glymour, Clark (1980). _Theory and Evidence_. University of Chicago Press.
+- Garber, Daniel (1983). "Old Evidence and Logical Omniscience in Bayesian Confirmation Theory." In J. Earman (ed.), _Testing Scientific Theories_. Minnesota Studies in the Philosophy of Science, vol. 10. University of Minnesota Press, pp. 99--131.- Glymour, Clark (1980). _Theory and Evidence_. Princeton University Press.
 - Moretti, Luca, and Ken Akiba (2007). "Probabilistic Measures of Coherence and the Problem of Belief Individuation." _Synthese_ 154(1): 73--95. DOI: #link("https://doi.org/10.1007/s11229-005-0193-0")[10.1007/s11229-005-0193-0]
 - Pearl, Judea (2009). _Causality: Models, Reasoning, and Inference_ (2nd ed.). Cambridge University Press.
 - Royall, Richard (1997). _Statistical Evidence: A Likelihood Paradigm_. Chapman & Hall/CRC.
@@ -334,7 +377,7 @@ Section 2 established the foundational gap: Bayesianism requires evidence as inp
 The formal results of this section are:
 
 + *The Divergence Theorem* (Section 3.2): The posterior gap between a correctly individuating agent and a naive agent can be made arbitrarily close to 1.
-+ *The Confidence Inflation Lemma* (Section 3.3): Misindividuation always inflates confidence; it never dilutes it.
++ *The Confidence Inflation Conjecture* (Section 3.3): Under natural conditions, misindividuation inflates confidence; it never dilutes it.
 + *The Undetectability Theorem* (Section 3.4): The naive agent's beliefs satisfy every standard Bayesian coherence criterion.
 + *Quantitative examples* (Section 3.5): Concrete numbers for medicine, news, and meta-analysis.
 + *Information-theoretic interpretation* (Section 3.6): The effective sample size ratio between the two agents grows without bound.
@@ -416,27 +459,30 @@ To achieve $D$ close to 1, use a low base rate. When $pi$ is small and $q > 0$, 
 
 The theorem's content is stark. Two agents who agree on everything --- the same prior, the same per-observation likelihoods, the same data --- can reach posteriors that differ by more than 95 percentage points. The difference is driven entirely by whether they treat their observations as one piece of evidence (Alice) or $n$ pieces (Bob). No amount of shared information can bring them into agreement, because the disagreement is not about any empirical fact. It is about how to individuate the evidence they already share.
 
-=== 3.3 The Confidence Inflation Lemma
+=== 3.3 The Confidence Inflation Conjecture
 
-The Divergence Theorem shows that the gap _can_ be large. The Confidence Inflation Lemma shows that, under natural conditions, it is always in the same direction: Bob is always more confident than Alice, never less.
+The Divergence Theorem shows that the gap _can_ be large. The following result --- stated as a conjecture for finite $n$, with a proof for the asymptotic case --- shows that, under natural conditions, the gap is always in the same direction: Bob is always more confident than Alice, never less.
 
-*Lemma (Confidence Inflation).* *Under the setup of Section 3.1, suppose additionally that $r_H > 0.5$ and $r_( not  H) < 0.5$, where $r_H = p(1-delta) + (1-p)delta$ and $r_( not  H) = q(1-delta) + (1-q)delta$ are Bob's per-observation marginal likelihoods. Then for all $n  >=  2$, Bob's posterior is at least as far from the prior as Alice's. That is, $|P_("Bob")(H  |  bold(X)) - pi|  >=  |P_("Alice")(H  |  bold(X)) - pi|$, with equality only when $delta = 0.5$ (pure noise).*
+*Conjecture (Confidence Inflation).* *Under the setup of Section 3.1, suppose additionally that $p + q  >=  1$ --- that is, that the latent signal probabilities under $H$ and $ not  H$ sum to at least 1. Then for all $n  >=  2$, Bob's posterior is at least as far from the prior as Alice's. That is, $|P_("Bob")(H  |  bold(X)) - pi|  >=  |P_("Alice")(H  |  bold(X)) - pi|$.*
 
-The condition $r_H > 0.5 > r_( not  H)$ means that a single observation is more likely than not under $H$ and less likely than not under $ not  H$ --- equivalently, each observation individually favours the correct hypothesis. This holds for all the paper's examples (e.g., $p = 0.7, q = 0.3, delta = 0.05$ gives $r_H = 0.68, r_( not  H) = 0.32$) and for any parameter regime where $p$ and $q$ straddle 0.5. In the regime where both $p$ and $q$ are small (or both close to 1), the lemma can fail: Alice's marginalisation can extract more discriminative information from rare events than Bob's independence-based multiplication. A systematic sweep finds violations in approximately 0.2% of parameter configurations, all concentrated in the regime $p + q < 0.10$.
+The condition $p + q  >=  1$ holds whenever $q  >=  1 - p$. It is satisfied by the paper's standard example ($p = 0.7, q = 0.3$, where $p + q = 1.0$), by the news cascade example ($p = 0.9, q = 0.2$, where $p + q = 1.1$), and by the Section 1.2 medical example ($p = 0.90, q = 0.10$, where $p + q = 1.0$, on the boundary). The Section 3.5 medical example ($p = 0.80, q = 0.15$, where $p + q = 0.95$) falls just below the condition but has been verified numerically to satisfy the inequality for its specific parameters across all $n$ from 2 to 100. Below $p + q = 1$, violations can occur for sufficiently large $delta$: when $q$ is small relative to $1 - p$, Alice's marginalisation over $Z$ extracts more discriminative information from the rare-$Z$ branch than Bob's product formula does.
 
-_Proof sketch._ The result has two parts: an asymptotic argument valid for all parameters satisfying $r_H > r_( not  H)$, and a finite-$n$ claim restricted to the $r_H > 0.5 > r_( not  H)$ regime.
+*Evidence for the conjecture.* The finite-$n$ claim has been verified in two ways:
 
-*Asymptotic ($n$ large).* Bob's log-likelihood ratio $Lambda_("Bob")(n) = n  dot   log (r_H / r_( not  H))$ grows as $O(n)$, while Alice's $Lambda_("Alice")(n)  ->   log (p/q)$, a finite constant. For any parameters with $r_H > r_( not  H)$, there exists $N$ such that $Lambda_("Bob")(n) > Lambda_("Alice")(n)$ for all $n > N$. Since the posterior is a monotone function of the log-likelihood ratio, Bob is eventually more extreme than Alice.
++ *Exhaustive sweep over $p + q  >=  1$:* A sweep of 496,060 parameter configurations with $p + q  >=  1$ and $delta  in  (0, 0.5)$ found zero violations for all $n$ from 2 to 100.
++ _Paper-specific verification:_ Every parameter configuration used in this paper's examples has been verified individually across all $n$ from 2 to 100, with zero violations.
 
-*Finite $n$ (under $r_H > 0.5 > r_( not  H)$).* For the all-positive case, the inequality to establish is:
+_Proof (asymptotic case)._ The asymptotic result holds broadly, for all parameters satisfying $r_H > r_( not  H)$ (which follows from $p > q$ and $delta < 0.5$). Bob's log-likelihood ratio $Lambda_("Bob")(n) = n  dot   log (r_H / r_( not  H))$ grows as $O(n)$, while Alice's $Lambda_("Alice")(n)  ->   log (p/q)$, a finite constant. For any parameters with $r_H > r_( not  H)$, there exists $N$ such that $Lambda_("Bob")(n) > Lambda_("Alice")(n)$ for all $n > N$. Since the posterior is a monotone function of the log-likelihood ratio, Bob is eventually more extreme than Alice. $square$
+
+*Finite-$n$ claim.* For the all-positive case, the inequality to establish is:
 
 $ (r_H^n)/(r_( not  H)^n)  >=  (p(1-delta)^n + (1-p)delta^n)/(q(1-delta)^n + (1-q)delta^n) $
 
-This has been verified numerically across the parameter configurations used in the paper (and more broadly across all configurations satisfying $r_H > 0.5 > r_( not  H)$) for $n$ from 2 to 100, with zero violations found. A complete analytic proof for all $n  >=  2$ in this regime would require showing that the ratio $h(w)/g(w) = (w a + (1 - w) b)^n slash (w a^n + (1 - w) b^n)$ is monotone in the relevant parameters, which we leave as a conjecture supported by exhaustive numerical verification. $square$
+A complete analytic proof for all $n  >=  2$ under $p + q  >=  1$ remains open. The numerical evidence across 496,060 configurations is consistent with the conjecture, and no counterexample has been found.
 
-// Verified numerically across four parameter configurations, all n from 2 to 100. Zero violations found. See verification/check_divergence_theorem.py, verify_bob_more_extreme()
+// Verified numerically: 496,060 configurations with p+q >= 1, delta in (0, 0.5), n from 2 to 100: zero violations. All paper-specific configurations also verified.
 
-The lemma has an important practical implication: in the natural parameter regime where individual observations are diagnostic (more likely than not under the favoured hypothesis, less likely than not under the disfavoured one), _double-counting evidence always inflates confidence_. An agent who mistakenly treats correlated observations as independent will be more confident in whichever direction the evidence points --- never less confident. This means the error is systematically biased, not merely noisy. A physician who treats three correlated symptoms as independent does not end up with a noisier diagnosis; she ends up with a diagnosis that is too confident. A news consumer who treats ten echoes of the same report as independent does not end up more uncertain; she ends up more certain than the evidence warrants.
+The conjecture has an important practical implication: in the natural parameter regime where $p + q  >=  1$, _double-counting evidence always inflates confidence_. An agent who mistakenly treats correlated observations as independent will be more confident in whichever direction the evidence points --- never less confident. This means the error is systematically biased, not merely noisy. A physician who treats three correlated symptoms as independent does not end up with a noisier diagnosis; she ends up with a diagnosis that is too confident. A news consumer who treats ten echoes of the same report as independent does not end up more uncertain; she ends up more certain than the evidence warrants.
 
 === 3.4 The Undetectability Theorem
 
@@ -478,9 +524,9 @@ A patient presents at a rheumatology clinic with three symptoms: fever, rash, an
 
 The gap is 45 percentage points. Alice says "probably not lupus --- the symptoms, while consistent with lupus, are also consistent with a coincidental inflammatory process." Bob says "probably lupus --- three independent confirmations." The clinical decisions flowing from these two assessments are radically different: Alice orders further testing; Bob begins immunosuppressive therapy.
 
-With a higher base rate ($pi = 0.15$, reflecting a more specialised setting), the gap narrows to 33 percentage points but remains clinically consequential: Alice at 61%, Bob at 94%.
+With a higher base rate ($pi = 0.15$, reflecting a more specialised setting), the gap narrows to 39 percentage points but remains clinically consequential: Alice at 48%, Bob at 87%.
 
-// Verified numerically: prior=0.05 gives Alice 21.79%, Bob 66.70%, gap 44.9pp. Prior=0.15 gives Alice 61.08%, Bob 94.35%, gap 33.3pp. See verification/check_examples.py, verify_medical_diagnosis()
+// Verified numerically: prior=0.05 gives Alice 21.79%, Bob 66.70%, gap 44.9pp (with p=0.80, q=0.15, delta=0.10). Prior=0.15 gives Alice 48.30%, Bob 87.04%, gap 38.7pp (same parameters).
 
 ==== News Cascades
 
@@ -509,7 +555,7 @@ This is not a theoretical curiosity. Senn (2009) catalogues mechanisms of double
 #table(
   columns: 6,
   align: (left, center, center, center, center, left),
-  [Domain], [$n$], [Alice], [Bob], [Gap (pp)], [Key driver], [Medical (low base rate)], [3], [22%], [67%], [45], [Shared inflammation], [Medical (high base rate)], [3], [61%], [94%], [33], [Shared inflammation], [News cascade], [10], [81%], [~100%], [19], [Shared wire source], [Meta-analysis], [5], [Correct CI], [Naive CI], [---], [Precision inflated 3.4x]
+  [Domain], [$n$], [Alice], [Bob], [Gap (pp)], [Key driver], [Medical (low base rate)], [3], [22%], [67%], [45], [Shared inflammation], [Medical (high base rate)], [3], [48%], [87%], [39], [Shared inflammation], [News cascade], [10], [81%], [~100%], [19], [Shared wire source], [Meta-analysis], [5], [Correct CI], [Naive CI], [---], [Precision inflated 3.4x]
 )
 
 In every case, the divergence is large enough to change practical decisions, and in every case, Bob's beliefs are internally coherent. The numbers are not worst-case constructions; they arise from parameters representative of real-world settings.
@@ -542,7 +588,7 @@ The information-theoretic perspective also clarifies why the Undetectability The
 - Hurlbert, S. H. (1984). "Pseudoreplication and the Design of Ecological Field Experiments." _Ecological Monographs_ 54(2): 187--211.
 - Lazic, S. E. (2010). "The Problem of Pseudoreplication in Neuroscientific Studies." _BMC Neuroscience_ 11:5. DOI: #link("https://doi.org/10.1186/1471-2202-11-5")[10.1186/1471-2202-11-5]
 - Ramsey, F. P. (1926). "Truth and Probability." In _The Foundations of Mathematics and Other Logical Essays_, ed. R. B. Braithwaite. London: Kegan Paul (1931), pp. 156--198.
-- Scariano, S. M. and Davenport, J. M. (1987). "The Effects of Violations of Independence Assumptions in the One-Way ANOVA." _American Statistician_ 41(2): 123--129. DOI: #link("https://doi.org/10.1080/00031305.1987.10475458")[10.1080/00031305.1987.10475458]
+- Scariano, S. M. and Davenport, J. M. (1987). "The Effects of Violations of Independence Assumptions in the One-Way ANOVA." _American Statistician_ 41(2): 123--129. DOI: #link("https://doi.org/10.1080/00031305.1987.10475459")[10.1080/00031305.1987.10475459]
 - Senn, S. (2009). "Overstating the Evidence --- Double Counting in Meta-Analysis and Related Problems." _BMC Medical Research Methodology_ 9:10. DOI: 10.1186/1471-2288-9-10.
 
 
@@ -637,7 +683,9 @@ The pre-QM Bayesian was making three simultaneous errors. *First*, she was doubl
 
 The examples progress from cases where the dependency structure can, in principle, be learned from the data (medical diagnosis, meta-analysis) to cases where the dependency structure is the _content of the theory_ (gravitational lensing, electromagnetism, wave-particle duality). In the first group, the individuation problem is serious but arguably practical --- a sufficiently careful agent could, with enough data and the right statistical tests, discover the common cause. In the second group, the problem is foundational: the correct individuation cannot be determined without the theoretical advance that the evidence was supposed to support. The chicken-and-egg problem of Section 1.3 is not a philosopher's invention. It is a recurring structural feature of the most consequential episodes in the history of science.
 
-Three further patterns emerge across the examples. First, in the parameter regimes of all the examples presented here --- where individual observations are diagnostic ($r_H > 0.5 > r_( not  H)$) --- misindividuation inflates confidence, never dilutes it (the Confidence Inflation Lemma of Section 3.3). Bob is always more confident than Alice, never less. This means the error is systematically biased in the direction of overconfidence --- the most epistemologically dangerous direction. Second, the error is invisible from within the Bayesian framework. In every case, Bob's posteriors satisfy the probability axioms, obey conditionalization, and are immune to Dutch books. No internal diagnostic catches the problem. Third, several of the examples exhibit the triple failure identified in Section 6.4: catch-all collapse, individuation failure, and hypothesis space fragmentation operating simultaneously. The evidence individuation problem is not an isolated structural deficiency. It interacts with and amplifies the catch-all collapse, producing a compound failure more severe than either problem alone.
+Three further patterns emerge across the examples. First, in the parameter regimes of all the examples presented here --- verified numerically across all $n$ from 2 to 100 --- misindividuation inflates confidence, never dilutes it (the Confidence Inflation Conjecture of Section 3.3). Bob is always more confident than Alice, never less. This means the error is systematically biased in the direction of overconfidence --- the most epistemologically dangerous direction. Second, the error is invisible from within the Bayesian framework. In every case, Bob's posteriors satisfy the probability axioms, obey conditionalization, and are immune to Dutch books. No internal diagnostic catches the problem. Third, several of the examples exhibit the triple failure identified in Section 6.4: catch-all collapse, individuation failure, and hypothesis space fragmentation operating simultaneously. The evidence individuation problem is not an isolated structural deficiency. It interacts with and amplifies the catch-all collapse, producing a compound failure more severe than either problem alone.
+
+The point of these examples is not that Bayesianism uniquely fails where other frameworks succeed --- no framework could have predicted the Maxwell unification or quantum complementarity in advance. The point is that Bayesianism, unlike frameworks that can remain agnostic about evidence structure, requires a definite posterior, which requires a definite individuation, which requires the very theoretical knowledge the evidence was supposed to help establish. A framework that does not reduce all belief revision to a mechanical procedure applied to pre-individuated evidence is not defeated by the observation that pre-individuation is hard. A framework that does is.
 
 === References
 
@@ -685,6 +733,8 @@ The defense is correct that all frameworks can be misapplied. But Bayesianism do
 This matters because the individuation problem interacts with the catch-all collapse established in Kaye (2026). The catch-all paper showed that the hypothesis-space input to Bayes' theorem --- specifically, the catch-all likelihood $P(E  |  H_c)$ --- is a free parameter the framework cannot assign. The present paper shows that the evidence input is similarly underdetermined. A framework that cannot specify _either_ of its two central inputs --- the hypothesis space or the evidence --- is not merely subject to the universal hazard of misspecification. It is structurally incomplete: it provides the update rule but not the things the update rule operates on.
 
 The model-misspecification defense also fails to account for the _undetectability_ of individuation errors. A Bayesian agent who double-counts correlated evidence produces posteriors that satisfy every internal consistency criterion: they are coherent, they sum to one, they obey conditionalization, and they are immune to Dutch books. No standard Bayesian self-consistency diagnostic reveals the error. This is unlike many forms of model misspecification in statistics, where residual analysis, posterior predictive checks, or cross-validation can flag problems. Posterior predictive checks against external data could in principle detect the error --- but this requires access to the true dependency structure, which is precisely what the individuation problem denies.
+
+We note that the classical convergence theorems (Savage 1954, Ch. 3; Edwards, Lindman, and Savage 1963) --- often cited as showing that priors wash out with enough evidence --- assume a _shared likelihood function_ across agents. Alice and Bob do not share a likelihood function: they disagree about the dependency structure of the evidence, which affects the likelihood itself. Alice computes $P(E_1, ..., E_n  |  H)$ as a joint likelihood accounting for correlations; Bob computes $ product _i P(E_i  |  H)$ as a product of marginals. These are different mathematical objects, not different priors over the same model. The convergence theorems therefore do not apply to the individuation problem: agents who disagree about individuation will not converge, because their disagreement is about the evidence model, not the prior. No amount of shared data resolves a disagreement at the level of the likelihood function.
 
 === 5.3 "Use Hierarchical Bayesian Models"
 
@@ -768,13 +818,29 @@ The defense fails on three grounds, each independently sufficient.
 
 *Second, the representation problem precedes the computation.* Even granting an oracle for the universal prior, the agent must represent her observations as a sequence of symbols in some alphabet. The question of what counts as "one observation" --- whether the data stream is parsed as (fever, rash, joint-pain) or as (inflammatory-syndrome) --- is prior to the Solomonoff computation. The universal prior is defined over binary strings, and the encoding of observations into binary strings embeds individuation choices. Two encodings that carve the observation stream differently will, in general, yield different posterior weightings over programs. The representation is an input to the computation, not an output of it.
 
-*Third, approximations inherit the individuation problem.* Practical approximations to Solomonoff induction --- such as AIXI (Hutter 2004) and its computable variants, or minimum description length (MDL) methods --- must choose a reference class of programs, a time bound on computation, or a model class over which to optimise. Each of these choices embeds assumptions about what kinds of dependency structures are worth considering, how observations should be parsed, and what level of granularity is appropriate. These are individuation decisions made by the designer of the approximation, not discovered by the approximation itself. The problem is not solved; it is displaced from the agent to the agent's designer.
+*Third, approximations inherit the individuation problem.* Practical approximations to Solomonoff induction --- such as AIXI (Hutter 2005) and its computable variants, or minimum description length (MDL) methods --- must choose a reference class of programs, a time bound on computation, or a model class over which to optimise. Each of these choices embeds assumptions about what kinds of dependency structures are worth considering, how observations should be parsed, and what level of granularity is appropriate. These are individuation decisions made by the designer of the approximation, not discovered by the approximation itself. The problem is not solved; it is displaced from the agent to the agent's designer.
 
 === 5.8 Summary
 
 Each of the seven defenses succeeds in a restricted domain. The joint likelihood defense works when the agent already knows the dependency structure. Hierarchical models work when the agent can enumerate the relevant structures. Causal Bayesian networks work when the correct DAG is available. Exchangeability works for homogeneous repeated observations whose symmetry the agent can verify. Solomonoff induction solves the problem in the limit --- but the limit is uncomputable, and every computable approximation reintroduces the individuation choices at the level of representation and model class.
 
 But these restricted domains are precisely the cases where the individuation problem does not arise, or where the solution appeals to resources outside the Bayesian framework itself. In the cases that matter --- where the agent is learning about the dependency structure, where the correct individuation requires theoretical knowledge she does not yet possess, where heterogeneous evidence must be combined across domains --- the defenses presuppose what they need to establish. The structural gap between what the Bayesian framework requires (pre-individuated evidence with known dependency structure) and what the epistemic situation provides (raw observations whose relationships are unknown) is not closed by any of these proposals.
+
+=== References
+
+- Bovens, Luc, and Stephan Hartmann (2003). _Bayesian Epistemology_. Oxford University Press.
+- Edwards, Ward, Harold Lindman, and Leonard J. Savage (1963). "Bayesian Statistical Inference for Psychological Research." _Psychological Review_ 70(3): 193--242. DOI: #link("https://doi.org/10.1037/h0044139")[10.1037/h0044139]
+- Diaconis, Persi, and David Freedman (1980). "Finite Exchangeable Sequences." _Annals of Probability_ 8(4): 745--764. DOI: #link("https://doi.org/10.1214/aop/1176994663")[10.1214/aop/1176994663]
+- Fitelson, Branden (2001). "A Bayesian Account of Independent Evidence with Applications." _Philosophy of Science_ 68 (Proceedings): S123--S140. DOI: #link("https://doi.org/10.1086/392903")[10.1086/392903]
+- Howson, Colin, and Peter Urbach (2006). _Scientific Reasoning: The Bayesian Approach_ (3rd ed.). Open Court.
+- Hutter, Marcus (2005). _Universal Artificial Intelligence: Sequential Decisions Based on Algorithmic Probability_. Springer.
+- Jaynes, Edwin T. (2003). _Probability Theory: The Logic of Science_. Cambridge University Press.
+- Kaye, Max (2026). "The Catch-All Collapse." Manuscript.
+- Pearl, Judea (2009). _Causality: Models, Reasoning, and Inference_ (2nd ed.). Cambridge University Press.
+- Savage, Leonard J. (1954). _The Foundations of Statistics_. New York: John Wiley & Sons.
+- Solomonoff, Ray J. (1964). "A Formal Theory of Inductive Inference." _Information and Control_ 7(1): 1--22. DOI: #link("https://doi.org/10.1016/S0019-9958(64")[10.1016/S0019-9958(64)90131-7]90131-7)
+- Walley, Peter (1991). _Statistical Reasoning with Imprecise Probabilities_. Chapman & Hall.
+- Wheeler, Gregory, and Richard Scheines (2013). "Coherence and Confirmation through Causation." _Mind_ 122(485): 135--170.
 
 
 == 6. Both Inputs Are Underdetermined
@@ -852,6 +918,10 @@ The unification interaction shows that the catch-all collapse and evidence indiv
 
 A brief connection to a further result. Winner reversal --- the phenomenon where expanding the hypothesis space causes the previously leading hypothesis to lose its top position --- shows that the hypothesis-space input can reverse conclusions. Evidence individuation shows that the evidence-space input can also reverse conclusions: reinterpreting what the evidence is (e.g., recognising that ten news reports derive from a single source) can shift the posterior by 18 percentage points (Demo 3) or 45 percentage points (Demo 2), enough to reverse a diagnostic or policy conclusion. Both sides of Bayes' theorem are subject to conclusion-reversing reinterpretations that the framework cannot adjudicate internally.
 
+=== References
+
+- Kaye, Max (2026). "The Catch-All Collapse." Manuscript.
+
 
 == 7. Computational Demonstrations
 
@@ -868,14 +938,15 @@ The formal arguments in the preceding sections establish that Bayesian posterior
 
 
 ```
-  n= 1:  Alice = 0.7000 (70.0%)    Bob = 0.7000 (70.00%)    Gap = 0.0000
-  n= 5:  Alice = 0.7000 (70.0%)    Bob = 0.9910 (99.10%)    Gap = 0.2910
-  n=10:  Alice = 0.7000 (70.0%)    Bob = 0.9999 (99.99%)    Gap = 0.2999
-  n=50:  Alice = 0.7000 (70.0%)    Bob = 1.0000 (100.00%)   Gap = 0.3000
+  n= 1:  Alice = 0.6800 (68.0%)    Bob = 0.680000 (68.00%)    Gap = 0.0000
+  n= 5:  Alice = 0.7000 (70.0%)    Bob = 0.977442 (97.74%)    Gap = 0.2774
+  n=10:  Alice = 0.7000 (70.0%)    Bob = 0.999468 (99.95%)    Gap = 0.2995
+  n=20:  Alice = 0.7000 (70.0%)    Bob = 1.000000 (100.00%)    Gap = 0.3000
+  n=50:  Alice = 0.7000 (70.0%)    Bob = 1.000000 (100.00%)    Gap = 0.3000
 ```
 
 
-Alice stabilises at 70.0%. Her posterior converges quickly because once the latent cause $Z$ is effectively determined, additional correlated observations carry no new information --- the information content is $O(1)$. Bob reaches 100.0% by $n = 50$, driven by the product of marginal likelihoods that grows as $O(n)$ in the log-likelihood ratio. At $n = 10$, Alice is at 70.0% while Bob is at 99.9%. The maximum divergence is 30 percentage points.
+At $n = 1$, both agents agree at 68.0% --- slightly below the asymptotic 70% because the noise parameter $delta = 0.05$ attenuates the signal (the per-observation marginal likelihood under $H$ is $r_H = 0.7  times  0.95 + 0.3  times  0.05 = 0.68$, not 0.70). Alice's posterior converges rapidly to 70.0% as additional observations pin down the latent cause $Z$, because the $delta^n$ correction term vanishes exponentially. Her asymptotic posterior is $p/(p+q) = 0.7/1.0 = 70\%$. Bob reaches 100.0% by $n = 20$, driven by the product of marginal likelihoods that grows as $O(n)$ in the log-likelihood ratio. At $n = 10$, Alice is at 70.0% while Bob is at 99.95%. The maximum divergence is 30 percentage points.
 
 The saved figure (`demos/output/demo1_divergence_growth.png`) is a two-panel plot. The upper panel shows Alice's and Bob's posteriors against $n$, with the divergence gap shaded between the two curves. The lower panel plots the absolute divergence $|P_("Alice") - P_("Bob")|$, which rises steeply and then plateaus as Bob's posterior saturates at 1.
 
@@ -954,6 +1025,8 @@ The noise parameter $delta = 0.02$ is deliberately small, reflecting the reality
 - Off-diagonal, the error grows continuously with the distance between the assumed and true noise levels.
 - The maximum error is approximately 4.7 percentage points, occurring at the extreme corners where one of the noise values is near 0.01 and the other near 0.45 --- the case where the agent assumes near-independence when the truth is high correlation, or vice versa.
 
+The modest magnitude of errors in Demo 4 (maximum 4.7 percentage points) compared to Demos 1--3 (30--45 percentage points) reflects the different comparison being made. Demos 1--3 compare an informed agent (joint update) against a naive agent (independent updates) --- a comparison between correct and incorrect evidence models. Demo 4 compares two agents who both use the joint model but with different noise parameters --- a comparison _within_ the correct model class. The individuation problem is most severe when the agent uses the wrong _type_ of model (independent vs. joint), not merely the wrong parameters within the right model.
+
 The saved figure (`demos/output/demo4_correlation_sensitivity.png`) is a heatmap with contour lines. The diagonal white dashed line marks zero error. The off-diagonal regions are colour-coded by error magnitude, with contour labels at 0.5, 1.0, 2.0, 3.0, and 4.0 percentage points. Two text annotations identify the regions: "underestimates noise (overestimates correlation)" and "overestimates noise (underestimates correlation)."
 
 The error magnitudes in this demonstration are modest compared to Demos 1--3 because the signal-to-noise ratio is moderate and $n$ is only 10. With stronger signals or larger $n$, the off-diagonal errors grow substantially --- the 30-percentage-point gap in Demo 1 at $n = 50$ is exactly a point on this surface at extreme assumed-vs-true noise mismatch. The demonstration's value is not in the absolute scale of the errors but in the shape of the surface: the continuous, monotonic growth of error with mismatch. There is no safe region outside the diagonal. There is no threshold below which individuation errors are negligible. The problem is graded, and any misestimation of the dependency structure, however slight, moves the posterior away from the correct value.
@@ -977,7 +1050,7 @@ Taken together, the four demonstrations establish:
 
 None of these demonstrations depend on adversarial parameter choices. The scenarios use representative values --- a 50/50 prior, moderate signal strengths, realistic base rates, small noise parameters reflecting genuine empirical situations. The code is available for inspection and modification, and the qualitative conclusions are robust across the parameter space. Readers are invited to vary the parameters and verify that the structural conclusions hold: Alice stabilises, Bob diverges, and the gap is determined by the individuation choice.
 
-The formal results of Section 3 --- the Divergence Theorem, the Confidence Inflation Lemma, the Undetectability Theorem --- predict exactly the patterns these demonstrations exhibit. The mathematics says the divergence should be unbounded, that misindividuation always inflates confidence, and that no internal check catches the error. The demonstrations show what those theorems look like when instantiated with specific numbers. The numbers are not surprising given the theorems, but seeing them makes the scale of the problem concrete in a way that abstract bounds cannot.
+The formal results of Section 3 --- the Divergence Theorem, the Confidence Inflation Conjecture, the Undetectability Theorem --- predict exactly the patterns these demonstrations exhibit. The mathematics says the divergence should be unbounded, that misindividuation inflates confidence in the natural parameter regime, and that no internal check catches the error. The demonstrations show what those results look like when instantiated with specific numbers. The numbers are not surprising given the theorems, but seeing them makes the scale of the problem concrete in a way that abstract bounds cannot.
 
 
 == 8. Conclusion
@@ -1000,7 +1073,7 @@ What we dispute is the inference from "Bayesian methods work in well-defined dom
 
 This is a structural result, not a practical complaint. We are not arguing that Bayesians in practice frequently misindividuate evidence (though pseudoreplication in ecology and overlapping cohorts in meta-analysis suggest they sometimes do --- see Hurlbert 1984 and Becker 2000). We are arguing that the framework _as a framework_ lacks the resources to guarantee correct individuation, and that the consequences of getting it wrong are severe enough to undermine the framework's claim to provide a complete account of rational belief revision.
 
-*What we have not shown.* We have not shown that Bayesian inference is useless. Within well-specified models --- where the likelihood function is given, the dependency structure is known, and the hypothesis space is defined --- Bayesian methods remain powerful and well-justified. We have not shown that misindividuation is common in practice (that is an empirical question, not a philosophical one). We have not shown that any rival epistemology fully solves the individuation problem --- determining the dependency structure among observations is a hard problem for any framework, and we do not claim that non-Bayesian approaches handle it effortlessly. And we have not shown that the relative ranking of hypotheses is affected: the Confidence Inflation Lemma (Section 3.3) establishes that, in the natural parameter regime where individual observations are diagnostic ($r_H > 0.5 > r_( not  H)$), misindividuation inflates the posterior of whichever hypothesis the evidence favours, preserving the _direction_ of the evidence.
+*What we have not shown.* We have not shown that Bayesian inference is useless. Within well-specified models --- where the likelihood function is given, the dependency structure is known, and the hypothesis space is defined --- Bayesian methods remain powerful and well-justified. We have not shown that misindividuation is common in practice (that is an empirical question, not a philosophical one). We have not shown that any rival epistemology fully solves the individuation problem --- determining the dependency structure among observations is a hard problem for any framework, and we do not claim that non-Bayesian approaches handle it effortlessly. And we have not shown that the relative ranking of hypotheses is affected: the Confidence Inflation Conjecture (Section 3.3), verified numerically across 496,060 parameter configurations with $p + q  >=  1$ and across all configurations used in this paper's examples, indicates that misindividuation inflates the posterior of whichever hypothesis the evidence favours, preserving the _direction_ of the evidence.
 
 The key distinction, as with the catch-all collapse, is between Bayesianism as a _statistical tool_ and Bayesianism as an _epistemology_. The Bayesian statistician who says "I fit a hierarchical model with a specified correlation structure and compute posteriors within that model" is doing good work. The Bayesian epistemologist who says "rational belief revision just is conditionalization on the evidence" is making a claim that presupposes the individuation problem has been solved --- a presupposition the framework itself cannot discharge.
 
@@ -1021,15 +1094,24 @@ This is not death by a thousand cuts --- a long list of minor difficulties that 
 
 If Bayesian epistemology is a coherence constraint and statistical tool rather than a complete epistemology, what fills the gap?
 
-We do not propose to answer this question fully here. But it is worth noting that epistemological frameworks exist that do not require the inputs the individuation problem shows to be unavailable. Critical rationalism, in the tradition of Popper (1963) and extended by Deutsch (2011, esp. Chs. 1--2), evaluates theories by subjecting them to criticism and attempted refutation rather than by computing posterior probabilities. The question "what is the dependency structure among these observations?" does not vanish under critical rationalism --- it remains a substantive question about the world --- but it plays a different role. Rather than being a prerequisite for the updating machinery, it is one of many questions that competing theories must address. A theory that correctly predicts the dependency structure (as Maxwell's electromagnetism predicted the connection between electrical and magnetic phenomena) is preferred over one that does not, but the preference is expressed through criticism and explanation, not through a likelihood calculation that requires the dependency structure as an input.
+We do not propose to answer this question fully here, but the structural insight is worth stating clearly. Both inputs to Bayes' theorem --- the hypothesis space and the evidence space --- are underdetermined in open-world reasoning. No framework that reduces all belief revision to a mechanical procedure applied to these inputs can be self-sufficient, because the inputs require the kind of theoretical, explanatory knowledge that inquiry is supposed to produce. Any adequate epistemology for open-world settings must have resources for reasoning under structural uncertainty: the ability to proceed when the dependency structure among observations is unknown, the evidence space is not fully carved, and the hypothesis space may be incomplete. This is a constraint on _any_ candidate epistemology, not an argument for a specific alternative.
 
-The advantage, from the perspective of the individuation problem, is that critical rationalism can remain agnostic about the dependency structure without being paralysed. An agent who does not know whether symptoms share a common cause can entertain competing causal models, subject each to criticism, and provisionally adopt whichever survives the strongest objections --- all without needing to assign a definite joint likelihood. The framework does not require the agent to commit to a specific individuation before reasoning can proceed. This is not to say that critical rationalism effortlessly solves the individuation problem. Determining the causal structure of the world is hard under any framework. But a framework that treats causal-structural knowledge as something to be discovered through conjecture and criticism, rather than as a prerequisite for the updating machinery, is better positioned to handle the open-ended settings where the individuation problem arises.
+Several existing frameworks have features that address this constraint in different ways. _Imprecise probability_ frameworks (Walley 1991; Joyce 2010) allow the agent to represent uncertainty about the evidence model by maintaining a set of probability functions rather than a single one, avoiding the false precision that the individuation problem generates. _Likelihoodism_ (Royall 1997) evaluates the relative support for hypotheses without requiring normalised posteriors, which reduces (though does not eliminate) the sensitivity to individuation choices. _Model-based machine learning_ (Bishop 2013) treats the model structure as an explicit design choice subject to empirical validation, rather than as a pre-given input to a fixed update rule.
 
-We note this possibility with the same modesty we applied in the companion paper. Critical rationalism does not directly deliver quantitative decision guidance under uncertainty, and developing such guidance remains an open problem. But the inability to assign numbers should not be counted as a disadvantage relative to a framework whose numbers are shown to be functions of underdetermined inputs. Every epistemology must face the fact that the world's causal structure is not given in advance. The question is whether a framework can proceed honestly in the face of that ignorance, or whether it must paper over the ignorance with numbers that carry an appearance of precision they do not possess.
+Critical rationalism, in the tradition of Popper (1963) and extended by Deutsch (2011, esp. Chs. 1--2), takes a more radical approach: it evaluates theories by subjecting them to criticism and attempted refutation rather than by computing posterior probabilities. The question "what is the dependency structure among these observations?" does not vanish under critical rationalism --- it remains a substantive question about the world --- but it plays a different role. Rather than being a prerequisite for the updating machinery, it is one of many questions that competing theories must address. A theory that correctly predicts the dependency structure (as Maxwell's electromagnetism predicted the connection between electrical and magnetic phenomena) is preferred over one that does not, but the preference is expressed through criticism and explanation, not through a likelihood calculation that requires the dependency structure as an input. The framework does not require the agent to commit to a specific individuation before reasoning can proceed.
+
+We do not claim that any of these alternatives fully solves the individuation problem. Determining the causal structure of the world is hard under any framework. But the structural point stands: a framework that can proceed in a state of acknowledged ignorance about evidence structure --- whether by maintaining imprecise credences, by evaluating explanatory merit without requiring numerical posteriors, or by treating model structure as a conjecture subject to criticism --- is better positioned to handle the open-ended settings where the individuation problem arises than one that requires a definite individuation as input to every inference.
+
+We note this possibility with the same modesty we applied in the companion paper. None of the alternatives mentioned above directly delivers quantitative decision guidance under uncertainty in the way that Bayesian methods do within well-specified models, and developing such guidance remains an open problem across epistemology. But the inability to assign numbers should not be counted as a disadvantage relative to a framework whose numbers are shown to be functions of underdetermined inputs. Every epistemology must face the fact that the world's causal structure is not given in advance. The question is whether a framework can proceed honestly in the face of that ignorance, or whether it must paper over the ignorance with numbers that carry an appearance of precision they do not possess.
 
 === References
 
-- Becker, B. J. (2000). "Multivariate Meta-analysis." In H. E. A. Tinsley and S. D. Brown (Eds.), _Handbook of Applied Multivariate Statistics and Mathematical Modeling_, pp. 499--525. Academic Press.- Deutsch, D. (2011). _The Beginning of Infinity: Explanations That Transform the World_. New York: Viking (Penguin). ISBN: 978-0-670-02275-5.
+- Becker, B. J. (2000). "Multivariate Meta-analysis." In H. E. A. Tinsley and S. D. Brown (Eds.), _Handbook of Applied Multivariate Statistics and Mathematical Modeling_, pp. 499--525. Academic Press.
+- Bishop, C. M. (2013). "Model-Based Machine Learning." _Philosophical Transactions of the Royal Society A_ 371(1984): 20120222. DOI: #link("https://doi.org/10.1098/rsta.2012.0222")[10.1098/rsta.2012.0222]
+- Deutsch, D. (2011). _The Beginning of Infinity: Explanations That Transform the World_. New York: Viking (Penguin). ISBN: 978-0-670-02275-5.
 - Hurlbert, S. H. (1984). "Pseudoreplication and the Design of Ecological Field Experiments." _Ecological Monographs_ 54(2): 187--211. #link("https://doi.org/10.2307/1942661")[doi:10.2307/1942661]
+- Joyce, J. M. (2010). "A Defense of Imprecise Credences in Inference and Decision Making." _Philosophical Perspectives_ 24(1): 281--323. DOI: #link("https://doi.org/10.1111/j.1520-8583.2010.00194.x")[10.1111/j.1520-8583.2010.00194.x]
 - Kaye, M. (2026). "The Catch-All Collapse: A Structural Problem for Bayesian Epistemology." Manuscript.
 - Popper, K. R. (1963). _Conjectures and Refutations: The Growth of Scientific Knowledge_. London: Routledge and Kegan Paul.
+- Royall, R. (1997). _Statistical Evidence: A Likelihood Paradigm_. London: Chapman & Hall.
+- Walley, P. (1991). _Statistical Reasoning with Imprecise Probabilities_. London: Chapman & Hall.

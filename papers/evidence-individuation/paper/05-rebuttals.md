@@ -137,6 +137,7 @@ But these restricted domains are precisely the cases where the individuation pro
 - Jaynes, Edwin T. (2003). *Probability Theory: The Logic of Science*. Cambridge University Press.
 - Kaye, Max (2026). "The Catch-All Collapse." Manuscript.
 - Pearl, Judea (2009). *Causality: Models, Reasoning, and Inference* (2nd ed.). Cambridge University Press.
+- Savage, Leonard J. (1954). *The Foundations of Statistics*. New York: John Wiley & Sons.
 - Solomonoff, Ray J. (1964). "A Formal Theory of Inductive Inference." *Information and Control* 7(1): 1--22. DOI: [10.1016/S0019-9958(64)90131-7](https://doi.org/10.1016/S0019-9958(64)90131-7)
 - Walley, Peter (1991). *Statistical Reasoning with Imprecise Probabilities*. Chapman & Hall.
 - Wheeler, Gregory, and Richard Scheines (2013). "Coherence and Confirmation through Causation." *Mind* 122(485): 135--170.

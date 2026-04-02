@@ -2,9 +2,11 @@
 
 ## Executive Summary
 
-**The evidence individuation problem — as a foundational critique of Bayesian epistemology — appears to be a genuine gap in the literature.** The existing literature extensively discusses what follows *given* assumptions about evidence independence, how to *model* different independence structures, and what confirmation measures behave well under independence. But no one has squarely confronted the foundational point that Bayesianism presupposes evidence arrives pre-individuated, provides no internal procedure for individuation, and that getting it wrong leads to arbitrarily distorted posteriors that are undetectable from within the framework.
+**The evidence individuation problem represents a genuine contribution: new synthesis plus formal results, building on scattered prior art.** Several authors have noted aspects of the problem --- Pollock on what counts as evidence, Novack on description-dependence of evidential variety, Jones on individuation-sensitivity in inferential procedures, Stegenga on modes of evidence, and the higher-order-evidence literature on double-counting. The existing literature also extensively discusses what follows *given* assumptions about evidence independence, how to *model* different independence structures, and what confirmation measures behave well under independence.
 
-**Decision gate: PASS — proceed as planned.**
+Our contribution is to unify these scattered observations into a single, named structural objection to orthodox Bayesian epistemology, provide formal fragility results (unbounded divergence, undetectability), and connect the individuation problem to the catch-all collapse. No prior work has combined these elements into a systematic critique with formal teeth.
+
+**Decision gate: PASS — proceed with repositioned framing (synthesis + formal results, not discovery of a wholly new problem).**
 
 ---
 
@@ -124,6 +126,46 @@ De Finetti's representation theorem says exchangeable sequences can be represent
 
 **Assessment**: Supports our argument that getting the causal/dependency structure right is essential to correct updating, and that this structure is not derivable from Bayesian principles alone.
 
+### 15. Pollock, "Problems for Bayesian Epistemology"
+
+**Citation**: Pollock, John L. "Problems for Bayesian Epistemology." Unpublished manuscript / forthcoming in *Philosophical Studies*. [PDF](https://johnpollock.us/ftp/PAPERS/Problems%20for%20Bayesian%20Epistemology.pdf). [PhilPapers](https://philpapers.org/rec/POLPFB)
+
+**What it argues**: Pollock argues that Bayesian conditionalization faces a fundamental problem about what counts as evidence and at what level it should be described. Evidence might consist of low-level sensory percepts or high-level propositional beliefs --- and the choice matters for the resulting posteriors. Pollock contends that there is no way to make sense of subjective probability for real resource-bounded agents, and that epistemic cognition does not have a structure that can be modelled using probabilities.
+
+**Does it address individuation?** **Partially.** Pollock identifies the "what counts as evidence?" question as a problem for Bayesianism but frames it in terms of the level of description (percepts vs. propositions) rather than the dependency structure among evidence items. He does not develop the formal fragility results or connect to independence/double-counting.
+
+**Assessment**: Important prior art on the evidence-description side of the individuation problem. Our paper extends and formalises the concern Pollock raises.
+
+### 16. Novack (2007), "Does Evidential Variety Depend on How the Evidence Is Described?"
+
+**Citation**: Novack, Greg (2007). "Does Evidential Variety Depend on How the Evidence Is Described?" *Philosophy of Science* 74(5): 691--701. [Cambridge](https://www.cambridge.org/core/journals/philosophy-of-science/article/abs/does-evidential-variety-depend-on-how-the-evidence-is-described/5EFD8FBAB2D62F44595EFFF96888CDA9)
+
+**What it argues**: Two recent Bayesian accounts of evidential variety are not tracking a meaningful property of bodies of evidence, but rather are tracking artefacts of how those bodies of evidence are described. Whether a body of evidence is "more varied" than another depends on how the bodies are split into parts. For each type of account, there exists a way to redescribe the total evidence such that any two totalities are equally varied.
+
+**Does it address individuation?** **Yes, directly.** Novack shows that a key Bayesian concept --- evidential variety --- is description-dependent in a way that undermines its epistemic significance. This is a close structural analogue to our argument: where Novack shows that variety assessments depend on how evidence is described, we show that posterior probabilities depend on how evidence is individuated.
+
+**Assessment**: Key prior art. Novack demonstrates description-dependence for evidential variety; our paper demonstrates individuation-dependence for posterior probabilities and adds formal fragility and undetectability results.
+
+### 17. Jones (2018), "Critical Epistemology for Analysis of Competing Hypotheses"
+
+**Citation**: Jones, Nicholaos (2018). "Critical Epistemology for Analysis of Competing Hypotheses." *Intelligence and National Security* 33(2): 273--289. DOI: [10.1080/02684527.2017.1395948](https://doi.org/10.1080/02684527.2017.1395948)
+
+**What it argues**: Canonical procedures for Analysis of Competing Hypotheses (ACH) are poorly designed for yielding the same outputs from the same inputs, precisely because they require ad hoc individuation of items of evidence. Different ways of individuating the same evidence change the output of the inferential procedure. Jones recommends that advocates of ACH focus their efforts toward creating structured methods for individuating items of evidence.
+
+**Does it address individuation?** **Yes, directly.** Jones identifies evidence individuation as a source of output-sensitivity in a structured inferential procedure. His concern is closely related to ours, though applied to ACH rather than Bayesian conditionalization.
+
+**Assessment**: Important prior art showing individuation-sensitivity in a different inferential framework. Our paper extends the concern to Bayesian epistemology specifically and provides formal results.
+
+### 18. Gelman & Shalizi (2013), "Philosophy and the Practice of Bayesian Statistics"
+
+**Citation**: Gelman, Andrew, and Cosma Rohilla Shalizi (2013). "Philosophy and the Practice of Bayesian Statistics." *British Journal of Mathematical and Statistical Psychology* 66(1): 8--38. DOI: [10.1111/j.2044-8317.2011.02037.x](https://doi.org/10.1111/j.2044-8317.2011.02037.x). PMC: [PMC4476974](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4476974/)
+
+**What it argues**: Successful Bayesian practice depends on model checking and revision that go beyond Bayesian confirmation theory --- posterior predictive checks, model comparison, and other tools not derivable from conditionalization alone. Bayesian data analysis is best understood as hypothetico-deductive, with model checking playing a central role that has no place in the subjective Bayesian theory of learning through updating.
+
+**Does it address individuation?** **Indirectly.** Gelman and Shalizi do not discuss evidence individuation per se, but their argument that conditionalization is not self-sufficient overlaps substantially with ours. The model-checking tools they advocate succeed precisely by providing inputs (correct model structure, dependency information) that conditionalization itself cannot generate.
+
+**Assessment**: Important supporting work. Their argument that Bayesian practice requires non-Bayesian tools parallels our argument that correct individuation requires resources beyond what conditionalization provides.
+
 ---
 
 ## Summary Table
@@ -142,15 +184,23 @@ De Finetti's representation theorem says exchangeable sequences can be represent
 | Senn (2009) | No — practical meta-analysis | No | N/A |
 | Pearl (2009) | Provides tools | No — requires external DAG | Relocates, doesn't solve |
 | De Finetti | No | No | Presupposes exchangeability |
+| Pollock | Partial — level of description | Partial — critiques Bayesian evidence | No |
+| Novack (2007) | Yes — description-dependence | Partial — for evidential variety | No |
+| Jones (2018) | Yes — individuation-sensitivity | Partial — for ACH | No |
+| Gelman & Shalizi (2013) | Indirect — model checking | Partial — practice vs. theory | No — concedes point |
 
-## What Is Novel in Our Framing
+## What Is Novel in Our Framing (Repositioned)
 
-1. **The foundational gap**: Bayesianism's conditionalization rule requires evidence E as input, but how E is individuated determines the posterior, and the framework provides no internal procedure for this.
-2. **The fragility result**: Misindividuation produces arbitrarily wrong posteriors that are internally coherent — undetectable from within the framework.
-3. **The chicken-and-egg**: Correct individuation requires explanatory knowledge that updating is supposed to help acquire.
-4. **The evidence-side counterpart to Moretti & Akiba**: They showed belief individuation sensitivity; we show evidence individuation sensitivity.
-5. **The connection to catch-all collapse**: Both inputs to Bayes' theorem are underdetermined — and they interact (see the unification/electromagnetism case).
-6. **Bridging statistics and epistemology**: Connecting pseudoreplication (well-known in statistics) to foundational Bayesian epistemology (never done).
+Prior art exists on the observation that evidence individuation is problematic (Pollock, Novack, Jones, Stegenga, the higher-order-evidence literature). Our contribution is threefold:
+
+1. **Unification**: We gather scattered observations about evidential description (Pollock), variety artefacts (Novack), individuation-sensitivity (Jones), modes of evidence (Stegenga), and double-counting (Feldman, Kelly, Earman) into a single, named structural objection to orthodox Bayesian epistemology.
+2. **Formal fragility results**: Misindividuation produces arbitrarily wrong posteriors that are internally coherent --- undetectable from within the framework. No prior work provides these formal results.
+3. **Connection to catch-all collapse**: Both inputs to Bayes' theorem are underdetermined --- and they interact (see the unification/electromagnetism case). This connects the individuation problem to the broader structural critique in Kaye (2026).
+
+Additional novel elements:
+4. **The chicken-and-egg argument**: Correct individuation requires explanatory knowledge that updating is supposed to help acquire --- developed more systematically than in prior work.
+5. **The evidence-side counterpart to Moretti & Akiba**: They showed belief individuation sensitivity; we show evidence individuation sensitivity.
+6. **Bridging statistics and epistemology**: Connecting pseudoreplication (well-known in statistics) to foundational Bayesian epistemology.
 
 ## Strongest Bayesian Responses to Anticipate
 

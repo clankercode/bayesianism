@@ -30,8 +30,8 @@ def verify_medical_diagnosis():
     """Three correlated symptoms (fever, rash, joint pain) for lupus.
 
     The symptoms are driven by a common inflammatory process.  Under lupus,
-    the inflammatory marker is active with probability 0.85; under no-lupus
-    it is active with probability 0.15.  Each symptom appears with high
+    the inflammatory marker is active with probability 0.90; under no-lupus
+    it is active with probability 0.10.  Each symptom appears with high
     probability (0.90) when the marker is active and low probability (0.10)
     when it is not.
 

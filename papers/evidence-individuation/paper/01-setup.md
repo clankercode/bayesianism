@@ -91,7 +91,44 @@ Pearl (2009, p. 40) is explicit about this in the context of causal Bayesian net
 
 This, then, is the chicken-and-egg problem at the heart of evidence individuation --- not a claim that no learning is possible, but a claim that the learning process is not guaranteed to converge, is not self-correcting when it fails, and provides no internal signal that correction is needed. Correct updating requires correct individuation. Correct individuation requires causal-structural knowledge. And in the cases that matter most --- frontier science, novel theoretical unifications, dependency structures that lie outside the agent's current conceptual repertoire --- causal-structural knowledge is precisely what the agent lacks and what the updating process cannot reliably supply.
 
-### 1.4 Two Independent Arguments
+### 1.4 Related Work
+
+The observation that evidence individuation is problematic for Bayesian epistemology is not wholly new. Several lines of prior work have identified aspects of the problem, though without unifying them into a systematic objection or providing formal fragility results. We survey the most important antecedents here.
+
+**On what counts as evidence.** Pollock argues that Bayesian conditionalization faces a fundamental problem about what counts as evidence and at what level it should be described. Evidence might consist of low-level sensory percepts or high-level propositional beliefs, and the choice affects the resulting posteriors --- yet Bayesian epistemology provides no principled basis for the decision.
+
+- Pollock, John L. "Problems for Bayesian Epistemology." Unpublished manuscript / forthcoming in *Philosophical Studies*. [PDF](https://johnpollock.us/ftp/PAPERS/Problems%20for%20Bayesian%20Epistemology.pdf)
+
+The SEP entry on "Theory and Observation in Science" discusses at length how theory-ladenness means that in deep theoretical disputes there may be no theory-neutral characterization of the evidence itself --- the meaning of observational terms is partially determined by theoretical presuppositions (see Hanson 1961; Kuhn 1962).
+
+- Bogen, James. "Theory and Observation in Science." *Stanford Encyclopedia of Philosophy*. [SEP](https://plato.stanford.edu/entries/science-theory-observation/)
+
+**On evidential description and variety.** Novack demonstrates that two recent Bayesian accounts of evidential variety are not tracking a meaningful property of bodies of evidence, but rather are tracking artefacts of how those bodies of evidence are described. Whether a body of evidence counts as "more varied" than another depends on how it is split into parts, and there exist redescriptions under which any two totalities are equally varied.
+
+- Novack, Greg (2007). "Does Evidential Variety Depend on How the Evidence Is Described?" *Philosophy of Science* 74(5): 691--701. [Cambridge](https://www.cambridge.org/core/journals/philosophy-of-science/article/abs/does-evidential-variety-depend-on-how-the-evidence-is-described/5EFD8FBAB2D62F44595EFFF96888CDA9)
+
+Stegenga's work on multimodal evidence asks what criteria should individuate *modes* of evidence --- the different techniques, apparatuses, or experiments by which we learn about the world --- and argues that individuation of evidence modes is complex, requiring clear criteria to establish independence among them.
+
+- Stegenga, Jacob (2011). *Multimodal Evidence*. PhD dissertation, University of California, San Diego. [eScholarship](https://escholarship.org/uc/item/2x54p2rw)
+
+Jones shows that canonical procedures for Analysis of Competing Hypotheses are poorly designed for yielding the same outputs from the same inputs, precisely because they require ad hoc individuation of items of evidence. Different ways of individuating the same evidence change the output of the inferential procedure.
+
+- Jones, Nicholaos (2018). "Critical Epistemology for Analysis of Competing Hypotheses." *Intelligence and National Security* 33(2): 273--289. DOI: [10.1080/02684527.2017.1395948](https://doi.org/10.1080/02684527.2017.1395948)
+
+**On independence and double-counting.** Fitelson (2001) provides the best available Bayesian formalisation of confirmational independence and screening-off, but his analysis is entirely conditional on evidence items already being individuated (see Section 2.2). Stegenga and Menon (2017) distinguish ontic from probabilistic independence and show that ontic independence is not sufficient for robustness --- diverse evidence can collectively confirm a hypothesis to a *lower* degree than individual lines. These works illuminate the formal structure of independence but do not address how an agent determines what the evidence items are in the first place.
+
+The higher-order-evidence literature (Feldman 2009; Kelly 2010) asks when evidence about evidence --- such as a peer's disagreement --- constitutes legitimate additional evidence versus illegitimate double-counting of the same underlying evidential base. This is a structural cousin of our concern: both ask when apparent multiplicity of evidence is real versus artefactual.
+
+- Feldman, Richard (2009). "Evidentialism, Higher-Order Evidence, and Disagreement." *Episteme* 6(3): 294--312. DOI: [10.3366/E1742360009000781](https://doi.org/10.3366/E1742360009000781)
+- Kelly, Thomas (2010). "Peer Disagreement and Higher Order Evidence." In R. Feldman and T. Warfield (eds.), *Disagreement*. Oxford University Press, pp. 111--174.
+
+**On Bayesian practice vs. epistemology.** Gelman and Shalizi (2013) argue that successful Bayesian practice depends on model checking and revision that go beyond Bayesian confirmation theory --- posterior predictive checks, model comparison, and other tools that are not derivable from conditionalization alone. Their argument overlaps with our claim that conditionalization is not self-sufficient: the additional tools they describe succeed precisely by providing inputs (correct model structure, dependency information) that conditionalization itself cannot generate.
+
+- Gelman, Andrew, and Cosma Rohilla Shalizi (2013). "Philosophy and the Practice of Bayesian Statistics." *British Journal of Mathematical and Statistical Psychology* 66(1): 8--38. DOI: [10.1111/j.2044-8317.2011.02037.x](https://doi.org/10.1111/j.2044-8317.2011.02037.x). PMC: [PMC4476974](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4476974/)
+
+**What this paper adds.** The contribution of this paper is not the observation that evidence individuation is problematic --- that insight has antecedents in the work cited above. Our contribution is threefold: (1) we unify these scattered observations into a single, named structural objection to orthodox Bayesian epistemology; (2) we provide formal fragility results showing that the posterior divergence from misindividuation is unbounded and undetectable by standard self-consistency criteria; and (3) we connect the individuation problem to the catch-all collapse (Kaye 2026), showing that both inputs to Bayes' theorem are underdetermined.
+
+### 1.5 Two Independent Arguments
 
 The evidence individuation problem generates two distinct arguments against the self-sufficiency of Bayesian epistemology. They share a common source but are logically independent: either could succeed even if the other failed.
 
@@ -117,7 +154,15 @@ The dialectical structure of the paper is as follows. Section 2 develops the Gap
 
 ### References
 
+- Bogen, James. "Theory and Observation in Science." *Stanford Encyclopedia of Philosophy*. [SEP](https://plato.stanford.edu/entries/science-theory-observation/)
 - Bovens, Luc, and Stephan Hartmann (2003). *Bayesian Epistemology*. Oxford University Press.
+- Feldman, Richard (2009). "Evidentialism, Higher-Order Evidence, and Disagreement." *Episteme* 6(3): 294--312. DOI: [10.3366/E1742360009000781](https://doi.org/10.3366/E1742360009000781)
 - Fitelson, Branden (2001). "A Bayesian Account of Independent Evidence with Applications." *Philosophy of Science* 68 (Proceedings): S123--S140. [PhilPapers](https://philpapers.org/rec/FITABA)
+- Gelman, Andrew, and Cosma Rohilla Shalizi (2013). "Philosophy and the Practice of Bayesian Statistics." *British Journal of Mathematical and Statistical Psychology* 66(1): 8--38. DOI: [10.1111/j.2044-8317.2011.02037.x](https://doi.org/10.1111/j.2044-8317.2011.02037.x). PMC: [PMC4476974](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4476974/)
+- Jones, Nicholaos (2018). "Critical Epistemology for Analysis of Competing Hypotheses." *Intelligence and National Security* 33(2): 273--289. DOI: [10.1080/02684527.2017.1395948](https://doi.org/10.1080/02684527.2017.1395948)
+- Kelly, Thomas (2010). "Peer Disagreement and Higher Order Evidence." In R. Feldman and T. Warfield (eds.), *Disagreement*. Oxford University Press, pp. 111--174.
 - Moretti, Luca, and Ken Akiba (2007). "Probabilistic Measures of Coherence and the Problem of Belief Individuation." *Synthese* 154(1): 73--95. DOI: [10.1007/s11229-005-0193-0](https://doi.org/10.1007/s11229-005-0193-0)
+- Novack, Greg (2007). "Does Evidential Variety Depend on How the Evidence Is Described?" *Philosophy of Science* 74(5): 691--701. [Cambridge](https://www.cambridge.org/core/journals/philosophy-of-science/article/abs/does-evidential-variety-depend-on-how-the-evidence-is-described/5EFD8FBAB2D62F44595EFFF96888CDA9)
 - Pearl, Judea (2009). *Causality: Models, Reasoning, and Inference* (2nd ed.). Cambridge University Press.
+- Pollock, John L. "Problems for Bayesian Epistemology." Unpublished manuscript / forthcoming in *Philosophical Studies*. [PDF](https://johnpollock.us/ftp/PAPERS/Problems%20for%20Bayesian%20Epistemology.pdf)
+- Stegenga, Jacob (2011). *Multimodal Evidence*. PhD dissertation, University of California, San Diego. [eScholarship](https://escholarship.org/uc/item/2x54p2rw)
