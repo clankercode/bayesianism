@@ -223,6 +223,20 @@ This is optional and lowest priority.
 
 It only becomes attractive if a sharp theorem emerges that is clearly publishable on its own.
 
+### Dynamic Extension: Longitudinal Trace Paper or Appendix
+
+After the static case section is stable, add a dynamic extension that traces Bayesian reasoning across hypothesis growth and repeated evidence.
+
+Best first candidate:
+
+- galaxy rotation evidence from pre-anomaly background through explicit unseen-mass / modified-law hypotheses
+
+The purpose is not to replace the static cases. It is to show that the same project can also track:
+
+- prior transport across time
+- hypothesis splitting from the catch-all
+- residual uncertainty that remains in `H_c` even after new hypotheses become explicit
+
 ## Concrete 4-Stage Work Plan
 
 ### Stage 1: Build the Mercury dossier

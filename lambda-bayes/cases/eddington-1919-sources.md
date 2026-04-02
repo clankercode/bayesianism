@@ -139,3 +139,27 @@ This case should distinguish:
 3. placeholder numerical assumptions
 
 At the moment the Eddington case only has levels 1 and 2. No numerical modeling should be treated as serious until the source base gets a bit deeper.
+
+## What the First Eddington Envelopes Mean
+
+The Eddington envelopes are not direct historical measurements.
+
+They are structured interpretations of the current source base:
+
+- `Envelope A`: announced pro-GR result, but still heavy explicit weight on systematics
+- `Envelope B`: trust in the accepted reduction is higher, but systematics still remain important
+
+The current source base is not yet strong enough to justify a more aggressive pro-GR envelope analogous to Mercury's Envelope C.
+
+## What the First Likelihood Bands Mean
+
+The first likelihood bands are driven by the mixed-evidence structure:
+
+- supportive but sparse Principe data
+- stronger Sobral 4-inch support
+- controversial Sobral 16-inch behavior
+
+So they should be read mainly as:
+
+- historically structured sensitivity bands
+- not final historical estimates

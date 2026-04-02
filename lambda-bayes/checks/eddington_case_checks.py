@@ -20,6 +20,13 @@ def robust_threshold_half(target_mass: float, conceived_mass: float) -> float:
     return 2 * target_mass - conceived_mass
 
 
+def print_threshold_band(name: str, *, threshold_min: float, threshold_max: float, u: float) -> None:
+    print(name)
+    print(f"  u-threshold band at 0.5 = ({threshold_min:.7f}, {threshold_max:.7f})")
+    print(f"  q-threshold band at 0.5 = ({threshold_min / u:.7f}, {threshold_max / u:.7f})")
+    print()
+
+
 def check_exploratory_scenario(
     name: str,
     *,
@@ -82,6 +89,27 @@ def main() -> None:
         likes_gr=[0.78, 0.85, 0.32],
         likes_n=[0.20, 0.08, 0.50],
         likes_sys=[0.38, 0.28, 0.72],
+    )
+
+    print("First Eddington threshold bands")
+    print("-------------------------------")
+    print("Likelihood component bands:")
+    print("  H_GR : E_P in [0.65, 0.85], E_S4 in [0.75, 0.90], E_S16 in [0.20, 0.45]")
+    print("  H_N  : E_P in [0.15, 0.35], E_S4 in [0.05, 0.20], E_S16 in [0.40, 0.65]")
+    print("  H_SYS: E_P in [0.30, 0.55], E_S4 in [0.20, 0.45], E_S16 in [0.65, 0.85]")
+    print()
+
+    print_threshold_band(
+        "Envelope A representative point",
+        threshold_min=-0.0093044,
+        threshold_max=0.1620150,
+        u=0.13,
+    )
+    print_threshold_band(
+        "Envelope B representative point",
+        threshold_min=0.0099250,
+        threshold_max=0.1915650,
+        u=0.12,
     )
 
 

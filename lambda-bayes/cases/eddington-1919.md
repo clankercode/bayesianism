@@ -204,6 +204,128 @@ So the first exploratory lesson is stronger than expected:
 - the main rival is `H_SYS`
 - and the case may be more fragile than Mercury even under a fairly pro-GR exploratory setup
 
+## First Prior Envelopes
+
+These are the first disciplined prior envelopes for the early-November-1919 slice.
+
+They are still provisional, but they are better than using one-off toy priors.
+
+All envelope constraints are understood subject to normalization:
+
+`p_GR + p_N + p_SYS + u = 1`.
+
+### Envelope A: systematics-heavy acceptance
+
+Interpretation:
+
+- the announcement is pro-GR
+- Newtonian deflection is weakened
+- but explicit concern about systematics remains substantial
+- the catch-all remains nontrivial
+
+Constraints:
+
+- `u in [0.10, 0.17]`
+- `p_GR in [0.45, 0.55]`
+- `p_N in [0.08, 0.16]`
+- `p_SYS in [0.20, 0.30]`
+
+Representative point:
+
+- `p_GR = 0.50`
+- `p_N = 0.12`
+- `p_SYS = 0.25`
+- `u = 0.13`
+
+### Envelope B: trust-accepted reduction
+
+Interpretation:
+
+- the announced result gives GR a clear lead
+- Newtonian deflection is a weaker rival than systematics
+- systematics remain important but no longer dominate the scene
+
+Constraints:
+
+- `u in [0.08, 0.14]`
+- `p_GR in [0.55, 0.65]`
+- `p_N in [0.05, 0.12]`
+- `p_SYS in [0.15, 0.25]`
+
+Representative point:
+
+- `p_GR = 0.58`
+- `p_N = 0.10`
+- `p_SYS = 0.20`
+- `u = 0.12`
+
+## First Likelihood Bands
+
+These bands are structured from the current source base and the mixed-evidence decomposition.
+
+They remain provisional and should not be read as final historical estimates.
+
+### `H_GR`
+
+Use per-component bands:
+
+- `P(E_P | H_GR) in [0.65, 0.85]`
+- `P(E_S4 | H_GR) in [0.75, 0.90]`
+- `P(E_S16 | H_GR) in [0.20, 0.45]`
+
+Reason:
+
+- Principe and Sobral 4-inch are supportive but not pristine
+- the Sobral 16-inch result is too unstable to count as strongly pro-GR
+
+### `H_N`
+
+Use per-component bands:
+
+- `P(E_P | H_N) in [0.15, 0.35]`
+- `P(E_S4 | H_N) in [0.05, 0.20]`
+- `P(E_S16 | H_N) in [0.40, 0.65]`
+
+Reason:
+
+- the accepted Principe and Sobral 4-inch results are not a good fit for the Newtonian prediction
+- the controversial Sobral 16-inch reductions are more hospitable to `H_N`
+
+### `H_SYS`
+
+Use per-component bands:
+
+- `P(E_P | H_SYS) in [0.30, 0.55]`
+- `P(E_S4 | H_SYS) in [0.20, 0.45]`
+- `P(E_S16 | H_SYS) in [0.65, 0.85]`
+
+Reason:
+
+- systematics are a plausible explanation of the difficult observing conditions
+- the troublesome Sobral 16-inch result especially supports keeping `H_SYS` strong
+
+## Threshold Bands
+
+Using the representative points above and these first likelihood bands:
+
+- Envelope A:
+  `u-threshold in [-0.0093, 0.1620]`,
+  `q-threshold in [-0.0716, 1.2463]`
+- Envelope B:
+  `u-threshold in [0.0099, 0.1916]`,
+  `q-threshold in [0.0827, 1.5964]`
+
+Interpretation:
+
+- Envelope A remains fragile under pessimistic readings and only becomes robust under the more favorable side of the current bands
+- Envelope B is still not overwhelmingly secure, but it is materially less fragile than A
+- in both envelopes, `H_SYS` remains the key pressure point
+
+This is a useful contrast with Mercury:
+
+- Mercury's current live issue is mostly whether the prior state lands near A or B
+- Eddington's current live issue is both prior state and the continuing weight of explicit systematics
+
 ## Current Research Expectations
 
 Provisional expectation:
@@ -213,6 +335,7 @@ Provisional expectation:
 - the role of `H_SYS` may be as important as the role of `H_c`
 - the accepted result may still be strong enough that `H_N` is not the main surviving rival; `H_SYS` may be the real competitor
 - the first exploratory script already points in that direction
+- the first envelope-and-band pass confirms that `H_SYS` is the main pressure point
 
 That makes this case important even if Mercury ultimately leans robust.
 
@@ -220,6 +343,6 @@ That makes this case important even if Mercury ultimately leans robust.
 
 1. Tighten the exact early-November-1919 announcement context.
 2. Decide how to model `H_SYS` without double-counting it inside `H_c`.
-3. Replace the exploratory scenario numbers with tighter historically argued bands.
-4. Decide whether the first serious quantitative comparison should be a single posterior interval or a multi-stage update over `E_P`, `E_S4`, and `E_S16`.
+3. Narrow the current likelihood bands with better historical justification.
+4. Decide whether the final Eddington presentation should keep one bundled update or show the multi-stage `E_P` / `E_S4` / `E_S16` structure explicitly.
 5. Compare the resulting Eddington thresholds directly with the current Mercury baseline.
