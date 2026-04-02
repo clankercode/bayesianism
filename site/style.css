@@ -499,6 +499,41 @@ html.dark .accordion-body-inner .verdict {
   background: rgba(239,68,68,0.1);
 }
 
+/* ---- Defense cluster group headers ---- */
+.defense-cluster-header {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  margin: 1.6rem 0 0.6rem;
+  padding: 0.4rem 0.8rem;
+  border-left: 3px solid var(--accent);
+  font-family: var(--font-head);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--accent-light);
+  border-radius: 0 4px 4px 0;
+}
+
+.defense-cluster-header:first-child {
+  margin-top: 0.5rem;
+}
+
+.cluster-label {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.cluster-desc {
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--text-light);
+  font-style: italic;
+}
+
 /* ---- Step controls (divergent agents) ---- */
 .step-controls {
   display: flex;
@@ -651,4 +686,101 @@ html.dark .accordion-body-inner .verdict {
 
 .evidence-table tr.active-row {
   background: var(--accent-light);
+}
+
+/* ---- Connections: three-problems-one-root diagram ---- */
+.root-diagram {
+  margin: 2rem 0 1rem;
+}
+
+.root-problems {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.8rem;
+  margin-bottom: 0;
+}
+
+@media (max-width: 640px) {
+  .root-problems {
+    grid-template-columns: 1fr;
+  }
+}
+
+.root-problem {
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.8rem 1rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  border-top: 3px solid var(--accent);
+}
+
+.rp-number {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--accent);
+  flex-shrink: 0;
+  padding-top: 0.1rem;
+}
+
+.rp-title {
+  font-family: var(--font-head);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.3rem;
+}
+
+.rp-desc {
+  font-size: 0.82rem;
+  color: var(--text-light);
+  line-height: 1.5;
+}
+
+.root-connector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0.5rem 0;
+  color: var(--accent);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  opacity: 0.7;
+}
+
+.root-cause {
+  margin: 0 auto;
+  max-width: 560px;
+  padding: 1rem 1.2rem;
+  background: var(--bg-card);
+  border: 2px solid var(--accent);
+  border-radius: 10px;
+  text-align: center;
+}
+
+.rc-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.3rem;
+}
+
+.rc-title {
+  font-family: var(--font-head);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+}
+
+.rc-desc {
+  font-size: 0.83rem;
+  color: var(--text-light);
+  line-height: 1.55;
 }

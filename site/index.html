@@ -30,6 +30,7 @@
   <a href="#historical">Historical</a>
   <a href="#refinement">Refinement</a>
   <a href="#defenses">Defenses</a>
+  <a href="#connections">Connections</a>
   <a href="#conclusion">Conclusion</a>
   <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">&#9790;/&#9788;</button>
 </nav>
@@ -41,7 +42,7 @@
   <h1>The Catch-All Collapse</h1>
   <p class="subtitle">
     Bayes' theorem needs exhaustive hypotheses. Science never has them.<br>
-    The resulting gap is not small, and current Bayesian fixes do not remove it.
+    The resulting gap is not small, and fourteen Bayesian defenses do not remove it.
   </p>
   <p class="meta">
     An interactive companion to
@@ -388,6 +389,12 @@
       a restricted domain and fails, or concedes the point, where open-world reasoning begins.
     </p>
 
+    <div class="defense-cluster-header">
+      <span class="cluster-label">§4.1–4.4</span>
+      Framework-internal repairs
+      <span class="cluster-desc">Attempts to fix Bayesianism from within its own resources</span>
+    </div>
+
     <!-- Defense 1: Convergence -->
     <div class="accordion-item">
       <button class="accordion-header">
@@ -509,6 +516,12 @@
       </div></div>
     </div>
 
+    <div class="defense-cluster-header">
+      <span class="cluster-label">§4.5–4.6</span>
+      Scope restrictions
+      <span class="cluster-desc">Retreats to domains where the catch-all does not bite</span>
+    </div>
+
     <!-- Defense 5: Model conditioning -->
     <div class="accordion-item">
       <button class="accordion-header">
@@ -571,6 +584,12 @@
       </div></div>
     </div>
 
+    <div class="defense-cluster-header">
+      <span class="cluster-label">§4.7–4.8</span>
+      Generalized frameworks
+      <span class="cluster-desc">Extend Bayesianism to handle indeterminacy without abandoning the framework</span>
+    </div>
+
     <div class="accordion-item">
       <button class="accordion-header">
         <span class="arrow">&#9654;</span>
@@ -624,6 +643,12 @@
       </div></div>
     </div>
 
+    <div class="defense-cluster-header">
+      <span class="cluster-label">§4.9–4.10</span>
+      Dynamic approaches
+      <span class="cluster-desc">Let the hypothesis space grow with data -- but the catch-all reappears at every stage</span>
+    </div>
+
     <div class="accordion-item">
       <button class="accordion-header">
         <span class="arrow">&#9654;</span>
@@ -674,6 +699,12 @@
           epistemology.
         </div>
       </div></div>
+    </div>
+
+    <div class="defense-cluster-header">
+      <span class="cluster-label">§4.11–4.14</span>
+      External defenses
+      <span class="cluster-desc">Appeal beyond the formal framework -- to neuroscience, learning theory, pragmatics, or scientific practice</span>
     </div>
 
     <div class="accordion-item">
@@ -787,7 +818,66 @@
 </section>
 
 <!-- ============================================================
-     SECTION 7 — CONCLUSION
+     SECTION 7 — CONNECTIONS
+     ============================================================ -->
+<section id="connections">
+  <div class="content-wrap">
+    <h2>Three Problems, One Root</h2>
+    <p>
+      The paper identifies three distinct problems for Bayesian epistemology in open-world
+      settings. They look different on the surface -- one about priors, one about likelihoods,
+      one about hypothesis-space language. But they reduce to a single structural defect.
+    </p>
+
+    <div class="root-diagram">
+      <div class="root-problems">
+        <div class="root-problem">
+          <div class="rp-number">I</div>
+          <div class="rp-content">
+            <div class="rp-title">Catch-All Trilemma</div>
+            <div class="rp-desc">$P(E \mid H_c)$ cannot be assigned, left open, or eliminated without undermining Bayesian epistemology</div>
+          </div>
+        </div>
+        <div class="root-problem">
+          <div class="rp-number">II</div>
+          <div class="rp-content">
+            <div class="rp-title">Posterior Indeterminacy</div>
+            <div class="rp-desc">A 37pp spread in $P(H_i \mid E)$ depending solely on one unknowable parameter; agents diverge 75pp over 8 updates</div>
+          </div>
+        </div>
+        <div class="root-problem">
+          <div class="rp-number">III</div>
+          <div class="rp-content">
+            <div class="rp-title">Hypothesis-Space Dependence</div>
+            <div class="rp-desc">Posteriors shift when the hypothesis space is refined, even if no new evidence arrives and named priors are unchanged</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="root-connector">&#x25BC; &#x25BC; &#x25BC;</div>
+
+      <div class="root-cause">
+        <div class="rc-label">Shared root</div>
+        <div class="rc-title">Epistemic inaccessibility of unconceived hypotheses</div>
+        <div class="rc-desc">
+          Bayesian inference requires a numerical likelihood for every hypothesis -- including the catch-all.
+          But the content of unconceived theories is, by definition, inaccessible.
+          Any assignment is arbitrary, and the arbitrariness propagates through every computation.
+        </div>
+      </div>
+    </div>
+
+    <p style="margin-top: 1.5rem;">
+      This is why the fourteen defenses share a common failure mode: each one that works does so
+      by retreating to a domain where at least one of these three problems is absent. When all
+      three are present -- in open-world scientific reasoning -- no currently available defense restores
+      determinate posteriors.
+    </p>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 8 — CONCLUSION
      ============================================================ -->
 <section id="conclusion">
   <div class="content-wrap">
