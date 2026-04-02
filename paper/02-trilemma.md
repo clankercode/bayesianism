@@ -88,7 +88,7 @@ The second version claims that we can, in favorable cases, list *all* the releva
 
 The catch-all trilemma does not deny this. Closed-world problems exist, and Bayesian inference handles them well. The argument is about *scope*: the interesting cases for Bayesian epistemology -- the cases where it claims to guide scientific reasoning, theory choice, and inquiry -- are open-world. The history of science provides a robust inductive base for this claim. At every stage of inquiry, the space of conceived hypotheses has proven non-exhaustive:
 
-- Pre-Lavoisier chemists choosing between phlogiston theories had no slot for oxygen-based chemistry (Stanford 2006, Ch. 1).
+- Pre-Lavoisier chemists choosing between phlogiston theories had no slot for oxygen-based chemistry (Stanford 2006, p. 20).
 - Nineteenth-century physicists debating wave versus particle theories of light could not have included quantum electrodynamics in their hypothesis space.
 - The standard model of cosmology did not include dark energy until the late 1990s.
 
@@ -153,4 +153,4 @@ The trilemma establishes that the catch-all problem is not a minor technical inc
 - Sober, E. (2008). *Evidence and Evolution: The Logic Behind the Science*. Cambridge University Press.
 <!-- Sprenger (2020) reference removed: the body no longer attributes a specific claim to this paper. If a correct source for sensitivity analysis applied to catch-all likelihoods is found, add it here. -->
 - Stanford, P. K. (2006). *Exceeding Our Grasp: Science, History, and the Problem of Unconceived Alternatives*. Oxford University Press.
-- Walley, P. (1991). *Statistical Reasoning with Imprecise Probabilities*. London: Chapman and Hall. ISBN: 0-412-28660-2.
+- Walley, P. (1991). *Statistical Reasoning with Imprecise Probabilities*. London: Chapman and Hall. ISBN: 0-412-28660-5.

@@ -482,5 +482,5 @@ We emphasize: the claim is not that CR has solved the decision problem. The clai
 - Szolovits, P. and Pauker, S. G. (1978). "Categorical and Probabilistic Reasoning in Medical Diagnosis." *Artificial Intelligence*, 11(1--2), 115--144.
 - Tetlock, P. E. and Gardner, D. (2015). *Superforecasting: The Art and Science of Prediction*. Crown. ISBN: 978-0-8041-3669-3.
 - van Fraassen, B. C. (1989). *Laws and Symmetry*. Oxford University Press.
-- Walley, P. (1991). *Statistical Reasoning with Imprecise Probabilities*. London: Chapman and Hall. ISBN: 0-412-28660-2.
+- Walley, P. (1991). *Statistical Reasoning with Imprecise Probabilities*. London: Chapman and Hall. ISBN: 0-412-28660-5.
 - Williamson, J. (2010). *In Defence of Objective Bayesianism*. Oxford University Press.
