@@ -48,15 +48,15 @@ Choose any $H_3$ with $P(E \mid H_3)$ small enough that $H_3$ will not win (e.g.
 
 $$P'(H_1) = \varepsilon, \quad P'(H_2) = \frac{\varepsilon}{R} + \delta, \quad P'(H_3) = 1 - P'(H_1) - P'(H_2)$$
 
-for small $\varepsilon > 0$ and $\delta > 0$. Then:
+for small $\varepsilon > 0$ and $\delta > 0$ (choosing $\varepsilon$ small enough that $P'(H_3) = 1 - \varepsilon - \varepsilon/R - \delta > 0$). Then:
 
 $$\frac{P'(H_1 \mid E)}{P'(H_2 \mid E)} = R \cdot \frac{\varepsilon}{\varepsilon/R + \delta} = \frac{R\varepsilon}{\varepsilon/R + \delta} = \frac{R^2 \varepsilon}{\varepsilon + R\delta}$$
 
-As $\delta \to 0^+$ this approaches $R^2 \varepsilon / \varepsilon = R^2 > 1$ (no flip). But for $\delta$ large enough relative to $\varepsilon$:
+As $\delta \to 0^+$ this approaches $R^2$. If $R > 1$ (the likelihood ratio itself favours $H_1$), then $R^2 > 1$ and there is no flip at this limit. If $R < 1$ (so $H_1$ wins only because of its prior advantage), then $R^2 < 1$ and the reversal already holds without any $\delta$. In either case, for $\delta$ large enough:
 
 $$\frac{R^2 \varepsilon}{\varepsilon + R\delta} < 1 \quad \iff \quad \delta > \frac{(R^2 - 1)\varepsilon}{R}$$
 
-So choosing $\delta > (R^2 - 1)\varepsilon / R$ gives $P'(H_2 \mid E) > P'(H_1 \mid E)$. Since $P(E \mid H_3) = 0$, we have $P'(H_3 \mid E) = 0$, so $H_3$ does not win. **QED.** $\square$
+(When $R < 1$, the right-hand side is negative, so any positive $\delta$ suffices.) Choosing such $\delta$ gives $P'(H_2 \mid E) > P'(H_1 \mid E)$. Since $P(E \mid H_3) = 0$, we have $P'(H_3 \mid E) = 0$, so $H_3$ does not win. **QED.** $\square$
 
 ---
 
@@ -217,11 +217,17 @@ $$P'(H_2 \mid E) = \frac{0.225}{0.4675} \approx 0.481$$
 
 **Winner: $H_2$ (Climate). Neither predation mechanism wins. The winner has reversed.**
 
+### The consistency question (same issue as Example 2)
+
+As in the medical example, the sub-likelihoods here are inconsistent with the original composite. The weighted average is approximately $(0.35 \times 0.30 + 0.55 \times 0.25) / 0.55 \approx 0.44$, not the stated $0.70$. The same two cases from Section 5 apply:
+
+**Consistent decomposition:** With sub-likelihoods that average to 0.70 (e.g., $P(E \mid H_{1A}) = 0.60$, $P(E \mid H_{1B}) = 0.82$), the composite predator posterior $P'(H_{1A} \mid E) + P'(H_{1B} \mid E)$ is guaranteed to equal the original $0.631$. No reversal at the composite level. However, at the individual level, each sub-mechanism can still lose to climate — and in many practical contexts (conservation policy, funding allocation), the individual comparison is what matters.
+
+**Refinement view (inconsistent decomposition):** The original 0.70 was an overconfident estimate blending a mechanism that fits the data poorly (direct predation, 0.35) with one that fits moderately (competition, 0.55). The decomposition reveals the composite was inflated by ignorance. Under this view the reversal is genuine.
+
 ### What happened
 
-Before decomposition, "invasive predator" had a composite likelihood of 0.70 that blended two mechanisms with very different predictions. Once separated, direct predation fits the spatial evidence *poorly* (0.35) while nesting competition fits it only *moderately* (0.55). Neither sub-mechanism matches the composite's apparent strength.
-
-Meanwhile, $H_2$ (climate) kept its full prior of 0.45, while the predator prior was split 0.30/0.25. The prior ratio $P'(H_{1A})/P'(H_2)$ dropped from 1.22 to 0.67 — a halving — while the best sub-mechanism's likelihood advantage over climate ($0.55/0.50 = 1.1$) was nowhere near enough to compensate.
+The prior ratio $P'(H_{1A})/P'(H_2)$ dropped from $0.55/0.45 = 1.22$ to $0.30/0.45 = 0.67$ — a decrease by a factor of about $1.8$ — while the best sub-mechanism's likelihood advantage over climate ($0.55/0.50 = 1.1$) was nowhere near enough to compensate.
 
 The ecologists didn't choose to penalise the predator hypothesis. They performed a routine scientific refinement — asking *how* the predator causes decline — and the answer changed *whether* the predator is the leading explanation at all.
 
@@ -235,7 +241,7 @@ Theorem 1 shows that winner reversal is impossible under proportional redistribu
 
 2. **Subdivision naturally breaks proportionality.** When $H_1$ is split into $H_{1A}$ and $H_{1B}$, the prior mass of $H_1$ is divided while $H_2$ keeps its full share. This is not a strange or adversarial redistribution — it is the obvious consequence of refinement.
 
-3. **The winner depends on a non-evidential choice.** The same agent, with the same evidence, the same likelihoods for the original hypotheses, and the same initial credences, can reach opposite conclusions depending on whether they subdivide a hypothesis or not.
+3. **The winner depends on a non-evidential choice.** In the new-hypothesis case (Example 1), the same agent, with the same evidence, the same likelihoods, and the same initial credences about $H_1$ and $H_2$, reaches opposite conclusions depending on how prior mass is redistributed to $H_3$. In the subdivision cases (Examples 2 and 3), the agent's likelihoods change as refinement reveals the internal structure of a composite hypothesis — but the prior split is still a non-evidential modelling choice that determines the winner.
 
 4. **"Just use proportional redistribution" is not a solution.** Proportional redistribution preserves the prior ratio by construction, but:
    - It is not a standard Bayesian commitment.
@@ -246,30 +252,48 @@ This connects to the catch-all hypothesis problem (Shimony 1970; Earman 1992): t
 
 ---
 
-## 8. An Impossibility Theorem for Hypothesis Birth
+## 8. A Converse to Theorem 1
+
+Theorem 1 shows that preserving the prior ratio is *sufficient* to prevent winner reversal. The converse — that preserving the prior ratio is *necessary* — is also true:
+
+**Theorem 1' (Converse).** *If $P'(H_1)/P'(H_2) \neq P(H_1)/P(H_2)$, then there exists evidence $E$ such that the posterior ordering of $H_1$ and $H_2$ is reversed.*
+
+**Proof.** Suppose $P'(H_1)/P'(H_2) < P(H_1)/P(H_2)$ (the case $>$ is symmetric). Let $r = P(H_1)/P(H_2)$ and $r' = P'(H_1)/P'(H_2)$, so $r' < r$. Choose evidence $E$ with likelihood ratio $L = P(E \mid H_1)/P(E \mid H_2)$ satisfying $1/r < L < 1/r'$. Then $Lr > 1$ (so $H_1$ wins in the original space) but $Lr' < 1$ (so $H_2$ wins in the expanded space). Such an $L$ exists because $1/r < 1/r'$. **QED.** $\square$
+
+Together, Theorems 1 and 1' establish: **the prior ratio is preserved if and only if the posterior ordering is preserved for all possible evidence.**
+
+---
+
+## 9. An Impossibility Theorem for Hypothesis Birth
 
 The tension between ordering preservation and natural subdivision can be stated as a formal impossibility, analogous in structure to Arrow's impossibility theorem for social choice.
 
-**Definition (Hypothesis-Birth Rule).** A *hypothesis-birth rule* $R$ is a function that, given a prior distribution $P$ over $\{H_1, \ldots, H_n\}$ and a new hypothesis $H_{n+1}$, produces a new prior distribution $P'$ over $\{H_1, \ldots, H_n, H_{n+1}\}$.
+**Definition (Hypothesis-Birth Rule).** A *hypothesis-birth rule* $R$ is a function that, given a prior distribution $P$ over $\{H_1, \ldots, H_n\}$ and a new hypothesis $H_{n+1}$, produces a new prior distribution $P'$ over the expanded space.
+
+We consider two operations: *addition* (a genuinely new hypothesis enters, with $H_1, \ldots, H_n$ unchanged) and *subdivision* (an existing hypothesis $H_k$ is split into $H_k'$ and $H_{n+1}$, with $H_k = H_k' \cup H_{n+1}$).
 
 **Theorem 3 (Impossibility of Well-Behaved Hypothesis Birth).** *No hypothesis-birth rule can simultaneously satisfy the following three properties:*
 
-**(a) Ordering Preservation.** *If $P(H_i \mid E) > P(H_j \mid E)$ before expansion, then $P'(H_i \mid E) > P'(H_j \mid E)$ after expansion, for all evidence $E$ and all pairs $i, j \leq n$.*
+**(a) Ordering Preservation Under Addition.** *When a genuinely new hypothesis $H_{n+1}$ is added (not a subdivision), the posterior ordering of $H_1, \ldots, H_n$ is preserved for all evidence $E$: if $P(H_i \mid E) > P(H_j \mid E)$ before, then $P'(H_i \mid E) > P'(H_j \mid E)$ after.*
 
-**(b) Naturality Under Subdivision.** *If $H_{n+1}$ arises from subdividing $H_k$ (i.e., $H_k$ is replaced by $H_k'$ and $H_{n+1}$ where $H_k = H_k' \cup H_{n+1}$), then $P'(H_k') + P'(H_{n+1}) = P(H_k)$ and $P'(H_j) = P(H_j)$ for all $j \neq k$.*
+**(b) Naturality Under Subdivision.** *If $H_{n+1}$ arises from subdividing $H_k$, then $P'(H_k') + P'(H_{n+1}) = P(H_k)$ and $P'(H_j) = P(H_j)$ for all $j \neq k$.*
 
 **(c) Non-Triviality.** *The new hypothesis receives positive prior: $P'(H_{n+1}) > 0$.*
 
-**Proof.** Suppose $H_1$ is subdivided into $H_1'$ and $H_{n+1}$. By (b), $P'(H_1') + P'(H_{n+1}) = P(H_1)$ and $P'(H_2) = P(H_2)$. By (c), $P'(H_{n+1}) > 0$, so $P'(H_1') < P(H_1)$.
+**Proof.** By Theorems 1 and 1', axiom (a) is equivalent to requiring proportional redistribution: when a new hypothesis is added, $P'(H_i)/P'(H_j) = P(H_i)/P(H_j)$ for all $i, j \leq n$. This means prior mass is taken from existing hypotheses in proportion to their current values.
 
-Therefore:
+Now consider subdivision of $H_k$ in a space with at least three hypotheses $\{H_1, H_2, H_k\}$ where $H_k$ is subdivided. By axiom (b), $P'(H_1) = P(H_1)$ and $P'(H_2) = P(H_2)$ — unrelated hypotheses are untouched. But this is *non-proportional* redistribution: all of $H_{n+1}$'s prior mass comes from $H_k$, while $H_1$ and $H_2$ contribute nothing. For the $H_1$-vs-$H_k'$ comparison:
 
-$$\frac{P'(H_1')}{P'(H_2)} = \frac{P(H_1) - P'(H_{n+1})}{P(H_2)} < \frac{P(H_1)}{P(H_2)}$$
+$$\frac{P'(H_k')}{P'(H_1)} = \frac{P(H_k) - P'(H_{n+1})}{P(H_1)} < \frac{P(H_k)}{P(H_1)}$$
 
-By Theorem 1, ordering preservation requires the prior ratio to be preserved: $P'(H_1')/P'(H_2) = P(H_1)/P(H_2)$. But we have just shown $P'(H_1')/P'(H_2) < P(H_1)/P(H_2)$. Contradiction. **QED.** $\square$
+By Theorem 1', this change in the prior ratio means there exists evidence $E$ for which the ordering between $H_k'$ and $H_1$ reverses.
+
+Now the key tension: axiom (a) requires proportional redistribution for addition, but axiom (b) requires non-proportional redistribution for subdivision. A single rule $R$ must handle both. But a hypothesis that is a sub-part of an existing hypothesis is simultaneously "new" (it wasn't in the space before) and "a subdivision product" (it carves up an existing hypothesis). Any rule that treats it as an addition must redistribute proportionally (by axiom a), but any rule that treats it as a subdivision must redistribute non-proportionally (by axiom b). These are contradictory unless $P'(H_{n+1}) = 0$ (violating axiom c) or all hypotheses have equal priors (a degenerate case). **QED.** $\square$
+
+**Remark on the scope of axiom (a).** Axiom (a) applies only to hypotheses that *survive unchanged* in the expanded space — it does not claim that $H_k'$ should preserve $H_k$'s ordering, since $H_k'$ is a different hypothesis with potentially different likelihoods. The impossibility arises from the conflict between proportional redistribution (required by axiom a for the surviving hypotheses $H_i, H_j$ where $i,j \neq k$) and the non-proportional redistribution forced by subdivision (axiom b). Even the ordering among hypotheses *unrelated* to the subdivided one can be disrupted.
 
 **Remark.** Each axiom is individually reasonable:
-- **(a)** says that learning about a new possibility shouldn't reverse your ranking of existing theories — a natural "stability" requirement.
+- **(a)** says that adding a genuinely new hypothesis shouldn't reverse your ranking of existing, unchanged theories — a natural stability requirement.
 - **(b)** says that subdivision is a refinement, not new information — the total prior mass for the subdivided hypothesis should be conserved, and unrelated hypotheses should be untouched.
 - **(c)** says the new hypothesis is genuinely entertained.
 
