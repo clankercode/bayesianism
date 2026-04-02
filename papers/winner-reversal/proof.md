@@ -10,7 +10,7 @@ A Bayesian agent holds a hypothesis space $\mathcal{H}$ with prior distribution 
 
 We ask: under what conditions is winner reversal possible?
 
-**Thesis.** Bayesian epistemology claims that an agent's posterior beliefs are uniquely determined by her prior beliefs and the evidence. We show this claim is false when the hypothesis space is open to expansion. The posterior ranking of existing hypotheses depends on an additional input — how prior mass is redistributed when new hypotheses enter the space — that the Bayesian framework does not constrain. Different redistribution choices yield different winners for the same evidence, making the winning hypothesis an artefact of a non-evidential modelling decision rather than a consequence of the evidence.
+**Thesis.** Bayesian epistemology claims to provide a complete framework for rational belief revision: given an agent's priors and the evidence, Bayes' theorem uniquely determines the posteriors. We show this completeness claim fails when the hypothesis space is open to expansion. The posterior ranking of existing hypotheses depends on an additional input — how prior mass is redistributed when new hypotheses enter the space — that the Bayesian framework does not constrain. Different redistribution choices yield different winners for the same evidence, making the winning hypothesis an artefact of a non-evidential modelling decision rather than a consequence of the evidence alone.
 
 ---
 
@@ -125,6 +125,8 @@ $$P'(H_{1A} \mid E) = \frac{0.60 \times 0.30}{0.610} = 0.295, \quad P'(H_{1B} \m
 
 Climate wins over every individual predator mechanism ($0.369 > 0.336 > 0.295$), even though the likelihoods are fully consistent with the original composite and the "Invasive Predator" composite posterior ($0.295 + 0.336 = 0.631$) is unchanged. In conservation policy — where funding decisions target specific mechanisms, not abstract composites — this individual-level reversal is decision-relevant.
 
+A Bayesian may object that comparing maximum a posteriori (MAP) estimates is naive; a proper decision analysis uses expected utility over all hypotheses. But this does not escape the problem. When the actions available to the decision-maker depend on the granularity (e.g., "fund anti-predation measures" vs. "fund nesting-site protection" vs. "fund climate adaptation"), the expected utility of each action depends on the sub-hypothesis posteriors, which are granularity-dependent. The decomposition changes not only which hypothesis has the highest posterior but also which *action* has the highest expected payoff.
+
 **Refinement view (inconsistent decomposition):** The original 0.70 was an overconfident estimate blending a mechanism that fits the data poorly (direct predation, 0.35) with one that fits moderately (competition, 0.55). The decomposition reveals the composite was inflated by ignorance. Under this view the reversal is genuine.
 
 ### What happened
@@ -173,29 +175,17 @@ $$P'(H_2 \mid E) = \frac{0.18}{0.38} \approx 0.474$$
 
 **Winner: $H_2$ (Healthy). $H_{1B}$ loses badly. The winner has reversed.**
 
-### The Consistency Question
+### The consistency question
 
-A Bayesian may object: if the original composite likelihood was $P(E \mid H_1) = 0.80$, then consistent subdivision requires $P(E \mid H_{1A}) \cdot P(H_{1A} \mid H_1) + P(E \mid H_{1B}) \cdot P(H_{1B} \mid H_1) = 0.80$. With a 50/50 split, the sub-likelihoods should average to 0.80. But our example uses $0.85$ and $0.15$, which average to $0.50$ — implying the composite was really $0.50$, not $0.80$.
+As in Example 1, the sub-likelihoods ($0.85$ and $0.15$, averaging to $0.50$) are inconsistent with the original composite of $0.80$. The same two-case analysis applies.
 
-This objection deserves a direct response. There are two cases to consider:
+**Consistent decomposition:** With $P(E \mid H_{1A}) = 0.85$ and $P(E \mid H_{1B}) = 0.75$ (averaging to $0.80$):
 
-**Case A: Consistent decomposition.** If the sub-likelihoods are constrained to average to $0.80$ (e.g., $P(E \mid H_{1A}) = 0.95$, $P(E \mid H_{1B}) = 0.65$), then the aggregated posterior $P'(H_{1A} \mid E) + P'(H_{1B} \mid E)$ is *mathematically guaranteed* to equal the original $P(H_1 \mid E) = 0.640$. No reversal at the composite level. The Bayesian can always "undo" the subdivision by re-aggregating.
+$$P'(H_{1A} \mid E) = \frac{0.170}{0.500} = 0.340, \quad P'(H_{1B} \mid E) = \frac{0.150}{0.500} = 0.300, \quad P'(H_2 \mid E) = \frac{0.180}{0.500} = 0.360$$
 
-However, the *individual* sub-hypothesis $H_{1A}$ can still lose to $H_2$ even under consistent decomposition. Concretely: with $P(E \mid H_{1A}) = 0.85$ and $P(E \mid H_{1B}) = 0.75$ (averaging to $0.80$):
+**Healthy wins at the individual level** ($0.360 > 0.340 > 0.300$), even though the composite Disease posterior is exactly $0.640$ — unchanged. As with the ecology case, the reversal persists even when the likelihoods are fully consistent. The doctor choosing between "treat for Variant A," "treat for Variant B," or "no treatment" faces an individual-level reversal that the composite cannot resolve.
 
-$$P'(H_{1A} \mid E) = \frac{0.85 \times 0.20}{0.85 \times 0.20 + 0.75 \times 0.20 + 0.30 \times 0.60} = \frac{0.170}{0.500} = 0.340$$
-
-$$P'(H_{1B} \mid E) = \frac{0.150}{0.500} = 0.300, \quad P'(H_2 \mid E) = \frac{0.180}{0.500} = 0.360$$
-
-**Healthy wins at the individual level** ($0.360 > 0.340 > 0.300$), even though the composite Disease posterior is exactly $0.340 + 0.300 = 0.640$ — unchanged from the original. The likelihoods are fully consistent, the composite is preserved, and yet no individual disease variant beats Healthy.
-
-For decisions that distinguish between variants (e.g., which treatment to prescribe), the individual comparison is what matters. A doctor who must choose between "treat for Variant A," "treat for Variant B," or "no treatment" faces a situation where the best specific disease explanation loses to Healthy — even though "Disease" in the abstract still leads. This is a granularity-dependence problem: the answer depends on the level of description, and the Bayesian framework provides no guidance on which level is appropriate. A Bayesian might respond: "when the composite leads, run further tests to discriminate variants before choosing a treatment." But the decision to run further tests is itself informed by the current posteriors — and those posteriors are granularity-dependent. The problem is not resolved, only deferred.
-
-**Case B: Refinement supersedes the old composite.** The more realistic case is that the original $P(E \mid H_1) = 0.80$ was an *estimate made under ignorance* of the disease's internal structure. Once the doctor learns there are two variants — one that causes exactly these symptoms, one that causes different symptoms — the fine-grained likelihoods ($0.85$ and $0.15$) are the more accurate assessments. The old composite $0.80$ was a blurred average that reflected the doctor's ignorance, not a fact that should constrain future reasoning. Demanding that the sub-likelihoods average to the old composite gets the epistemology backwards: it would require calibrating new, better-informed estimates to match an old, less-informed one.
-
-Under Case B, the reversal is genuine. The refinement reveals that "Disease" was never a single hypothesis with likelihood $0.80$ — it was a mixture of two very different situations, and the composite likelihood was an artefact of coarse-grained thinking. Once decomposed, the disease prior is split while the healthy prior remains intact, and the better-informed likelihoods no longer support the disease hypothesis as strongly.
-
-A Bayesian may respond: if the disease likelihood was an overestimate due to ignorance, why not suspect the same of $H_2$'s likelihood? Perhaps "Healthy" also conceals variants with different likelihoods. This is a fair point, but it strengthens the critique rather than weakening it: if *all* composite likelihoods are suspect, then *all* Bayesian conclusions drawn from coarse-grained hypothesis spaces are provisional — and refinement of *any* hypothesis can overturn them. The Bayesian cannot know in advance which refinements will be benign and which will reverse the winner.
+**Refinement view (inconsistent decomposition):** The original $P(E \mid H_1) = 0.80$ was an estimate made under ignorance. The fine-grained likelihoods ($0.85$ and $0.15$) supersede it. If all composite likelihoods are similarly suspect, then all Bayesian conclusions from coarse-grained hypothesis spaces are provisional — refinement of any hypothesis can overturn them.
 
 ### What happened
 
@@ -261,7 +251,7 @@ Theorem 1 shows that winner reversal is impossible under proportional redistribu
 
 2. **Subdivision naturally breaks proportionality.** When $H_1$ is split into $H_{1A}$ and $H_{1B}$, the prior mass of $H_1$ is divided while $H_2$ keeps its full share. This is not a strange or adversarial redistribution — it is the obvious consequence of refinement.
 
-3. **The winner depends on a non-evidential choice.** In the new-hypothesis case (Example 1), the same agent, with the same evidence, the same likelihoods, and the same initial credences about $H_1$ and $H_2$, reaches opposite conclusions depending on how prior mass is redistributed to $H_3$. In the subdivision cases (Examples 2 and 3), the agent's likelihoods change as refinement reveals the internal structure of a composite hypothesis — but the prior split is still a non-evidential modelling choice that determines the winner.
+3. **The winner depends on a non-evidential choice.** In the new-hypothesis case (Example 3), the same agent, with the same evidence, the same likelihoods, and the same initial credences about $H_1$ and $H_2$, reaches opposite conclusions depending on how prior mass is redistributed to $H_3$. In the subdivision cases (Examples 1 and 2), the agent's likelihoods change as refinement reveals the internal structure of a composite hypothesis — but the prior split is still a non-evidential modelling choice that determines the winner.
 
 4. **"Just use proportional redistribution" is not a solution.** Proportional redistribution preserves the prior ratio by construction, but:
    - It is not a standard Bayesian commitment.
@@ -284,7 +274,7 @@ Beyond the rebuttals addressed in the examples above, three important Bayesian r
 
 **Response:** The Dutch book argument (de Finetti 1937) assumes a *fixed* algebra of events. It establishes that, given a fixed set of propositions, the agent's credences must satisfy the probability axioms on pain of sure loss. But it says nothing about what happens when the algebra *changes* — i.e., when new propositions (hypotheses) are added. The very question at issue — how to set priors over an expanded hypothesis space — is one the Dutch book framework does not address. De Finetti's coherence theorem tells the agent that her new priors must sum to 1 and be non-negative; it does not tell her how to distribute mass among the hypotheses.
 
-Moreover, the Dutch book argument presupposes that the agent *has* genuine beliefs about the expanded space. But in the case of a genuinely new hypothesis — one the agent has never considered — there is no pre-existing credence to be coherent with. The agent must form new beliefs from scratch, and the Dutch book framework provides no constraint on how this is done. Winner reversal exploits exactly this gap: the step from a closed-world prior to an open-world prior is unconstrained by coherence.
+Moreover, the Dutch book argument presupposes that the agent *has* genuine beliefs about the expanded space. But in the case of a genuinely new hypothesis — one the agent has never considered — there is no pre-existing credence to be coherent with. The agent must form new beliefs from scratch, and the Dutch book framework provides no constraint on how this is done. Winner reversal exploits exactly this gap: the step from a closed-world prior to an open-world prior is unconstrained by coherence. (Extensions of Dutch book arguments to dynamic settings — e.g., Skyrms 1990 — address sequential updating within a fixed space, not the expansion of the space itself. The redistribution question remains untouched.)
 
 ### 8.2 The Likelihoodist Comparison
 
@@ -368,7 +358,11 @@ By Theorem 1', this change in the prior ratio means there exists evidence $E$ fo
 
 Now the key tension. A Bayesian might respond: "Axiom (a) governs additions, axiom (b) governs subdivisions. These are different operations, so I can accept both without conflict — proportional redistribution for additions, natural redistribution for subdivisions."
 
-But this escape requires a *sharp, principled distinction* between "addition" and "subdivision" — and no such distinction exists in general. When a biologist discovers that what was classified as one species is actually two, is the second species a "genuinely new hypothesis" or a "subdivision of the old species hypothesis"? When a physicist proposes that dark matter consists of two particle types rather than one, is each type "new" or a "subdivision"? In practice, many hypothesis-birth events are simultaneously describable as additions and subdivisions.
+But this escape requires a *sharp, principled distinction* between "addition" and "subdivision" — and no such distinction exists in general.
+
+A Bayesian might propose *logical entailment* as the criterion: if the new hypothesis is a proper subset (in possible-worlds terms) of an existing hypothesis, it is a subdivision; otherwise it is an addition. This sounds principled, but it fails in practice. When a biologist discovers that what was classified as one species is actually two, the new species are *not* logical subsets of the old species concept — they have different essential properties, different diagnostic criteria, and different evolutionary histories. Yet the operation is naturally understood as subdivision: the old species hypothesis has been refined. Conversely, a genuinely new hypothesis (say, a novel disease mechanism) may logically entail a subset of the cases previously attributed to an existing hypothesis, making it look like a subdivision under the entailment criterion even though the scientist treats it as a new explanation. The entailment criterion cross-classifies in both directions.
+
+More broadly: when a physicist proposes that dark matter consists of two particle types rather than one, is each type "new" or a "subdivision"? In practice, many hypothesis-birth events are simultaneously describable as additions and subdivisions.
 
 If the agent classifies the event as an addition, axiom (a) requires proportional redistribution. If the agent classifies it as a subdivision, axiom (b) requires non-proportional redistribution. Different classifications produce different prior distributions, and by Theorem 1', different classifications can produce different winners. The *classification itself* — addition or subdivision — is a non-evidential choice that determines the outcome.
 
