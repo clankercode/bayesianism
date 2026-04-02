@@ -13,6 +13,22 @@ FRONTMATTER_RE = re.compile(r"^---\n(.*?)\n---\n?", re.DOTALL)
 HEADING_RE = re.compile(r"^(#{1,6})\s+(.*)$")
 LIST_RE = re.compile(r"^(\s*)-\s+(.*)$")
 
+CHIP_LABELS = {
+    "topic": "Root topic or main claim",
+    "D": "Decisive criticism",
+    "R": "Reply or rebuttal",
+    "S": "Support or explanatory note",
+    "Q": "Open question",
+    "Alt": "Alternative framing or competing option",
+    "open": "Unresolved",
+    "resolved-correct": "Accepted as correct",
+    "resolved-incorrect": "Answered or rejected",
+    "parked": "Intentionally deferred",
+    "src": "Directly supported by cited source material",
+    "inferred": "Editor synthesis or inference",
+    "todo": "Missing support or follow-up needed",
+}
+
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
@@ -62,11 +78,31 @@ def resolve_link(base_dir: Path, href: str) -> str:
 def render_chip(token: str, index: int) -> str:
     slug = re.sub(r"[^a-z0-9]+", "-", token.lower()).strip("-") or "tag"
     classes = ["chip"]
+    title = CHIP_LABELS.get(token)
+
     if index == 0 and re.search(r"\d", token):
         classes.append("chip-id")
+        if title is None:
+            if token == "R0":
+                title = "Node ID: R0 (root node)"
+            else:
+                match = re.match(r"^([A-Za-z]+)([0-9].*)$", token)
+                if match:
+                    prefix = match.group(1)
+                    prefix_label = CHIP_LABELS.get(prefix)
+                    if prefix_label:
+                        title = f"Node ID: {token} ({prefix_label})"
+            if title is None and ("/" in token or "." in token):
+                title = f"Reference label: {token}"
     else:
         classes.append(f"chip-{slug}")
-    return f'<span class="{" ".join(classes)}">{html.escape(token)}</span>'
+
+    title_attr = (
+        f' title="{html.escape(title, quote=True)}" aria-label="{html.escape(title, quote=True)}"'
+        if title
+        else ""
+    )
+    return f'<span class="{" ".join(classes)}"{title_attr}>{html.escape(token)}</span>'
 
 
 def render_inline(text: str, base_dir: Path) -> str:
