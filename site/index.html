@@ -41,11 +41,11 @@
   <h1>The Catch-All Collapse</h1>
   <p class="subtitle">
     Bayes' theorem needs exhaustive hypotheses. Science never has them.<br>
-    The resulting gap is not small, not temporary, and not fixable.
+    The resulting gap is not small, and current Bayesian fixes do not remove it.
   </p>
   <p class="meta">
     An interactive companion to
-    <a href="#">"How Residual Hypotheses Undermine Bayesian Epistemology"</a>
+    <a href="https://github.com/XertroV/bayesian-inconsistencies/tree/main/paper" target="_blank" rel="noopener noreferrer">"How Residual Hypotheses Undermine Bayesian Epistemology"</a>
   </p>
   <div class="scroll-cue">Scroll to explore &#8595;</div>
 </header>
@@ -84,7 +84,7 @@
     </p>
 
     <h3>The Trilemma</h3>
-    <p>There are exactly three things you can do with $P(E \mid H_c)$, and each one fails.</p>
+    <p>There are three basic ways to handle $P(E \mid H_c)$, and the paper argues that every more sophisticated proposal reduces to one of them.</p>
 
     <div class="trilemma-grid">
       <div class="trilemma-card">
@@ -111,10 +111,10 @@
         <div class="horn-label">Horn C</div>
         <h4>Eliminate the Catch-All</h4>
         <p>
-          Claim your hypotheses <em>are</em> exhaustive. This is either a logical
-          trick (defining $H_c = \neg(H_1 \lor \cdots)$, which still needs a likelihood)
-          or the claim that you have thought of everything -- historically falsified
-          at every major juncture of science.
+          Treat the live model class as if it were enough. This may be a logical
+          partition, a claim of genuine exhaustiveness, or the pragmatic move of
+          conditioning on the current model class. As statistics this can be useful;
+          as epistemology it makes unconceived alternatives invisible.
         </p>
         <span class="fatal">Fatal: false certainty</span>
       </div>
@@ -383,9 +383,9 @@
   <div class="content-wrap">
     <h2>The Defenses (and Why They Fail)</h2>
     <p>
-      Six standard responses have been offered to rescue Bayesian epistemology from the
-      catch-all problem. Each succeeds in a restricted domain -- and fails precisely where
-      it matters most. Click to expand.
+      The paper now considers fourteen responses. Some are classic defenses; the later ones
+      are more sophisticated retreats. The pattern is the same throughout: each succeeds in
+      a restricted domain and fails, or concedes the point, where open-world reasoning begins.
     </p>
 
     <!-- Defense 1: Convergence -->
@@ -521,8 +521,8 @@
         <p>
           In practice, Bayesian model comparison conditions on the model class: "given that
           the true model is one of these, which is best supported?" This is explicit about
-          scope. It avoids the catch-all entirely. Gelman et al. (2013) embrace this:
-          "all models are wrong, but some are useful."
+          scope. It avoids the catch-all entirely and is legitimate as model comparison
+          within a specified class.
         </p>
         <h4>Why it fails</h4>
         <p>
@@ -571,11 +571,217 @@
       </div></div>
     </div>
 
+    <div class="accordion-item">
+      <button class="accordion-header">
+        <span class="arrow">&#9654;</span>
+        <span class="defense-number">7</span>
+        Imprecise Probabilities / Robust Bayesianism
+      </button>
+      <div class="accordion-body"><div class="accordion-body-inner">
+        <h4>The defense</h4>
+        <p>
+          Drop the demand for point-valued credences. Treat $P(E \mid H_c)$ as an interval,
+          propagate that interval through Bayes' theorem, and report a credal set rather than
+          a single posterior. On this view, the paper's indeterminacy theorem is a feature, not a bug.
+        </p>
+        <h4>Why it fails</h4>
+        <p>
+          As a response to <em>precise</em> Bayesianism, this is the strongest retreat. But it
+          gives up the traditional promise that rational agents get determinate credences from evidence.
+          It also still needs justified bounds on $P(E \mid H_c)$, and wide honest bounds can leave the
+          output too broad to guide theory choice sharply.
+        </p>
+        <div class="verdict">
+          <strong>Verdict:</strong> A serious and honest retreat. It is compatible with the paper's results,
+          but it weakens Bayesian epistemology from determinate belief to interval-valued belief.
+        </div>
+      </div></div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-header">
+        <span class="arrow">&#9654;</span>
+        <span class="defense-number">8</span>
+        Hierarchical Bayes / Hyperpriors on $\lambda$
+      </button>
+      <div class="accordion-body"><div class="accordion-body-inner">
+        <h4>The defense</h4>
+        <p>
+          Treat $\lambda = P(E \mid H_c)$ as another unknown parameter. Put a hyperprior on it,
+          marginalize over it, and stay fully inside the Bayesian framework.
+        </p>
+        <h4>Why it fails</h4>
+        <p>
+          The hyperprior inherits the same justification problem as $\lambda$ itself. Different
+          hyperpriors yield different marginalized posteriors, and no level of the hierarchy has
+          empirical access to what unconceived theories predict. The arbitrariness is displaced upward,
+          not removed.
+        </p>
+        <div class="verdict">
+          <strong>Verdict:</strong> Hierarchical Bayes is powerful elsewhere, but here it is Horn A in
+          distributional clothing.
+        </div>
+      </div></div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-header">
+        <span class="arrow">&#9654;</span>
+        <span class="defense-number">9</span>
+        Bayesian Nonparametrics
+      </button>
+      <div class="accordion-body"><div class="accordion-body-inner">
+        <h4>The defense</h4>
+        <p>
+          Infinite or growing model classes seem to absorb novelty. Dirichlet processes and related
+          methods allow new hypotheses to emerge from the prior as the data demand them.
+        </p>
+        <h4>Why it fails</h4>
+        <p>
+          The base measure still says what novel hypotheses are like, and the concentration parameter
+          still controls openness to novelty. Those are catch-all commitments by another name. And the
+          space remains parametrically structured: an infinite family of one model type is not the same
+          thing as open-ended scientific theory space.
+        </p>
+        <div class="verdict">
+          <strong>Verdict:</strong> A genuine technical achievement for flexible modeling, but not a solution
+          to unconceived alternatives in scientific epistemology.
+        </div>
+      </div></div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-header">
+        <span class="arrow">&#9654;</span>
+        <span class="defense-number">10</span>
+        Iterative Model Expansion
+      </button>
+      <div class="accordion-body"><div class="accordion-body-inner">
+        <h4>The defense</h4>
+        <p>
+          Real Bayesian practice is iterative: build a model, test it, expand the hypothesis space when
+          anomalies appear, and continue. The catch-all is only a temporary placeholder.
+        </p>
+        <h4>Why it fails</h4>
+        <p>
+          At every snapshot the agent still needs posteriors now, and those still depend on
+          $P(E \mid H_c)$. The trigger for model expansion is also extra-Bayesian: posterior predictive
+          checks, domain judgment, and creative theory construction do the real epistemic work. Expansion
+          reintroduces a new residual catch-all each time.
+        </p>
+        <div class="verdict">
+          <strong>Verdict:</strong> Excellent scientific workflow, but not a self-sufficient Bayesian
+          epistemology.
+        </div>
+      </div></div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-header">
+        <span class="arrow">&#9654;</span>
+        <span class="defense-number">11</span>
+        The Bayesian Brain / Free Energy Principle
+      </button>
+      <div class="accordion-body"><div class="accordion-body-inner">
+        <h4>The defense</h4>
+        <p>
+          If biological cognition is fundamentally Bayesian, then organisms must already solve the
+          novelty problem in practice. Brains handle open environments, so the catch-all cannot be fatal.
+        </p>
+        <h4>Why it fails</h4>
+        <p>
+          This defense equivocates between descriptive neuroscience and normative epistemology. Even if
+          some brain processes are Bayesian-like, perceptual inference operates inside structured generative
+          models, not open-ended scientific theory choice. And what brains do is not automatically what
+          rational belief ought to do.
+        </p>
+        <div class="verdict">
+          <strong>Verdict:</strong> A live research program in cognitive science, but not a rebuttal to the
+          paper's epistemological claim.
+        </div>
+      </div></div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-header">
+        <span class="arrow">&#9654;</span>
+        <span class="defense-number">12</span>
+        PAC-Bayes Learning Theory
+      </button>
+      <div class="accordion-body"><div class="accordion-body-inner">
+        <h4>The defense</h4>
+        <p>
+          PAC-Bayes bounds show that Bayesian-like procedures can generalize well even when the prior is
+          misspecified. The suggestion is that predictive guarantees rescue the framework.
+        </p>
+        <h4>Why it fails</h4>
+        <p>
+          Those guarantees concern predictive performance within a model class, not whether posterior
+          probabilities are correct as degrees of belief about which theory is true. If the true theory is
+          in the catch-all, PAC-Bayes still tells you only how well you do relative to the best wrong model.
+        </p>
+        <div class="verdict">
+          <strong>Verdict:</strong> Useful learning theory, wrong target. Prediction guarantees are not the
+          same thing as an epistemology of truth-directed belief.
+        </div>
+      </div></div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-header">
+        <span class="arrow">&#9654;</span>
+        <span class="defense-number">13</span>
+        The Pragmatic / Decision-Theoretic Defense
+      </button>
+      <div class="accordion-body"><div class="accordion-body-inner">
+        <h4>The defense</h4>
+        <p>
+          Even if posteriors are indeterminate, Bayesian decision theory may still guide action. Robust
+          decision rules can hedge across a range of admissible posteriors.
+        </p>
+        <h4>Why it fails</h4>
+        <p>
+          This may help with action, but it concedes the paper's main epistemological point. If the best
+          reply is "belief is indeterminate but we can still choose," then Bayesianism has been demoted
+          from a theory of rational credence to a decision tool under uncertainty.
+        </p>
+        <div class="verdict">
+          <strong>Verdict:</strong> A pragmatic retreat with real value, but it agrees with the paper that
+          open-world posteriors are not determinate.
+        </div>
+      </div></div>
+    </div>
+
+    <div class="accordion-item">
+      <button class="accordion-header">
+        <span class="arrow">&#9654;</span>
+        <span class="defense-number">14</span>
+        Falsificationist Bayesianism
+      </button>
+      <div class="accordion-body"><div class="accordion-body-inner">
+        <h4>The defense</h4>
+        <p>
+          Use Bayesian tools for model checking rather than as the final word on belief. On this view,
+          the catch-all is a diagnostic signal telling you when to go back to the drawing board.
+        </p>
+        <h4>Why it fails</h4>
+        <p>
+          This is arguably the best way to use Bayesian tools in practice, but it abandons the "logic of
+          science" claim. It also leaves the diagnostic threshold sensitive to the same unknown catch-all
+          parameter. The creative and critical work of generating alternatives does the heavy lifting.
+        </p>
+        <div class="verdict">
+          <strong>Verdict:</strong> Excellent scientific practice, but what makes it work is not Bayes'
+          theorem alone. The workflow is broader, and partly non-Bayesian.
+        </div>
+      </div></div>
+    </div>
+
     <p style="margin-top: 1.5rem;">
-      The pattern is clear. Each defense works where the catch-all is absent and fails where
-      it is present. This is not a coincidence. The catch-all problem is a <em>structural</em>
-      feature of Bayesian inference applied to open-world reasoning, and no defense operating
-      within the framework's own resources can eliminate it.
+      The pattern is clear. Some defenses fail directly; the strongest newer ones often succeed
+      only by retreating to a more modest claim: Bayesianism as a useful statistical or decision
+      tool within broader scientific practice. The site follows the paper in treating that retreat
+      as significant, not embarrassing.
     </p>
   </div>
 </section>
@@ -609,13 +815,20 @@
       been conceived. And in those cases, the machinery demands a number where no number exists.
     </p>
     <p>
-      Recognizing this clearly is not a counsel of despair. It is the first step toward
-      frameworks that can handle the open world honestly -- without requiring us to quantify
-      our ignorance of what we have not yet imagined.
+      The paper is explicit about what this does <em>not</em> show. It does not show that Bayesian
+      methods should be abandoned, that rival epistemologies are problem-free, or that the catch-all
+      problem is impossible to solve in principle. It shows a narrower claim: the currently available
+      Bayesian replies do not restore determinate open-world credences.
+    </p>
+    <p>
+      That leaves room for more modest Bayesian positions and for alternatives that do not require
+      assigning probabilities to unconceived theories at all. The paper points toward that broader
+      landscape without pretending to settle it here.
     </p>
 
     <div class="link-row">
-      <a class="link-btn" href="https://github.com/XertroV/bayesian-inconsistencies" target="_blank">Source Code &amp; Full Paper</a>
+      <a class="link-btn" href="https://github.com/XertroV/bayesian-inconsistencies" target="_blank" rel="noopener noreferrer">Source Code</a>
+      <a class="link-btn" href="https://github.com/XertroV/bayesian-inconsistencies/tree/main/paper" target="_blank" rel="noopener noreferrer">Paper Draft</a>
     </div>
 
     <p class="footnote" style="margin-top: 2rem;">
