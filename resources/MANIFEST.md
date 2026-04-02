@@ -11,12 +11,8 @@ Downloaded reference books for citation verification. PDFs are gitignored (too l
 
 | Jaynes2003_ProbabilityTheory.pdf | altexploit.wordpress.com (free, no login) | https://altexploit.wordpress.com/wp-content/uploads/2017/07/e-t-jaynes-probability-theory-the-logic-of-science.pdf | 6.2MB | Pre-publication manuscript PDF, searchable, 592pp (chapters 1-30 + appendices) |
 
-## Not yet downloaded
-
-| Book | Best available source | Notes |
-|------|----------------------|-------|
-| Stanford 2006 *Exceeding Our Grasp* | No free full text found; author's related papers at UCI | https://faculty.sites.uci.edu/pkylestanford/publications/ -- 25+ papers with PDF links covering the book's core arguments. Book DOI: 10.1093/0195174089.001.0001 |
-| Walley 1991 *Statistical Reasoning with Imprecise Probabilities* | Sciarium (requires free registration) | https://sciarium.com/file/208171/ -- 719pp PDF, 17.35MB. Also: Internet Archive borrow at https://archive.org/details/statisticalreaso0000wall |
+| Stanford2006_ExceedingOurGrasp.pdf | Anna's Archive / LibGen via IPFS (no login) | https://gateway.pinata.cloud/ipfs/bafykbzacebfgq6u4bobhtelkilglknd3cjurcqwap77spcdmxu5bwz2fczjqa | 2.1MB | PDF (searchable, 249pp, paperback edition ISBN 978-0-19-975153-2) |
+| Walley1991_StatisticalReasoningImprecise.pdf | Anna's Archive / LibGen via IPFS (no login) | https://gateway.pinata.cloud/ipfs/bafykbzacec5x3vcvugmxjxzj6vsrc4c47wvjwrgvunbt6loexftalrftbuueo | 17.4MB | PDF (scanned OCR, 719pp, Springer reprint DOI 10.1007/978-1-4899-3472-7) |
 
 ## Download script
 
@@ -27,6 +23,8 @@ curl -L -o HowsonUrbach2006_ScientificReasoning3ed.pdf "http://fitelson.org/prob
 curl -L -o Savage1972_FoundationsOfStatistics.pdf "https://gwern.net/doc/statistics/decision/1972-savage-foundationsofstatistics.pdf"
 curl -L -o VanFraassen1989_LawsAndSymmetry.pdf "https://joelvelasco.net/teaching/120/vanfraassen__Laws_and_Symmetry.pdf"
 curl -L -o Jaynes2003_ProbabilityTheory.pdf "https://altexploit.wordpress.com/wp-content/uploads/2017/07/e-t-jaynes-probability-theory-the-logic-of-science.pdf"
+curl -L -o Stanford2006_ExceedingOurGrasp.pdf "https://gateway.pinata.cloud/ipfs/bafykbzacebfgq6u4bobhtelkilglknd3cjurcqwap77spcdmxu5bwz2fczjqa"
+curl -L -o Walley1991_StatisticalReasoningImprecise.pdf "https://gateway.pinata.cloud/ipfs/bafykbzacec5x3vcvugmxjxzj6vsrc4c47wvjwrgvunbt6loexftalrftbuueo"
 ```
 
 Downloaded: 2026-04-02

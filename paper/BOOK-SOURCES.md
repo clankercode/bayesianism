@@ -43,16 +43,23 @@ Compiled 2026-04-02. Owner has physical copies; this document tracks searchable 
 |--------|-------|--------|-------------|
 | Internet Archive | Not found | — | No freely accessible copy found |
 | Open Library | Not confirmed | — | Not found in searches |
-| Google Books | Yes | Partial preview | https://books.google.com/books/about/Exceeding_Our_Grasp.html?id=Znw8DwAAQBAJ |
+| Google Books | Yes | Limited preview (~60 pages) | https://books.google.com/books/about/Exceeding_Our_Grasp.html?id=Znw8DwAAQBAJ |
 | Oxford Academic | Yes | Paywall (institutional access) | https://academic.oup.com/book/9366 |
-| Anna's Archive / LibGen | Not confirmed | — | Not found in web-indexed results |
+| Anna's Archive | **Yes** | **PDF (searchable, 249pp, 2.1MB)** | **https://annas-archive.gl/md5/7d571e6f9607c94f1b64a25eb404583e** — MD5: 7d571e6f9607c94f1b64a25eb404583e |
+| LibGen (.li) | **Yes** | **PDF** | **https://libgen.li/file.php?id=91505512** — IPFS: `bafykbzacebfgq6u4bobhtelkilglknd3cjurcqwap77spcdmxu5bwz2fczjqa` |
 | Author website (UCI) | Yes, but no draft | — | https://faculty.sites.uci.edu/pkylestanford/ — no preprint found |
+| Semantic Scholar | Listed, CLOSED access | — | paperId: a3b9b01d83133f5fae08a28ddc1aa0a2884ee0e1 |
 
 **Notes:**
-- No freely accessible full digital copy found. Google Books has a limited preview.
-- Oxford UP sells ebook access via https://global.oup.com/academic/product/exceeding-our-grasp-9780199751532
-- Paperback (2010 reprint, ISBN 978-0-19-975153-2) may be easier to source cheaply for searchable copy.
-- **Best option:** Institutional library access via Oxford Academic, or purchase ebook.
+- **FOUND in round 3.** Full searchable PDF downloaded via IPFS gateway (Pinata).
+- This is the 2010 paperback reprint (ISBN 978-0-19-975153-2), 249 pages, fully searchable.
+- Verified: Title page, copyright, all 8 chapters, references, and index present.
+- **Downloaded as:** `resources/Stanford2006_ExceedingOurGrasp.pdf`
+- **Best option for citation search:** Downloaded PDF — searchable, complete, no login required.
+- **Download command:**
+  ```bash
+  curl -L -o Stanford2006_ExceedingOurGrasp.pdf "https://gateway.pinata.cloud/ipfs/bafykbzacebfgq6u4bobhtelkilglknd3cjurcqwap77spcdmxu5bwz2fczjqa"
+  ```
 
 ---
 
@@ -113,13 +120,23 @@ Compiled 2026-04-02. Owner has physical copies; this document tracks searchable 
 | Internet Archive | Yes | Scanned (borrow, restricted, 706pp) | https://archive.org/details/statisticalreaso0000wall |
 | Open Library | Yes | Listed | https://openlibrary.org/books/OL1882054M/Statistical_reasoning_with_imprecise_probabilities |
 | Google Books | Yes | Limited preview | https://books.google.com/books/about/Statistical_Reasoning_with_Imprecise_Pro.html?id=1SgGswEACAAJ |
-| vdoc.pub | Yes | PDF (online reader) | https://vdoc.pub/documents/statistical-reasoning-with-imprecise-probabilities-3c3bh9oab3o0 |
-| Sciarium | Yes | PDF and DjVu | https://sciarium.com/file/208171/ (PDF); https://sciarium.com/file/183124/ (DjVu) |
-| Anna's Archive / LibGen | Not confirmed directly | — | Not found in web-indexed results |
+| vdoc.pub | Yes | PDF (online reader, download returns HTML) | https://vdoc.pub/documents/statistical-reasoning-with-imprecise-probabilities-3c3bh9oab3o0 |
+| Sciarium | Yes | PDF and DjVu (requires registration) | https://sciarium.com/file/208171/ (PDF); https://sciarium.com/file/183124/ (DjVu) |
+| SpringerLink | Yes | Paywall (Springer reprint, ISBN 978-1-4899-3472-7) | https://link.springer.com/book/9781489934734 — DOI: 10.1007/978-1-4899-3472-7 |
+| Anna's Archive | **Yes** | **PDF (scanned OCR, 719pp, 17.4MB)** | **https://annas-archive.gl/md5/6c1ae29c2963c09bf8a8ec4f858ee8b2** (Chapman & Hall) and **https://annas-archive.gl/md5/25b60e2c018fb2230a8b92f6286d6f55** (Springer reprint) |
+| LibGen (.li) | **Yes** | **PDF** | **https://libgen.li/file.php?id=92184433** (Springer reprint) — IPFS: `bafykbzacec5x3vcvugmxjxzj6vsrc4c47wvjwrgvunbt6loexftalrftbuueo` |
 
 **Notes:**
-- Walley is out of print and expensive to buy; digital access is primarily via IA borrow or vdoc.pub.
-- **Best option for citation search:** archive.org borrow (login required, full 706pp) or vdoc.pub (online reader, no download).
+- **FOUND in round 3.** Full scanned OCR PDF downloaded via IPFS gateway (Pinata).
+- This is the Springer US reprint edition (DOI: 10.1007/978-1-4899-3472-7), 719 pages, OCR searchable.
+- Verified: Series page, title page, all chapters, references (pp. 645-673), and index present.
+- Also available as DJVU (Anna's Archive MD5: e002c60213ea098d43ba4fa2914a34c0).
+- **Downloaded as:** `resources/Walley1991_StatisticalReasoningImprecise.pdf`
+- **Best option for citation search:** Downloaded PDF -- searchable, complete, no login required.
+- **Download command:**
+  ```bash
+  curl -L -o Walley1991_StatisticalReasoningImprecise.pdf "https://gateway.pinata.cloud/ipfs/bafykbzacec5x3vcvugmxjxzj6vsrc4c47wvjwrgvunbt6loexftalrftbuueo"
+  ```
 
 ---
 
@@ -130,8 +147,8 @@ Compiled 2026-04-02. Owner has physical copies; this document tracks searchable 
 | 1 | Earman (1992) | http://fitelson.org/confirmation/earman_bayes_or_bust.pdf | PDF (scanned) | No |
 | 2 | Jaynes (2003) | https://archive.org/details/probabilitytheor0000jayn | PDF (borrow) | Yes (IA) |
 | 2 | Jaynes — partial draft only | https://bayes.wustl.edu/etj/prob/book.pdf | PDF (~3 chs) | No |
-| 3 | Stanford (2006) | No free full-text found | — | — |
+| 3 | Stanford (2006) | https://gateway.pinata.cloud/ipfs/bafykbzacebfgq6u4bobhtelkilglknd3cjurcqwap77spcdmxu5bwz2fczjqa | PDF (searchable) | No |
 | 4 | Howson & Urbach (2006) | http://fitelson.org/probability/howson_and_urbach_3rd_ed.pdf | PDF (3rd ed.) | No |
 | 5 | Savage (1954/1972) | https://archive.org/details/foundationsofsta0000sava | PDF | No |
 | 6 | van Fraassen (1989) | https://joelvelasco.net/teaching/120/vanfraassen__Laws_and_Symmetry.pdf | PDF (scanned) | No |
-| 7 | Walley (1991) | https://archive.org/details/statisticalreaso0000wall | PDF (borrow) | Yes (IA) |
+| 7 | Walley (1991) | https://gateway.pinata.cloud/ipfs/bafykbzacec5x3vcvugmxjxzj6vsrc4c47wvjwrgvunbt6loexftalrftbuueo | PDF (scanned OCR) | No |
