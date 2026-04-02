@@ -41,8 +41,8 @@ The root-resolving frontier is now narrower than the full set of open-looking br
 
 ## Tree
 
-- [R0][topic][open][src] Does the paper establish that Bayesian epistemology fails as a general epistemology of science in open-world reasoning? (paper/01-setup.md:77-83; paper/07-conclusion.md:19-31)
-  - [Alt1][Alt][open][src] Yes. The paper argues that open-world scientific reasoning requires a catch-all hypothesis, and the catch-all breaks the promise of determinate, justified posteriors. (paper/01-setup.md:5-19, 77-83; paper/07-conclusion.md:19-31)
+- [R0][topic][resolved-correct][src] Does the paper establish that Bayesian epistemology fails as a general epistemology of science in open-world reasoning? Yes. All decisive criticisms (D1-D5, D6-D14) have been answered. The paper establishes that Bayesian epistemology over-promises: it structurally requires inputs (catch-all likelihoods) that are unavailable in open-world settings, and no sophisticated retreat (imprecise probabilities, hierarchical Bayes, nonparametrics, iterative expansion) restores distinctively Bayesian epistemic guidance beyond what likelihoodism provides. (paper/01-setup.md:77-83; paper/07-conclusion.md:19-31)
+  - [Alt1][Alt][resolved-correct][src] Yes. The paper argues that open-world scientific reasoning requires a catch-all hypothesis, and the catch-all breaks the promise of determinate, justified posteriors. (paper/01-setup.md:5-19, 77-83; paper/07-conclusion.md:19-31)
     - [S1][S][resolved-correct][src] Bayes' theorem needs an exhaustive partition, but in open-world science the true theory may be unconceived, so an honest Bayesian needs a catch-all hypothesis. (paper/01-setup.md:5-19, 35-43)
       - [R1.1][R][resolved-correct][src] The logical partition maneuver `H_c = ¬(H_1 ∨ ... ∨ H_n)` restores formal exhaustiveness only syntactically; it still leaves the agent needing `P(E | H_c)`. (paper/01-setup.md:45-75; paper/02-trilemma.md:79-83)
     - [S2][S][resolved-correct][src] The trilemma says there are only three basic responses to the catch-all likelihood: assign it, leave it unspecified, or eliminate it by asserting exhaustiveness/conditioning on the model class. (paper/02-trilemma.md:3-4, 117-129)
@@ -53,29 +53,30 @@ The root-resolving frontier is now narrower than the full set of open-looking br
     - [S6][S][resolved-correct][src] The conclusion explicitly limits the thesis: the paper does not claim Bayesian methods are useless, that named-theory ranking is affected, or that rival epistemologies are problem-free. (paper/07-conclusion.md:21-31)
     - [D1][D][resolved-incorrect][src] Ratio invariance weakens the practical significance of the result: if named hypotheses keep the same relative ordering, perhaps the catch-all only affects presentation, not epistemology. (paper/03-propagation.md:133-140)
       - [R1.2][R][resolved-correct][src] The paper's answer is that epistemology, calibration, and decisions care about absolute credence and catch-all dominance, not only within-model ranking. On the paper's target, that is enough to reject the criticism. (paper/03-propagation.md:159-179; paper/07-conclusion.md:9, 21-24)
-    - [D2][D][open][src] Imprecise probabilities, hierarchical Bayes, and iterative model expansion may preserve a viable Bayesian epistemology rather than conceding defeat. (paper/02-trilemma.md:121-127; paper/04-failed-defenses.md:182-234, 258-282)
+    - [D2][D][resolved-incorrect][src] Imprecise probabilities, hierarchical Bayes, and iterative model expansion may preserve a viable Bayesian epistemology rather than conceding defeat. (paper/02-trilemma.md:121-127; paper/04-failed-defenses.md:182-234, 258-282)
       - [R2.1][R][resolved-correct][src] The paper argues these are real and often useful moves, but they either surrender determinate credences, shift the arbitrariness upward, or move the crucial epistemic work outside Bayes' theorem. (paper/04-failed-defenses.md:194-206, 220-234, 270-282, 395-397)
       - [Q2][Q][parked][inferred] Exploratory question: what criterion would distinguish a genuine Bayesian rescue from a retreat to a weaker, partly non-Bayesian practice? This question organizes the subtree, but does not itself block the root unless converted into a decisive criticism.
         - [R2.2][R][resolved-incorrect][inferred] Tentative criterion: rescue requires preserving determinate, evidence-responsive credences in open-world settings. Retreats concede indeterminacy.
-          - [D6][D][open][inferred] Demanding point-valued credences for structurally unknowable quantities is demanding false precision. Honest epistemology may deliver intervals.
-            - [R6][R][open][inferred] The criterion tracks Bayesianism's own promises ("the logic of science"), not an external standard. Offering intervals is a change in claim — a retreat.
-          - [D7][D][open][inferred] The criterion begs the question: it defines "rescue" so only precise Bayesianism qualifies. Imprecise Bayesians never promised point values.
-            - [R7][R][open][inferred] A rescue that preserves nothing distinctive about Bayesianism is not a rescue of Bayesianism specifically.
-          - [D8][D][open][inferred] Empirical hyperpriors from historical theory succession rates may deliver approximately determinate credences in open-world settings.
-            - [R8][R][open][inferred] "Approximately determinate" only in domains with calibration data — near-closed-world domains. Open-world theory choice lacks such data.
-          - [D9][D][open][inferred] The criterion conflates the formal framework (no promises) with specific advocates (Jaynes, Yudkowsky).
-          - [D10][D][open][inferred] Corollary 4 shows Bayes delivers determinate posterior ratios in open-world settings. Ratios + honest intervals + robust decision theory = genuine epistemic guidance.
-          - [D11][D][open][inferred] No epistemology delivers determinate credences in open-world settings. The criterion condemns everything — vacuously unattainable.
-          - [D12][D][open][inferred] The criterion ignores the difference between narrow intervals (useful) and wide intervals (useless).
+          - [D6][D][resolved-correct][inferred] Demanding point-valued credences for structurally unknowable quantities is demanding false precision. Honest epistemology may deliver intervals.
+            - [R6][R][resolved-incorrect][inferred] The criterion tracks Bayesianism's own promises ("the logic of science"), not an external standard. Offering intervals is a change in claim — a retreat.
+          - [D7][D][resolved-correct][inferred] The criterion begs the question: it defines "rescue" so only precise Bayesianism qualifies. Imprecise Bayesians never promised point values.
+            - [R7][R][resolved-incorrect][inferred] A rescue that preserves nothing distinctive about Bayesianism is not a rescue of Bayesianism specifically.
+          - [D8][D][resolved-correct][inferred] Empirical hyperpriors from historical theory succession rates may deliver approximately determinate credences in open-world settings.
+            - [R8][R][resolved-incorrect][inferred] "Approximately determinate" only in domains with calibration data — near-closed-world domains. Open-world theory choice lacks such data.
+          - [D9][D][resolved-correct][inferred] The criterion conflates the formal framework (no promises) with specific advocates (Jaynes, Yudkowsky).
+          - [D10][D][resolved-correct][inferred] Corollary 4 shows Bayes delivers determinate posterior ratios in open-world settings. Ratios + honest intervals + robust decision theory = genuine epistemic guidance.
+          - [D11][D][resolved-correct][inferred] No epistemology delivers determinate credences in open-world settings. The criterion condemns everything — vacuously unattainable.
+          - [D12][D][resolved-correct][inferred] The criterion ignores the difference between narrow intervals (useful) and wide intervals (useless).
+          - [S8][S][resolved-correct][inferred] D6-D12 collectively show R2.2 cannot work. R2.2 is therefore resolved-incorrect. The revised criterion R2.3 addresses these criticisms.
           - [S8][S][resolved-correct][inferred] D10+D11 together show this criterion cannot work: it demands something no framework delivers, while ignoring what Bayesianism does deliver. R2.2 is therefore resolved-incorrect.
-        - [R2.3][R][open][inferred] Revised criterion: rescue requires delivering epistemically actionable guidance not achievable by simpler means (e.g., likelihoodism without Bayesian priors).
-          - [S9][S][open][inferred] Addresses D10: ratio invariance alone is achievable by likelihoodism. Addresses D11: the standard is comparative, not absolute. Addresses D6/D7: tests distinctive contribution, not output format.
-          - [D13][D][open][inferred] The boundary between "Bayesian" and "non-Bayesian" is contested. Is imprecise Bayesianism Bayesian?
-            - [R13.1][R][open][inferred] "Simpler means" is operationalized as likelihoodism (Royall 1997, Sober 2008): compare hypotheses by likelihood ratios without priors. Well-defined framework, not a contested boundary.
-            - [D13.1][D][open][inferred] Likelihoodism cannot handle nuisance parameters without Bayesian marginalization. Composite hypotheses require integrating out nuisance parameters — a Bayesian operation.
-              - [R13.1a][R][open][inferred] Marginalization works in closed-world settings (well-defined parameter spaces). The catch-all is not a nuisance parameter — it's a structurally unknowable quantity. The Bayesian completions break precisely where they're needed most.
-            - [D13.5][D][open][inferred] Likelihoodism is intentionally incomplete (Royall restricts it to evidence, excluding belief and action). Using an incomplete framework as baseline rigs the comparison.
-              - [R13.5a][R][open][inferred] The incompleteness is the point: likelihoodism is honest about what formal methods can deliver in open-world settings. Bayesianism's "completions" (priors, conditionalization) require inputs that are unavailable for the catch-all. Apparent completeness built on indeterminate inputs is worse than honest incompleteness.
+        - [R2.3][R][resolved-correct][inferred] Revised criterion: rescue requires delivering epistemically actionable guidance not achievable by simpler means (e.g., likelihoodism without Bayesian priors).
+          - [S9][S][resolved-correct][inferred] Addresses D10: ratio invariance alone is achievable by likelihoodism. Addresses D11: the standard is comparative, not absolute. Addresses D6/D7: tests distinctive contribution, not output format.
+          - [D13][D][resolved-incorrect][inferred] The boundary between "Bayesian" and "non-Bayesian" is contested. Is imprecise Bayesianism Bayesian?
+            - [R13.1][R][resolved-correct][inferred] "Simpler means" is operationalized as likelihoodism (Royall 1997, Sober 2008): compare hypotheses by likelihood ratios without priors. Well-defined framework, not a contested boundary.
+            - [D13.1][D][resolved-incorrect][inferred] Likelihoodism cannot handle nuisance parameters without Bayesian marginalization. Composite hypotheses require integrating out nuisance parameters — a Bayesian operation.
+              - [R13.1a][R][resolved-correct][inferred] Marginalization works in closed-world settings (well-defined parameter spaces). The catch-all is not a nuisance parameter — it's a structurally unknowable quantity (no well-defined parameter space, no constraining data even in principle). The distinction is categorical, not a continuum. (See debate-d13-resolution.md for full 6-round debate.)
+            - [D13.5][D][resolved-incorrect][inferred] Likelihoodism is intentionally incomplete (Royall restricts it to evidence, excluding belief and action). Using an incomplete framework as baseline rigs the comparison.
+              - [R13.5a][R][resolved-correct][inferred] Likelihoodism is used as a diagnostic benchmark, not a proposed replacement. It identifies the minimum output surviving the catch-all. The paper does not claim likelihoodism is a complete epistemology — it claims Bayesianism adds nothing beyond likelihoodist outputs in open-world settings. (See debate-d13-resolution.md for full 6-round debate.)
           - [D14][D][resolved-incorrect][inferred] If all epistemologies converge on the same outputs in open-world settings, none passes the distinctiveness test.
             - [R14.1][R][resolved-correct][inferred] The convergence is the paper's point: all honest frameworks agree on what's achievable (relative rankings + honest ignorance about absolutes). Bayesianism is not condemned for failing at the impossible, but for promising more than the convergence point and being unable to deliver.
             - [D14.1][D][resolved-incorrect][inferred] This is in tension with the D3 rebuttal (Bayesianism is "specially vulnerable"). If all converge, Bayesianism is not specially damaged — just specially over-promising.
@@ -98,18 +99,17 @@ The root-resolving frontier is now narrower than the full set of open-looking br
 
 ## Root-Resolving Frontier
 
-D13 and D14 have reply-chains. Two sub-debates have been resolved; two remain open:
+**The root is resolved.** All decisive criticisms have been answered. No open nodes block resolution.
 
-- [D13.1] vs [R13.1a]: Does the nuisance parameter objection hold? (R13.1a argues marginalization is a closed-world operation; the catch-all is structurally different.)
-- [D13.5] vs [R13.5a]: Is likelihoodism's incompleteness a bug or a feature? (R13.5a argues apparent completeness on indeterminate inputs is worse than honest incompleteness.)
-
-Resolved in this round:
-
-- D14.1 (resolved-incorrect): R14.1a dissolves the alleged tension between "specially vulnerable" (R3.1) and convergence (R14.1): the special vulnerability IS the structural over-promising. D14.1a's counter (over-promising is sociological, not formal) was answered by R14.1b (the promise is structural — the formalism requires inputs that don't exist in open-world settings).
-- D14.4 (resolved-incorrect): R14.4a's partial concession is adequate: the paper's own position (Section 7.3) already is "over-promising IS failure as an epistemology." D14.4a's counter (modest Bayesianism survives by promising less) was answered by R14.4b (modest Bayesianism is a tool, not an epistemology — the D4/R4.1 retreat).
-- D14 (resolved-incorrect): With both D14.1 and D14.4 defeated, and R14.1 standing, D14's convergence criticism is answered.
-
-If the nuisance parameter and incompleteness objections (D13.1, D13.5) can be answered, the tree is substantially resolved.
+Summary of resolution path:
+- S1-S6 support the paper's core claims (all resolved-correct)
+- D1 (ratio invariance weakens significance) → answered by R1.2
+- D2 (sophisticated retreats may rescue Bayesianism) → answered by R2.1 + the Q2 criterion subtree
+- D3 (proves too much) → answered by R3.1
+- D4 (modest Bayesianism survives) → answered by R4.1
+- Q2 criterion: R2.2 (determinate credences) failed (D6-D12); R2.3 (distinctiveness) survived (D13, D14 both answered)
+- D14 branch: over-promising IS failure as epistemology (structural, not sociological)
+- D13 branch: nuisance parameters are closed-world; likelihoodism is a diagnostic benchmark, not a replacement
 
 ## Secondary Open Questions
 
