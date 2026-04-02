@@ -14,6 +14,21 @@ Downloaded reference books for citation verification. PDFs are gitignored (too l
 | Stanford2006_ExceedingOurGrasp.pdf | Anna's Archive / LibGen via IPFS (no login) | https://gateway.pinata.cloud/ipfs/bafykbzacebfgq6u4bobhtelkilglknd3cjurcqwap77spcdmxu5bwz2fczjqa | 2.1MB | PDF (searchable, 249pp, paperback edition ISBN 978-0-19-975153-2) |
 | Walley1991_StatisticalReasoningImprecise.pdf | Anna's Archive / LibGen via IPFS (no login) | https://gateway.pinata.cloud/ipfs/bafykbzacec5x3vcvugmxjxzj6vsrc4c47wvjwrgvunbt6loexftalrftbuueo | 17.4MB | PDF (scanned OCR, 719pp, Springer reprint DOI 10.1007/978-1-4899-3472-7) |
 
+## Not yet downloaded (no freely accessible full copy found)
+
+| Book | Status | Best Available Option | Notes |
+|------|--------|-----------------------|-------|
+| Royall1997_StatisticalEvidence.pdf | **Full book not found free** | Internet Archive 1-hour borrow (free IA account required): https://archive.org/details/statisticalevide0000roya | LCP-protected PDF, 11.5MB, 191pp. Direct download not possible — IA browser only. |
+
+### Royall (1997) — partial/related resources available free
+
+| File | Source | URL | Size | Format |
+|------|--------|-----|------|--------|
+| Royall1997_Ch1_FirstPrinciple.pdf | fitelson.org (free, no login) | http://fitelson.org/probability/royall.pdf | 444KB | Scanned PDF, Chapter 1 only |
+| Royall2004_LikelihoodParadigmChapter.pdf | errorstatistics.com (free, no login) | https://errorstatistics.com/wp-content/uploads/2014/08/royall_2004_likelihood_paradigm.pdf | >10MB | PDF, Royall's chapter in Taper & Lele (2004) |
+
+See full search log at: `paper/BOOK-SOURCES-royall.md`
+
 ## Download script
 
 ```bash
@@ -25,6 +40,10 @@ curl -L -o VanFraassen1989_LawsAndSymmetry.pdf "https://joelvelasco.net/teaching
 curl -L -o Jaynes2003_ProbabilityTheory.pdf "https://altexploit.wordpress.com/wp-content/uploads/2017/07/e-t-jaynes-probability-theory-the-logic-of-science.pdf"
 curl -L -o Stanford2006_ExceedingOurGrasp.pdf "https://gateway.pinata.cloud/ipfs/bafykbzacebfgq6u4bobhtelkilglknd3cjurcqwap77spcdmxu5bwz2fczjqa"
 curl -L -o Walley1991_StatisticalReasoningImprecise.pdf "https://gateway.pinata.cloud/ipfs/bafykbzacec5x3vcvugmxjxzj6vsrc4c47wvjwrgvunbt6loexftalrftbuueo"
+# Royall Chapter 1 only (full book not freely available):
+curl -L -o Royall1997_Ch1_FirstPrinciple.pdf "http://fitelson.org/probability/royall.pdf"
+# Royall 2004 chapter (different publication, same paradigm):
+curl -L -o Royall2004_LikelihoodParadigmChapter.pdf "https://errorstatistics.com/wp-content/uploads/2014/08/royall_2004_likelihood_paradigm.pdf"
 ```
 
 Downloaded: 2026-04-02
