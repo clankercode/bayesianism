@@ -15,6 +15,15 @@ Run Python scripts with `.venv/bin/python` if not activating the venv.
 Install packages with `uv pip install <pkg>` (not bare pip).
 This is an Arch Linux system.
 
+## Citations and Quotes
+
+- **Quotes must be exact** — both formatting and wording. Never paraphrase inside quotation marks. If you're unsure of the exact wording, paraphrase without quotes and cite the source.
+- **Citations must be completely verifiable and faithful.** Every citation needs enough detail that a reader can locate the exact passage: author, year, title, publisher/journal, and page numbers.
+- **Links are preferred.** Include DOIs (preferred), URLs, or other persistent links for every citation where available.
+- **Books need page numbers.** "Earman 1992" is not sufficient; "Earman 1992, p. 63" is.
+- **Never fabricate citations.** If you cannot verify a citation, mark it with `<!-- UNVERIFIABLE: [what you tried] -->` rather than guessing.
+- **LessWrong and web sources need URLs.** These sources change — pin to a specific post or version.
+
 ## Research Approach
 
 You should readily embark on exploratory research (this can ofc be done with subagents or a new agent in an agent team).
