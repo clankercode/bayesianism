@@ -186,6 +186,116 @@ These are inferences from the sources, not direct quotations from them:
 - a very large catch-all prior such as `u = 0.4` should be treated as a stress test, not as a baseline historical prior, unless stronger historical evidence for it is found
 - some prior mass that older sketches buried in `H_c` should instead be reassigned to explicit conceived buckets such as `H_NM`, `H_IL`, and `H_NR`
 
+## First Prior Envelopes
+
+These are the first disciplined prior envelopes for the late-1915 slice.
+
+They are not claimed as exact historical credences. They are structured envelopes designed to respect the sourced constraints above while being narrow enough to test.
+
+All envelope constraints are understood subject to normalization:
+
+`p_GR + p_NM + p_IL + p_NR + u = 1`.
+
+### Envelope A: cautious late-1915 plurality
+
+Interpretation:
+
+- GR has genuine momentum from the Mercury success
+- older Newtonian-style repair families are still collectively very substantial
+- Nordstrom remains live
+- the catch-all is nontrivial but not dominant
+
+Constraints:
+
+- `u in [0.08, 0.15]`
+- `p_GR in [0.20, 0.30]`
+- `p_NR in [0.10, 0.18]`
+- `p_NM + p_IL in [0.42, 0.62]`
+- `p_NM >= p_IL`
+
+Representative point:
+
+- `p_GR = 0.25`
+- `p_NM = 0.28`
+- `p_IL = 0.22`
+- `p_NR = 0.13`
+- `u = 0.12`
+
+### Envelope B: balanced late-1915 transition
+
+Interpretation:
+
+- Mercury gives GR a real edge
+- the community is not yet close to consensus
+- Newtonian-style families and Nordstrom still absorb large total mass
+
+Constraints:
+
+- `u in [0.05, 0.12]`
+- `p_GR in [0.30, 0.45]`
+- `p_NR in [0.08, 0.16]`
+- `p_NM + p_IL in [0.28, 0.52]`
+
+Representative point:
+
+- `p_GR = 0.38`
+- `p_NM = 0.22`
+- `p_IL = 0.14`
+- `p_NR = 0.14`
+- `u = 0.12`
+
+### Envelope C: GR-favorable but non-consensus
+
+Interpretation:
+
+- Mercury strongly shifts credence toward GR
+- there is still meaningful mass on explicit alternatives and on the catch-all
+- this is pro-GR, but still not retrospective near-certainty
+
+Constraints:
+
+- `u in [0.03, 0.08]`
+- `p_GR in [0.45, 0.60]`
+- `p_NR in [0.10, 0.18]`
+- `p_NM + p_IL in [0.20, 0.40]`
+
+Representative point:
+
+- `p_GR = 0.48`
+- `p_NM = 0.17`
+- `p_IL = 0.10`
+- `p_NR = 0.17`
+- `u = 0.08`
+
+## Envelope Probe Results
+
+To avoid pretending we already have sourced likelihoods for every non-GR bucket, the first envelope probe uses a clearly labeled placeholder likelihood profile:
+
+- `ell_GR = 0.99`
+- `ell_NM = 0.40`
+- `ell_IL = 0.25`
+- `ell_NR = 0.20`
+
+This profile is only a probe. It is not yet a historical claim.
+
+Using that placeholder profile, the representative points give:
+
+- Envelope A:
+  `ell_GR p_GR = 0.2475`, `D = 0.4405`, robust-0.5 threshold `u < 0.0545`,
+  posterior interval `(0.4416, 0.5619)`
+- Envelope B:
+  `ell_GR p_GR = 0.3762`, `D = 0.5272`, robust-0.5 threshold `u < 0.2252`,
+  posterior interval `(0.5813, 0.7136)`
+- Envelope C:
+  `ell_GR p_GR = 0.4752`, `D = 0.6022`, robust-0.5 threshold `u < 0.3482`,
+  posterior interval `(0.6966, 0.7891)`
+
+What this already shows:
+
+- once prior mass is redistributed into explicit conceived alternatives rather than hidden in `H_c`, Mercury does not automatically look fragile
+- but a cautious late-1915 envelope can still leave GR below robust-majority status under a nontrivial catch-all
+- the case is now sensitive in a historically interesting way, rather than only because of an obviously loaded `u = 0.4` toy setup
+
 ## Numerical Scenarios
 
 These are still modeling scenarios, not yet historically sourced priors.
@@ -307,6 +417,11 @@ Reproducible arithmetic for the scenarios in this note lives in:
 
 - `lambda-bayes/checks/mercury_case_checks.py`
 
+That script now checks both:
+
+- the inherited toy scenarios
+- the new prior-envelope representative points under the placeholder likelihood profile
+
 The note should not carry unchecked numerical claims.
 
 ## Validation Gates
@@ -338,12 +453,13 @@ Current expectation, to be tested rather than assumed:
 - unconstrained analysis will make Mercury look more fragile than it should
 - moving conceived alternatives out of `H_c` and into explicit buckets may already reduce apparent fragility
 - historically defensible lower `u` values may further restore robust confirmation
+- the new envelope probe suggests the main live issue is likely to be the boundary between Envelope A and Envelope B style reconstructions
 - the most important remaining question will then be whether realistic domain constraints strengthen that robustness further or still leave meaningful fragility
 
 ## Next Steps
 
-1. Turn the sourced qualitative constraints into one or two historically argued prior envelopes.
+1. Tighten the historical argument for why the real late-1915 reconstruction should land closer to Envelope A, B, or C.
 2. Decide whether `H_NM` and `H_IL` stay as coarse families or need finer splitting.
-3. Add a first constrained-catch-all band with explicit scientific justification.
-4. Extend the checker script once any sourced numerical scenario is added.
-5. Expand to a second case only after the Mercury dossier is no longer carrying obviously placeholder priors.
+3. Replace the placeholder likelihood profile with historically argued likelihood bounds.
+4. Add a first constrained-catch-all band with explicit scientific justification.
+5. Expand to a second case only after the Mercury dossier is no longer carrying placeholder likelihoods.

@@ -13,11 +13,9 @@ def robust_threshold_half(target_mass: float, conceived_mass: float) -> float:
     return 2 * target_mass - conceived_mass
 
 
-def check_scenario(name: str, *, p_gr: float, p_n: float, p_v: float, u: float, ell_gr: float, ell_n: float, ell_v: float) -> None:
-    target_mass = ell_gr * p_gr
-    conceived_mass = target_mass + ell_n * p_n + ell_v * p_v
+def print_result(name: str, *, target_mass: float, conceived_mass: float, catch_all_mass: float) -> None:
     threshold = robust_threshold_half(target_mass, conceived_mass)
-    worst, best = posterior_interval(target_mass, conceived_mass, u)
+    worst, best = posterior_interval(target_mass, conceived_mass, catch_all_mass)
 
     print(name)
     print(f"  ell_GR * p_GR = {target_mass:.7f}")
@@ -28,8 +26,34 @@ def check_scenario(name: str, *, p_gr: float, p_n: float, p_v: float, u: float, 
     print()
 
 
+def check_toy_scenario(name: str, *, p_gr: float, p_n: float, p_v: float, u: float, ell_gr: float, ell_n: float, ell_v: float) -> None:
+    target_mass = ell_gr * p_gr
+    conceived_mass = target_mass + ell_n * p_n + ell_v * p_v
+    print_result(name, target_mass=target_mass, conceived_mass=conceived_mass, catch_all_mass=u)
+
+
+def check_envelope_probe(
+    name: str,
+    *,
+    p_gr: float,
+    p_nm: float,
+    p_il: float,
+    p_nr: float,
+    u: float,
+    ell_gr: float,
+    ell_nm: float,
+    ell_il: float,
+    ell_nr: float,
+) -> None:
+    target_mass = ell_gr * p_gr
+    conceived_mass = target_mass + ell_nm * p_nm + ell_il * p_il + ell_nr * p_nr
+    print_result(name, target_mass=target_mass, conceived_mass=conceived_mass, catch_all_mass=u)
+
+
 def main() -> None:
-    check_scenario(
+    print("Inherited toy scenarios")
+    print("----------------------")
+    check_toy_scenario(
         "Scenario A: prior-work example",
         p_gr=0.2,
         p_n=0.3,
@@ -40,7 +64,7 @@ def main() -> None:
         ell_v=0.5,
     )
 
-    check_scenario(
+    check_toy_scenario(
         "Scenario B: lower catch-all mass",
         p_gr=0.2,
         p_n=0.65,
@@ -49,6 +73,51 @@ def main() -> None:
         ell_gr=0.99,
         ell_n=0.01,
         ell_v=0.5,
+    )
+
+    print("Late-1915 prior-envelope probes")
+    print("------------------------------")
+    print("Placeholder likelihood profile P1:")
+    print("  ell_GR = 0.99, ell_NM = 0.40, ell_IL = 0.25, ell_NR = 0.20")
+    print()
+
+    check_envelope_probe(
+        "Envelope A representative point",
+        p_gr=0.25,
+        p_nm=0.28,
+        p_il=0.22,
+        p_nr=0.13,
+        u=0.12,
+        ell_gr=0.99,
+        ell_nm=0.40,
+        ell_il=0.25,
+        ell_nr=0.20,
+    )
+
+    check_envelope_probe(
+        "Envelope B representative point",
+        p_gr=0.38,
+        p_nm=0.22,
+        p_il=0.14,
+        p_nr=0.14,
+        u=0.12,
+        ell_gr=0.99,
+        ell_nm=0.40,
+        ell_il=0.25,
+        ell_nr=0.20,
+    )
+
+    check_envelope_probe(
+        "Envelope C representative point",
+        p_gr=0.48,
+        p_nm=0.17,
+        p_il=0.10,
+        p_nr=0.17,
+        u=0.08,
+        ell_gr=0.99,
+        ell_nm=0.40,
+        ell_il=0.25,
+        ell_nr=0.20,
     )
 
 

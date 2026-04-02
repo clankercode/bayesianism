@@ -125,3 +125,19 @@ The Mercury dossier should distinguish three levels of claim:
    A numerical or structural assumption is only there to support checked calculations and should not be mistaken for history.
 
 The current note is now mostly good on levels 1 and 2, but still weak on sourced level-3 priors.
+
+## What the New Envelopes Are
+
+The dossier's Envelope A/B/C priors are:
+
+- not direct historical measurements
+- not claims that the sources literally report those numbers
+- structured inferences intended to respect the source-backed qualitative constraints
+
+So they should be treated as:
+
+- `Envelope A`: cautious but still source-respecting
+- `Envelope B`: balanced transition case
+- `Envelope C`: GR-favorable but still non-retrospective
+
+The next sourcing pass should try to eliminate at least one of these envelopes or tighten their overlap.
