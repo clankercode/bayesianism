@@ -121,15 +121,7 @@ The problems share a deep theme: Bayesianism's treatment of evidence is underspe
 
 ### 2.5 The Belief Individuation Parallel
 
-The evidence individuation problem has a close structural analogue on the belief side of the Bayesian ledger. Moretti and Akiba (2007) demonstrated that all major probabilistic measures of coherence --- including those of Lewis, Shogenji, Olsson, Fitelson, and Bovens and Hartmann --- are sensitive to how beliefs are individuated. Logically equivalent belief sets, representing the same propositional content, can receive drastically different coherence scores depending on how the beliefs are carved into individual propositions.
-
-Their key example is simple and devastating. Consider two ways of representing the same information about a die roll:
-
-*Set A*: $\{$the die will land 1--3, the die will land 2--4$\}$
-
-*Set B*: $\{$the die will land 1, the die will land 2, the die will land 3, the die will land 2, the die will land 3, the die will land 4$\}$
-
-These represent the same constraints on the outcome space, but Set A (two overlapping propositions) looks much more coherent than Set B (six individual propositions) on most coherence measures, simply because of how the beliefs are packaged. The *information content* is the same; the *coherence score* depends on the packaging.
+The evidence individuation problem has a close structural analogue on the belief side of the Bayesian ledger. Moretti and Akiba (2007) demonstrated that all major probabilistic measures of coherence --- including those of Lewis, Shogenji, Olsson, Fitelson, and Bovens and Hartmann --- are sensitive to how beliefs are individuated. Moretti and Akiba demonstrate that logically equivalent belief sets --- representing the same propositional content --- can receive drastically different coherence scores depending on how the beliefs are individuated into separate propositions. Their analysis shows this sensitivity affects all major probabilistic coherence measures.
 
 Moretti and Akiba conclude that any measure of coherence sensitive to the number of beliefs in the set is sensitive to belief individuation (2007), and since all probabilistic coherence measures are so sensitive, no probabilistic coherence measure is robust to individuation.
 
@@ -165,7 +157,7 @@ We have not yet shown that *getting the individuation wrong* is catastrophic. On
 - Carnap, Rudolf (1950). *Logical Foundations of Probability*. University of Chicago Press.
 - Earman, James (1992). *Bayes or Bust? A Critical Examination of Bayesian Confirmation Theory*. MIT Press.
 - Fitelson, Branden (2001). "A Bayesian Account of Independent Evidence with Applications." *Philosophy of Science* 68 (Proceedings): S123--S140. [PhilPapers](https://philpapers.org/rec/FITABA)
-- Garber, Daniel (1983). "Old Evidence and Logical Omniscience in Bayesian Confirmation Theory." In J. Earman (ed.), *Testing Scientific Theories*. Minnesota Studies in the Philosophy of Science, vol. 10. University of Minnesota Press, pp. 99--131.- Glymour, Clark (1980). *Theory and Evidence*. University of Chicago Press.
+- Garber, Daniel (1983). "Old Evidence and Logical Omniscience in Bayesian Confirmation Theory." In J. Earman (ed.), *Testing Scientific Theories*. Minnesota Studies in the Philosophy of Science, vol. 10. University of Minnesota Press, pp. 99--131.- Glymour, Clark (1980). *Theory and Evidence*. Princeton University Press.
 - Moretti, Luca, and Ken Akiba (2007). "Probabilistic Measures of Coherence and the Problem of Belief Individuation." *Synthese* 154(1): 73--95. DOI: [10.1007/s11229-005-0193-0](https://doi.org/10.1007/s11229-005-0193-0)
 - Pearl, Judea (2009). *Causality: Models, Reasoning, and Inference* (2nd ed.). Cambridge University Press.
 - Royall, Richard (1997). *Statistical Evidence: A Likelihood Paradigm*. Chapman & Hall/CRC.

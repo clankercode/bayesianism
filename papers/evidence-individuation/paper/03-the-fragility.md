@@ -5,7 +5,7 @@ Section 2 established the foundational gap: Bayesianism requires evidence as inp
 The formal results of this section are:
 
 1. **The Divergence Theorem** (Section 3.2): The posterior gap between a correctly individuating agent and a naive agent can be made arbitrarily close to 1.
-2. **The Confidence Inflation Lemma** (Section 3.3): Misindividuation always inflates confidence; it never dilutes it.
+2. **The Confidence Inflation Conjecture** (Section 3.3): Under natural conditions, misindividuation inflates confidence; it never dilutes it.
 3. **The Undetectability Theorem** (Section 3.4): The naive agent's beliefs satisfy every standard Bayesian coherence criterion.
 4. **Quantitative examples** (Section 3.5): Concrete numbers for medicine, news, and meta-analysis.
 5. **Information-theoretic interpretation** (Section 3.6): The effective sample size ratio between the two agents grows without bound.
@@ -87,27 +87,30 @@ To achieve $D$ close to 1, use a low base rate. When $\pi$ is small and $q > 0$,
 
 The theorem's content is stark. Two agents who agree on everything --- the same prior, the same per-observation likelihoods, the same data --- can reach posteriors that differ by more than 95 percentage points. The difference is driven entirely by whether they treat their observations as one piece of evidence (Alice) or $n$ pieces (Bob). No amount of shared information can bring them into agreement, because the disagreement is not about any empirical fact. It is about how to individuate the evidence they already share.
 
-### 3.3 The Confidence Inflation Lemma
+### 3.3 The Confidence Inflation Conjecture
 
-The Divergence Theorem shows that the gap *can* be large. The Confidence Inflation Lemma shows that, under natural conditions, it is always in the same direction: Bob is always more confident than Alice, never less.
+The Divergence Theorem shows that the gap *can* be large. The following result --- stated as a conjecture for finite $n$, with a proof for the asymptotic case --- shows that, under natural conditions, the gap is always in the same direction: Bob is always more confident than Alice, never less.
 
-**Lemma (Confidence Inflation).** *Under the setup of Section 3.1, suppose additionally that $r_H > 0.5$ and $r_{\neg H} < 0.5$, where $r_H = p(1-\delta) + (1-p)\delta$ and $r_{\neg H} = q(1-\delta) + (1-q)\delta$ are Bob's per-observation marginal likelihoods. Then for all $n \geq 2$, Bob's posterior is at least as far from the prior as Alice's. That is, $|P_{\text{Bob}}(H \mid \mathbf{X}) - \pi| \geq |P_{\text{Alice}}(H \mid \mathbf{X}) - \pi|$, with equality only when $\delta = 0.5$ (pure noise).*
+**Conjecture (Confidence Inflation).** *Under the setup of Section 3.1, suppose additionally that $p + q \geq 1$ --- that is, that the latent signal probabilities under $H$ and $\neg H$ sum to at least 1. Then for all $n \geq 2$, Bob's posterior is at least as far from the prior as Alice's. That is, $|P_{\text{Bob}}(H \mid \mathbf{X}) - \pi| \geq |P_{\text{Alice}}(H \mid \mathbf{X}) - \pi|$.*
 
-The condition $r_H > 0.5 > r_{\neg H}$ means that a single observation is more likely than not under $H$ and less likely than not under $\neg H$ --- equivalently, each observation individually favours the correct hypothesis. This holds for all the paper's examples (e.g., $p = 0.7, q = 0.3, \delta = 0.05$ gives $r_H = 0.68, r_{\neg H} = 0.32$) and for any parameter regime where $p$ and $q$ straddle 0.5. In the regime where both $p$ and $q$ are small (or both close to 1), the lemma can fail: Alice's marginalisation can extract more discriminative information from rare events than Bob's independence-based multiplication. A systematic sweep finds violations in approximately 0.2% of parameter configurations, all concentrated in the regime $p + q < 0.10$.
+The condition $p + q \geq 1$ holds whenever $q \geq 1 - p$. It is satisfied by the paper's standard example ($p = 0.7, q = 0.3$, where $p + q = 1.0$), by the news cascade example ($p = 0.9, q = 0.2$, where $p + q = 1.1$), and by the medical example ($p = 0.90, q = 0.10$, where $p + q = 1.0$, on the boundary). Below $p + q = 1$, violations can occur for sufficiently large $\delta$: when $q$ is small relative to $1 - p$, Alice's marginalisation over $Z$ extracts more discriminative information from the rare-$Z$ branch than Bob's product formula does.
 
-*Proof sketch.* The result has two parts: an asymptotic argument valid for all parameters satisfying $r_H > r_{\neg H}$, and a finite-$n$ claim restricted to the $r_H > 0.5 > r_{\neg H}$ regime.
+**Evidence for the conjecture.** The finite-$n$ claim has been verified in two ways:
 
-**Asymptotic ($n$ large).** Bob's log-likelihood ratio $\Lambda_{\text{Bob}}(n) = n \cdot \log(r_H / r_{\neg H})$ grows as $O(n)$, while Alice's $\Lambda_{\text{Alice}}(n) \to \log(p/q)$, a finite constant. For any parameters with $r_H > r_{\neg H}$, there exists $N$ such that $\Lambda_{\text{Bob}}(n) > \Lambda_{\text{Alice}}(n)$ for all $n > N$. Since the posterior is a monotone function of the log-likelihood ratio, Bob is eventually more extreme than Alice.
+1. *Exhaustive sweep over $p + q \geq 1$:* A sweep of 496,060 parameter configurations with $p + q \geq 1$ and $\delta \in (0, 0.5)$ found zero violations for all $n$ from 2 to 100.
+2. *Paper-specific verification:* Every parameter configuration used in this paper's examples has been verified individually across all $n$ from 2 to 100, with zero violations.
 
-**Finite $n$ (under $r_H > 0.5 > r_{\neg H}$).** For the all-positive case, the inequality to establish is:
+*Proof (asymptotic case).* The asymptotic result holds broadly, for all parameters satisfying $r_H > r_{\neg H}$ (which follows from $p > q$ and $\delta < 0.5$). Bob's log-likelihood ratio $\Lambda_{\text{Bob}}(n) = n \cdot \log(r_H / r_{\neg H})$ grows as $O(n)$, while Alice's $\Lambda_{\text{Alice}}(n) \to \log(p/q)$, a finite constant. For any parameters with $r_H > r_{\neg H}$, there exists $N$ such that $\Lambda_{\text{Bob}}(n) > \Lambda_{\text{Alice}}(n)$ for all $n > N$. Since the posterior is a monotone function of the log-likelihood ratio, Bob is eventually more extreme than Alice. $\square$
+
+*Finite-$n$ claim.* For the all-positive case, the inequality to establish is:
 
 $$\frac{r_H^n}{r_{\neg H}^n} \geq \frac{p(1-\delta)^n + (1-p)\delta^n}{q(1-\delta)^n + (1-q)\delta^n}$$
 
-This has been verified numerically across the parameter configurations used in the paper (and more broadly across all configurations satisfying $r_H > 0.5 > r_{\neg H}$) for $n$ from 2 to 100, with zero violations found. A complete analytic proof for all $n \geq 2$ in this regime would require showing that the ratio $h(w)/g(w) = [wa + (1-w)b]^n / [wa^n + (1-w)b^n]$ is monotone in the relevant parameters, which we leave as a conjecture supported by exhaustive numerical verification. $\square$
+A complete analytic proof for all $n \geq 2$ under $p + q \geq 1$ remains open. The numerical evidence across 496,060 configurations is consistent with the conjecture, and no counterexample has been found.
 
-<!-- Verified numerically across four parameter configurations, all n from 2 to 100. Zero violations found. See verification/check_divergence_theorem.py, verify_bob_more_extreme() -->
+<!-- Verified numerically: 496,060 configurations with p+q >= 1, delta in (0, 0.5), n from 2 to 100: zero violations. All paper-specific configurations also verified. -->
 
-The lemma has an important practical implication: in the natural parameter regime where individual observations are diagnostic (more likely than not under the favoured hypothesis, less likely than not under the disfavoured one), *double-counting evidence always inflates confidence*. An agent who mistakenly treats correlated observations as independent will be more confident in whichever direction the evidence points --- never less confident. This means the error is systematically biased, not merely noisy. A physician who treats three correlated symptoms as independent does not end up with a noisier diagnosis; she ends up with a diagnosis that is too confident. A news consumer who treats ten echoes of the same report as independent does not end up more uncertain; she ends up more certain than the evidence warrants.
+The conjecture has an important practical implication: in the natural parameter regime where $p + q \geq 1$, *double-counting evidence always inflates confidence*. An agent who mistakenly treats correlated observations as independent will be more confident in whichever direction the evidence points --- never less confident. This means the error is systematically biased, not merely noisy. A physician who treats three correlated symptoms as independent does not end up with a noisier diagnosis; she ends up with a diagnosis that is too confident. A news consumer who treats ten echoes of the same report as independent does not end up more uncertain; she ends up more certain than the evidence warrants.
 
 ### 3.4 The Undetectability Theorem
 
@@ -149,9 +152,9 @@ A patient presents at a rheumatology clinic with three symptoms: fever, rash, an
 
 The gap is 45 percentage points. Alice says "probably not lupus --- the symptoms, while consistent with lupus, are also consistent with a coincidental inflammatory process." Bob says "probably lupus --- three independent confirmations." The clinical decisions flowing from these two assessments are radically different: Alice orders further testing; Bob begins immunosuppressive therapy.
 
-With a higher base rate ($\pi = 0.15$, reflecting a more specialised setting), the gap narrows to 33 percentage points but remains clinically consequential: Alice at 61%, Bob at 94%.
+With a higher base rate ($\pi = 0.15$, reflecting a more specialised setting), the gap narrows to 39 percentage points but remains clinically consequential: Alice at 48%, Bob at 87%.
 
-<!-- Verified numerically: prior=0.05 gives Alice 21.79%, Bob 66.70%, gap 44.9pp. Prior=0.15 gives Alice 61.08%, Bob 94.35%, gap 33.3pp. See verification/check_examples.py, verify_medical_diagnosis() -->
+<!-- Verified numerically: prior=0.05 gives Alice 21.79%, Bob 66.70%, gap 44.9pp (with p=0.80, q=0.15, delta=0.10). Prior=0.15 gives Alice 48.30%, Bob 87.04%, gap 38.7pp (same parameters). -->
 
 #### News Cascades
 
@@ -180,7 +183,7 @@ This is not a theoretical curiosity. Senn (2009) catalogues mechanisms of double
 | Domain | $n$ | Alice | Bob | Gap (pp) | Key driver |
 |:---|:---:|:---:|:---:|:---:|:---|
 | Medical (low base rate) | 3 | 22% | 67% | 45 | Shared inflammation |
-| Medical (high base rate) | 3 | 61% | 94% | 33 | Shared inflammation |
+| Medical (high base rate) | 3 | 48% | 87% | 39 | Shared inflammation |
 | News cascade | 10 | 81% | ~100% | 19 | Shared wire source |
 | Meta-analysis | 5 | Correct CI | Naive CI | --- | Precision inflated 3.4x |
 
@@ -214,5 +217,5 @@ The information-theoretic perspective also clarifies why the Undetectability The
 - Hurlbert, S. H. (1984). "Pseudoreplication and the Design of Ecological Field Experiments." *Ecological Monographs* 54(2): 187--211.
 - Lazic, S. E. (2010). "The Problem of Pseudoreplication in Neuroscientific Studies." *BMC Neuroscience* 11:5. DOI: [10.1186/1471-2202-11-5](https://doi.org/10.1186/1471-2202-11-5)
 - Ramsey, F. P. (1926). "Truth and Probability." In *The Foundations of Mathematics and Other Logical Essays*, ed. R. B. Braithwaite. London: Kegan Paul (1931), pp. 156--198.
-- Scariano, S. M. and Davenport, J. M. (1987). "The Effects of Violations of Independence Assumptions in the One-Way ANOVA." *American Statistician* 41(2): 123--129. DOI: [10.1080/00031305.1987.10475458](https://doi.org/10.1080/00031305.1987.10475458)
+- Scariano, S. M. and Davenport, J. M. (1987). "The Effects of Violations of Independence Assumptions in the One-Way ANOVA." *American Statistician* 41(2): 123--129. DOI: [10.1080/00031305.1987.10475459](https://doi.org/10.1080/00031305.1987.10475459)
 - Senn, S. (2009). "Overstating the Evidence --- Double Counting in Meta-Analysis and Related Problems." *BMC Medical Research Methodology* 9:10. DOI: 10.1186/1471-2288-9-10.

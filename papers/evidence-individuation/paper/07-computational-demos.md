@@ -13,13 +13,14 @@ The formal arguments in the preceding sections establish that Bayesian posterior
 **Results.** Running the demo produces:
 
 ```
-  n= 1:  Alice = 0.7000 (70.0%)    Bob = 0.7000 (70.00%)    Gap = 0.0000
-  n= 5:  Alice = 0.7000 (70.0%)    Bob = 0.9910 (99.10%)    Gap = 0.2910
-  n=10:  Alice = 0.7000 (70.0%)    Bob = 0.9999 (99.99%)    Gap = 0.2999
-  n=50:  Alice = 0.7000 (70.0%)    Bob = 1.0000 (100.00%)   Gap = 0.3000
+  n= 1:  Alice = 0.6800 (68.0%)    Bob = 0.680000 (68.00%)    Gap = 0.0000
+  n= 5:  Alice = 0.7000 (70.0%)    Bob = 0.977442 (97.74%)    Gap = 0.2774
+  n=10:  Alice = 0.7000 (70.0%)    Bob = 0.999468 (99.95%)    Gap = 0.2995
+  n=20:  Alice = 0.7000 (70.0%)    Bob = 1.000000 (100.00%)    Gap = 0.3000
+  n=50:  Alice = 0.7000 (70.0%)    Bob = 1.000000 (100.00%)    Gap = 0.3000
 ```
 
-Alice stabilises at 70.0%. Her posterior converges quickly because once the latent cause $Z$ is effectively determined, additional correlated observations carry no new information --- the information content is $O(1)$. Bob reaches 100.0% by $n = 50$, driven by the product of marginal likelihoods that grows as $O(n)$ in the log-likelihood ratio. At $n = 10$, Alice is at 70.0% while Bob is at 99.9%. The maximum divergence is 30 percentage points.
+At $n = 1$, both agents agree at 68.0% --- slightly below the asymptotic 70% because the noise parameter $\delta = 0.05$ attenuates the signal (the per-observation marginal likelihood under $H$ is $r_H = 0.7 \times 0.95 + 0.3 \times 0.05 = 0.68$, not 0.70). Alice's posterior converges rapidly to 70.0% as additional observations pin down the latent cause $Z$, because the $\delta^n$ correction term vanishes exponentially. Her asymptotic posterior is $p/(p+q) = 0.7/1.0 = 70\%$. Bob reaches 100.0% by $n = 20$, driven by the product of marginal likelihoods that grows as $O(n)$ in the log-likelihood ratio. At $n = 10$, Alice is at 70.0% while Bob is at 99.95%. The maximum divergence is 30 percentage points.
 
 The saved figure (`demos/output/demo1_divergence_growth.png`) is a two-panel plot. The upper panel shows Alice's and Bob's posteriors against $n$, with the divergence gap shaded between the two curves. The lower panel plots the absolute divergence $|P_{\text{Alice}} - P_{\text{Bob}}|$, which rises steeply and then plateaus as Bob's posterior saturates at 1.
 
@@ -96,6 +97,8 @@ The noise parameter $\delta = 0.02$ is deliberately small, reflecting the realit
 - On the diagonal (assumed noise = true noise), the error is exactly zero. When the agent's model of the correlation matches reality, she gets the right answer.
 - Off-diagonal, the error grows continuously with the distance between the assumed and true noise levels.
 - The maximum error is approximately 4.7 percentage points, occurring at the extreme corners where one of the noise values is near 0.01 and the other near 0.45 --- the case where the agent assumes near-independence when the truth is high correlation, or vice versa.
+
+The modest magnitude of errors in Demo 4 (maximum 4.7 percentage points) compared to Demos 1--3 (30--45 percentage points) reflects the different comparison being made. Demos 1--3 compare an informed agent (joint update) against a naive agent (independent updates) --- a comparison between correct and incorrect evidence models. Demo 4 compares two agents who both use the joint model but with different noise parameters --- a comparison *within* the correct model class. The individuation problem is most severe when the agent uses the wrong *type* of model (independent vs. joint), not merely the wrong parameters within the right model.
 
 The saved figure (`demos/output/demo4_correlation_sensitivity.png`) is a heatmap with contour lines. The diagonal white dashed line marks zero error. The off-diagonal regions are colour-coded by error magnitude, with contour labels at 0.5, 1.0, 2.0, 3.0, and 4.0 percentage points. Two text annotations identify the regions: "underestimates noise (overestimates correlation)" and "overestimates noise (underestimates correlation)."
 

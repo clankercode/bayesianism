@@ -72,3 +72,7 @@ The unification interaction shows that the catch-all collapse and evidence indiv
 ### 6.5 Connection to Winner Reversal
 
 A brief connection to a further result. Winner reversal --- the phenomenon where expanding the hypothesis space causes the previously leading hypothesis to lose its top position --- shows that the hypothesis-space input can reverse conclusions. Evidence individuation shows that the evidence-space input can also reverse conclusions: reinterpreting what the evidence is (e.g., recognising that ten news reports derive from a single source) can shift the posterior by 18 percentage points (Demo 3) or 45 percentage points (Demo 2), enough to reverse a diagnostic or policy conclusion. Both sides of Bayes' theorem are subject to conclusion-reversing reinterpretations that the framework cannot adjudicate internally.
+
+### References
+
+- Kaye, Max (2026). "The Catch-All Collapse." Manuscript.

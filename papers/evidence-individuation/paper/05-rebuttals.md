@@ -34,6 +34,8 @@ This matters because the individuation problem interacts with the catch-all coll
 
 The model-misspecification defense also fails to account for the *undetectability* of individuation errors. A Bayesian agent who double-counts correlated evidence produces posteriors that satisfy every internal consistency criterion: they are coherent, they sum to one, they obey conditionalization, and they are immune to Dutch books. No standard Bayesian self-consistency diagnostic reveals the error. This is unlike many forms of model misspecification in statistics, where residual analysis, posterior predictive checks, or cross-validation can flag problems. Posterior predictive checks against external data could in principle detect the error --- but this requires access to the true dependency structure, which is precisely what the individuation problem denies.
 
+We note that the classical convergence theorems (Savage 1954, Ch. 3; Edwards, Lindman, and Savage 1963) --- often cited as showing that priors wash out with enough evidence --- assume a *shared likelihood function* across agents. Alice and Bob do not share a likelihood function: they disagree about the dependency structure of the evidence, which affects the likelihood itself. Alice computes $P(E_1, \ldots, E_n \mid H)$ as a joint likelihood accounting for correlations; Bob computes $\prod_i P(E_i \mid H)$ as a product of marginals. These are different mathematical objects, not different priors over the same model. The convergence theorems therefore do not apply to the individuation problem: agents who disagree about individuation will not converge, because their disagreement is about the evidence model, not the prior. No amount of shared data resolves a disagreement at the level of the likelihood function.
+
 ### 5.3 "Use Hierarchical Bayesian Models"
 
 #### The Defense, Steelmanned
@@ -116,10 +118,25 @@ The defense fails on three grounds, each independently sufficient.
 
 **Second, the representation problem precedes the computation.** Even granting an oracle for the universal prior, the agent must represent her observations as a sequence of symbols in some alphabet. The question of what counts as "one observation" --- whether the data stream is parsed as (fever, rash, joint-pain) or as (inflammatory-syndrome) --- is prior to the Solomonoff computation. The universal prior is defined over binary strings, and the encoding of observations into binary strings embeds individuation choices. Two encodings that carve the observation stream differently will, in general, yield different posterior weightings over programs. The representation is an input to the computation, not an output of it.
 
-**Third, approximations inherit the individuation problem.** Practical approximations to Solomonoff induction --- such as AIXI (Hutter 2004) and its computable variants, or minimum description length (MDL) methods --- must choose a reference class of programs, a time bound on computation, or a model class over which to optimise. Each of these choices embeds assumptions about what kinds of dependency structures are worth considering, how observations should be parsed, and what level of granularity is appropriate. These are individuation decisions made by the designer of the approximation, not discovered by the approximation itself. The problem is not solved; it is displaced from the agent to the agent's designer.
+**Third, approximations inherit the individuation problem.** Practical approximations to Solomonoff induction --- such as AIXI (Hutter 2005) and its computable variants, or minimum description length (MDL) methods --- must choose a reference class of programs, a time bound on computation, or a model class over which to optimise. Each of these choices embeds assumptions about what kinds of dependency structures are worth considering, how observations should be parsed, and what level of granularity is appropriate. These are individuation decisions made by the designer of the approximation, not discovered by the approximation itself. The problem is not solved; it is displaced from the agent to the agent's designer.
 
 ### 5.8 Summary
 
 Each of the seven defenses succeeds in a restricted domain. The joint likelihood defense works when the agent already knows the dependency structure. Hierarchical models work when the agent can enumerate the relevant structures. Causal Bayesian networks work when the correct DAG is available. Exchangeability works for homogeneous repeated observations whose symmetry the agent can verify. Solomonoff induction solves the problem in the limit --- but the limit is uncomputable, and every computable approximation reintroduces the individuation choices at the level of representation and model class.
 
 But these restricted domains are precisely the cases where the individuation problem does not arise, or where the solution appeals to resources outside the Bayesian framework itself. In the cases that matter --- where the agent is learning about the dependency structure, where the correct individuation requires theoretical knowledge she does not yet possess, where heterogeneous evidence must be combined across domains --- the defenses presuppose what they need to establish. The structural gap between what the Bayesian framework requires (pre-individuated evidence with known dependency structure) and what the epistemic situation provides (raw observations whose relationships are unknown) is not closed by any of these proposals.
+
+### References
+
+- Bovens, Luc, and Stephan Hartmann (2003). *Bayesian Epistemology*. Oxford University Press.
+- Edwards, Ward, Harold Lindman, and Leonard J. Savage (1963). "Bayesian Statistical Inference for Psychological Research." *Psychological Review* 70(3): 193--242. DOI: [10.1037/h0044139](https://doi.org/10.1037/h0044139)
+- Diaconis, Persi, and David Freedman (1980). "Finite Exchangeable Sequences." *Annals of Probability* 8(4): 745--764. DOI: [10.1214/aop/1176994663](https://doi.org/10.1214/aop/1176994663)
+- Fitelson, Branden (2001). "A Bayesian Account of Independent Evidence with Applications." *Philosophy of Science* 68 (Proceedings): S123--S140. DOI: [10.1086/392903](https://doi.org/10.1086/392903)
+- Howson, Colin, and Peter Urbach (2006). *Scientific Reasoning: The Bayesian Approach* (3rd ed.). Open Court.
+- Hutter, Marcus (2005). *Universal Artificial Intelligence: Sequential Decisions Based on Algorithmic Probability*. Springer.
+- Jaynes, Edwin T. (2003). *Probability Theory: The Logic of Science*. Cambridge University Press.
+- Kaye, Max (2026). "The Catch-All Collapse." Manuscript.
+- Pearl, Judea (2009). *Causality: Models, Reasoning, and Inference* (2nd ed.). Cambridge University Press.
+- Solomonoff, Ray J. (1964). "A Formal Theory of Inductive Inference." *Information and Control* 7(1): 1--22. DOI: [10.1016/S0019-9958(64)90131-7](https://doi.org/10.1016/S0019-9958(64)90131-7)
+- Walley, Peter (1991). *Statistical Reasoning with Imprecise Probabilities*. Chapman & Hall.
+- Wheeler, Gregory, and Richard Scheines (2013). "Coherence and Confirmation through Causation." *Mind* 122(485): 135--170.
