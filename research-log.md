@@ -48,4 +48,60 @@ Built the first paper in the bayesian-inconsistencies project: "The Catch-All Co
 - Address defense audit findings
 - Resolve CITATION_NEEDED markers (requires actual source checking)
 - Future papers: Approach A (survey), Approach C (self-undermining), single-hypothesis agent model
+
+## 2026-04-02: The Catch-All Collapse — Continued (Review Loop & Refinements)
+
+### What we did
+Executed a comprehensive 3-pass review loop with 4 specialist reviewers, expanded defense arsenal, built production infrastructure (Typst PDF, interactive website), and began citation verification.
+
+### Review Loop Results
+Ran full passes of bayesian, math, argument, and quotes reviewers:
+
+**Pass 1** — Critical findings discovered:
+- Imprecise probabilities gap (CRITICAL): We were dismissing imprecise probs too quickly without proper technical rebuttal
+- Hierarchical Bayes not adequately addressed
+- Citation errors identified (Sprenger 2020, Fitelson 2007 were wrong papers)
+- Notation inconsistencies
+- Phlogiston/caloric confusion in historical example
+
+**Pass 2** — Partial fixes applied:
+- Addressed most critical issues from Pass 1
+- Minor issues remained in certain sections
+
+**Pass 3** — Convergence achieved:
+- All 4 reviewers returned clean reports
+- Loop has converged; paper ready for next phase
+
+### Defense Expansion
+Grew from 8 to 14 steelmanned defenses, now organized into 5 groups:
+1. **Framework-internal repairs** (imprecise probabilities, hierarchical Bayes, Bayesian nonparametrics)
+2. **Scope restrictions** (iterative model expansion, Bayesian brain)
+3. **Generalized frameworks** (PAC-Bayes)
+4. **Dynamic approaches** (none yet, reserved for future)
+5. **External defenses** (pragmatic/decision-theoretic, falsificationist Bayesianism)
+
+Key structural fix: "proves too much" response consolidated into thorough treatment in Section 4.15.
+
+### Production Infrastructure
+**Typst PDF Pipeline**: Built reusable md-to-typst converter (`tools/md_to_typst.py`) with modular rule registry. Created A4 template (`paper/template.typ`) with academic styling. Fixed table conversion bug (pipe characters inside math expressions). PDF compiles cleanly at ~880KB.
+
+**Interactive Website**: Built Distill.pub-style site with 4 interactive demos. JavaScript Bayesian engine cross-validated against Python reference implementation. Being updated to reflect 14 defenses.
+
+### Citation Verification
+67 CITATION_NEEDED markers identified and being resolved by citation-checker agent. All claims now require explicit source verification.
+
+### Artifact Updates
+- Paper: ~28k words, 14 steelmanned defenses, 3-pass reviewed
+- Skills: 11 total (added citation-checker)
+- Review files: 12 review documents (3 passes × 4 reviewers)
+- Typst: Fully functional PDF production pipeline
+- Website: Interactive demos with validated JS/Python equivalence
+
+### Still In Progress
+- Citation verification (67 CITATION_NEEDED markers)
+- Lean 4 sorry being attempted
+- Website being updated to reflect 14 defenses
+
+### Key Insights from Loop
+The 3-pass review loop proved essential — no single pass caught all issues. Critical gap (imprecise probabilities) only surfaced in structured Bayesian review. Historical accuracy (phlogiston/caloric) required domain expert reading. Citation errors would have persisted without quote checker.
 - Typst template for final formatted version
