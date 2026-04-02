@@ -1,6 +1,6 @@
 ## 2. The Catch-All Trilemma
 
-The Bayesian who accepts that open-world scientific reasoning requires a catch-all hypothesis $H_c$ faces a forced choice. There are exactly three options for handling $P(E \mid H_c)$, the likelihood of the evidence given the catch-all: assign it a definite value, leave it unspecified, or eliminate it by claiming the hypothesis space is exhaustive without a catch-all. Each option is independently fatal to the use of Bayesian inference as an epistemology of science. This section presents the trilemma, steelmanning each horn before showing why it fails.
+The Bayesian who accepts that open-world scientific reasoning requires a catch-all hypothesis $H_c$ faces a forced choice. There are exactly three options for handling $P(E \mid H_c)$, the likelihood of the evidence given the catch-all: assign it a definite value, leave it unspecified, or eliminate it by claiming the hypothesis space is exhaustive without a catch-all. Each option is independently incompatible with Bayesian epistemology's strongest claims. This section presents the trilemma, steelmanning each horn before showing why it fails.
 
 ### 2.1 Horn A: Assign $P(E \mid H_c)$ a Definite Value
 
@@ -12,7 +12,7 @@ Shimony's "tempering condition" represents the most sophisticated version of thi
 
 #### Why It Fails
 
-The problem is not that the estimate might be wrong. All probability assignments might be wrong. The problem is that $P(E \mid H_c)$ is not the kind of quantity that *has* a value to be estimated.
+The problem is not that the estimate might be wrong. All probability assignments might be wrong. The problem is that $P(E \mid H_c)$ may have a well-defined value in principle --- it is, after all, a weighted average over the true distribution within $H_c$ --- but this value is structurally inaccessible to anyone who doesn't already know which unconceived hypotheses exist.
 
 Consider what $H_c$ actually is. It is the disjunction of every hypothesis not in $\{H_1, \ldots, H_n\}$ -- every unconceived theory, every variant of conceived theories that no one has articulated, every possible explanation for the evidence that has not yet entered anyone's imagination. $P(E \mid H_c)$ is not a single likelihood. It is a weighted average:
 
@@ -28,7 +28,9 @@ None of these are knowable. The catch-all likelihood is not a number about which
 
 The consequence is immediate: different practitioners, equally rational and equally well-informed about $H_1, \ldots, H_n$, will assign different values to $P(E \mid H_c)$ and thereby reach different posteriors. This is not the familiar Bayesian phenomenon of agents with different priors who converge over time. The catch-all likelihood enters *every update*. It is a free parameter that shapes every posterior calculation, and there is no evidence that could adjudicate between competing assignments, because the assignments reflect assumptions about the content of $H_c$ -- content that is, by construction, unknown.
 
-To make this concrete: suppose two agents, Alice and Bob, agree on priors $P(H_1) = 0.30$, $P(H_2) = 0.25$, $P(H_3) = 0.15$, $P(H_c) = 0.30$, and on likelihoods $P(E \mid H_1) = 0.7$, $P(E \mid H_2) = 0.4$, $P(E \mid H_3) = 0.6$. They agree on everything except $P(E \mid H_c)$. Alice, who thinks unconceived alternatives are unlikely to predict $E$, sets $P(E \mid H_c) = 0.1$. Bob, who thinks the track record of science suggests unconceived theories often predict observed phenomena, sets $P(E \mid H_c) = 0.9$. After observing $E$:
+To make this concrete, consider the following scenario (which we label **Scenario A** to distinguish it from the separate convergence scenario used in Section 4.1, which has different named likelihoods).
+
+**Scenario A.** Two agents, Alice and Bob, agree on priors $P(H_1) = 0.30$, $P(H_2) = 0.25$, $P(H_3) = 0.15$, $P(H_c) = 0.30$, and on likelihoods $P(E \mid H_1) = 0.7$, $P(E \mid H_2) = 0.4$, $P(E \mid H_3) = 0.6$. They agree on everything except $P(E \mid H_c)$. Alice, who thinks unconceived alternatives are unlikely to predict $E$, sets $P(E \mid H_c) = 0.1$. Bob, who thinks the track record of science suggests unconceived theories often predict observed phenomena, sets $P(E \mid H_c) = 0.9$. After observing $E$:
 
 <!-- These numbers are verified by check_propagation_s2.py -->
 | | Alice | Bob |
@@ -48,7 +50,7 @@ The Shimony-style tempering condition does not resolve this. It constrains $P(E 
 
 A more intellectually honest approach is to acknowledge that $P(E \mid H_c)$ is unknown and leave it as a free parameter. Posteriors become functions of $\lambda = P(E \mid H_c)$ rather than definite numbers. The Bayesian can then report: "If $P(E \mid H_c) = 0.2$, then $P(H_1 \mid E) = x$; if $P(E \mid H_c) = 0.5$, then $P(H_1 \mid E) = y$." This is the approach of sensitivity analysis, and it has genuine virtues: it is transparent about what the calculation depends on, and it allows readers to plug in their own assumptions.
 
-Recent work in subjective Bayesianism has explored sensitivity analysis approaches to the catch-all, treating its likelihood as a parameter range rather than something that must be fixed. <!-- CITATION_NEEDED: verify Sprenger 2020 "The Objectivity of Subjective Bayesianism" is the correct source for catch-all sensitivity -- the paper's focus may be on objectivity in subjective Bayesianism rather than catch-all sensitivity specifically; find the correct source. --> This is arguably the most honest move available to the Bayesian -- it doesn't pretend to know what it cannot know.
+Recent work in Bayesian philosophy of science has explored sensitivity analysis approaches to nuisance parameters, including catch-all likelihoods, treating them as parameter ranges rather than quantities that must be fixed. <!-- CITATION_NEEDED: locate the correct source for sensitivity analysis applied to catch-all likelihoods in recent Bayesian literature --> This is arguably the most honest move available to the Bayesian -- it doesn't pretend to know what it cannot know.
 
 #### Why It Fails
 
@@ -98,7 +100,7 @@ The Bayesian might respond that scientific revolutions are rare and that, in the
 
 The most pragmatically defensible version of Horn C accepts that the hypothesis space may not be exhaustive but proposes to *condition on it* regardless. That is: "Given that the true hypothesis is one of $H_1, \ldots, H_n$, which is most probable?" This is equivalent to setting $P(H_c) = 0$.
 
-Sober (2008) identifies this as the standard move in Bayesian model comparison and notes its philosophical costs clearly <!-- CITATION_NEEDED: Sober 2008 on conditioning on model class and catch-all -->. Fitelson (2007) notes difficulties at the boundary of Bayesian and likelihoodist approaches to confirmation that bear on the catch-all problem <!-- CITATION_NEEDED: verify Fitelson 2007 "Likelihoodism, Bayesianism, and Relational Confirmation" addresses the catch-all specifically -- the paper's primary focus is relational confirmation, not the catch-all; verify or find a more directly applicable source -->.
+Sober (2008) identifies this as the standard move in Bayesian model comparison and notes its philosophical costs clearly <!-- CITATION_NEEDED: Sober 2008 on conditioning on model class and catch-all -->. Other work at the boundary of Bayesian and likelihoodist approaches to confirmation has noted fundamental difficulties that arise when the hypothesis space is treated as closed, difficulties closely related to the catch-all problem <!-- CITATION_NEEDED: locate a source that directly addresses catch-all difficulties in the likelihoodist/Bayesian boundary literature -->.
 
 This approach has real merits as statistical practice. It is explicit about its scope, it avoids the need for catch-all assignments, and it delivers definite posteriors. If Bayesianism is understood as a tool for *comparing specified models* -- a method for statistical inference within a given framework -- then conditioning on the model class is perfectly legitimate. This paper has no quarrel with Bayesian statistics so understood.
 
@@ -110,11 +112,19 @@ Second, it distorts the posteriors for named hypotheses. When the true theory is
 
 Third, it creates an asymmetry between Bayesian epistemology's advertised scope and its actual scope. Bayesianism is presented as "the logic of science" (Jaynes 2003), a universal framework for rational belief <!-- CITATION_NEEDED: Jaynes 2003, *Probability Theory: The Logic of Science*, specific claim about universality -->. Conditioning on the model class reduces it to: "the logic of science, provided that the true theory is one you've already thought of." The qualifying clause swallows the claim. An epistemology that works only when you've already conceived of the truth is an epistemology that works only when you need it least.
 
+A more sophisticated version of Horn C3 proposes *iteratively* expanding the model class as anomalies arise, rather than conditioning on a fixed set once and for all. This is a genuine methodological improvement, but it does not escape the trilemma: at any given snapshot of inquiry, the agent's current model class is either exhaustive (in which case no catch-all is needed, but the exhaustiveness claim carries the same risks as above) or not (in which case the catch-all term reappears). Iteration changes which hypotheses are named but does not eliminate the structural problem at any point in time. See Section 4.10 for a detailed treatment of iterative model expansion.
+
 ### 2.4 The Trilemma Is Exhaustive
 
-There is no fourth option. Any approach to $P(E \mid H_c)$ must either assign it a value (Horn A), leave it unassigned (Horn B), or eliminate it (Horn C). These are logically exhaustive: the likelihood is either a definite number, not a definite number, or absent from the calculation. Each horn, as argued above, is fatal to the use of Bayesian inference as an epistemology of open-world scientific reasoning.
+There is no fourth option. Any approach to $P(E \mid H_c)$ must either assign it a value (Horn A), leave it unassigned (Horn B), or eliminate it (Horn C). These are logically exhaustive: the likelihood is either a definite number, not a definite number, or absent from the calculation. Each horn, as argued above, is independently incompatible with Bayesian epistemology's strongest claims about open-world scientific reasoning.
 
-Two apparent escape routes deserve brief mention here. First, the *imprecise probability* tradition (Walley 1991, Levi 1980, Joyce 2010) proposes assigning $P(E \mid H_c)$ an interval rather than a point value, yielding interval-valued posteriors. <!-- CITATION_NEEDED: Walley 1991, *Statistical Reasoning with Imprecise Probabilities*; Levi 1980, *The Enterprise of Knowledge*; Joyce 2010, "A Defense of Imprecise Credences in Inference and Decision Making" --> This might seem like a fourth horn, but it is best understood as the honest acknowledgment that Horn B is where we end up: the posterior is not a definite number but a function of the unspecified catch-all likelihood, and the interval is the range of that function. Imprecise Bayesianism does not escape the trilemma; it accepts Horn B and provides a framework for living with it. Second, *hierarchical Bayes* proposes placing a hyperprior distribution on $P(E \mid H_c)$ and marginalizing, which might appear to be a sophisticated version of Horn A. But the hyperprior itself requires justification, and the regress it invites terminates in an arbitrary distributional choice --- Horn A at a higher level of abstraction. Both responses are addressed in detail in Section 4 (Sections 4.7 and 4.8).
+The most plausible candidates for a "fourth option" reduce, on inspection, to existing horns:
+
+1. **Assign a distribution over $P(E \mid H_c)$ and marginalize.** This is the hierarchical Bayes strategy: place a hyperprior on $\lambda$ and integrate it out. If the hyperprior is a specific distribution, this is Horn A applied at a higher level --- the point value has been replaced by a distributional choice that is itself arbitrary. If the hyperprior is left unspecified (e.g., "some Beta distribution with unknown parameters"), then the posterior is still indeterminate and we are back at Horn B. The regress terminates in an arbitrary choice at whatever level the agent stops. See Section 4.8 for a detailed treatment.
+
+2. **Use imprecise or interval-valued probabilities.** The imprecise probability tradition (Walley 1991, Levi 1980, Joyce 2010) proposes assigning $P(E \mid H_c)$ an interval rather than a point value, yielding interval-valued posteriors. <!-- CITATION_NEEDED: Walley 1991, *Statistical Reasoning with Imprecise Probabilities*; Levi 1980, *The Enterprise of Knowledge*; Joyce 2010, "A Defense of Imprecise Credences in Inference and Decision Making" --> This is best understood as a sophisticated version of Horn B: the posterior is not a definite number but a set of values indexed by the unspecified catch-all likelihood. Imprecise Bayesianism does not escape the trilemma; it accepts Horn B and provides a framework for living with it. See Section 4.7 for a detailed treatment.
+
+3. **Iteratively expand the model as anomalies arise.** On this approach, the agent never needs $P(E \mid H_c)$ because she continually introduces new hypotheses to cover anomalous evidence, keeping the effective catch-all negligible. But at any given snapshot of inquiry, the agent faces the same trilemma: her current hypothesis space is either genuinely exhaustive (Horn C) or not, and if not, the catch-all term is either assigned (Horn A) or unassigned (Horn B). Iteration changes which hypotheses are named but does not eliminate the catch-all at any point in time. See Section 4.10 for a detailed treatment.
 
 To be precise about what has and has not been established: the trilemma does *not* show that Bayesian inference is useless. It works in closed-world settings (Horn C2, favorably construed). It is valuable as a statistical tool for model comparison (Horn C3, understood modestly). It provides coherence constraints on belief (Horn B, understood as sensitivity analysis). What the trilemma shows is that Bayesian inference cannot serve as a *general epistemology of science* -- an epistemology that covers the open-world cases where unconceived alternatives are possible, which are precisely the cases that make epistemology hard and interesting.
 
@@ -136,12 +146,11 @@ The trilemma establishes that the catch-all problem is not a minor technical inc
 
 ### References
 
-- Fitelson, B. (2007). "Likelihoodism, Bayesianism, and Relational Confirmation." *Synthese*, 156(3), 473--489. <!-- CITATION_NEEDED: verify exact pages and whether this is the right Fitelson 2007 for the catch-all point -->
 - Jaynes, E. T. (2003). *Probability Theory: The Logic of Science*. Cambridge University Press.
 - Joyce, J. M. (2010). "A Defense of Imprecise Credences in Inference and Decision Making." *Philosophical Perspectives*, 24(1), 281--323. <!-- CITATION_NEEDED: verify exact volume and pages for Joyce 2010 -->
 - Levi, I. (1980). *The Enterprise of Knowledge: An Essay on Knowledge, Credal Probability, and Chance*. MIT Press. <!-- CITATION_NEEDED: verify publisher and year -->
 - Shimony, A. (1970). "Scientific Inference." In R. G. Colodny (ed.), *The Nature and Function of Scientific Theories*, 79--172. Pittsburgh: University of Pittsburgh Press. <!-- CITATION_NEEDED: verify exact pages -->
 - Sober, E. (2008). *Evidence and Evolution: The Logic Behind the Science*. Cambridge University Press.
-- Sprenger, J. (2020). "The Objectivity of Subjective Bayesianism." *European Journal for Philosophy of Science*, 10(3), 32. <!-- CITATION_NEEDED: verify this is the right Sprenger 2020 paper for catch-all sensitivity -->
+<!-- Sprenger (2020) reference removed: the body no longer attributes a specific claim to this paper. If a correct source for sensitivity analysis applied to catch-all likelihoods is found, add it here. -->
 - Stanford, P. K. (2006). *Exceeding Our Grasp: Science, History, and the Problem of Unconceived Alternatives*. Oxford University Press.
 - Walley, P. (1991). *Statistical Reasoning with Imprecise Probabilities*. Chapman and Hall. <!-- CITATION_NEEDED: verify publisher -->

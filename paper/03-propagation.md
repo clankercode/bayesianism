@@ -17,7 +17,7 @@ These quantities are all the inputs to a single Bayesian update. The named prior
 
 ### 3.2 The Posterior Indeterminacy Theorem
 
-**Theorem (Posterior Indeterminacy).** *Under the setup above, for each named hypothesis $H_i$:*
+**Theorem (Posterior Indeterminacy).** *Under the setup above, and provided $P(E) = S + p_c \lambda > 0$ (i.e., the evidence is not impossible given all hypotheses combined), for each named hypothesis $H_i$:*
 
 $$P(H_i \mid E) = \frac{p_i \, l_i}{S + p_c \, \lambda}$$
 
@@ -39,7 +39,7 @@ The question is now: how large is this scaling?
 
 ### 3.3 Corollary 1: The Range of Indeterminacy
 
-**Corollary 1 (Range).** *As $\lambda$ varies over $[0, 1]$, the posterior $P(H_i \mid E)$ ranges over the interval:*
+**Corollary 1 (Range).** *Provided $S > 0$ (i.e., at least one named hypothesis assigns nonzero probability to the evidence), as $\lambda$ varies over $[0, 1]$, the posterior $P(H_i \mid E)$ ranges over the interval:*
 
 $$\left[\frac{p_i \, l_i}{S + p_c}, \; \frac{p_i \, l_i}{S}\right]$$
 
@@ -81,13 +81,15 @@ The corollary says two things. First, the indeterminacy is *exactly zero* only w
 
 This creates what might be called the *humility-precision dilemma*. The epistemically responsible Bayesian, who assigns $p_c > 0$ to reflect the historical track record of unconceived alternatives (Section 1.4), pays a price: her posteriors become less determinate. The agent who dogmatically sets $p_c = 0$ gets precise posteriors, but at the cost of asserting that her hypothesis space is certainly complete --- a claim that the history of science repeatedly falsifies. Bayesian epistemology forces a choice between humility and determinacy, and there is no principled way to navigate the tradeoff because $\lambda$ is unknown.
 
+To be clear about what makes this a dilemma rather than a feature: the issue is not that the formalism propagates uncertainty --- that would be a feature. The issue is that the uncertainty being propagated originates from a forced arbitrary choice (the assignment of $\lambda$), not from a genuine reflection of the agent's epistemic state. Correct uncertainty propagation from an arbitrary input produces arbitrary output.
+
 ### 3.5 The "Small Prior" Defense Does Not Work
 
 "Just assign the catch-all a small prior" is one of the most common informal responses to the catch-all problem. If $p_c$ is tiny, then $p_c \lambda$ is tiny regardless of $\lambda$, so the posterior is approximately $p_i l_i / S$. Problem solved?
 
 No. The product $p_c \cdot \lambda$ is what matters, and it requires knowledge of *both* factors. A small $p_c$ with a large $\lambda$ can produce a substantial $p_c \lambda$; a moderate $p_c$ with a small $\lambda$ can produce a negligible one. The "small prior" defense works only if $p_c \ll S$ --- that is, only if the agent is confident that even when unconceived alternatives perfectly predict the evidence ($\lambda = 1$), the catch-all term is still negligible. This is the claim that the probability of all unconceived alternatives combined is much smaller than the total evidence-weighted probability of the conceived alternatives. For an agent in a field where the true theory has historically been unconceived, this is not warranted confidence; it is historical blindness.
 
-Furthermore, $W(H_i) \approx p_i l_i \, p_c / S^2$ when $p_c$ is small. The indeterminacy shrinks *linearly* with $p_c$, not quadratically. A catch-all prior of $p_c = 0.10$ --- a modest 10%, arguably too low given the historical record --- still produces indeterminacy at ten percent of the maximum possible value.
+Furthermore, $W(H_i) \approx p_i l_i \, p_c / S^2$ when $p_c$ is small. The indeterminacy shrinks *linearly* with $p_c$, not quadratically. A catch-all prior of $p_c = 0.10$ --- a modest 10%, arguably too low given the historical record --- still produces indeterminacy at approximately ten percent of the limiting rate (the rate at which $W$ grows as $p_c \to 1$).
 
 ### 3.6 Corollary 3: Catch-All Dominance
 
@@ -150,6 +152,8 @@ After all eight evidence items, Agent 1 holds $P(H_1 \mid E) = 96\%$ --- near ce
 Moreover, the divergence *increases* over time. After the first evidence item, the gap in their $H_1$ posteriors is 18 percentage points. After all eight items, it is 75 percentage points. Each piece of evidence does not narrow the disagreement --- it amplifies it. This happens because $\lambda$ enters *every* update. Unlike a prior, which enters once and whose influence diminishes as evidence accumulates, the catch-all likelihood is a structural feature of every application of Bayes' theorem to the updated hypothesis space. It compounds rather than washes out.
 
 This directly challenges the most common Bayesian defense of prior sensitivity: that differences in priors are swamped by sufficient evidence (Savage 1954; Edwards, Lindman, and Savage 1963). <!-- CITATION_NEEDED: verify specific convergence theorem references --> The convergence theorems apply to agents who differ in their priors but agree on the likelihood function. When agents differ in $\lambda$ --- a likelihood, not a prior --- the convergence theorems do not apply. There is no theorem guaranteeing that agents with different catch-all likelihoods converge, and the demonstration shows they do not. The "priors wash out" defense is a defense against a different problem.
+
+Unlike a coin whose bias can be estimated from data, $\lambda$ is not an empirical parameter. No sequence of observations constrains it, because any observation is consistent with any $\lambda \in [0,1]$. The catch-all says "the true theory is something I haven't thought of," and no amount of evidence tells you what that unconceived theory would predict about the next observation. The divergence between agents with different $\lambda$ values is therefore permanent and principled, not a temporary disagreement that evidence could resolve.
 
 ### 3.9 Honest Assessment
 

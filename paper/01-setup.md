@@ -14,7 +14,7 @@ $$P(E) = \sum_{j=1}^{n} P(E \mid H_j) \, P(H_j)$$
 
 This second equation is the one that carries the hidden weight. The sum equals $P(E)$ *only if* the hypotheses $\{H_1, \ldots, H_n\}$ form a **partition** of the possibility space: they must be mutually exclusive and jointly exhaustive. If the hypotheses do not exhaust the space --- if there is some possible state of the world not captured by any $H_j$ --- then the sum underestimates $P(E)$, the denominator is wrong, and the posteriors do not reflect the actual evidential situation.
 
-This is not a controversial claim. It is a precondition stated in every rigorous textbook treatment. Earman, in *Bayes or Bust?*, is explicit that the partition requirement is "not an innocuous assumption" and that its satisfaction in scientific contexts is precisely where the difficulties begin (Earman 1992). <!-- CITATION_NEEDED: verify exact chapter -- Ch. 7 covers old evidence; the partition discussion is likely in Ch. 1--3 -->
+This is not a controversial claim. It is a precondition stated in every rigorous textbook treatment. Earman, in *Bayes or Bust?*, is explicit that the partition requirement is "not an innocuous assumption" and that its satisfaction in scientific contexts is precisely where the difficulties begin (Earman 1992). <!-- CITATION_NEEDED: verify exact chapter and page for Earman's "not an innocuous assumption" remark -->
 
 The mathematical requirement is clean. The epistemological question is whether it can be met.
 
@@ -24,7 +24,7 @@ We distinguish three settings in which Bayes' theorem might be applied. Only the
 
 #### Closed-World Problems
 
-Some inference problems come with a genuinely exhaustive hypothesis space. Consider a coin that is either fair ($P(\text{heads}) = 0.5$) or biased ($P(\text{heads}) = 0.8$). There is no third option by construction --- "fair or biased" exhausts the possibilities as defined. Given an observation of 7 heads in 10 flips, Bayes' theorem delivers clean posteriors: $P(\text{fair} \mid E) \approx 0.37$, $P(\text{biased} \mid E) \approx 0.63$.
+Some inference problems come with a genuinely exhaustive hypothesis space. Consider a coin that is either fair ($P(\text{heads}) = 0.5$) or biased ($P(\text{heads}) = 0.8$). There is no third option by construction --- "fair or biased" exhausts the possibilities as defined. Given an observation of 7 heads in 10 flips and assuming equal priors $P(\text{fair}) = P(\text{biased}) = 0.5$, Bayes' theorem delivers clean posteriors: $P(\text{fair} \mid E) \approx 0.37$, $P(\text{biased} \mid E) \approx 0.63$.
 
 <!-- Verified numerically: see verification/check_section1_setup.py, verify_closed_world() -->
 
