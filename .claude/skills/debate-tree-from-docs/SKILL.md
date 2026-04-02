@@ -12,6 +12,14 @@ Read these files first:
 - `debate-trees/README.md`
 - `debate-trees/TEMPLATE.md`
 
+After editing a tree, validate it with:
+
+- `scripts/check-debate-tree.sh <tree-path>`
+
+To inspect the result in HTML:
+
+- `scripts/show-debate-tree.sh <tree-path>`
+
 ## Output Location
 
 Save new trees to:
@@ -29,8 +37,12 @@ If the tree becomes too large, convert it to:
 3. Cite local files and line references where possible.
 4. Keep direct extraction distinct from editor compression or inferred missing objections.
 5. Mark invented or synthesized nodes as `inferred`.
-6. End with open leaves that the current docs do not answer.
-7. Save the artifact in `debate-trees/`.
+6. Preserve resolved nodes; do not delete them just because they have been answered.
+7. Add a `Root-Resolving Frontier` section that lists the nodes still blocking resolution of the root question.
+8. Put non-root-blocking open issues in `Secondary Open Questions` or mark them `parked`.
+9. Run `scripts/check-debate-tree.sh <tree-path>` after changes.
+10. Render the tree if useful for inspection.
+11. Save the artifact in `debate-trees/`.
 
 ## Rules
 
@@ -38,6 +50,8 @@ If the tree becomes too large, convert it to:
 - Default to a strict decisive-only debate tree.
 - If you add an objection that is not explicit in the docs, label it `inferred` and keep it only if it is potentially decisive.
 - Preserve contradictions instead of smoothing them over.
+- Do not leave a node marked `open` if its replies already resolve it for the purpose of the root question.
+- Make the root-resolving frontier explicit; do not make the reader infer it from scattered `open` tags.
 - Split large claims into smaller nodes when needed for traceability.
 - Do not turn the tree into an essay. The point is visible decisive structure.
 - Use a working tree only if the user explicitly asks for broader extraction or if decisive pruning would lose the point of the source material.

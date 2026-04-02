@@ -12,6 +12,14 @@ Read these files first:
 - `debate-trees/README.md`
 - `debate-trees/TEMPLATE.md`
 
+After editing a tree, validate it with:
+
+- `scripts/check-debate-tree.sh <tree-path>`
+
+To inspect the result in HTML:
+
+- `scripts/show-debate-tree.sh <tree-path>`
+
 ## Output Location
 
 Save new trees to:
@@ -29,9 +37,13 @@ If the tree becomes too large, convert it to:
 3. Research the strongest candidate decisive criticisms and the best replies to them.
 4. Keep only branches that matter to whether the parent stands or falls.
 5. Mark unsupported synthesis as `inferred` or `todo`.
-6. Keep provenance in the sources section and inside node tags where useful.
-7. End with open leaves and next research targets.
-8. Save the artifact in `debate-trees/`.
+6. Preserve resolved nodes; do not delete them just because they have been answered.
+7. Add a `Root-Resolving Frontier` section that lists the nodes still blocking resolution of the root question.
+8. Put non-root-blocking open issues in `Secondary Open Questions` or mark them `parked`.
+9. Keep provenance in the sources section and inside node tags where useful.
+10. Run `scripts/check-debate-tree.sh <tree-path>` after changes.
+11. Render the tree if useful for inspection.
+12. Save the artifact in `debate-trees/`.
 
 ## Rules
 
@@ -40,6 +52,8 @@ If the tree becomes too large, convert it to:
 - Do not collapse many independent objections into one node unless they are genuinely the same pattern.
 - Do not delete old objections just because they were answered; mark them resolved.
 - Do not keep a branch just because it is interesting. Keep it only if it is decisive or needed to evaluate a decisive branch.
+- Do not leave a node marked `open` if its replies already resolve it for the purpose of the root question.
+- Make the root-resolving frontier explicit; do not make the reader infer it from scattered `open` tags.
 - Split paragraph-length nodes into smaller parts.
 - Keep the saved file readable by both humans and agents.
 
