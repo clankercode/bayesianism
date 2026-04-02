@@ -14,7 +14,7 @@ $$P(E) = \sum_{j=1}^{n} P(E \mid H_j) \, P(H_j)$$
 
 This second equation is the one that carries the hidden weight. The sum equals $P(E)$ *only if* the hypotheses $\{H_1, \ldots, H_n\}$ form a **partition** of the possibility space: they must be mutually exclusive and jointly exhaustive. If the hypotheses do not exhaust the space --- if there is some possible state of the world not captured by any $H_j$ --- then the sum underestimates $P(E)$, the denominator is wrong, and the posteriors do not reflect the actual evidential situation.
 
-This is not a controversial claim. It is a precondition stated in every rigorous textbook treatment. Earman, in *Bayes or Bust?*, is explicit that the partition requirement is not an innocuous assumption and that its satisfaction in scientific contexts is precisely where the difficulties begin (Earman 1992, Ch. 3).
+This is not a controversial claim. It is a precondition stated in every rigorous textbook treatment. Earman illustrates the difficulty vividly: when Einstein first proposed general relativity, physicists "had only the dimmest idea of what was contained in the portion of possibility space denoted by ¬GTR, and thus their assessments of the probability of GTR were ill informed in the worst way" (Earman 1992, Ch. 2, §9, p. 57). The negation ¬GTR is precisely our catch-all — the disjunction of every alternative to the theory under evaluation.
 
 The mathematical requirement is clean. The epistemological question is whether it can be met.
 
