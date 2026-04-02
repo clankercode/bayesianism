@@ -106,3 +106,104 @@
 - This is the **preprint/author manuscript**, not the final published Springer version. Page numbers will not match the published pagination (Synthese 193(4): 1225-1250).
 - Content should be substantively identical to the published version, but minor differences in wording or formatting are possible.
 - Freely and legally available from the author's academic website.
+
+## 2026-04-03 -- Searching for: Shimony (1970) "Scientific Inference"
+
+**Query:** Shimony, Abner (1970). "Scientific Inference." In R. G. Colodny (ed.), The Nature and Function of Scientific Theories, pp. 79-172. University of Pittsburgh Press. DOI: 10.2307/jj.12570393.7
+
+**Search terms used:**
+- `Shimony "Scientific Inference" 1970 Colodny "Nature and Function of Scientific Theories" PDF`
+- `Shimony "Scientific Inference" 1970 PDF site:fitelson.org OR site:philsci-archive.pitt.edu OR site:academia.edu OR site:researchgate.net`
+- `Shimony "Scientific Inference" Colodny chapter reprinted "Search for a Naturalistic World View"`
+- `Shimony "Scientific Inference" 1970 filetype:pdf`
+- `"Nature and Function of Scientific Theories" Colodny 1970 ISBN`
+- Anna's Archive search: `Nature Function Scientific Theories Colodny`
+
+**Sources checked:**
+
+| Source | URL | Result |
+|--------|-----|--------|
+| DOI resolution | https://doi.org/10.2307/jj.12570393.7 | Resolves to JSTOR (jstor.org/stable/10.2307/jj.12570393.7), 403 Forbidden |
+| Unpaywall | API query for DOI | Confirmed closed access (is_oa: false, no oa_locations) |
+| Google Scholar | Web search | Found citations, no free PDF |
+| PhilPapers | https://philpapers.org/rec/SHISI | Entry exists, no open access links |
+| PhilSci-Archive | searched | Not found |
+| fitelson.org | searched | Not found |
+| ResearchGate | searched | Not found (only citing papers) |
+| Academia.edu | searched | Not found |
+| Digital Pitt library | https://digital.library.pitt.edu/islandora/object/pitt:31735057893384 | Blocked (access denied) |
+| Project MUSE | https://muse.jhu.edu/pub/49/edited_volume/chapter/3862719 | Exists but behind verification/paywall |
+| CORE.ac.uk | searched | Not found |
+| Internet Archive | https://archive.org/details/naturefunctionof0000unse | Full Colodny volume available for 1-hour borrow only (access-restricted) |
+| Anna's Archive | https://annas-archive.gd/md5/a34052a03afc2c93e2c780cb9c1158a5 | **Found full Colodny volume PDF** via LibGen/IPFS |
+| IPFS (Pinata gateway) | bafykbzacecxwmv3w4v3ar7qd27ebrtrri5fdswnllzp7g25lg4t457y6d33mk | **Downloaded successfully** (12MB, 384pp) |
+
+**Result:** Downloaded full Colodny (1970) volume via Anna's Archive IPFS link. Extracted Shimony chapter (PDF pages 97-190, book pages 79-172) using qpdf. Verified: correct chapter, starts with title page "Scientific Inference" by Abner Shimony, 94 pages, scanned with OCR (ABBYY FineReader 12), searchable.
+
+**Saved as:** `shared/resources/Shimony1970_ScientificInference.pdf` (3.0MB)
+
+---
+
+## 2026-04-03 -- Searching for: Skyrms (1990) The Dynamics of Rational Deliberation
+
+**Query:** Skyrms, Brian (1990). The Dynamics of Rational Deliberation. Harvard University Press. ISBN: 9780674218857.
+
+**Search terms used:**
+- `Skyrms "Dynamics of Rational Deliberation" 1990 Harvard University Press PDF free download`
+- `Skyrms "Dynamics of Rational Deliberation" 1990 PDF site:academia.edu OR site:researchgate.net`
+- `Skyrms "Dynamics of Rational Deliberation" filetype:pdf`
+- `Skyrms "Dynamics of Rational Deliberation" 1990 isbn:9780674218857 OR isbn:067421885X free download`
+- Anna's Archive search: `Skyrms Dynamics Rational Deliberation`
+
+**Sources checked:**
+
+| Source | URL | Result |
+|--------|-----|--------|
+| Google Scholar | Web search | Found citations/reviews, no free PDF of book |
+| PhilPapers | https://philpapers.org/rec/SKYTDO-2 | Entry exists, no open access links |
+| Internet Archive | https://archive.org/details/dynamicsofration0000skyr | Access-restricted, no download, publisher-imposed restrictions |
+| Google Books | https://books.google.com/books/about/The_Dynamics_of_Rational_Deliberation.html?id=DdkhvUDYVAwC | Preview only |
+| ResearchGate | searched | Not found (only citing papers) |
+| Academia.edu | searched | Not found |
+| Anna's Archive | https://annas-archive.gd/md5/b225d54c757a42383d8ba992cf0a3d47 | **Found PDF** via LibGen |
+| IPFS (Pinata gateway) | bafykbzacedccylmt3xhml3dguuhpytvcm36aurmd6p2w6kt4ko5ahchpdl6xy | Timed out ("file not found on non-pinata IPFS network") |
+| IPFS (Cloudflare gateway) | QmRxLeSZn9i7MidwFhdzUccqodfEJh42fRw7HdNocPstU7 | Failed (connection error) |
+| IPFS (ipfs.io gateway) | QmRxLeSZn9i7MidwFhdzUccqodfEJh42fRw7HdNocPstU7 | Failed (504) |
+| LibGen.li direct | https://libgen.li/file.php?id=98050863 -> ads.php -> get.php | **Downloaded successfully** (18MB) |
+
+**Result:** Downloaded via LibGen.li direct file link (after following ads.php -> get.php chain). IPFS gateways all failed for this file. Verified: correct book, title "The Dynamics of Rational Deliberation" by Brian Skyrms, 212 pages (199pp content + front/back matter), scanned image-only PDF (no OCR text layer), ISBN 0-674-21885-X confirmed on copyright page.
+
+**Saved as:** `shared/resources/Skyrms1990_DynamicsRationalDeliberation.pdf` (18MB)
+
+---
+
+## 2026-04-03 -- Searching for: Sober (2008) Evidence and Evolution
+
+**Query:** Sober, Elliott (2008). Evidence and Evolution: The Logic Behind the Science. Cambridge University Press. DOI: 10.1017/CBO9780511806285
+
+**Search terms used:**
+- `Sober "Evidence and Evolution" 2008 Cambridge University Press PDF free`
+- `Sober "Evidence and Evolution" 2008 PDF free download site:academia.edu OR site:researchgate.net OR site:philpapers.org`
+- `Sober "Evidence and Evolution" 2008 filetype:pdf`
+- `"Evidence and Evolution" Sober 2008 cambridge free PDF full book download`
+- `Elliott Sober personal website publications "Evidence and Evolution" PDF`
+- Anna's Archive search: `Sober Evidence Evolution 2008`
+
+**Sources checked:**
+
+| Source | URL | Result |
+|--------|-----|--------|
+| Unpaywall | API query for DOI 10.1017/CBO9780511806285 | Confirmed closed access (is_oa: false, no oa_locations) |
+| Cambridge UP | https://www.cambridge.org/core/books/evidence-and-evolution/627F53595E37D1E9AC14B4DB16772577 | Publisher page, paywalled |
+| Cambridge UP frontmatter | https://assets.cambridge.org/97805218/71884/frontmatter/9780521871884_frontmatter.pdf | Front matter only |
+| PhilPapers | https://philpapers.org/rec/SOBEAE-3 | Entry exists, no open access links |
+| Academia.edu | https://www.academia.edu/1336953/Evidence_and_evolution_The_logic_behind_the_science | Full book uploaded but requires login to download |
+| ResearchGate | https://www.researchgate.net/publication/288484232 | Entry exists, unclear if full text available |
+| Sober's personal website | https://sober.philosophy.wisc.edu/selected-papers | Papers listed but Evidence and Evolution book not among downloads |
+| scispace.com | https://scispace.com/pdf/evidence-and-evolution-the-logic-behind-the-science-7luqa3ofsf.pdf | 403 Forbidden |
+| Anna's Archive | https://annas-archive.gd/md5/c51f6a734292fd1bebbaee5502d72e8c | **Found PDF** via LibGen/IPFS |
+| IPFS (Pinata gateway) | bafykbzaceadkbljyheegeifg222vdafiujfvebao4i5gepjk5audf3qmgksbe | **Downloaded successfully** (2.6MB) |
+
+**Result:** Downloaded via Anna's Archive IPFS link (Pinata gateway). Verified: correct book, author ELLIOTT SOBER, 414 pages (xx + 392), searchable PDF created with Arbortext Advanced Print Publisher, Cambridge University Press 2008 edition.
+
+**Saved as:** `shared/resources/Sober2008_EvidenceEvolution.pdf` (2.6MB)

@@ -16,6 +16,9 @@ Downloaded reference books for citation verification. PDFs are gitignored (too l
 | deFinetti1937_Foresight.pdf | UCI Skyrms readings (free, no login) | https://sites.socsci.uci.edu/~bskyrms/bio/readings/bruno_definetti_subjective_probability.pdf | 4.9MB | Scanned PDF, image-only (no OCR), 65pp. English translation by Henry E. Kyburg Jr. of "La prévision: ses lois logiques, ses sources subjectives" (1937). From Kyburg & Smokler (eds), *Studies in Subjective Probability*. Springer reprint DOI: 10.1007/978-1-4612-0919-5_10 |
 | Henderson2014_BayesianismIBE.pdf | Sci-Hub (sci-hub.st) | https://sci-hub.st/10.1093/bjps/axt020 | 316KB | PDF (published version, searchable, 29pp). Henderson, Leah (2014). "Bayesianism and Inference to the Best Explanation." *BJPS* 65(4): 687-715. DOI: 10.1093/bjps/axt020 |
 | WenmackersRomeijn2016_NewTheoryOldEvidence.pdf | Author's website (Romeijn, U. Groningen; free, no login) | https://romeijn.web.rug.nl/paper/2015_wenmackers_romeijn_-_old_evidence_new_theory.pdf | 159KB | PDF (preprint manuscript, searchable, 27pp). Wenmackers, Sylvia & Jan-Willem Romeijn (2016). "New Theory about Old Evidence." *Synthese* 193(4): 1225-1250. DOI: 10.1007/s11229-014-0632-x |
+| Shimony1970_ScientificInference.pdf | Anna's Archive / LibGen via IPFS (no login) — extracted chapter from Colodny (1970) volume | Full volume: `https://gateway.pinata.cloud/ipfs/bafykbzacecxwmv3w4v3ar7qd27ebrtrri5fdswnllzp7g25lg4t457y6d33mk` (Anna's Archive MD5: a34052a03afc2c93e2c780cb9c1158a5). Chapter extracted from PDF pages 97-190 using qpdf. | 3.0MB | Scanned PDF (OCR via ABBYY FineReader 12, searchable), 94pp (book pp. 79-172). Shimony, Abner (1970). "Scientific Inference." In R. G. Colodny (ed.), *The Nature and Function of Scientific Theories*, pp. 79-172. University of Pittsburgh Press. DOI: 10.2307/jj.12570393.7 |
+| Skyrms1990_DynamicsRationalDeliberation.pdf | Anna's Archive / LibGen via libgen.li (no login) | `https://libgen.li/get.php?md5=b225d54c757a42383d8ba992cf0a3d47` (Anna's Archive MD5: b225d54c757a42383d8ba992cf0a3d47). IPFS CID: QmRxLeSZn9i7MidwFhdzUccqodfEJh42fRw7HdNocPstU7 | 18MB | Scanned PDF (image-only, no OCR text layer), 212pp. Skyrms, Brian (1990). *The Dynamics of Rational Deliberation*. Harvard University Press. ISBN: 9780674218857 |
+| Sober2008_EvidenceEvolution.pdf | Anna's Archive / LibGen via IPFS (no login) | `https://gateway.pinata.cloud/ipfs/bafykbzaceadkbljyheegeifg222vdafiujfvebao4i5gepjk5audf3qmgksbe` (Anna's Archive MD5: c51f6a734292fd1bebbaee5502d72e8c) | 2.6MB | PDF (searchable, 414pp). Sober, Elliott (2008). *Evidence and Evolution: The Logic Behind the Science*. Cambridge University Press. DOI: 10.1017/CBO9780511806285 |
 
 ## Not yet downloaded (no freely accessible full copy found)
 
@@ -52,6 +55,65 @@ curl -L -o WenmackersRomeijn2016_NewTheoryOldEvidence.pdf "https://romeijn.web.r
 curl -L -o Royall1997_Ch1_FirstPrinciple.pdf "http://fitelson.org/probability/royall.pdf"
 # Royall 2004 chapter (different publication, same paradigm):
 curl -L -o Royall2004_LikelihoodParadigmChapter.pdf "https://errorstatistics.com/wp-content/uploads/2014/08/royall_2004_likelihood_paradigm.pdf"
+# Shimony 1970 — download full Colodny volume, then extract chapter (pp. 97-190 of PDF):
+curl -L -o Colodny1970_full.pdf "https://gateway.pinata.cloud/ipfs/bafykbzacecxwmv3w4v3ar7qd27ebrtrri5fdswnllzp7g25lg4t457y6d33mk"
+qpdf --pages Colodny1970_full.pdf 97-190 -- Colodny1970_full.pdf Shimony1970_ScientificInference.pdf
+rm Colodny1970_full.pdf
+# Skyrms 1990 — via libgen.li (follow ads.php -> get.php chain, or use IPFS if available):
+# Note: libgen.li get.php keys expire; re-visit https://libgen.li/file.php?id=98050863 for fresh link
+# Alternative IPFS (may be slow): https://cloudflare-ipfs.com/ipfs/QmRxLeSZn9i7MidwFhdzUccqodfEJh42fRw7HdNocPstU7
+curl -L -o Skyrms1990_DynamicsRationalDeliberation.pdf "https://libgen.li/get.php?md5=b225d54c757a42383d8ba992cf0a3d47&key=HRWAV3TGZ46ZJNRT"
+# Sober 2008 — via IPFS:
+curl -L -o Sober2008_EvidenceEvolution.pdf "https://gateway.pinata.cloud/ipfs/bafykbzaceadkbljyheegeifg222vdafiujfvebao4i5gepjk5audf3qmgksbe"
 ```
 
-Downloaded: 2026-04-02
+Downloaded: 2026-04-02 (original batch), 2026-04-03 (Shimony, Skyrms, Sober, evidence-individuation sources)
+
+## Evidence-Individuation Paper Sources (downloaded 2026-04-03)
+
+| File | Source | URL | Size | Format |
+|------|--------|-----|------|--------|
+| Fitelson2001_IndependentEvidence.pdf | fitelson.org (free, no login) | https://fitelson.org/psa2.pdf | 229KB | PDF (searchable, 9pp). Fitelson, Branden (2001). "A Bayesian Account of Independent Evidence with Applications." *Philosophy of Science* 68(S): S123-S140. DOI: 10.1086/392903 |
+| Garber1983_OldEvidence.pdf | fitelson.org (free, no login) | http://fitelson.org/probability/garber.pdf | 1.0MB | PDF (searchable, 17pp). Garber, Daniel (1983). "Old Evidence and Logical Omniscience in Bayesian Confirmation Theory." In Earman (ed.), *Testing Scientific Theories*, pp. 99-131. |
+| DiaconisFreedman1980_FiniteExchangeable.pdf | Project Euclid (open access) | https://projecteuclid.org/journalArticle/Download?urlid=10.1214%2Faop%2F1176994663 | 1.6MB | PDF (searchable, 20pp). Diaconis, P. & Freedman, D. (1980). "Finite Exchangeable Sequences." *Annals of Probability* 8(4): 745-764. DOI: 10.1214/aop/1176994663 |
+| WheelerScheines2013_CoherenceConfirmation.pdf | CMU (free, no login) | https://www.cmu.edu/dietrich/philosophy/docs/scheines/Wheeler_Scheines_Mind.pdf | 607KB | PDF (searchable). Wheeler, G. & Scheines, R. (2013). "Coherence and Confirmation through Causation." *Mind* 122(485): 135-170. |
+| Senn2009_OverstatingEvidence.pdf | BMC (open access) | https://bmcmedresmethodol.biomedcentral.com/counter/pdf/10.1186/1471-2288-9-10 | 295KB | PDF (searchable, 22pp). Senn, S. (2009). "Overstating the evidence: double counting in meta-analysis and related problems." *BMC Med Res Methodology* 9:10. DOI: 10.1186/1471-2288-9-10 |
+| Lazic2010_Pseudoreplication.pdf | BMC (open access) | https://bmcneurosci.biomedcentral.com/counter/pdf/10.1186/1471-2202-11-5 | 420KB | PDF (searchable, 30pp). Lazic, S.E. (2010). "The problem of pseudoreplication in neuroscientific studies." *BMC Neuroscience* 11:5. DOI: 10.1186/1471-2202-11-5 |
+| Hurlbert1984_Pseudoreplication.pdf | UVM (free, no login) | https://www.uvm.edu/~ngotelli/Bio%20264/Hurlbert.pdf | 4.5MB | PDF (scanned, 26pp). Hurlbert, S.H. (1984). "Pseudoreplication and the Design of Ecological Field Experiments." *Ecological Monographs* 54(2): 187-211. |
+| Solomonoff1964_FormalTheoryInduction.pdf | raysolomonoff.com (free, no login) | http://raysolomonoff.com/publications/1964pt1.pdf | 214KB | PDF (searchable, 20pp). Solomonoff, R.J. (1964). "A Formal Theory of Inductive Inference." *Information and Control* 7: 1-22. DOI: 10.1016/S0019-9958(64)90131-7 |
+| GelmanShalizi2013_PhilosophyBayesian.pdf | Columbia (Gelman's page, free) | http://www.stat.columbia.edu/~gelman/research/published/philosophy.pdf | 682KB | PDF (searchable, 8pp — preprint version). Gelman, A. & Shalizi, C.R. (2013). "Philosophy and the practice of Bayesian statistics." *Br J Math Stat Psychol* 66: 8-38. PMC: PMC4476974 |
+| Pollock_ProblemsBayesianEpistemology.pdf | johnpollock.us (free, no login) | https://johnpollock.us/ftp/PAPERS/Problems%20for%20Bayesian%20Epistemology.pdf | 385KB | PDF (searchable, 8pp). Pollock, J. "Problems for Bayesian Epistemology." |
+| StegengaMenon2017_RobustnessIndependentEvidence.pdf | Cambridge University repository (free, institutional) | https://www.repository.cam.ac.uk/bitstreams/747ac125-34c1-4c8f-8481-165f6ac18267/download | 572KB | PDF (searchable, preprint). Stegenga, J. & Menon, T. (2017). "Robustness and Independent Evidence." *Philosophy of Science* 84(3): 414-435. DOI: 10.1086/692141 |
+| ScarianoDavenport1987_ViolationsIndependence.pdf | Sci-Hub (legal status varies by jurisdiction) | https://sci-hub.st/storage/2024/3591/7baa6ce6c62f1a7eec8dbd3c9f663eb0/scariano1987.pdf | 670KB | PDF (searchable, 8pp). Scariano, S.M. & Davenport, J.M. (1987). "The Effects of Violations of Independence Assumptions in the One-Way ANOVA." *American Statistician* 41(2): 123-129. DOI: 10.1080/00031305.1987.10475459 |
+| Pearl2009_Causality.pdf | LibGen (libgen.li) | MD5: aea29d62416c43c4b3c94444ecad5beb | 6.2MB | PDF (searchable, 2nd ed., 487pp). Pearl, J. (2009). *Causality: Models, Reasoning, and Inference*. 2nd ed. Cambridge University Press. ISBN: 9780521895606 |
+| BovensHartmann2003_BayesianEpistemology.pdf | LibGen (libgen.li) | MD5: 941fc865b8ba24ff79faf4c878877793 | 3.3MB | PDF (searchable, 170pp). Bovens, L. & Hartmann, S. (2003). *Bayesian Epistemology*. OUP. ISBN: 9780199269754 |
+| Popper1963_ConjecturesRefutations.pdf | LibGen (libgen.li) | MD5: ee9741899c60cf701b865d22bf3a57e8 | 1.5MB | PDF (searchable, Routledge Classics edition). Popper, K. (1963/2002). *Conjectures and Refutations: The Growth of Scientific Knowledge*. Routledge. ISBN: 9780415285940 |
+
+### Not freely available as direct download
+
+| Book | Status | Best Available Option | Notes |
+|------|--------|-----------------------|-------|
+| Glymour1980_TheoryAndEvidence.pdf | **Not found on LibGen, Anna's Archive, or open repositories** | Internet Archive borrow: https://archive.org/details/theoryevidence0000clar | 382pp, Princeton UP, 1980. ISBN: 069107240X. Requires free IA account; 1-hour or 14-day borrow only. Not on LibGen under any ISBN variant. |
+
+### Download script (evidence-individuation sources)
+
+```bash
+cd resources/
+curl -L -o Fitelson2001_IndependentEvidence.pdf "https://fitelson.org/psa2.pdf"
+curl -L -o Garber1983_OldEvidence.pdf "http://fitelson.org/probability/garber.pdf"
+curl -L -o DiaconisFreedman1980_FiniteExchangeable.pdf "https://projecteuclid.org/journalArticle/Download?urlid=10.1214%2Faop%2F1176994663"
+curl -L -o WheelerScheines2013_CoherenceConfirmation.pdf "https://www.cmu.edu/dietrich/philosophy/docs/scheines/Wheeler_Scheines_Mind.pdf"
+curl -L -o Senn2009_OverstatingEvidence.pdf "https://bmcmedresmethodol.biomedcentral.com/counter/pdf/10.1186/1471-2288-9-10"
+curl -L -o Lazic2010_Pseudoreplication.pdf "https://bmcneurosci.biomedcentral.com/counter/pdf/10.1186/1471-2202-11-5"
+curl -L -o Hurlbert1984_Pseudoreplication.pdf "https://www.uvm.edu/~ngotelli/Bio%20264/Hurlbert.pdf"
+curl -L -o Solomonoff1964_FormalTheoryInduction.pdf "http://raysolomonoff.com/publications/1964pt1.pdf"
+curl -L -o GelmanShalizi2013_PhilosophyBayesian.pdf "http://www.stat.columbia.edu/~gelman/research/published/philosophy.pdf"
+curl -L -o Pollock_ProblemsBayesianEpistemology.pdf "https://johnpollock.us/ftp/PAPERS/Problems%20for%20Bayesian%20Epistemology.pdf"
+curl -L -o StegengaMenon2017_RobustnessIndependentEvidence.pdf "https://www.repository.cam.ac.uk/bitstreams/747ac125-34c1-4c8f-8481-165f6ac18267/download"
+# Sci-Hub (legal status varies by jurisdiction):
+curl -L -o ScarianoDavenport1987_ViolationsIndependence.pdf "https://sci-hub.st/storage/2024/3591/7baa6ce6c62f1a7eec8dbd3c9f663eb0/scariano1987.pdf"
+# LibGen (keys expire; re-visit ads.php pages for fresh links):
+# Pearl 2009: https://libgen.li/ads.php?md5=aea29d62416c43c4b3c94444ecad5beb
+# Bovens & Hartmann 2003: https://libgen.li/ads.php?md5=941fc865b8ba24ff79faf4c878877793
+# Popper 1963: https://libgen.li/ads.php?md5=ee9741899c60cf701b865d22bf3a57e8
+```
