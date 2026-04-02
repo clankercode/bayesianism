@@ -141,3 +141,18 @@ So they should be treated as:
 - `Envelope C`: GR-favorable but still non-retrospective
 
 The next sourcing pass should try to eliminate at least one of these envelopes or tighten their overlap.
+
+## What the First Likelihood Bands Are
+
+The dossier's first likelihood bands are even more tentative than the prior envelopes.
+
+They are justified by a combination of:
+
+- Will's summary that the older ad hoc proposals were not successful while GR explained the anomaly naturally
+- Norton's evidence that Nordstrom remained a live alternative, so its likelihood should not simply be set to zero
+
+They are therefore best treated as:
+
+- structured provisional bands
+- good enough for sensitivity analysis
+- not yet tight enough for a final paper draft

@@ -296,6 +296,93 @@ What this already shows:
 - but a cautious late-1915 envelope can still leave GR below robust-majority status under a nontrivial catch-all
 - the case is now sensitive in a historically interesting way, rather than only because of an obviously loaded `u = 0.4` toy setup
 
+## First Likelihood Bands
+
+These are the first provisional likelihood bands for the late-1915 buckets.
+
+They are more tentative than the prior envelopes. They should be read as historically constrained inferences, not source-reported numbers.
+
+### `ell_GR`
+
+Provisional band:
+
+- `ell_GR in [0.95, 0.995]`
+
+Reason:
+
+- Will's review says GR accounted for the anomalous shift in a natural way without spoiling agreement with other planetary observations
+- so GR should be assigned a very high likelihood for the Mercury evidence in this slice
+- it should still be slightly below `1` in the working model to leave room for measurement noise and model idealization
+
+### `ell_NM`
+
+Provisional band:
+
+- `ell_NM in [0.20, 0.60]`
+
+Reason:
+
+- matter-style repairs were live and could target the anomaly
+- but Will's summary treats these proposals as unsuccessful overall
+- that supports a moderate band: not negligible, but clearly below the GR band
+
+### `ell_IL`
+
+Provisional band:
+
+- `ell_IL in [0.10, 0.45]`
+
+Reason:
+
+- inverse-law modification was a live conceived family
+- but again the standard historical summary is that such proposals were not successful
+- this suggests a lower middle band rather than a high-likelihood rival
+
+### `ell_NR`
+
+Provisional band:
+
+- `ell_NR in [0.05, 0.25]`
+
+Reason:
+
+- Nordstrom remained a serious conceived relativistic competitor and so should not be assigned near-zero likelihood by default
+- but it did not secure the same Mercury success as GR, and later discussion emphasized its failure on perihelion behavior
+- that supports a nonzero but relatively low band
+
+## Threshold Bands On `u`
+
+Using the representative prior points and the first likelihood bands above, the robust-majority threshold
+
+`u < 2 ell_GR p_GR - D`
+
+becomes a band rather than a single number.
+
+For each representative point:
+
+- `u_threshold_min` uses `ell_GR` at its low end and the rival likelihoods at their high ends
+- `u_threshold_max` uses `ell_GR` at its high end and the rival likelihoods at their low ends
+
+Checked results:
+
+- Envelope A:
+  `u_threshold in [-0.0620, 0.1643]`
+- Envelope B:
+  `u_threshold in [0.1310, 0.3131]`
+- Envelope C:
+  `u_threshold in [0.2665, 0.4251]`
+
+Interpretation:
+
+- Envelope A remains fragile under a pessimistic rival-likelihood reading and only becomes robust if the rival buckets are given substantially weaker Mercury likelihoods
+- Envelope B is robust across the whole first banded calculation
+- Envelope C is comfortably robust across the whole first banded calculation
+
+This is the first point where the Mercury case starts to look genuinely informative:
+
+- the late-1915 conclusion is no longer driven mainly by the toy `u = 0.4` assumption
+- instead it depends on a historically meaningful fork between a cautious-plurality reconstruction and a GR-led transition reconstruction
+
 ## Numerical Scenarios
 
 These are still modeling scenarios, not yet historically sourced priors.
@@ -421,6 +508,7 @@ That script now checks both:
 
 - the inherited toy scenarios
 - the new prior-envelope representative points under the placeholder likelihood profile
+- the `u`-threshold bands for the representative points under the first likelihood bands
 
 The note should not carry unchecked numerical claims.
 
@@ -454,12 +542,13 @@ Current expectation, to be tested rather than assumed:
 - moving conceived alternatives out of `H_c` and into explicit buckets may already reduce apparent fragility
 - historically defensible lower `u` values may further restore robust confirmation
 - the new envelope probe suggests the main live issue is likely to be the boundary between Envelope A and Envelope B style reconstructions
+- the first likelihood-band pass suggests Envelope B and C are already fairly stable, while Envelope A remains the real stress point
 - the most important remaining question will then be whether realistic domain constraints strengthen that robustness further or still leave meaningful fragility
 
 ## Next Steps
 
 1. Tighten the historical argument for why the real late-1915 reconstruction should land closer to Envelope A, B, or C.
 2. Decide whether `H_NM` and `H_IL` stay as coarse families or need finer splitting.
-3. Replace the placeholder likelihood profile with historically argued likelihood bounds.
+3. Replace the first provisional likelihood bands with narrower, better-sourced bands.
 4. Add a first constrained-catch-all band with explicit scientific justification.
-5. Expand to a second case only after the Mercury dossier is no longer carrying placeholder likelihoods.
+5. Expand to a second case only after the Mercury dossier is no longer carrying obviously loose likelihood bands.
