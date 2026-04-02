@@ -20,6 +20,13 @@ The goal is not a complete history of dark matter. It is to anchor an end-to-end
 - **Key relevance:** marks the point where a modified-gravity family is clearly explicit rather than merely living inside the catch-all
 - **Confidence:** VERIFIED
 
+### Bertone and Hooper, "History of dark matter" (2016)
+
+- **Work type:** Review article
+- **Available at:** https://ned.ipac.caltech.edu/level5/Sept16/Bertone/Bertone4.html
+- **Key relevance:** gives a concise narrative of the transition from early mass discrepancies to explicit halo commitments and later competition with modified gravity
+- **Confidence:** VERIFIED
+
 ## Early Rotation Work
 
 ### What the source says
@@ -100,6 +107,70 @@ The disciplined Bayesian move is:
 
 - split an explicit `H_DM` out of the then-current catch-all
 - keep the residual catch-all positive rather than using all of it up
+
+## Additional Historical Tightening
+
+The Bertone and Hooper review is useful here because it adds two details that matter for the parameter box.
+
+### No early crisis
+
+They report that by the end of the 1950s there was still "no sense of crisis over the missing mass problem."
+
+What this means for the longitudinal case:
+
+- `H_c0` should be positive but not dominant
+- the initial standard bucket should still be largest
+- early anomaly pressure should be modeled as increasing `H_c`, not as beginning from a near-crisis state
+
+### Dark matter becomes explicit before it becomes universally dominant
+
+They also summarize the transition from Freeman's `1970` "additional matter" pressure, through Roberts and Rots and Ostriker-Peebles-Yahil in `1973-1974`, to a still-mixed reception in the later `1970s`.
+
+What this means for the longitudinal case:
+
+- by the mid-`1970s`, a dark-halo family should be treated as genuinely explicit
+- but it should not be modeled as consuming nearly all residual uncertainty immediately
+- a sourced `dm_split` range should therefore be substantial but not near `1.0`
+
+### Modified gravity starts later and smaller
+
+Milgrom's `1983` paper is already explicit in its title that it is presenting an alternative to the hidden-mass hypothesis.
+
+What this means for the longitudinal case:
+
+- a modified-gravity family should not be explicit before `1983`
+- once explicit, it should receive a real positive split from residual `H_c`
+- but the historical story does not justify making it coequal with the already-established hidden-mass family at the moment of first split
+
+## First Source-Constrained Envelope Judgments
+
+These are still modeling inferences rather than direct measurements, but they are now constrained by the source record rather than chosen as free placeholders.
+
+### Initial Stage-0 box
+
+Current source-constrained working box:
+
+- `H_c0 in [0.12, 0.18]`
+- `H_SYS0 in [0.15, 0.25]`
+
+Interpretation:
+
+- enough residual uncertainty to absorb early anomaly pressure
+- enough explicit systematics weight to represent continuing beam and measurement worries
+- but not a late-1950s crisis configuration
+
+### Later split boxes
+
+Current source-constrained working box:
+
+- `dm_split in [0.35, 0.65]`
+- `mg_split in [0.05, 0.30]`
+
+Interpretation:
+
+- dark matter gets a substantial split once the halo family is explicit
+- modified gravity gets a smaller later split once it becomes explicit in `1983`
+- neither family exhausts the remaining uncertainty
 
 ## Modified-Gravity Alternative
 

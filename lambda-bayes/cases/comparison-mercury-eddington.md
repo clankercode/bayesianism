@@ -1,19 +1,20 @@
-# Mercury vs Eddington
+# Mercury, Eddington, and Galaxy Rotation
 
 ## Purpose
 
-This note compares the current state of the two leading static cases in `lambda-bayes`.
+This note compares the current state of the two leading static cases in `lambda-bayes` and the first longitudinal case.
 
 The point is not to collapse them into one average result. The point is to make the current contrast explicit.
 
 ## Current Best Reading
 
-Mercury and Eddington are not pushing in the same direction.
+Mercury, Eddington, and galaxy rotation are not pushing in the same direction.
 
 Current best reading:
 
 - Mercury is a case where Bayesian confirmation may survive reasonably well once the explicit hypothesis space is reconstructed more carefully.
 - Eddington is a case where confirmation pressure is much more vulnerable because visible observational-systematic explanations remain live.
+- Galaxy rotation is a case where the main issue is not one static posterior but whether a Bayesian agent can carry one state forward through anomaly growth and later explicit hypothesis splitting.
 
 That is already a substantive project result.
 
@@ -48,6 +49,22 @@ So Mercury is mainly a:
 while Eddington is mainly a:
 
 - `fragile-data-plus-systematics` problem
+
+### Galaxy Rotation
+
+Main live pressure:
+
+- end-to-end consistency under hypothesis growth
+
+Secondary issues:
+
+- how much of the evolving catch-all should become explicit `H_DM`
+- how much later residual uncertainty should become explicit `H_MG`
+- whether those split ranges stay compatible with a Bayesian trace once the history is tightened
+
+So galaxy rotation is mainly a:
+
+- `dynamic hypothesis-growth` problem
 
 ## Representative-Point Comparison
 
@@ -88,11 +105,36 @@ Interpretation:
 
 - even a more trustful reading of the accepted reduction remains more fragile than Mercury
 
+### Galaxy rotation: sourced longitudinal box
+
+- source-backed stage boundaries from `1914` through `1983+`
+- one initial prior state plus `H_c`
+- representative final state:
+  `H_DM = 0.4629`, `H_MG = 0.0800`, `H_SYS = 0.2194`, `H_c = 0.1188`
+- sourced-box final ranges:
+  - `final_H_DM in [0.3328, 0.6562]`
+  - `final_H_MG in [0.0067, 0.1133]`
+  - `final_H_SYS in [0.1326, 0.3256]`
+  - `final_H_c in [0.0590, 0.2365]`
+- sourced steelman derived split ranges:
+  - `dm_split in [0.2770, 0.6293]`
+  - `mg_split in [0.0072, 0.1541]`
+- sourced acceptable split ranges:
+  - `dm_split in [0.3333, 0.6961]`
+  - `mg_split in [0.0000, 1.0000]`
+- result:
+  the steelmanned Bayesian version still has non-empty overlap
+
+Interpretation:
+
+- the galaxy case is not currently a decisive anti-Bayesian case
+- but it does show that a serious Bayesian treatment needs persistent catch-all bookkeeping and event-based hypothesis splitting
+
 ## Current Comparative Verdict
 
-If forced to summarize the two cases now:
+If forced to summarize the three cases now:
 
-> Mercury currently leans robust, while Eddington currently leans fragile.
+> Mercury currently leans robust, Eddington currently leans fragile, and galaxy rotation currently looks dynamically tractable under a disciplined Bayesian trace.
 
 That is not because one case supports GR and the other does not.
 
@@ -100,6 +142,7 @@ It is because:
 
 - Mercury's evidence is cleaner but open-world-theory-sensitive
 - Eddington's evidence is noisier and explicitly systematics-sensitive
+- galaxy rotation is an anomaly-growth case where the main challenge is carrying priors and explicitness forward coherently
 
 This makes the project stronger, not weaker.
 
@@ -113,7 +156,7 @@ Why:
 
 The current cross-case picture supports a thesis like this:
 
-> Bayesian confirmation under open-world science is not uniformly fragile. Robustness varies with the structure of the case. Cleaner cases with manageable explicit rivals can remain robust, while high-systematics cases may remain fragile even when the headline theory is better supported than its classical rival.
+> Bayesian confirmation under open-world science is not uniformly fragile. Robustness varies with the structure of the case. Cleaner cases with manageable explicit rivals can remain robust, high-systematics cases may remain fragile, and dynamic anomaly-driven cases can be handled only if the agent keeps a persistent catch-all and splits new hypotheses out of it in a historically disciplined way.
 
 That is a better project thesis than a blanket "Bayesian confirmation always collapses."
 
@@ -130,17 +173,6 @@ That is a better project thesis than a blanket "Bayesian confirmation always col
 - replace exploratory numbers with tighter historical bands
 - decide whether to keep the bundled evidence treatment or model `E_P`, `E_S4`, and `E_S16` stage by stage
 - decide how much of `H_SYS` should remain explicit rather than relegated to `H_c`
-
-## Why This Comparison Matters For The Longitudinal Track
-
-The longitudinal galaxy-rotation work should not assume that all confirmation episodes behave like Mercury or all behave like Eddington.
-
-The current static comparison already suggests two distinct failure modes:
-
-- catch-all fragility from open theory space
-- fragility from explicit systematics and weak data
-
-The longitudinal machinery should be able to represent both.
 
 ## Reproducible Summary
 

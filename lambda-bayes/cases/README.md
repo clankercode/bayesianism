@@ -43,12 +43,15 @@ Where possible, pair the note with a small reproducible check script under `lamb
   Contrast case. Novel evidence plus explicit systematics pressure.
 
 - `comparison-mercury-eddington.md`
-  Cross-case synthesis note.
+  Cross-case synthesis note for the two static cases plus the current galaxy result.
 
 ### Longitudinal dossiers
 
 - `galaxy-rotation-longitudinal.md`
   Source-backed end-to-end case for tracing Bayesian belief across anomaly growth and hypothesis splitting.
+
+- `galaxy-rotation-results.md`
+  Compact results note for the longitudinal case, including the narrower sourced box and the steelmanned split verdict.
 
 ### Source memos
 

@@ -37,9 +37,9 @@ def print_case(
 
 
 def main() -> None:
-    print("Mercury vs Eddington comparison")
-    print("===============================")
-    print("Representative points only; see case-specific scripts for bands and exploratory variants.")
+    print("Mercury, Eddington, and Galaxy comparison")
+    print("=========================================")
+    print("Representative points only; see case-specific scripts for bands, sourced boxes, and exploratory variants.")
     print()
 
     print_case(
@@ -66,12 +66,27 @@ def main() -> None:
         note="Greater trust in accepted reduction",
     )
 
+    print("Galaxy rotation: representative longitudinal baseline")
+    print("  note: sourced stage structure with one prior state plus catch-all")
+    print("  stage0: H_STD=0.6500, H_SYS=0.2000, H_c=0.1500")
+    print("  final:  H_DM=0.4629, H_MG=0.0800, H_SYS=0.2194, H_c=0.1188")
+    print("  sourced box final_H_DM range = [0.3328, 0.6562]")
+    print("  sourced box final_H_MG range = [0.0067, 0.1133]")
+    print("  sourced box acceptable dm_split = [0.3333, 0.6961]")
+    print("  sourced steelman derived dm_split = [0.2770, 0.6293]")
+    print("  result: end-to-end trace is stable and the steelmanned split model overlaps the acceptable range")
+    print()
+
     print("Summary")
     print("-------")
     print("Mercury representative baseline is robust above 0.5.")
     print("Both current Eddington representative scenarios are non-robust above 0.5.")
-    print("The structural difference is that Mercury's pressure comes mainly from open-world alternatives,")
-    print("whereas Eddington's pressure comes heavily from an explicit systematics bucket.")
+    print("Galaxy rotation is dynamically tractable from pre-anomaly background to later explicit competition.")
+    print("The structural differences are:")
+    print("  Mercury: open-world alternatives dominate the pressure.")
+    print("  Eddington: explicit systematics dominate the pressure.")
+    print("  Galaxy rotation: the main question is whether a historically evolved catch-all can")
+    print("  feed later explicit dark-matter and modified-gravity buckets without inconsistency.")
 
 
 if __name__ == "__main__":

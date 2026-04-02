@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from itertools import product
 
 
 @dataclass
@@ -147,12 +148,17 @@ def format_range(values: list[float]) -> str:
     return f"[{min(values):.4f}, {max(values):.4f}]"
 
 
-def main() -> None:
-    hc_values = [0.10, 0.15, 0.20, 0.25]
-    hsys_values = [0.10, 0.15, 0.20, 0.25]
-    dm_values = [0.30, 0.45, 0.60]
-    mg_values = [0.20, 0.30, 0.40]
+@dataclass(frozen=True)
+class ParameterBox:
+    name: str
+    hc_values: list[float]
+    hsys_values: list[float]
+    dm_values: list[float]
+    mg_values: list[float]
+    note: str
 
+
+def analyze_box(box: ParameterBox) -> dict[str, object]:
     stage1_margins = []
     final_hdm_values = []
     final_hmg_values = []
@@ -163,48 +169,105 @@ def main() -> None:
     dm_residual_thresholds = []
     mg_thresholds = []
 
-    for hc in hc_values:
-        for hsys in hsys_values:
-            stage1_margins.append(stage1_hc_growth_margin(hc, hsys))
-            for dm in dm_values:
-                for mg in mg_values:
-                    summary = run_trace(hc, hsys, dm, mg)
-                    final_hdm_values.append(summary["final_hdm"])
-                    final_hmg_values.append(summary["final_hmg"])
-                    final_hsys_values.append(summary["final_hsys"])
-                    final_hc_values.append(summary["final_hc"])
-            for mg in mg_values:
-                dm_thresholds.append(find_dm_threshold_for_hdm_gt_hsys(hc, hsys, mg))
-                dm_residual_thresholds.append(find_dm_threshold_for_residual_catchall(hc, hsys, mg))
-            for dm in dm_values:
-                mg_thresholds.append(find_mg_threshold_for_hdm_gt_hmg(hc, hsys, dm))
+    for hc, hsys in product(box.hc_values, box.hsys_values):
+        stage1_margins.append(stage1_hc_growth_margin(hc, hsys))
+        for dm, mg in product(box.dm_values, box.mg_values):
+            summary = run_trace(hc, hsys, dm, mg)
+            final_hdm_values.append(summary["final_hdm"])
+            final_hmg_values.append(summary["final_hmg"])
+            final_hsys_values.append(summary["final_hsys"])
+            final_hc_values.append(summary["final_hc"])
+        for mg in box.mg_values:
+            dm_thresholds.append(find_dm_threshold_for_hdm_gt_hsys(hc, hsys, mg))
+            dm_residual_thresholds.append(find_dm_threshold_for_residual_catchall(hc, hsys, mg))
+        for dm in box.dm_values:
+            mg_thresholds.append(find_mg_threshold_for_hdm_gt_hmg(hc, hsys, dm))
 
-    print("Galaxy rotation boundary analysis")
-    print("================================")
+    return {
+        "stage1_margins": stage1_margins,
+        "final_hdm_values": final_hdm_values,
+        "final_hmg_values": final_hmg_values,
+        "final_hsys_values": final_hsys_values,
+        "final_hc_values": final_hc_values,
+        "dm_thresholds": dm_thresholds,
+        "dm_residual_thresholds": dm_residual_thresholds,
+        "mg_thresholds": mg_thresholds,
+    }
+
+
+def print_box_summary(box: ParameterBox, analysis: dict[str, object]) -> None:
+    stage1_margins = analysis["stage1_margins"]
+    final_hdm_values = analysis["final_hdm_values"]
+    final_hmg_values = analysis["final_hmg_values"]
+    final_hsys_values = analysis["final_hsys_values"]
+    final_hc_values = analysis["final_hc_values"]
+    dm_thresholds = analysis["dm_thresholds"]
+    dm_residual_thresholds = analysis["dm_residual_thresholds"]
+    mg_thresholds = analysis["mg_thresholds"]
+
+    print(box.name)
+    print("-" * len(box.name))
+    print(box.note)
+    print(f"H_c0 values: {box.hc_values}")
+    print(f"H_SYS0 values: {box.hsys_values}")
+    print(f"dm_split values: {box.dm_values}")
+    print(f"mg_split values: {box.mg_values}")
     print()
-    print("Global output ranges over the tested box")
-    print("----------------------------------------")
     print(f"final_H_DM  in {format_range(final_hdm_values)}")
     print(f"final_H_MG  in {format_range(final_hmg_values)}")
     print(f"final_H_SYS in {format_range(final_hsys_values)}")
     print(f"final_H_c   in {format_range(final_hc_values)}")
     print(f"stage1 H_c growth margin in {format_range(stage1_margins)}")
-    print()
-    print("Analytic Stage-1 condition")
-    print("--------------------------")
-    print("Stage-1 anomaly pressure raises H_c iff:")
-    print("  3 * H_c0 + 5 * H_SYS0 < 3")
-    print("Over the tested box H_c0 in [0.10, 0.25], H_SYS0 in [0.10, 0.25],")
-    print(f"the growth margin is always positive, ranging over {format_range(stage1_margins)}.")
-    print()
-    print("Exact threshold ranges over the tested box")
-    print("------------------------------------------")
     print("Minimum dm_split needed for final_H_DM > final_H_SYS:")
     print(f"  dm_split > {format_range(dm_thresholds)}")
     print("Maximum dm_split compatible with final_H_c > 0.05:")
     print(f"  dm_split < {format_range(dm_residual_thresholds)}")
     print("Maximum mg_split compatible with final_H_DM > final_H_MG:")
     print(f"  mg_split < {format_range(mg_thresholds)}")
+    print()
+
+
+def main() -> None:
+    broad_box = ParameterBox(
+        name="Broad exploratory box",
+        hc_values=[0.10, 0.15, 0.20, 0.25],
+        hsys_values=[0.10, 0.15, 0.20, 0.25],
+        dm_values=[0.30, 0.45, 0.60],
+        mg_values=[0.20, 0.30, 0.40],
+        note="Initial wide scan used to find the qualitative shape of the longitudinal trace.",
+    )
+    sourced_box = ParameterBox(
+        name="Narrower sourced box",
+        hc_values=[0.12, 0.15, 0.18],
+        hsys_values=[0.15, 0.20, 0.25],
+        dm_values=[0.35, 0.45, 0.55, 0.65],
+        mg_values=[0.05, 0.10, 0.20, 0.30],
+        note=(
+            "Historically tightened box: no late-1950s crisis, persistent systematics worries, "
+            "stronger but not overwhelming dark-halo explicitness by the mid-1970s, and "
+            "a later modified-gravity split that remains positive but comparatively modest."
+        ),
+    )
+
+    broad = analyze_box(broad_box)
+    sourced = analyze_box(sourced_box)
+
+    print("Galaxy rotation boundary analysis")
+    print("================================")
+    print()
+    print_box_summary(broad_box, broad)
+    print_box_summary(sourced_box, sourced)
+
+    print()
+    print("Analytic Stage-1 condition")
+    print("--------------------------")
+    print("Stage-1 anomaly pressure raises H_c iff:")
+    print("  3 * H_c0 + 5 * H_SYS0 < 3")
+    print("Over both boxes tested here, the growth margin stays positive.")
+    print(
+        "For the narrower sourced box, the margin ranges over "
+        f"{format_range(sourced['stage1_margins'])}."
+    )
     print()
     print("Worst-case corners inside the tested box")
     print("----------------------------------------")
@@ -241,6 +304,8 @@ def main() -> None:
     print("The main boundary is whether enough of the evolved catch-all")
     print("is later allowed to become explicit H_DM rather than remaining")
     print("in H_SYS or residual H_c.")
+    print("The narrower sourced box keeps that same structure while avoiding")
+    print("the least historical corners of the broad exploratory scan.")
 
 
 if __name__ == "__main__":

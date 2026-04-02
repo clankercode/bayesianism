@@ -10,12 +10,14 @@ This file is no longer just a scaffold. It now contains:
 - a full explicit-hypothesis ledger from pre-anomaly background to post-Milgrom competition
 - a representative end-to-end trace using one initial prior state plus a catch-all
 - a first stability sweep showing where the qualitative result is and is not robust
+- a narrower source-constrained parameter box
+- a historically tightened split-steelman check
 
 What remains unfinished:
 
-- historically argued numerical envelopes for each stage
 - narrower likelihood bands tied to specific sub-episodes and data sets
-- a final comparison between this longitudinal case and the static Mercury/Eddington dossiers
+- deeper source work on how aggressively the dark-halo family should dominate by the late 1970s
+- deeper source work on how much prior mass the first explicit modified-gravity family deserves in `1983`
 
 ## Root Question
 
@@ -374,6 +376,47 @@ Equivalently, if the later dark-matter split remains weak at `dm_split = 0.30` a
 
 That is the first concrete uncertainty range the longitudinal case can now report.
 
+## Narrower Source-Constrained Box
+
+The dossier now also distinguishes a narrower sourced box from the original broad exploratory box.
+
+The source rationale comes from [galaxy-rotation-sources.md](/home/xertrov/src/bayesian-inconsistencies/lambda-bayes/cases/galaxy-rotation-sources.md):
+
+- no late-`1950s` crisis over missing mass
+- persistent systematics worries through the early `1970s`
+- explicit dark-halo commitment by the `1973-1974` period
+- later explicit modified-gravity competition from `1983` onward
+
+Current source-constrained box:
+
+- `H_c0 in [0.12, 0.18]`
+- `H_SYS0 in [0.15, 0.25]`
+- `dm_split in [0.35, 0.65]`
+- `mg_split in [0.05, 0.30]`
+
+This excludes the least historical corners of the earlier scan without pretending the history is numerically exact.
+
+### Checked sourced-box output ranges
+
+From [galaxy_rotation_boundaries.py](/home/xertrov/src/bayesian-inconsistencies/lambda-bayes/checks/galaxy_rotation_boundaries.py):
+
+- `final_H_DM in [0.3328, 0.6562]`
+- `final_H_MG in [0.0067, 0.1133]`
+- `final_H_SYS in [0.1326, 0.3256]`
+- `final_H_c in [0.0590, 0.2365]`
+- Stage-1 catch-all growth margin in `[0.0194, 0.0371]`
+
+Thresholds over the sourced box:
+
+- minimum `dm_split` needed for `final_H_DM > final_H_SYS`:
+  `[0.1333, 0.3333]`
+- maximum `dm_split` compatible with `final_H_c > 0.05`:
+  `[0.6961, 0.8071]`
+- maximum `mg_split` compatible with `final_H_DM > final_H_MG`:
+  `[1.0000, 1.0000]`
+
+So even the sourced box still leaves a broad acceptable interval for `dm_split`, and `mg_split` is not the active bottleneck.
+
 ## Steelmanned Split Model
 
 The earlier versions of this dossier treated `dm_split` and `mg_split` as free stage-transition parameters.
@@ -415,29 +458,29 @@ Numerically, the largest batching discrepancy is only at floating-point noise le
 
 So the steelmanned split model is robust to whether the same evidence arrives one datum at a time or in blocks of twenty.
 
-### Derived split ranges under the current steelman envelope
+### Derived split ranges under the tightened steelman envelope
 
-The current latent-mixture envelope yields:
+The historically tightened latent-mixture envelope now yields:
 
-- `dm_split in [0.3459, 0.7868]`
-- `mg_split in [0.0174, 0.3784]`
+- `dm_split in [0.2770, 0.6293]`
+- `mg_split in [0.0072, 0.1541]`
 
 ### Comparison with acceptable ranges
 
-From the explicit-trace boundary analysis, the current uniform acceptable ranges are:
+From the narrower sourced explicit-trace box, the current acceptable ranges are:
 
-- `dm_split in [0.4000, 0.6282]`
-- `mg_split in [0.0000, 0.9091]`
+- `dm_split in [0.3333, 0.6961]`
+- `mg_split in [0.0000, 1.0000]`
 
-So the overlaps are:
+So the sourced overlaps are:
 
-- `dm_split overlap = [0.4000, 0.6282]`
-- `mg_split overlap = [0.0174, 0.3784]`
+- `dm_split overlap = [0.3333, 0.6293]`
+- `mg_split overlap = [0.0072, 0.1541]`
 
 This matters because it addresses the strongest version of the worry:
 
 - if the evidence-derived split ranges had no overlap with the acceptable ranges, that would be a substantive problem for the Bayesian reconstruction
-- in the current steelmanned model, the overlap is non-empty for both `dm_split` and `mg_split`
+- in the current historically tightened steelman, the overlap is still non-empty for both `dm_split` and `mg_split`
 
 So the present result is:
 
@@ -453,7 +496,9 @@ More specifically:
 
 - the sourced stage boundaries support a four-stage trace
 - the representative trace shows the required update discipline works
-- the first sweep shows that the qualitative result is stable across most tested parameter settings
+- the broad sweep shows that the qualitative result is stable across most tested parameter settings
+- the narrower sourced box still leaves a wide acceptable interval for `dm_split`
+- and the historically tightened steelman still has non-empty overlap with that interval
 
 ## Interpretation In Light Of The Project
 
@@ -473,12 +518,14 @@ It is that a serious Bayesian reconstruction must:
 - allow anomaly pressure to increase it before successor families are explicit
 - and then split later explicit hypotheses out of that historically evolved catch-all
 
+That weakens easy Bayesian reassurance, but it does not yet force a decisive anti-Bayesian conclusion from this case.
+
 ## Current Limits
 
 This dossier is still not a final historical fit.
 
 What remains to do:
 
-- replace the representative weights with historically argued stage envelopes
 - narrow the stage likelihoods using more detailed sub-case evidence
+- tighten the source basis for the dark-halo and modified-gravity split envelopes
 - compare the resulting end-to-end galaxy trace directly with the Mercury and Eddington static results

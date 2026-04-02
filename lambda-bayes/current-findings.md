@@ -20,6 +20,7 @@ Current cross-case reading:
 
 - Mercury currently leans robust
 - Eddington currently leans fragile
+- Galaxy rotation currently looks dynamically tractable under a disciplined Bayesian trace
 
 That is not a defect. It is the strongest current result.
 
@@ -85,13 +86,19 @@ Current checked end-to-end result:
 - the unstable corner appears only when the initial catch-all is small, the initial systematics bucket is already high, and the later dark-matter split is weak
 - the stronger steelmanned split model also passes:
   evidence-derived `dm_split` and `mg_split` ranges remain batch-invariant and still overlap the acceptable final-state ranges
+- under the narrower sourced box:
+  - `final_H_DM in [0.3328, 0.6562]`
+  - `final_H_MG in [0.0067, 0.1133]`
+  - sourced steelman `dm_split in [0.2770, 0.6293]`
+  - sourced acceptable `dm_split in [0.3333, 0.6961]`
+  - so the source-tightened steelman still survives with non-empty overlap
 
 ## What Is Most Important Now
 
 1. tighten Mercury Envelope A versus B
 2. tighten Eddington's prior and likelihood bands
-3. preserve the Mercury/Eddington comparison as the current headline result
-4. only then push hard into the first sourced longitudinal case
+3. keep the paper-level claim disciplined: mixed result, not universal collapse
+4. use galaxy rotation as the dynamic stress test, not as a forced anti-Bayesian showpiece
 
 ## Current Warning
 

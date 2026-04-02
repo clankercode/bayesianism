@@ -37,7 +37,7 @@ Current state of the active cases:
 - Mercury presently leans robust under the best current baseline reconstruction.
 - Eddington presently leans fragile, mainly because explicit systematics remain a serious rival.
 - The project therefore currently supports a mixed comparative thesis rather than a uniform anti-Bayesian verdict.
-- The longitudinal track now has a sourced galaxy-rotation dossier with a checked end-to-end trace and a first stability sweep.
+- The longitudinal track now has a sourced galaxy-rotation dossier with a checked end-to-end trace, a first stability sweep, a narrower sourced box, and a historically tightened split-steelman check that still leaves non-empty overlap.
 
 That is a good place to be. It is historically and philosophically stronger than forcing every case to come out the same way.
 
