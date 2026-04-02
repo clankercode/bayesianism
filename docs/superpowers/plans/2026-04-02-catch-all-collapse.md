@@ -2038,3 +2038,70 @@ All must pass.
 git add .
 git commit -m "paper: final assembly — all sections, proofs, demos, references complete"
 ```
+
+---
+
+### Task 18: Interactive Presentation Website
+
+**Files:**
+- Create: `site/index.html`
+- Create: `site/style.css`
+- Create: `site/app.js`
+- Create: `site/components/` (interactive applets)
+
+**Goal:** Build a polished, infographic/presentation-style website that presents the paper's argument with interactive demonstrations. Designed for the LessWrong/CF audience — technically literate readers who want to explore the math themselves.
+
+- [ ] **Step 1: Design the site structure**
+
+The site should be a single-page scrolling presentation with sections mirroring the paper:
+
+1. **Hero / Abstract** — title, one-paragraph hook, key claim
+2. **Setup** — animated explanation of Bayes' theorem and the exhaustiveness requirement
+3. **The Trilemma** — visual presentation of the three horns
+4. **Interactive Demo: Posterior Sensitivity** — sliders for P(Hc) and P(E|Hc), live-updating posterior bar chart. Reader sees posteriors change in real time as they drag sliders. Port of Demo 1.
+5. **Interactive Demo: Divergent Agents** — step through evidence items, watch two agents' beliefs diverge. Port of Demo 2.
+6. **Interactive Demo: Historical Reconstruction** — choose a catch-all likelihood, watch a pre-relativistic physicist reason about gravity. Port of Demo 3.
+7. **Interactive Demo: Hypothesis Refinement** — split a hypothesis out of the catch-all, see posteriors shift. Port of Demo 4.
+8. **Failed Defenses** — accordion/expandable sections for each defense
+9. **Connections** — visual showing three problems are one
+10. **Conclusion** — summary, links to paper and code
+
+- [ ] **Step 2: Implement the Bayesian engine in JavaScript**
+
+Port the core functions from `demos/shared/bayesian_engine.py` to JavaScript:
+- `bayesianUpdate(priors, likelihoods)`
+- `posteriorWithCatchall(priorsNamed, priorCatchall, likelihoodsNamed, likelihoodCatchall)`
+- `posteriorSensitivityRange(priorsNamed, priorCatchall, likelihoodsNamed, hypothesisIndex)`
+- `sequentialUpdateWithCatchall(priorsNamed, priorCatchall, evidenceLikelihoods, catchallLikelihoods)`
+
+Cross-validate against Python outputs to ensure correctness.
+
+- [ ] **Step 3: Build interactive applets**
+
+Each applet is a self-contained component with:
+- Sliders/controls for input parameters
+- Real-time visualization (charts, bars, animations)
+- Annotations explaining what the reader is seeing
+- "Key takeaway" callout at the bottom
+
+Use vanilla JS + Canvas/SVG, or a lightweight charting library (Chart.js or D3.js). No heavy frameworks — keep it fast and simple.
+
+- [ ] **Step 4: Style and polish**
+
+- Clean, modern design (think Distill.pub or interactive textbook style)
+- Responsive (works on mobile)
+- Dark/light mode
+- Smooth scroll between sections
+- LaTeX math rendering (KaTeX for speed)
+- Code snippets linking to the repo
+
+- [ ] **Step 5: Verify all interactive demos match Python outputs**
+
+Run the Python demos and compare key numbers against the JS implementations. They must match exactly.
+
+- [ ] **Step 6: Commit**
+
+```bash
+git add site/
+git commit -m "site: interactive presentation website with live Bayesian demos"
+```
