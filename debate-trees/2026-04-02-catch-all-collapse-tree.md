@@ -56,6 +56,10 @@ The root-resolving frontier is now narrower than the full set of open-looking br
     - [D2][D][open][src] Imprecise probabilities, hierarchical Bayes, and iterative model expansion may preserve a viable Bayesian epistemology rather than conceding defeat. (paper/02-trilemma.md:121-127; paper/04-failed-defenses.md:182-234, 258-282)
       - [R2.1][R][resolved-correct][src] The paper argues these are real and often useful moves, but they either surrender determinate credences, shift the arbitrariness upward, or move the crucial epistemic work outside Bayes' theorem. (paper/04-failed-defenses.md:194-206, 220-234, 270-282, 395-397)
       - [Q2][Q][open][inferred] What criterion would distinguish a genuine Bayesian rescue from a retreat to a weaker, partly non-Bayesian practice?
+        - [R2.2][R][open][inferred] Proposed criterion (tentative): A response counts as a *rescue* of Bayesian epistemology (rather than a retreat) if and only if it preserves the capacity to deliver **determinate, evidence-responsive credences** for scientific hypotheses in open-world settings. If the response concedes that credences are indeterminate, interval-valued, or dependent on unjustifiable free parameters, it has conceded the paper's central claim — regardless of whether the resulting framework is still useful. Under this criterion: imprecise Bayes concedes indeterminacy (intervals, not numbers); hierarchical Bayes shifts arbitrariness to the hyperprior (still has free parameters); iterative expansion has the catch-all at every snapshot; model conditioning abandons open-world scope. All are retreats, not rescues.
+          - [D6][D][open][inferred] A Bayesian may reject the criterion itself: why should "determinate credences" be the standard? Perhaps interval-valued credences ARE what rational epistemology delivers, and demanding point-valued credences is an unreasonable standard.
+          - [D7][D][open][inferred] The criterion may beg the question by defining "rescue" in terms that only precise Bayesianism can satisfy. A genuinely expanded Bayesian framework (imprecise + decision theory) might count as epistemology even without point-valued credences.
+          - [D8][D][open][inferred] Even under this criterion, a Bayesian could argue that hierarchical Bayes with empirical hyperpriors (learned from similar problems) does deliver approximately determinate credences in practice, even if not in principle.
     - [D3][D][resolved-incorrect][src] The objection proves too much: every epistemology faces unconceived alternatives, so Bayesianism is not specially damaged. (paper/02-trilemma.md:131-141; paper/04-failed-defenses.md:399-407)
       - [R3.1][R][resolved-correct][src] The paper's reply is that Bayesianism is specially vulnerable because it requires precise quantitative inputs over an exhaustive partition; in any case, showing that others may also face problems would not rescue Bayesian epistemology on the root question. (paper/02-trilemma.md:137-141; paper/07-conclusion.md:29-31)
     - [D4][D][resolved-incorrect][src] A modest Bayesian can condition on the model class and keep Bayesianism as a successful statistical tool, which may be enough. (paper/02-trilemma.md:99-115; paper/04-failed-defenses.md:128-156)
@@ -68,8 +72,10 @@ The root-resolving frontier is now narrower than the full set of open-looking br
 
 ## Root-Resolving Frontier
 
-- [D2] Whether any sophisticated Bayesian retreat preserves enough epistemic content to count as a genuine rescue of Bayesian epistemology rather than a concession.
-- [Q2] What criterion distinguishes a genuine Bayesian rescue from a weaker retreat to tool-use or partly non-Bayesian practice.
+- [R2.2] Tentative criterion proposed: rescue requires preserving determinate, evidence-responsive credences in open-world settings.
+- [D6] Can a Bayesian reject the criterion itself — is demanding point-valued credences an unreasonable standard?
+- [D7] Does the criterion beg the question by defining rescue in terms only precise Bayesianism can satisfy?
+- [D8] Can hierarchical Bayes with empirical hyperpriors deliver approximately determinate credences in practice?
 
 ## Secondary Open Questions
 
@@ -98,3 +104,4 @@ The root-resolving frontier is now narrower than the full set of open-looking br
 - 2026-04-02: revised after structural review to use a root question, explicit alternatives, and actual criticism/reply relationships.
 - 2026-04-02: marked explicitly as a `working` tree after the repo standard changed so that `debate tree` means decisive-only by default.
 - 2026-04-02: narrowed the root-resolving frontier by marking several replied-to criticisms as resolved and separating secondary open questions from root-critical open leaves.
+- 2026-04-02: added tentative rescue/retreat criterion (R2.2) under Q2, with three counter-criticisms (D6, D7, D8) to be debated.
