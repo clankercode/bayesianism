@@ -118,18 +118,19 @@ def main():
     plt.close()
 
     # --- Terminal summary ---
-    print("Impact of refinement strategies on P(H1|E) at P(E|Hc)=0.5:")
-    print(f"{'Strategy':<40} {'Before':<10} {'After':<10} {'Shift':<10}")
-    print("-" * 70)
+    print("Impact of refinement on P(H1|E) at P(E|Hc)=0.5:")
+    print(f"{'Strategy':<40} {'P(E|H3)':<10} {'Before':<10} {'After':<10} {'Shift':<10}")
+    print("-" * 80)
     for strat_name, strat in strategies.items():
         r_before = posterior_with_catchall(priors_before, prior_hc_before, liks_before, 0.5)
-        liks_with_h3 = np.array([0.7, 0.3, 0.5])
-        r_after = posterior_with_catchall(
-            strat['priors'], strat['prior_hc'], liks_with_h3, 0.5)
         before_val = r_before['named'][0]
-        after_val = r_after['named'][0]
-        print(f"{strat_name:<40} {before_val:<10.4f} {after_val:<10.4f} "
-              f"{after_val - before_val:<+10.4f}")
+        for lik_h3 in [0.1, 0.5, 0.9]:
+            liks_with_h3 = np.array([0.7, 0.3, lik_h3])
+            r_after = posterior_with_catchall(
+                strat['priors'], strat['prior_hc'], liks_with_h3, 0.5)
+            after_val = r_after['named'][0]
+            print(f"{strat_name:<40} {lik_h3:<10.1f} {before_val:<10.4f} {after_val:<10.4f} "
+                  f"{after_val - before_val:<+10.4f}")
 
     print()
     print("Key point: 'Discovering' a new hypothesis shouldn't change your")
