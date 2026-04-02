@@ -344,15 +344,37 @@ def _apply_outside_math(text: str, fn: Callable[[str], str]) -> str:
 def rule_bold(text: str) -> str:
     """Convert **text** to *text* (typst bold).
 
-    The span may contain inline math ($...$), which is allowed.
-    Uses a regex that tolerates math inside the bold span.
+    The span may contain inline italic markup (*word* or _word_) and inline
+    math ($...$).  The regex allows any character except a bare newline inside
+    the bold span so that nested asterisks (from italic *word*) are captured
+    correctly.  After matching, inner *word* italic spans are converted to
+    _word_ before wrapping the whole span in typst bold markers (*...*).
+
+    A unique placeholder (\x00BOLD\x00...\x00ENDBOLD\x00) is used so that the
+    subsequent rule_italic pass does not mistake the outer bold * for italic.
+    The placeholder is resolved back to *...* by rule_italic after it finishes.
     """
-    # Match **...**  where interior can contain $...$ math spans (no newlines).
-    # The pattern allows any chars including $...$ pairs.
+    _BOLD_OPEN = "\x00BOLD\x00"
+    _BOLD_CLOSE = "\x00ENDBOLD\x00"
+
+    # Match **...**  The interior may contain any chars except a bare newline,
+    # including asterisks from nested *italic* spans.
     pattern = re.compile(
-        r"\*\*((?:[^*\n]|\$[^$\n]*\$)*?)\*\*"
+        r"\*\*((?:[^\n])*?)\*\*"
     )
-    return pattern.sub(r"*\1*", text)
+
+    def replace(m: re.Match) -> str:
+        inner = m.group(1)
+        # Convert any inner *word* italic spans to _word_ so they survive the
+        # later italic rule unchanged.
+        inner = re.sub(
+            r"(?<!\*)\*(?!\*)((?:[^\n*])*?)(?<!\*)\*(?!\*)",
+            r"_\1_",
+            inner,
+        )
+        return f"{_BOLD_OPEN}{inner}{_BOLD_CLOSE}"
+
+    return pattern.sub(replace, text)
 
 
 def rule_italic(text: str) -> str:
@@ -360,11 +382,22 @@ def rule_italic(text: str) -> str:
 
     Must not convert * inside math expressions like H_j^* or subscripts.
     Uses _apply_outside_math to protect math regions.
+
+    Also resolves the BOLD placeholders inserted by rule_bold into the final
+    typst *...* bold syntax after italic conversion is complete.
     """
+    _BOLD_OPEN = "\x00BOLD\x00"
+    _BOLD_CLOSE = "\x00ENDBOLD\x00"
+
     def _italic(s: str) -> str:
         # Single asterisk not part of ** (already handled by bold rule)
         return re.sub(r"(?<!\*)\*(?!\*)((?:[^\n*])*?)(?<!\*)\*(?!\*)", r"_\1_", s)
-    return _apply_outside_math(text, _italic)
+
+    result = _apply_outside_math(text, _italic)
+
+    # Resolve bold placeholders → typst *...*
+    result = result.replace(_BOLD_OPEN, "*").replace(_BOLD_CLOSE, "*")
+    return result
 
 
 def rule_headers(text: str) -> str:
