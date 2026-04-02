@@ -32,16 +32,17 @@ Useful source material:
 
 ## Working Rules
 
-- Prefer one idea per node.
-- Split compound claims into smaller nodes when disagreement or confusion appears.
+- Prefer one idea per node. A minimal idea is "the smallest version of an idea which makes sense as a single thought" — approximately one simple sentence with one verb. Conjunctions like "because," "if," "or," "but," and "and" often indicate multiple ideas that should be split.
+- Split compound claims into smaller nodes when disagreement or confusion appears. Err on the side of splitting too much rather than too little.
 - Use children only for replies to the parent.
-- Preserve important failed arguments instead of deleting them. Mark them resolved or refuted.
-- Do not gatekeep arguments out of the tree just because they seem weak. Add them, then answer or mark them.
+- Preserve important failed arguments instead of deleting them. Mark them resolved or refuted. Never remove nodes — if a node must be moved, all participants must agree.
+- Do not gatekeep arguments out of the tree just because they seem weak. Any participant can add any node. Add them, then answer or mark them. If a node turns out to be non-decisive, label it clearly and move it to notes or a working tree section.
 - In a debate tree, keep only decisive criticisms and their replies.
-- Put background explanation, support, and non-decisive material in notes or in a separate working tree.
+- Put background explanation, support, and non-decisive material in notes or in a separate working tree. Non-decisive material can be kept in the tree if clearly labeled, but it should not be on the root-resolving frontier.
 - If a relationship needs explanation, add a node explaining the relationship instead of hiding the logic in prose.
-- If the tree gets broad and messy, work one subtree at a time.
-- If many leaves repeat the same pattern, collapse them into one pattern-level node and link the repeated instances in notes.
+- If the tree gets broad and messy, work one subtree at a time. Prefer **depth-first resolution**: resolve a node's descendants before moving to sibling branches.
+- If many leaves repeat the same pattern, collapse them into one **pattern-level node** that criticizes the type of argument, and link the repeated instances in notes. Pattern-level criticism is one of the most important debate skills.
+- Multi-part arguments that together make one point should be structured as a **group**: a head node stating the conclusion, with child nodes providing supporting parts. Attack the head — if any supporting part fails, the head may fall.
 
 ## Recommended Repo Format
 
