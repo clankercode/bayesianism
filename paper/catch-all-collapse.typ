@@ -38,7 +38,7 @@ $ P(E) =  sum _(j=1)^(n) P(E  |  H_j)   P(H_j) $
 
 This second equation is the one that carries the hidden weight. The sum equals $P(E)$ _only if_ the hypotheses $\{H_1, ..., H_n\}$ form a _partition_ of the possibility space: they must be mutually exclusive and jointly exhaustive. If the hypotheses do not exhaust the space --- if there is some possible state of the world not captured by any $H_j$ --- then the sum underestimates $P(E)$, the denominator is wrong, and the posteriors do not reflect the actual evidential situation.
 
-This is not a controversial claim. It is a precondition stated in every rigorous textbook treatment. Earman, in _Bayes or Bust?_, is explicit that the partition requirement is "not an innocuous assumption" and that its satisfaction in scientific contexts is precisely where the difficulties begin (Earman 1992). #margin-note[CITATION NEEDED: verify exact chapter -- Ch. 7 covers old evidence; the partition discussion is likely in Ch. 1--3]
+This is not a controversial claim. It is a precondition stated in every rigorous textbook treatment. Earman, in _Bayes or Bust?_, is explicit that the partition requirement is "not an innocuous assumption" and that its satisfaction in scientific contexts is precisely where the difficulties begin (Earman 1992). #margin-note[CITATION NEEDED: verify exact chapter and page for Earman's "not an innocuous assumption" remark]
 
 The mathematical requirement is clean. The epistemological question is whether it can be met.
 
@@ -48,7 +48,7 @@ We distinguish three settings in which Bayes' theorem might be applied. Only the
 
 ==== Closed-World Problems
 
-Some inference problems come with a genuinely exhaustive hypothesis space. Consider a coin that is either fair ($P("heads") = 0.5$) or biased ($P("heads") = 0.8$). There is no third option by construction --- "fair or biased" exhausts the possibilities as defined. Given an observation of 7 heads in 10 flips, Bayes' theorem delivers clean posteriors: $P("fair"  |  E)  approx  0.37$, $P("biased"  |  E)  approx  0.63$.
+Some inference problems come with a genuinely exhaustive hypothesis space. Consider a coin that is either fair ($P("heads") = 0.5$) or biased ($P("heads") = 0.8$). There is no third option by construction --- "fair or biased" exhausts the possibilities as defined. Given an observation of 7 heads in 10 flips and assuming equal priors $P("fair") = P("biased") = 0.5$, Bayes' theorem delivers clean posteriors: $P("fair"  |  E)  approx  0.37$, $P("biased"  |  E)  approx  0.63$.
 
 // Verified numerically: see verification/check_section1_setup.py, verify_closed_world()
 
@@ -87,9 +87,9 @@ And yet the posterior depends on this number. Consider three theories with prior
 // Verified numerically: see verification/check_section1_setup.py, verify_open_world_indeterminacy()
 
 #table(
-  columns: 10,
-  align: (center, center, center, center, center, left, left, left, left, left),
-  [$P(E], [H_c)$], [$P(H_1], [E)$], [$P(H_2], [E)$], [$P(H_3], [E)$], [$P(H_c], [E)$], [0.0], [0.646], [0.308], [0.046], [0.000], [0.3], [0.506], [0.241], [0.036], [0.217], [0.5], [0.442], [0.211], [0.032], [0.316], [0.8], [0.372], [0.177], [0.027], [0.425], [1.0], [0.336], [0.160], [0.024], [0.480]
+  columns: 5,
+  align: (center, center, center, center, center),
+  [$P(E  |  H_c)$], [$P(H_1  |  E)$], [$P(H_2  |  E)$], [$P(H_3  |  E)$], [$P(H_c  |  E)$], [0.0], [0.646], [0.308], [0.046], [0.000], [0.3], [0.506], [0.241], [0.036], [0.217], [0.5], [0.442], [0.211], [0.032], [0.316], [0.8], [0.372], [0.177], [0.027], [0.425], [1.0], [0.336], [0.160], [0.024], [0.480]
 )
 
 The difference between "there is a 65% case for $H_1$" and "there is a 34% case for $H_1$" is the difference between reasonable confidence and substantial uncertainty. And this difference is driven entirely by the value of $P(E  |  H_c)$ --- a number that, by the nature of the catch-all, cannot be determined from the content of any theory the agent possesses.
@@ -154,7 +154,7 @@ We have not yet argued that $P(E  |  H_c)$ is truly unassignable --- that is the
 
 == 2. The Catch-All Trilemma
 
-The Bayesian who accepts that open-world scientific reasoning requires a catch-all hypothesis $H_c$ faces a forced choice. There are exactly three options for handling $P(E  |  H_c)$, the likelihood of the evidence given the catch-all: assign it a definite value, leave it unspecified, or eliminate it by claiming the hypothesis space is exhaustive without a catch-all. Each option is independently fatal to the use of Bayesian inference as an epistemology of science. This section presents the trilemma, steelmanning each horn before showing why it fails.
+The Bayesian who accepts that open-world scientific reasoning requires a catch-all hypothesis $H_c$ faces a forced choice. There are exactly three options for handling $P(E  |  H_c)$, the likelihood of the evidence given the catch-all: assign it a definite value, leave it unspecified, or eliminate it by claiming the hypothesis space is exhaustive without a catch-all. Each option is independently incompatible with Bayesian epistemology's strongest claims. This section presents the trilemma, steelmanning each horn before showing why it fails.
 
 === 2.1 Horn A: Assign $P(E  |  H_c)$ a Definite Value
 
@@ -166,7 +166,7 @@ Shimony's "tempering condition" represents the most sophisticated version of thi
 
 ==== Why It Fails
 
-The problem is not that the estimate might be wrong. All probability assignments might be wrong. The problem is that $P(E  |  H_c)$ is not the kind of quantity that _has_ a value to be estimated.
+The problem is not that the estimate might be wrong. All probability assignments might be wrong. The problem is that $P(E  |  H_c)$ may have a well-defined value in principle --- it is, after all, a weighted average over the true distribution within $H_c$ --- but this value is structurally inaccessible to anyone who doesn't already know which unconceived hypotheses exist.
 
 Consider what $H_c$ actually is. It is the disjunction of every hypothesis not in $\{H_1, ..., H_n\}$ -- every unconceived theory, every variant of conceived theories that no one has articulated, every possible explanation for the evidence that has not yet entered anyone's imagination. $P(E  |  H_c)$ is not a single likelihood. It is a weighted average:
 
@@ -182,13 +182,15 @@ None of these are knowable. The catch-all likelihood is not a number about which
 
 The consequence is immediate: different practitioners, equally rational and equally well-informed about $H_1, ..., H_n$, will assign different values to $P(E  |  H_c)$ and thereby reach different posteriors. This is not the familiar Bayesian phenomenon of agents with different priors who converge over time. The catch-all likelihood enters _every update_. It is a free parameter that shapes every posterior calculation, and there is no evidence that could adjudicate between competing assignments, because the assignments reflect assumptions about the content of $H_c$ -- content that is, by construction, unknown.
 
-To make this concrete: suppose two agents, Alice and Bob, agree on priors $P(H_1) = 0.30$, $P(H_2) = 0.25$, $P(H_3) = 0.15$, $P(H_c) = 0.30$, and on likelihoods $P(E  |  H_1) = 0.7$, $P(E  |  H_2) = 0.4$, $P(E  |  H_3) = 0.6$. They agree on everything except $P(E  |  H_c)$. Alice, who thinks unconceived alternatives are unlikely to predict $E$, sets $P(E  |  H_c) = 0.1$. Bob, who thinks the track record of science suggests unconceived theories often predict observed phenomena, sets $P(E  |  H_c) = 0.9$. After observing $E$:
+To make this concrete, consider the following scenario (which we label _Scenario A_ to distinguish it from the separate convergence scenario used in Section 4.1, which has different named likelihoods).
+
+_Scenario A._ Two agents, Alice and Bob, agree on priors $P(H_1) = 0.30$, $P(H_2) = 0.25$, $P(H_3) = 0.15$, $P(H_c) = 0.30$, and on likelihoods $P(E  |  H_1) = 0.7$, $P(E  |  H_2) = 0.4$, $P(E  |  H_3) = 0.6$. They agree on everything except $P(E  |  H_c)$. Alice, who thinks unconceived alternatives are unlikely to predict $E$, sets $P(E  |  H_c) = 0.1$. Bob, who thinks the track record of science suggests unconceived theories often predict observed phenomena, sets $P(E  |  H_c) = 0.9$. After observing $E$:
 
 // These numbers are verified by check_propagation_s2.py
 #table(
   columns: 3,
   align: (left, left, left),
-  [], [Alice], [Bob], [$P(H_1], [E)$], [0.49], [0.31], [$P(H_2], [E)$], [0.23], [0.15], [$P(H_3], [E)$], [0.21], [0.13], [$P(H_c], [E)$], [0.07], [0.40]
+  [], [Alice], [Bob], [$P(H_1  |  E)$], [0.49], [0.31], [$P(H_2  |  E)$], [0.23], [0.15], [$P(H_3  |  E)$], [0.21], [0.13], [$P(H_c  |  E)$], [0.07], [0.40]
 )
 
 Alice walks away thinking $H_1$ is nearly a coin flip, with the catch-all safely marginal. Bob walks away thinking no named hypothesis exceeds one-third, and the catch-all is the single most probable option. Both are "rational" by Bayesian standards. Both used Bayes' theorem correctly. They disagree because they fed different values into a parameter that has no principled basis for determination. As Section 3 will demonstrate formally, this divergence is not bounded -- by choosing $P(E  |  H_c)$ across its full range $[0, 1]$, posteriors for $H_1$ can range from 0.30 to 0.53, a spread of over 20 percentage points determined entirely by the arbitrary catch-all assignment.
@@ -201,7 +203,7 @@ The Shimony-style tempering condition does not resolve this. It constrains $P(E 
 
 A more intellectually honest approach is to acknowledge that $P(E  |  H_c)$ is unknown and leave it as a free parameter. Posteriors become functions of $lambda = P(E  |  H_c)$ rather than definite numbers. The Bayesian can then report: "If $P(E  |  H_c) = 0.2$, then $P(H_1  |  E) = x$; if $P(E  |  H_c) = 0.5$, then $P(H_1  |  E) = y$." This is the approach of sensitivity analysis, and it has genuine virtues: it is transparent about what the calculation depends on, and it allows readers to plug in their own assumptions.
 
-Recent work in subjective Bayesianism has explored sensitivity analysis approaches to the catch-all, treating its likelihood as a parameter range rather than something that must be fixed. #margin-note[CITATION NEEDED: verify Sprenger 2020 "The Objectivity of Subjective Bayesianism" is the correct source for catch-all sensitivity -- the paper's focus may be on objectivity in subjective Bayesianism rather than catch-all sensitivity specifically; find the correct source.] This is arguably the most honest move available to the Bayesian -- it doesn't pretend to know what it cannot know.
+Recent work in Bayesian philosophy of science has explored sensitivity analysis approaches to nuisance parameters, including catch-all likelihoods, treating them as parameter ranges rather than quantities that must be fixed. #margin-note[CITATION NEEDED: locate the correct source for sensitivity analysis applied to catch-all likelihoods in recent Bayesian literature] This is arguably the most honest move available to the Bayesian -- it doesn't pretend to know what it cannot know.
 
 ==== Why It Fails
 
@@ -251,7 +253,7 @@ The Bayesian might respond that scientific revolutions are rare and that, in the
 
 The most pragmatically defensible version of Horn C accepts that the hypothesis space may not be exhaustive but proposes to _condition on it_ regardless. That is: "Given that the true hypothesis is one of $H_1, ..., H_n$, which is most probable?" This is equivalent to setting $P(H_c) = 0$.
 
-Sober (2008) identifies this as the standard move in Bayesian model comparison and notes its philosophical costs clearly #margin-note[CITATION NEEDED: Sober 2008 on conditioning on model class and catch-all]. Fitelson (2007) notes difficulties at the boundary of Bayesian and likelihoodist approaches to confirmation that bear on the catch-all problem #margin-note[CITATION NEEDED: verify Fitelson 2007 "Likelihoodism, Bayesianism, and Relational Confirmation" addresses the catch-all specifically -- the paper's primary focus is relational confirmation, not the catch-all; verify or find a more directly applicable source].
+Sober (2008) identifies this as the standard move in Bayesian model comparison and notes its philosophical costs clearly #margin-note[CITATION NEEDED: Sober 2008 on conditioning on model class and catch-all]. Other work at the boundary of Bayesian and likelihoodist approaches to confirmation has noted fundamental difficulties that arise when the hypothesis space is treated as closed, difficulties closely related to the catch-all problem #margin-note[CITATION NEEDED: locate a source that directly addresses catch-all difficulties in the likelihoodist/Bayesian boundary literature].
 
 This approach has real merits as statistical practice. It is explicit about its scope, it avoids the need for catch-all assignments, and it delivers definite posteriors. If Bayesianism is understood as a tool for _comparing specified models_ -- a method for statistical inference within a given framework -- then conditioning on the model class is perfectly legitimate. This paper has no quarrel with Bayesian statistics so understood.
 
@@ -263,11 +265,19 @@ Second, it distorts the posteriors for named hypotheses. When the true theory is
 
 Third, it creates an asymmetry between Bayesian epistemology's advertised scope and its actual scope. Bayesianism is presented as "the logic of science" (Jaynes 2003), a universal framework for rational belief #margin-note[CITATION NEEDED: Jaynes 2003, _Probability Theory: The Logic of Science_, specific claim about universality]. Conditioning on the model class reduces it to: "the logic of science, provided that the true theory is one you've already thought of." The qualifying clause swallows the claim. An epistemology that works only when you've already conceived of the truth is an epistemology that works only when you need it least.
 
+A more sophisticated version of Horn C3 proposes _iteratively_ expanding the model class as anomalies arise, rather than conditioning on a fixed set once and for all. This is a genuine methodological improvement, but it does not escape the trilemma: at any given snapshot of inquiry, the agent's current model class is either exhaustive (in which case no catch-all is needed, but the exhaustiveness claim carries the same risks as above) or not (in which case the catch-all term reappears). Iteration changes which hypotheses are named but does not eliminate the structural problem at any point in time. See Section 4.10 for a detailed treatment of iterative model expansion.
+
 === 2.4 The Trilemma Is Exhaustive
 
-There is no fourth option. Any approach to $P(E  |  H_c)$ must either assign it a value (Horn A), leave it unassigned (Horn B), or eliminate it (Horn C). These are logically exhaustive: the likelihood is either a definite number, not a definite number, or absent from the calculation. Each horn, as argued above, is fatal to the use of Bayesian inference as an epistemology of open-world scientific reasoning.
+There is no fourth option. Any approach to $P(E  |  H_c)$ must either assign it a value (Horn A), leave it unassigned (Horn B), or eliminate it (Horn C). These are logically exhaustive: the likelihood is either a definite number, not a definite number, or absent from the calculation. Each horn, as argued above, is independently incompatible with Bayesian epistemology's strongest claims about open-world scientific reasoning.
 
-Two apparent escape routes deserve brief mention here. First, the _imprecise probability_ tradition (Walley 1991, Levi 1980, Joyce 2010) proposes assigning $P(E  |  H_c)$ an interval rather than a point value, yielding interval-valued posteriors. #margin-note[CITATION NEEDED: Walley 1991, _Statistical Reasoning with Imprecise Probabilities_; Levi 1980, _The Enterprise of Knowledge_; Joyce 2010, "A Defense of Imprecise Credences in Inference and Decision Making"] This might seem like a fourth horn, but it is best understood as the honest acknowledgment that Horn B is where we end up: the posterior is not a definite number but a function of the unspecified catch-all likelihood, and the interval is the range of that function. Imprecise Bayesianism does not escape the trilemma; it accepts Horn B and provides a framework for living with it. Second, _hierarchical Bayes_ proposes placing a hyperprior distribution on $P(E  |  H_c)$ and marginalizing, which might appear to be a sophisticated version of Horn A. But the hyperprior itself requires justification, and the regress it invites terminates in an arbitrary distributional choice --- Horn A at a higher level of abstraction. Both responses are addressed in detail in Section 4 (Sections 4.7 and 4.8).
+The most plausible candidates for a "fourth option" reduce, on inspection, to existing horns:
+
++ *Assign a distribution over $P(E  |  H_c)$ and marginalize.* This is the hierarchical Bayes strategy: place a hyperprior on $lambda$ and integrate it out. If the hyperprior is a specific distribution, this is Horn A applied at a higher level --- the point value has been replaced by a distributional choice that is itself arbitrary. If the hyperprior is left unspecified (e.g., "some Beta distribution with unknown parameters"), then the posterior is still indeterminate and we are back at Horn B. The regress terminates in an arbitrary choice at whatever level the agent stops. See Section 4.8 for a detailed treatment.
+
++ _Use imprecise or interval-valued probabilities._ The imprecise probability tradition (Walley 1991, Levi 1980, Joyce 2010) proposes assigning $P(E  |  H_c)$ an interval rather than a point value, yielding interval-valued posteriors. #margin-note[CITATION NEEDED: Walley 1991, _Statistical Reasoning with Imprecise Probabilities_; Levi 1980, _The Enterprise of Knowledge_; Joyce 2010, "A Defense of Imprecise Credences in Inference and Decision Making"] This is best understood as a sophisticated version of Horn B: the posterior is not a definite number but a set of values indexed by the unspecified catch-all likelihood. Imprecise Bayesianism does not escape the trilemma; it accepts Horn B and provides a framework for living with it. See Section 4.7 for a detailed treatment.
+
++ _Iteratively expand the model as anomalies arise._ On this approach, the agent never needs $P(E  |  H_c)$ because she continually introduces new hypotheses to cover anomalous evidence, keeping the effective catch-all negligible. But at any given snapshot of inquiry, the agent faces the same trilemma: her current hypothesis space is either genuinely exhaustive (Horn C) or not, and if not, the catch-all term is either assigned (Horn A) or unassigned (Horn B). Iteration changes which hypotheses are named but does not eliminate the catch-all at any point in time. See Section 4.10 for a detailed treatment.
 
 To be precise about what has and has not been established: the trilemma does _not_ show that Bayesian inference is useless. It works in closed-world settings (Horn C2, favorably construed). It is valuable as a statistical tool for model comparison (Horn C3, understood modestly). It provides coherence constraints on belief (Horn B, understood as sensitivity analysis). What the trilemma shows is that Bayesian inference cannot serve as a _general epistemology of science_ -- an epistemology that covers the open-world cases where unconceived alternatives are possible, which are precisely the cases that make epistemology hard and interesting.
 
@@ -289,13 +299,12 @@ The trilemma establishes that the catch-all problem is not a minor technical inc
 
 === References
 
-- Fitelson, B. (2007). "Likelihoodism, Bayesianism, and Relational Confirmation." _Synthese_, 156(3), 473--489. #margin-note[CITATION NEEDED: verify exact pages and whether this is the right Fitelson 2007 for the catch-all point]
 - Jaynes, E. T. (2003). _Probability Theory: The Logic of Science_. Cambridge University Press.
 - Joyce, J. M. (2010). "A Defense of Imprecise Credences in Inference and Decision Making." _Philosophical Perspectives_, 24(1), 281--323. #margin-note[CITATION NEEDED: verify exact volume and pages for Joyce 2010]
 - Levi, I. (1980). _The Enterprise of Knowledge: An Essay on Knowledge, Credal Probability, and Chance_. MIT Press. #margin-note[CITATION NEEDED: verify publisher and year]
 - Shimony, A. (1970). "Scientific Inference." In R. G. Colodny (ed.), _The Nature and Function of Scientific Theories_, 79--172. Pittsburgh: University of Pittsburgh Press. #margin-note[CITATION NEEDED: verify exact pages]
 - Sober, E. (2008). _Evidence and Evolution: The Logic Behind the Science_. Cambridge University Press.
-- Sprenger, J. (2020). "The Objectivity of Subjective Bayesianism." _European Journal for Philosophy of Science_, 10(3), 32. #margin-note[CITATION NEEDED: verify this is the right Sprenger 2020 paper for catch-all sensitivity]
+// Sprenger (2020) reference removed: the body no longer attributes a specific claim to this paper. If a correct source for sensitivity analysis applied to catch-all likelihoods is found, add it here.
 - Stanford, P. K. (2006). _Exceeding Our Grasp: Science, History, and the Problem of Unconceived Alternatives_. Oxford University Press.
 - Walley, P. (1991). _Statistical Reasoning with Imprecise Probabilities_. Chapman and Hall. #margin-note[CITATION NEEDED: verify publisher]
 
@@ -319,7 +328,7 @@ These quantities are all the inputs to a single Bayesian update. The named prior
 
 === 3.2 The Posterior Indeterminacy Theorem
 
-_Theorem (Posterior Indeterminacy)._ *Under the setup above, for each named hypothesis $H_i$:*
+_Theorem (Posterior Indeterminacy)._ *Under the setup above, and provided $P(E) = S + p_c lambda > 0$ (i.e., the evidence is not impossible given all hypotheses combined), for each named hypothesis $H_i$:*
 
 $ P(H_i  |  E) = (p_i   l_i)/(S + p_c   lambda) $
 
@@ -341,7 +350,7 @@ The question is now: how large is this scaling?
 
 === 3.3 Corollary 1: The Range of Indeterminacy
 
-_Corollary 1 (Range)._ *As $lambda$ varies over $[0, 1]$, the posterior $P(H_i  |  E)$ ranges over the interval:*
+_Corollary 1 (Range)._ *Provided $S > 0$ (i.e., at least one named hypothesis assigns nonzero probability to the evidence), as $lambda$ varies over $[0, 1]$, the posterior $P(H_i  |  E)$ ranges over the interval:*
 
 $ [(p_i   l_i)/(S + p_c),   (p_i   l_i)/(S)] $
 
@@ -383,13 +392,15 @@ The corollary says two things. First, the indeterminacy is _exactly zero_ only w
 
 This creates what might be called the _humility-precision dilemma_. The epistemically responsible Bayesian, who assigns $p_c > 0$ to reflect the historical track record of unconceived alternatives (Section 1.4), pays a price: her posteriors become less determinate. The agent who dogmatically sets $p_c = 0$ gets precise posteriors, but at the cost of asserting that her hypothesis space is certainly complete --- a claim that the history of science repeatedly falsifies. Bayesian epistemology forces a choice between humility and determinacy, and there is no principled way to navigate the tradeoff because $lambda$ is unknown.
 
+To be clear about what makes this a dilemma rather than a feature: the issue is not that the formalism propagates uncertainty --- that would be a feature. The issue is that the uncertainty being propagated originates from a forced arbitrary choice (the assignment of $lambda$), not from a genuine reflection of the agent's epistemic state. Correct uncertainty propagation from an arbitrary input produces arbitrary output.
+
 === 3.5 The "Small Prior" Defense Does Not Work
 
 "Just assign the catch-all a small prior" is one of the most common informal responses to the catch-all problem. If $p_c$ is tiny, then $p_c lambda$ is tiny regardless of $lambda$, so the posterior is approximately $p_i l_i / S$. Problem solved?
 
 No. The product $p_c  dot  lambda$ is what matters, and it requires knowledge of _both_ factors. A small $p_c$ with a large $lambda$ can produce a substantial $p_c lambda$; a moderate $p_c$ with a small $lambda$ can produce a negligible one. The "small prior" defense works only if $p_c  <<  S$ --- that is, only if the agent is confident that even when unconceived alternatives perfectly predict the evidence ($lambda = 1$), the catch-all term is still negligible. This is the claim that the probability of all unconceived alternatives combined is much smaller than the total evidence-weighted probability of the conceived alternatives. For an agent in a field where the true theory has historically been unconceived, this is not warranted confidence; it is historical blindness.
 
-Furthermore, $W(H_i)  approx  p_i l_i   p_c / S^2$ when $p_c$ is small. The indeterminacy shrinks _linearly_ with $p_c$, not quadratically. A catch-all prior of $p_c = 0.10$ --- a modest 10%, arguably too low given the historical record --- still produces indeterminacy at ten percent of the maximum possible value.
+Furthermore, $W(H_i)  approx  p_i l_i   p_c / S^2$ when $p_c$ is small. The indeterminacy shrinks _linearly_ with $p_c$, not quadratically. A catch-all prior of $p_c = 0.10$ --- a modest 10%, arguably too low given the historical record --- still produces indeterminacy at approximately ten percent of the limiting rate (the rate at which $W$ grows as $p_c  ->  1$).
 
 === 3.6 Corollary 3: Catch-All Dominance
 
@@ -453,6 +464,8 @@ Moreover, the divergence _increases_ over time. After the first evidence item, t
 
 This directly challenges the most common Bayesian defense of prior sensitivity: that differences in priors are swamped by sufficient evidence (Savage 1954; Edwards, Lindman, and Savage 1963). #margin-note[CITATION NEEDED: verify specific convergence theorem references] The convergence theorems apply to agents who differ in their priors but agree on the likelihood function. When agents differ in $lambda$ --- a likelihood, not a prior --- the convergence theorems do not apply. There is no theorem guaranteeing that agents with different catch-all likelihoods converge, and the demonstration shows they do not. The "priors wash out" defense is a defense against a different problem.
 
+Unlike a coin whose bias can be estimated from data, $lambda$ is not an empirical parameter. No sequence of observations constrains it, because any observation is consistent with any $lambda  in  [0,1]$. The catch-all says "the true theory is something I haven't thought of," and no amount of evidence tells you what that unconceived theory would predict about the next observation. The divergence between agents with different $lambda$ values is therefore permanent and principled, not a temporary disagreement that evidence could resolve.
+
 === 3.9 Honest Assessment
 
 The propagation theorem does not show that Bayesian inference produces arbitrary results. It shows something more precise: in open-world settings, posteriors depend continuously on an unknowable parameter, and the range of this dependence is large enough to change qualitative conclusions about absolute confidence and catch-all dominance (Corollaries 1--3; Demonstrations 1--2), even though it cannot change relative rankings among named hypotheses (Corollary 4). The indeterminacy is specific to open-world reasoning and does not arise when $p_c = 0$ by construction.
@@ -512,7 +525,7 @@ The strongest version runs: Alice gives quantum mechanics a prior of 0.6, Bob gi
 
 ==== Why It Fails Against the Catch-All
 
-The convergence defense addresses the wrong parameter. The convergence theorems concern the prior $P(H_i)$ --- they show that differences in prior probability assignments wash out under sufficient evidence. But the catch-all problem is primarily about the likelihood $P(E  |  H_c)$, not the prior $P(H_c)$. These are structurally different quantities, and the convergence theorems do not apply to the latter.
+The convergence defense addresses the wrong parameter. The relevant convergence results --- the merging of opinions theorem (Blackwell and Dubins 1962), which requires that agents share the same likelihood functions, and Doob's consistency theorem, which assumes the true hypothesis is in the agent's hypothesis space #margin-note[CITATION NEEDED: Blackwell and Dubins 1962, "Merging of Opinions with Increasing Information"; Doob 1949, "Application of the Theory of Martingales"] --- concern the prior $P(H_i)$. They show that differences in prior probability assignments wash out under sufficient evidence. But the catch-all problem is primarily about the likelihood $P(E  |  H_c)$, not the prior $P(H_c)$. These are structurally different quantities, and the convergence theorems do not apply to the latter.
 
 Recall the posterior with a catch-all: $P(H_i  |  E) = P(E  |  H_i) P(H_i) / [S + P(E  |  H_c) P(H_c)]$, where $S =  sum _j P(E  |  H_j) P(H_j)$. Convergence theorems show that $P(H_i)$ in the numerator eventually reflects evidence rather than the initial assignment. But $P(E  |  H_c)$ appears in the denominator and enters _every update_. It is not a prior that gets refined --- it is a likelihood, used as given at each step of conditionalization.
 
@@ -523,9 +536,9 @@ The numerical consequences are stark. Consider two agents who agree on everythin
 // Verified numerically: see verification/check_section4_defenses.py, verify_convergence_failure()
 
 #table(
-  columns: 6,
-  align: (center, center, center, center, left, left),
-  [Updates], [Alice $P(H_1], [E)$], [Bob $P(H_1], [E)$], [Difference], [1], [0.546], [0.353], [0.193], [5], [0.945], [0.333], [0.613], [10], [0.997], [0.208], [0.789], [20], [1.000], [0.065], [0.935]
+  columns: 4,
+  align: (center, center, center, center),
+  [Updates], [Alice $P(H_1  |  E)$], [Bob $P(H_1  |  E)$], [Difference], [1], [0.546], [0.353], [0.193], [5], [0.945], [0.333], [0.613], [10], [0.997], [0.208], [0.789], [20], [1.000], [0.065], [0.935]
 )
 
 The agents do not converge. They _diverge_. After 20 updates, Alice is essentially certain that $H_1$ is correct, while Bob assigns it barely 6% probability. Bob's posterior is instead dominated by the catch-all, at $P(H_c  |  E)  approx  0.94$. The reason is structural: Alice's catch-all has a likelihood ratio of $P(E  |  H_c) / P(E  |  H_1) = 0.1/0.7  approx  0.14$, so each piece of evidence shrinks the catch-all's posterior. Bob's catch-all has a likelihood ratio of $0.8/0.7  approx  1.14$, so each piece of evidence _grows_ the catch-all's posterior. Evidence pushes them in opposite directions.
@@ -557,6 +570,8 @@ The coherence requirement is _trivially satisfiable_ with respect to the catch-a
 This means that two "rational" subjective Bayesians, facing identical evidence, can reach opposite conclusions. Alice walks away confident in $H_1$; Bob walks away thinking the catch-all dominates. Both are coherent. Both updated correctly given their assumptions. Neither can accuse the other of irrationality. And neither the framework nor the evidence provides any way to adjudicate between them.
 
 If this is what Bayesian epistemology amounts to --- "your posterior is whatever it is, and as long as you're coherent, you're rational" --- then Bayesianism is not an epistemology. It is a _consistency constraint_. Useful, certainly: coherence rules out some clearly irrational belief states. But a consistency constraint is not a theory of how evidence bears on hypotheses. Boolean logic is also a consistency constraint, and no one claims it is a complete epistemology.
+
+The comparison here is not to an external ideal but to Bayesianism's own advertised claims. When Jaynes titles his book _Probability Theory: The Logic of Science_, or when Yudkowsky presents Bayesian reasoning as the normative framework for belief revision, they claim more than mere coherence. A coherence constraint that imposes no constraints on the most consequential parameter in open-world reasoning --- the catch-all likelihood that determines whether posteriors favor named theories or unconceived alternatives --- is a very weak constraint indeed.
 
 The community-level defense --- that diverse catch-all assignments effectively explore the possibility space --- does not save the framework. If the justification for Bayesian reasoning is that agents with better catch-all assignments will be vindicated by their track records, then the epistemological work is being done by the track record, not by Bayes' theorem. This reduces to the calibration defense (Section 4.6).
 
@@ -600,7 +615,7 @@ Solomonoff induction (Solomonoff 1964) is perhaps the most ambitious attempt to 
 
 The appeal for the catch-all problem is direct. The Solomonoff prior does not require the agent to enumerate hypotheses in advance. Every computable hypothesis is _already in the prior_, weighted by its complexity. There is no catch-all because there are no unconceived hypotheses --- every computable hypothesis is conceived, at least implicitly, by the prior. The problem of unconceived alternatives is dissolved by conceiving of all alternatives at once.
 
-Hutter (2005) develops this into AIXI, a formal theory of optimal rational agency. #margin-note[CITATION NEEDED: Hutter 2005, _Universal Artificial Intelligence_] In the LessWrong rationalist community, Solomonoff induction is often treated as the _theoretical ideal_ of inductive reasoning --- the gold standard against which practical methods are measured --- because it is theoretically complete in the sense of converging on any computable regularity in the data. // Note: an earlier draft attributed the phrase "the last invention that needs to be made" to Yudkowsky in connection with Solomonoff induction; this could not be verified and has been removed. The phrase is associated with the AGI context more broadly.
+Hutter (2005) develops this into AIXI, a formal theory of optimal rational agency. #margin-note[CITATION NEEDED: Hutter 2005, _Universal Artificial Intelligence_] In the LessWrong rationalist community, Solomonoff induction is often treated as the _theoretical ideal_ of inductive reasoning --- the gold standard against which practical methods are measured --- because it is theoretically complete in the sense of converging on any computable regularity in the data.
 
 ==== Why It Fails Against the Catch-All
 
@@ -628,7 +643,7 @@ Solomonoff induction is a genuine contribution to the theory of induction: a pri
 
 The most pragmatically sophisticated Bayesian response is to accept the catch-all problem and sidestep it. In practice, Bayesian model comparison conditions on the model class: "given that the true model is one of $M_1, ..., M_k$, which is most supported by the evidence?" This is standard methodology in Bayesian statistics, and it is explicit about its scope. It does not claim to identify the true theory of the world. It claims to identify the best available theory within a specified set.
 
-This defense gains credibility from its honesty. Gelman et al. (2013) present Bayesian model checking and comparison without pretending that the model class is exhaustive; the spirit of their approach is that all models are approximations and the goal is to find the most useful one. // Note: an earlier draft presented this as a direct quote from Gelman et al. (2013); the phrasing is a paraphrase rather than a verbatim quotation, so quotation marks have been removed. CITATION_NEEDED: verify the specific passage in Gelman et al. 2013 being paraphrased. Box's aphorism --- "all models are wrong, but some are useful" --- is embraced rather than resisted. #margin-note[CITATION NEEDED: Box 1976, "Science and Statistics"]
+This defense gains credibility from its honesty. Gelman et al. (2013) present Bayesian model checking and comparison without pretending that the model class is exhaustive. This is a reconstruction of their position rather than a direct quotation: the spirit of Gelman et al.'s approach is that all models are approximations and the goal is to find the most useful one. #margin-note[CITATION NEEDED: Gelman et al. 2013, _Bayesian Data Analysis_, 3rd ed., Ch. 6 on model checking] Box's aphorism --- "all models are wrong, but some are useful" (Box 1976) --- is embraced rather than resisted. #margin-note[CITATION NEEDED: Box 1976, "Science and Statistics"]
 
 The strongest version of this defense distinguishes between Bayesian _statistics_ (a collection of methods for inference within specified models) and Bayesian _epistemology_ (a philosophical claim about the nature of rational belief). Bayesian statistics, the defender argues, is a tool that works within its scope, and criticism based on what lies outside that scope is misdirected. You do not criticize a telescope for not being a microscope.
 
@@ -656,7 +671,7 @@ Conditioning on the model class is the right move for Bayesian statistics. A Bay
 
 ==== The Defense, Steelmanned
 
-A practical-minded Bayesian might bypass the philosophical debate entirely and point to results. Bayesian methods work. Prediction markets that aggregate Bayesian-style reasoning outperform alternative forecasting methods (Tetlock and Gardner 2015). #margin-note[CITATION NEEDED: Tetlock and Gardner 2015, _Superforecasting_, specific findings on calibration] Weather forecasting, which uses Bayesian model averaging, produces calibrated probabilistic predictions --- when the forecast says 70% chance of rain, it rains roughly 70% of the time. Medical diagnosis using Bayesian networks outperforms unaided clinical judgment in many settings. #margin-note[CITATION NEEDED: specific studies on Bayesian networks in medical diagnosis]
+A practical-minded Bayesian might bypass the philosophical debate entirely and point to results. Bayesian methods work. Prediction markets that aggregate Bayesian-style reasoning outperform alternative forecasting methods (Tetlock and Gardner 2015). #margin-note[CITATION NEEDED: Tetlock and Gardner 2015, _Superforecasting_, specific findings on calibration] Weather forecasting, which uses Bayesian model averaging, produces calibrated probabilistic predictions --- when the forecast says 70% chance of rain, it rains roughly 70% of the time. Medical diagnosis using Bayesian networks outperforms unaided clinical judgment in many settings. #margin-note[CITATION NEEDED: specific source for Bayesian networks vs clinical judgment, e.g., Szolovits and Pauker 1978 or a systematic review]
 
 The strongest version argues that the ultimate test of an epistemological framework is whether it produces accurate beliefs, and Bayesian methods do so across a wide range of domains. The gap may be real in principle but negligible in practice --- like the incompleteness theorems for everyday arithmetic. Tetlock's superforecasters, who consistently outperform base rates and domain experts, tend to use explicitly Bayesian reasoning: start with base rates, update incrementally, calibrate confidence to track record.
 
@@ -664,7 +679,7 @@ The strongest version argues that the ultimate test of an epistemological framew
 
 The calibration defense confuses two things: Bayesian _statistics_ (a set of mathematical tools) and Bayesian _epistemology_ (a philosophical claim about the nature of rational belief). The empirical successes are real, but they are successes of the former, not evidence for the latter.
 
-Consider where Bayesian methods are best calibrated. Weather forecasting operates within well-specified physics; forecasters compare models _within_ atmospheric dynamics, not questioning whether atmospheric physics is fundamentally wrong. Prediction markets operate on well-defined questions with stipulated outcomes. Both are closed-world or near-closed-world reasoning. Calibration over such problems tells you that Bayesian-style reasoning works for well-posed prediction problems. It does not tell you that Bayesian epistemology handles the catch-all.
+Consider where Bayesian methods are best calibrated. Weather forecasting operates within near-closed-world domains where the true process is likely within or well-approximated by the model class; forecasters compare models _within_ atmospheric dynamics, not questioning whether atmospheric physics is fundamentally wrong. Prediction markets operate on well-defined questions with stipulated outcomes. Both are closed-world or near-closed-world reasoning. Calibration over such problems tells you that Bayesian-style reasoning works for well-posed prediction problems. It does not tell you that Bayesian epistemology handles the catch-all.
 
 The catch-all problem arises specifically in _open-world_ reasoning, where the true hypothesis may not be among those conceived. These are the cases where calibration data is, by definition, unavailable. You cannot calibrate your catch-all assignments by checking them against outcomes, because the whole point is that you do not know what the catch-all contains. To calibrate, you would need to wait for the true theory to be discovered, at which point the catch-all assignment is moot. Calibration is retrospective; the catch-all problem is prospective.
 
@@ -873,7 +888,7 @@ The fourteen defenses considered in this section form a pattern. Each succeeds i
 #table(
   columns: 3,
   align: (left, left, left),
-  [Defense], [Succeeds For], [Fails For], [Convergence (4.1)], [Fixed hypothesis spaces with known likelihoods], [Open-world reasoning where $P(E], [H_c)$ differs between agents], [Subjective coherence (4.2)], [Consistency constraints on belief], [Determining what to believe about the catch-all], [MaxEnt (4.3)], [Well-defined outcome spaces with natural parameterizations], [Undefined outcome spaces (the catch-all)], [Solomonoff (4.4)], [Theoretical ideal of universal induction], [Any practical epistemic situation (uncomputability, UTM dependence)], [Model conditioning (4.5)], [Bayesian statistics as a tool], [Bayesian epistemology as a theory of rational belief], [Calibration (4.6)], [Well-defined prediction problems], [Open-world reasoning where the catch-all is mandatory], [Imprecise probabilities (4.7)], [Honest representation of structural ignorance], [Delivering the determinate credences Bayesian epistemology promises], [Hierarchical Bayes (4.8)], [Parameters informed by data at some level of the hierarchy], [The catch-all, where no level has empirical access], [Bayesian nonparametrics (4.9)], [Flexible statistical modeling within a parametric family], [Open-world reasoning (base measure IS the catch-all)], [Iterative model expansion (4.10)], [Practical Bayesian workflow], [Every snapshot still has the catch-all; expansion is extra-Bayesian], [Bayesian brain (4.11)], [Closed-world perceptual inference], [Open-world scientific reasoning (equivocation: descriptive vs. normative)], [PAC-Bayes (4.12)], [Generalization guarantees within a model class], [Posterior correctness as degrees of belief], [Pragmatic / decision-theoretic (4.13)], [Decision-making under uncertainty], [Epistemological claims (concedes the thesis)], [Falsificationist Bayesianism (4.14)], [Scientific workflow and model checking], [The "logic of science" claim (concedes it for a weaker claim)]
+  [Defense], [Succeeds For], [Fails For], [Convergence (4.1)], [Fixed hypothesis spaces with known likelihoods], [Open-world reasoning where $P(E  |  H_c)$ differs between agents], [Subjective coherence (4.2)], [Consistency constraints on belief], [Determining what to believe about the catch-all], [MaxEnt (4.3)], [Well-defined outcome spaces with natural parameterizations], [Undefined outcome spaces (the catch-all)], [Solomonoff (4.4)], [Theoretical ideal of universal induction], [Any practical epistemic situation (uncomputability, UTM dependence)], [Model conditioning (4.5)], [Bayesian statistics as a tool], [Bayesian epistemology as a theory of rational belief], [Calibration (4.6)], [Well-defined prediction problems], [Open-world reasoning where the catch-all is mandatory], [Imprecise probabilities (4.7)], [Honest representation of structural ignorance], [Delivering the determinate credences Bayesian epistemology promises], [Hierarchical Bayes (4.8)], [Parameters informed by data at some level of the hierarchy], [The catch-all, where no level has empirical access], [Bayesian nonparametrics (4.9)], [Flexible statistical modeling within a parametric family], [Open-world reasoning (base measure IS the catch-all)], [Iterative model expansion (4.10)], [Practical Bayesian workflow], [Every snapshot still has the catch-all; expansion is extra-Bayesian], [Bayesian brain (4.11)], [Closed-world perceptual inference], [Open-world scientific reasoning (equivocation: descriptive vs. normative)], [PAC-Bayes (4.12)], [Generalization guarantees within a model class], [Posterior correctness as degrees of belief], [Pragmatic / decision-theoretic (4.13)], [Decision-making under uncertainty], [Epistemological claims (concedes the thesis)], [Falsificationist Bayesianism (4.14)], [Scientific workflow and model checking], [The "logic of science" claim (concedes it for a weaker claim)]
 )
 
 The common thread is a scope restriction. Each defense works where the catch-all is absent or ignorable, and fails where the catch-all is present and consequential. This is not a coincidence. The catch-all problem is a _structural_ feature of Bayesian inference applied to open-world reasoning, and no defense that operates within the framework's own resources can eliminate it --- because the framework's own resources (priors, likelihoods, conditionalization) are what generate the problem.
@@ -943,10 +958,12 @@ The arbitrariness in the prior ($p_c$) and the arbitrariness in the likelihood (
 
 // Verified numerically: see verification/check_equivalences.py, verify_priors_equivalence()
 
+_Note on the table below._ The three rows share the same product $p_c  dot  lambda = 0.150$, yet they yield different posteriors. The reason is that the named priors must sum to $1 - p_c$: when $p_c$ changes, the named priors $P(H_1), P(H_2), ...$ are rescaled to preserve their relative proportions while summing to the new value of $1 - p_c$. Thus, holding the product $p_c  dot  lambda$ constant while changing $p_c$ forces a redistribution of prior mass among the named hypotheses, which is why the posteriors differ across rows.
+
 #table(
-  columns: 7,
-  align: (center, center, center, center, center, left, left),
-  [$p_c$], [$lambda$], [Product], [$P(H_1], [E)$], [$P(H_c], [E)$], [0.15], [1.00], [0.150], [0.596], [0.244], [0.30], [0.50], [0.150], [0.566], [0.282], [0.50], [0.30], [0.150], [0.509], [0.355]
+  columns: 5,
+  align: (center, center, center, center, center),
+  [$p_c$], [$lambda$], [Product], [$P(H_1  |  E)$], [$P(H_c  |  E)$], [0.15], [1.00], [0.150], [0.596], [0.244], [0.30], [0.50], [0.150], [0.566], [0.282], [0.50], [0.30], [0.150], [0.509], [0.355]
 )
 
 The product is identical in all three cases, but the posteriors differ because changing $p_c$ also changes the named priors (they must sum to $1 - p_c$, so they are rescaled). The structural observation is that _both unknowns enter the same calculation_: you cannot resolve the prior problem without resolving the catch-all problem. Choosing a "reasonable" prior over the named hypotheses forces a commitment about $p_c$, which leaves $lambda$ as the residual free parameter -- and vice versa.
@@ -984,12 +1001,12 @@ When $P(E  |  H_3)$ differs from $lambda$, the posteriors shift -- and the shift
 // Verified: see verification/check_equivalences.py, verify_reformulation_equivalence()
 
 #table(
-  columns: 8,
-  align: (center, center, center, center, center, left, left, left),
-  [$P(E], [H_3)$], [$lambda$], [$P(H_1], [E)$ before], [$P(H_1], [E)$ after], [Shift], [0.1], [0.5], [0.528], [0.596], [+6.7pp], [0.5], [0.2], [0.659], [0.596], [-6.3pp], [0.9], [0.2], [0.659], [0.528], [_-13.1pp_], [0.1], [0.8], [0.441], [0.528], [+8.7pp]
+  columns: 5,
+  align: (center, center, center, center, center),
+  [$P(E  |  H_3)$], [$lambda$], [$P(H_1  |  E)$ before], [$P(H_1  |  E)$ after], [Shift], [0.1], [0.5], [0.528], [0.596], [+6.7pp], [0.5], [0.2], [0.659], [0.596], [-6.3pp], [0.9], [0.2], [0.659], [0.528], [_-13.1pp_], [0.1], [0.8], [0.441], [0.528], [+8.7pp]
 )
 
-The largest shift is 13.1 percentage points -- driven solely by extracting a hypothesis from the catch-all and assigning it a different likelihood. The direction and magnitude of the change are determined by $P(E  |  H_3)$, a parameter that was previously buried in the catch-all and had no definite value. Demo 4 (hypothesis space refinement) illustrates this instability across a range of redistribution strategies: whether $H_3$ receives 5%, 30%, or 60% of the original catch-all's prior, the posterior of $H_1$ shifts in ways that depend entirely on the arbitrary redistribution.
+The largest shift is 13.1 percentage points -- driven solely by extracting a hypothesis from the catch-all and assigning it a different likelihood. The direction and magnitude of the change are determined by $P(E  |  H_3)$, a parameter that was previously buried in the catch-all and had no definite value. Demo 4 (Section 6.4) illustrates this instability across a range of redistribution strategies using a slightly different scenario (varying how much prior mass $H_3$ inherits from the catch-all); there, the one-directional shift reaches up to 10 percentage points and the full swing spans up to 17 percentage points, depending on the redistribution strategy and $H_3$'s likelihood. The precise numbers vary across scenarios, but the qualitative conclusion is robust: hypothesis-space refinement produces substantial, arbitrary posterior shifts.
 
 The implications are significant. "Discovering" a new hypothesis -- conceiving of a theory that was always logically possible -- should not, by itself, change your confidence in existing hypotheses. The new theory was always part of the possibility space, always contributing to $P(E)$. But in the Bayesian framework, extracting $H_3$ from $H_c$ forces you to assign $H_3$ a specific likelihood, and this retroactively changes what you should have believed about $H_1$ and $H_2$. The refinement does not add information; it exposes the indeterminacy that was always present in the catch-all.
 
@@ -1126,20 +1143,20 @@ _Results._ Running `demos/demo3_historical_reconstruction.py` produces:
 Final posteriors (after all evidence):
 P(E|Hc)      Newtonian    Modified     Catch-all    Verdict
 ------------------------------------------------------------
-0.05         0.7620       0.2380       0.0000       Confident in Newton (WRONG)
-0.30         0.7578       0.2367       0.0056       Confident in Newton (WRONG)
-0.60         0.6994       0.2184       0.0822       Confident in Newton (WRONG)
-0.90         0.5242       0.1637       0.3120       Confident in Newton (WRONG)
+0.05         0.7620       0.2380       0.0000       Favors Newton
+0.30         0.7578       0.2367       0.0056       Favors Newton
+0.60         0.6994       0.2184       0.0822       Favors Newton
+0.90         0.5242       0.1637       0.3120       Favors Newton
 ```
 
 
-Every agent ends up most confident in Newtonian gravity --- the wrong theory. The differences between agents are matters of degree, not direction. When P(E|H_c) = 0.05, Newton gets 76% of the posterior and the catch-all is effectively invisible at 0%. When P(E|H_c) = 0.90, Newton still leads with 52% and the catch-all has risen to 31%. But in none of the four cases does any agent come close to assigning substantial probability to the hypothesis space that contains the correct answer.
+Every agent ends up most confident in Newtonian gravity. Given the available theories, this was a reasonable conclusion --- no one could have been expected to endorse general relativity before it was conceived. The problem is not that agents endorse Newton; endorsing the best available theory is what any reasonable framework would deliver. The problem is that the posterior $P("Newton") = 76\%$ purports to be an _absolute credence_ about truth --- a 76% probability that Newtonian gravity is the correct theory of the universe --- rather than a mere relative ranking among available options. And the degree of this misplaced confidence depends entirely on the catch-all parameter: when $P(E  |  H_c) = 0.05$, Newton gets 76% and the catch-all is effectively invisible at 0%; when $P(E  |  H_c) = 0.90$, Newton still leads but at 52%, with the catch-all at 31%. The 24-percentage-point difference in absolute credence assigned to Newton is governed entirely by the unassignable parameter.
 
-This is not a criticism of historical scientists. Given what they knew, it would have been unreasonable to assign the catch-all a much higher likelihood than the named theories. The point is rather that reasonable catch-all assignments, across the full range from skeptical (0.05) to generous (0.90), all lead to confident endorsement of Newtonian gravity. The differences between the agents are real, but they do not track the truth: the agent who correctly assigns high probability to the catch-all does so for reasons internal to her assumptions about P(E|H_c), not because she has any independent access to the content of general relativity.
+In none of the four cases does any agent come close to assigning substantial probability to the hypothesis space that contains the correct answer. The agent who assigns high probability to the catch-all does so for reasons internal to her assumptions about $P(E  |  H_c)$, not because she has any independent access to the content of general relativity.
 
-The Bayesian machinery, applied in good faith with reasonable parameters, leads every agent to the wrong conclusion --- and the only thing determining how wrong is an arbitrary parameter.
+The Bayesian machinery, applied in good faith with reasonable parameters, delivers absolute credences whose values depend on an arbitrary parameter --- and in this historical case, the credences were confidently assigned to the wrong theory.
 
-_Takeaway._ Historical cases of radical theory change are precisely the situations Bayesian epistemology is supposed to illuminate. But in those cases, the true theory is by definition in the catch-all. This demonstration shows what happens: the machinery pumps probability into the wrong theories, with the degree of error depending on an unassignable parameter. Appropriate epistemic humility (high P(H_c)) helps at the margins but does not change the qualitative conclusion.
+_Takeaway._ Historical cases of radical theory change are precisely the situations Bayesian epistemology is supposed to illuminate. But in those cases, the true theory is by definition in the catch-all. This demonstration shows what happens: the machinery assigns absolute credences to theories --- credences that purport to measure the probability of truth, not merely relative standing --- and the values of those credences depend on the unassignable catch-all parameter. Appropriate epistemic humility (high $P(H_c)$) helps at the margins but does not change the qualitative conclusion: the framework delivers confident-seeming numbers whose reliability cannot be assessed.
 
 _Reproduce:_ `demos/demo3_historical_reconstruction.py`
 
@@ -1196,7 +1213,7 @@ Taken together, the four demonstrations establish:
 
 + _Dynamics:_ The indeterminacy grows with evidence. Agents differing only in their catch-all assignment diverge further with each update, reaching a 75-percentage-point gap after eight items (Demo 2).
 
-+ _Historical validity:_ Every reasonable catch-all assignment leads to confident endorsement of the wrong theory in exactly the kind of real scientific episode Bayesian epistemology is supposed to illuminate (Demo 3).
++ _Historical validity:_ The posterior assigns absolute credences that purport to measure the probability of truth; in a historical episode where the true theory was unconceived, every reasonable catch-all assignment produces confident credences in the wrong theory, with the degree of confidence governed by the unassignable parameter (Demo 3).
 
 + _Reformulation instability:_ Conceiving a new theory shifts confidence in existing theories by up to 10 percentage points, with direction and magnitude governed by unjustified redistribution choices (Demo 4).
 
@@ -1225,7 +1242,7 @@ _What we have shown._ Bayesian epistemology fails as a _general epistemology of 
 
 _What we have not shown._ We have not shown that Bayesian inference is useless or that Bayesian methods should be abandoned. We have not shown that the relative ranking of named hypotheses is affected (Corollary 4 establishes the opposite). We have not shown that any rival epistemology is free of difficulties. And we have not shown that the catch-all problem has no solution --- only that the solutions currently on offer do not work.
 
-The key distinction is between Bayesianism as a _statistical tool_ and Bayesianism as an _epistemology_. As a tool for inference within well-specified model classes, Bayesian methods are powerful and well-justified. As a theory of how rational agents should form beliefs about the world --- "the logic of science," in Jaynes's phrase (Jaynes 2003) --- Bayesianism is broken for the cases that matter most. The Bayesian statistician who says "I compare models within specified classes, acknowledging the true model may not be among them" is doing good science. The Bayesian epistemologist who says "Bayesian inference tells us which theory to believe" is making a claim the formalism cannot support.
+The key distinction is between Bayesianism as a _statistical tool_ and Bayesianism as an _epistemology_. As a tool for inference within well-specified model classes, Bayesian methods are powerful and well-justified. As a theory of how rational agents should form beliefs about the world --- "the logic of science," in Jaynes's phrase (Jaynes 2003) --- Bayesianism fails to deliver determinate guidance for the cases that matter most. The Bayesian statistician who says "I compare models within specified classes, acknowledging the true model may not be among them" is doing good science. The Bayesian epistemologist who says "Bayesian inference tells us which theory to believe" is making a claim the formalism cannot support.
 
 === 7.4 Toward Alternatives
 
@@ -1233,7 +1250,7 @@ If Bayesianism is a consistency constraint and statistical tool rather than a co
 
 We do not propose to answer this question fully here, but epistemological frameworks exist that handle open-world reasoning without requiring prior probability assignments over unconceived alternatives. Critical Rationalism, in the tradition of Popper (1963) and extended by Deutsch (2011) and others in the Critical Fallibilism community, evaluates theories by subjecting them to criticism and attempted refutation rather than by computing posterior probabilities. #margin-note[CITATION NEEDED: Deutsch 2011, _The Beginning of Infinity_, relevant chapters on epistemology] The question "how probable is the evidence given that all my current theories are wrong?" never arises, because the framework does not traffic in probabilities of theories. Instead: "does my current best theory survive the criticisms I can devise, and do I have a competing theory that survives better?"
 
-This is not to say these alternatives are problem-free. Every epistemology faces unconceived alternatives in some form. But the catch-all _trilemma_ is specific to frameworks that require quantitative likelihoods over an exhaustive partition. Frameworks that do not share this requirement do not inherit this particular defect. The catch-all problem is not a problem with epistemology in general; it is a problem with epistemologies that demand numerical answers to questions that admit no numerical answer.
+This is not to say these alternatives are problem-free. Critical Rationalism does not directly deliver quantitative decision guidance under uncertainty, and developing such guidance remains an open problem for the CR program. But CR's inability to assign numbers should not be counted as a disadvantage relative to a framework that assigns numbers which turn out to be indeterminate. Every epistemology faces unconceived alternatives in some form. But the catch-all _trilemma_ is specific to frameworks that require quantitative likelihoods over an exhaustive partition. Frameworks that do not share this requirement do not inherit this particular defect. The catch-all problem is not a problem with epistemology in general; it is a problem with epistemologies that demand numerical answers to questions that admit no numerical answer.
 
 === 7.5 Future Work
 

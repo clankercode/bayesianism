@@ -551,13 +551,37 @@ def _escape_typst(text: str) -> str:
 
 
 def _parse_table_row(line: str) -> list[str]:
-    """Parse a markdown table row into a list of cell strings."""
+    """Parse a markdown table row into a list of cell strings.
+
+    Splits on ``|`` delimiters but *not* on ``|`` characters that appear
+    inside ``$...$`` math spans (which arise from ``\\mid`` conversion).
+    """
     line = line.strip()
     if line.startswith("|"):
         line = line[1:]
     if line.endswith("|"):
         line = line[:-1]
-    return [cell.strip() for cell in line.split("|")]
+
+    # Split respecting math spans: walk the string, toggling an
+    # "inside math" flag whenever we see an unescaped ``$``.
+    cells: list[str] = []
+    current: list[str] = []
+    in_math = False
+    i = 0
+    while i < len(line):
+        ch = line[i]
+        if ch == "$":
+            in_math = not in_math
+            current.append(ch)
+        elif ch == "|" and not in_math:
+            cells.append("".join(current).strip())
+            current = []
+        else:
+            current.append(ch)
+        i += 1
+    # Append the last cell
+    cells.append("".join(current).strip())
+    return cells
 
 
 def _parse_table_alignment(sep_line: str, ncols: int) -> list[str]:
