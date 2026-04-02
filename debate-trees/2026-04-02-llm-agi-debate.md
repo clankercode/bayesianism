@@ -28,16 +28,16 @@ Resolve the compound claim: (1) LLMs will not lead to AGI, (2) fundamentally new
 
 ## Tree
 
-- [R0][topic][resolved-incorrect][inferred] LLMs will not lead to AGI; fundamentally new knowledge is required; AGIs will instead resemble human minds. [note 1]
+- [R0][topic][open][inferred] LLMs will not lead to AGI; fundamentally new knowledge is required; AGIs will instead resemble human minds. [note 1]
   - [Q3][Q][resolved-correct][inferred] Verdict on S1 depends on AGI definition. Under AGI-capability, attacker leads. Under AGI-creative, defender leads. Root evaluated under AGI-creative. [note 2]
-  - [S1][S][resolved-incorrect][inferred] LLMs will not achieve AGI regardless of further scaling. [note 3]
-    - [D1][D][resolved-incorrect][inferred] Scaling shows no ceiling; each order of magnitude yields new capabilities. [note 4]
-      - [R1.1][R][resolved-correct][inferred] Some emergent abilities are measurement artifacts (Schaeffer et al. 2023). [note 5]
+  - [S1][S][open][inferred] LLMs will not achieve AGI regardless of further scaling. [note 3]
+    - [D1][D][open][inferred] Scaling shows no ceiling; each order of magnitude yields new capabilities. Pre-training scaling conceded as plateauing; inference-time scaling still open. [note 4]
+      - [R1.1][R][open][inferred] Some emergent abilities are measurement artifacts (Schaeffer et al. 2023). [note 5]
         - [D1.1.1][D][open][src] Schaeffer only showed SOME abilities are artifacts; in-context learning is a real qualitative capability.
         - [D1.1.2][D][open][inferred] Smooth capability accumulation can still yield qualitative transitions.
       - [R1.2][R][open][inferred] Rung collapse: NTP provides no gradient signal for Rung 2-3 reasoning, regardless of scale. [note 6]
       - [D1.2][D][parked][inferred] Inference-time scaling is a new paradigm; IMO 2025 gold via extended reasoning. [note 7]
-    - [D2][D][parked][inferred] The gap may be quantitative, not qualitative. THE CRUX. [note 8]
+    - [D2][D][open][inferred] The gap may be quantitative, not qualitative. THE CRUX. [note 8]
       - [R2.1][R][open][inferred] LLMs fail systematically on genuinely novel OOD tasks (ARC-AGI-3: <1%, humans 100%).
         - [D2.1.1][D][open][src] OOD failure claim outdated: o3 88% ARC-AGI-1, AIME 86.7%, Claude 37.6% ARC-AGI-2.
         - [D2.1.2][D][open][inferred] Humans also fail on novel OOD tasks; rate of generalization improves with scale.
@@ -47,12 +47,12 @@ Resolve the compound claim: (1) LLMs will not lead to AGI, (2) fundamentally new
         - [R2.2a][R][open][inferred] IMO = well-defined puzzles with given verification criteria; not open-ended knowledge creation. [note 12]
       - [D-ARC3][D][parked][src] ARC-AGI-3: frontier LLMs <1%, humans 100%, simple CNN+graph 12.58%. [note 13]
         - [R-ARC3.1][R][open][inferred] ARC-AGI-1 fell from 0% to 88% in ~2 years; trajectory may repeat. Argument from pattern, not mechanism.
-    - [D3][D][resolved-correct][inferred] "AGI" is underspecified; definition determines verdict. [note 14]
-      - [R3.1][R][resolved-correct][inferred] AGI should include autonomous novel knowledge creation (AGI-creative).
+    - [D3][D][open][inferred] "AGI" is underspecified; definition determines verdict. Both sides committed to definitions but sub-attacks challenge the agreed definition. [note 14]
+      - [R3.1][R][open][inferred] AGI should include autonomous novel knowledge creation (AGI-creative).
         - [D3.1.1][D][open][inferred] Deutschian definition is non-standard; loads conclusion into premise.
         - [D3.1.2][D][open][inferred] Novel knowledge creation is continuous, not binary; LLMs already produce novel outputs.
-    - [D4][D][resolved-correct][inferred] Scaffolded systems blur the LLM boundary. Reading (b) accepted: LLM as core component. [note 15]
-      - [R4.1][R][resolved-correct][inferred] If scaffolding is where intelligence lives, LLM alone is insufficient.
+    - [D4][D][open][inferred] Scaffolded systems blur the LLM boundary. Reading (b) accepted: LLM as core component. [note 15]
+      - [R4.1][R][open][inferred] If scaffolding is where intelligence lives, LLM alone is insufficient.
         - [D4.1.1][D][open][inferred] Brain also has scaffolded subsystems; no intelligence meets "sufficient in isolation."
         - [D4.1.2][D][open][inferred] If LLM+scaffolding=AGI, then LLMs LED TO AGI. Distinction without practical difference.
         - [D4.1.3][D][open][src] STOP framework: LLM recursively designs its own scaffolding (17%→53% SWE-Bench). [note 16]
@@ -69,13 +69,13 @@ Resolve the compound claim: (1) LLMs will not lead to AGI, (2) fundamentally new
     - [D13][D][open][src] STOP framework + AlphaEvolve: self-improving LLM agents. Defender did not respond. [note 25]
   - [S1'][S][open][inferred] REFINED: LLMs as currently trained (NTP+RLHF) are insufficient for AGI. Modifications may build on LLMs but constitute new knowledge. [note 26]
   - [S2][S][open][inferred] Fundamentally new knowledge is required for AGI. [note 27]
-    - [D5][D][resolved-incorrect][inferred] "Fundamentally new knowledge" is vague/unfalsifiable. [note 28]
+    - [D5][D][open][inferred] "Fundamentally new knowledge" is vague/unfalsifiable. Partially answered by falsification criteria; D5.1.1-D5.1.3 challenge necessity. [note 28]
       - [R5.1][R][open][inferred] Gap is specific: theory of open-ended knowledge creation. Partially formalized via Pearl, Chollet AIT, Soros & Stanley. Falsification criteria stated. [note 29]
         - [D5.1.1][D][open][inferred] Evolution produced knowledge creators without theory. Engineering may precede theory.
         - [D5.1.2][D][open][inferred] Deutsch's account is philosophical, not computational.
         - [D5.1.3][D][open][src] Constructor theory: 12+ years, zero implementations. Popperian AGI: 60 years, zero implementations. LLMs: rapid measurable progress. [note 30]
-    - [D6][D][resolved-incorrect][inferred] AI advances combine known elements; new knowledge may exist in scattered form. [note 31]
-      - [R6.1][R][resolved-correct][inferred] Recombination is engineering; each advance involved new EXPLANATORY insight.
+    - [D6][D][open][inferred] AI advances combine known elements; new knowledge may exist in scattered form. [note 31]
+      - [R6.1][R][open][inferred] Recombination is engineering; each advance involved new EXPLANATORY insight.
         - [D6.1.1][D][open][inferred] Engineering/theory boundary is porous and post-hoc. Was the transformer "engineering" or "new knowledge"?
         - [D6.1.2][D][open][inferred] Computational cognitive science didn't produce AGI either; no existence proof that theory is sufficient.
     - [D7][D][open][inferred] "New knowledge needed" was said before every breakthrough; track record is poor. [note 32]
@@ -93,14 +93,14 @@ Resolve the compound claim: (1) LLMs will not lead to AGI, (2) fundamentally new
     - [D16][D][open][inferred] Dilemma: if "new knowledge" = any insight, trivially true and irrelevant to LLM path. If specific kind, must show it can't emerge from within LLM paradigm. Defender did not respond.
     - [D17][D][open][src] Synthetic data bypasses data wall; scaling laws hold for synthetic data (SynthLLM 2025). Defender did not respond.
     - [D12-sci][D][open][src] AI Scientist v2 (Sakana 2025) achieved autonomous workshop-level publication, passing peer review. Defender did not respond. [note 38]
-  - [S3][S][resolved-incorrect][inferred] AGIs will resemble human minds. Abandoned by defender. [note 39]
+  - [S3][S][open][inferred] AGIs will resemble human minds. Defender abandoned original; sub-attacks on retreated replies still open. [note 39]
     - [D8][D][open][inferred] Flight/planes analogy: different architectures solve the same problems.
       - [R8.1][R][open][inferred] Resemblance is at epistemic architecture level, not substrate.
         - [D8.1.1][D][open][inferred] LLMs with CoT already do conjecture (generation) and criticism (self-correction). Architecture need not resemble human version.
         - [D8.1.2][D][open][inferred] "Error correction" is so abstract it's compatible with current LLM architectures.
       - [R8.2][R][open][inferred] Flight is narrow capability (diverse solutions). Universal capabilities are more constrained — all universal computers share Turing completeness regardless of substrate. [note 40]
-    - [D9][D][resolved-incorrect][inferred] Human minds have severe limitations; AGI should diverge. Answered by R9.1.
-      - [R9.1][R][resolved-correct][inferred] Claim is about general epistemic architecture, not biological limitations.
+    - [D9][D][open][inferred] Human minds have severe limitations; AGI should diverge.
+      - [R9.1][R][open][inferred] Claim is about general epistemic architecture, not biological limitations.
         - [D9.1.1][D][open][inferred] "Conjecture + criticism" is trivially satisfied by evolutionary algorithms, MCTS, LLM+verifier. Definition is vacuous.
     - [D10][D][parked][inferred] We don't understand minds well enough for a blueprint. Circular with S2. [note 41]
       - [R10.1][R][open][inferred] Only key computational principles needed (Popperian epistemology), not full brain model.
@@ -110,6 +110,10 @@ Resolve the compound claim: (1) LLMs will not lead to AGI, (2) fundamentally new
     - [D18][D][resolved-incorrect][inferred] "Understanding vs pattern matching" is the Chinese Room. Defender escapes via functional framing.
       - [R18.1][R][resolved-correct][inferred] All defender claims are functional (can system do X?), not phenomenological.
     - [D20][D][open][inferred] S3 is unfalsifiable: any AGI would be retroactively classified as "resembling human minds." [note 42]
+  - [Q1][Q][parked][todo] What cognitive science findings constrain AGI architecture?
+  - [Q2][Q][parked][todo] How to operationalize "novel knowledge creation"? (Partially: Level 1/2/3 + MODES + CausalT5K)
+  - [Q-hybrid][Q][parked][inferred] Would Chollet-style hybrid systems count as "LLMs leading to AGI"?
+  - [Q-ERM][Q][open][todo] Does ERM successfully address rung collapse at scale?
   - [S3''][S][open][inferred] REFINED: AGIs must be universal explainers — sharp threshold analogous to Turing completeness. Formally ungrounded but philosophically supported. [note 43]
     - [D-JU][D][open][inferred] Jump-to-universality pattern: discrete thresholds exist in computation, writing, numerals. May exist for explanation. Attacker acknowledged genuine force. [note 44]
       - [R-JU.1][R][open][inferred] Analogy is suggestive but ungrounded. Turing completeness has a formal definition; "universal explainer" does not.
@@ -129,23 +133,83 @@ Resolve the compound claim: (1) LLMs will not lead to AGI, (2) fundamentally new
 R0 as conjunction is **resolved-incorrect** (S3 original abandoned, S1 original too strong).
 
 **Surviving refined claim** (S1' + S2 + S3''):
-- **S1'** (LLMs as currently trained insufficient): unrefuted. Rung Collapse, Aleatoric Entrenchment, program-level argument, optimization vs error correction all stand unanswered.
-- **S2** (new knowledge required): unrefuted by decisive criticism, but attacker's D15 (engineering before theory), D16 (dilemma), D17 (synthetic data), and D12-sci (AI Scientist) are unanswered by defender.
-- **S3''** (universal explainers): open. Jump-to-universality unrefuted but formalization demand also unresolved.
+- **S1'** unrefuted. Rung Collapse [D-RC], Aleatoric Entrenchment [D-AE], program-level argument [D-PL], optimization vs error correction [D-OPT] all stand unanswered by attacker.
+- **S2** unrefuted by decisive criticism, but attacker's D15, D16, D17, D12-sci are unanswered by defender.
+- **S3''** open. Jump-to-universality [D-JU] unrefuted but formalization demand [D16-form] also unresolved.
 
-**Central crux:** D2 — is the Level 2→3 gap quantitative or qualitative? Parked with empirical criteria: ARC-AGI-3 trajectory over 2 years; MODES novelty metrics on agentic LLMs.
+**Central crux:** [D2] — is the Level 2→3 gap quantitative or qualitative?
 
-**Blocking open questions:**
-- D2: quantitative vs qualitative gap
-- D16-form: can "universal explainer" be formally defined?
-- D15-prog / R15.1: can the right program be found within the LLM paradigm?
+**Blocking open nodes** (decisive nodes that, if resolved, would resolve the root):
+- [D2] quantitative vs qualitative gap (parked: ARC-AGI-3 trajectory over 2 years)
+- [D16-form] can "universal explainer" be formally defined?
+- [D15-prog] / [R15.1] can the right program be found within the LLM paradigm?
+
+**All open leaf nodes** (open nodes with no open descendants, listed for completeness):
+
+Under S1:
+- [D1.1.1] Schaeffer scope narrower than claimed
+- [D1.1.2] Smooth accumulation can yield qualitative transitions
+- [R1.2] Rung collapse as structural ceiling on NTP
+- [D2.1.1] OOD failure claim outdated
+- [D2.1.2] Humans also fail on novel OOD; rate improves with scale
+- [D2.1.3] CWMI framework: LLMs build causal world models
+- [R2.2] Gap is architectural (optimization vs error correction)
+- [R2.2a] IMO = well-defined puzzles, not open-ended
+- [R-ARC3.1] ARC-AGI-1 trajectory may repeat
+- [D3.1.1] Deutschian definition is non-standard
+- [D3.1.2] Novel knowledge creation is continuous
+- [D4.1.1] Brain also has scaffolded subsystems
+- [D4.1.2] LLM+scaffolding=AGI means LLMs led to AGI
+- [D4.1.3] STOP: LLM designs own scaffolding
+- [R4.2] Scaffolding necessity supports S2
+- [R11.1] IMO = well-defined problems
+- [R-RC.1] ERM fix proposed within LLM paradigm
+- [R-AE.1] ERM fix suggests gap is engineering
+- [D-PL] CoT doesn't change program type
+- [R-Scale.1] Defender concedes analogy overstates
+- [D13] STOP + AlphaEvolve self-improving agents
+- [S1'] Refined S1 (no unrefuted decisive criticism)
+
+Under S2:
+- [D5.1.1] Evolution produced knowledge creators without theory
+- [D5.1.2] Deutsch is philosophical, not computational
+- [D5.1.3] Constructor theory: 12+ years, zero implementations
+- [D6.1.1] Engineering/theory boundary is porous
+- [D6.1.2] Computational cognitive science didn't produce AGI either
+- [D7.1.1] Same claim made about every prior capability
+- [D7.1.2] Reclassifying as "narrow" post-hoc is unfalsifiable
+- [R7.2] Historical pattern confirms new ideas were needed
+- [R7.3] No universal capability achieved by scaling non-universal system
+- [R-OPT.1] Boundary between optimization and error correction may be blurry
+- [R-OE.1] Soros & Stanley conditions are for evolutionary systems
+- [R-OE.2] Agentic LLMs satisfy conditions (2) and (3)
+- [D15] Engineering preceded theory historically
+- [D16] Dilemma for "fundamentally new knowledge"
+- [D17] Synthetic data bypasses data wall
+- [D12-sci] AI Scientist v2 achieved autonomous workshop publication
+
+Under S3/S3'':
+- [D8.1.1] LLMs with CoT already do conjecture-criticism
+- [D8.1.2] "Error correction" too abstract; compatible with current LLMs
+- [R8.2] Universal capabilities are more constrained than narrow ones
+- [D9.1.1] "Conjecture + criticism" trivially satisfied by many systems
+- [D10.1.1] No algorithm for open-ended conjecture from Popper
+- [D10.1.2] Zero Popperian AGI implementations in 60 years
+- [D10.1.3] If philosophical, can't rule out LLMs instantiating it
+- [D20] S3 is unfalsifiable
+- [R-JU.1] Universality analogy is suggestive but ungrounded
+- [R16.1] Like "effective procedure" pre-Turing; partial formalizations exist
+- [R15.1] Gradient descent on NTP converges to Rung 1 programs
+- [D17-crs] "Creativity beyond search space" is unfalsifiable
+- [R19.1] IMO 2025 achieved results without formal verification
+- [D18-MR] Multiple realizability (Putnam 1967)
 
 ## Secondary Open Questions
 
 - [Q1][Q][parked] What cognitive science findings constrain AGI architecture?
-- [Q2][Q][parked] How to operationalize "novel knowledge creation"? (Partially: Level 1/2/3 framework + MODES + CausalT5K)
-- [Q-hybrid][Q][parked] Would Chollet-style hybrid systems (neural intuition + symbolic program synthesis) count as "LLMs leading to AGI"?
-- [Q-ERM][Q][open] Does ERM (Epistemic Regret Minimization) successfully address rung collapse at scale? If yes, the gap is engineering; if no, it's architectural.
+- [Q2][Q][parked] How to operationalize "novel knowledge creation"? (Partially answered: Level 1/2/3 framework + MODES + CausalT5K)
+- [Q-hybrid][Q][parked] Would Chollet-style hybrid systems count as "LLMs leading to AGI"?
+- [Q-ERM][Q][open] Does ERM successfully address rung collapse at scale?
 
 ## Provisional Resolutions
 

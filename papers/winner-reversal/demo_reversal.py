@@ -306,6 +306,76 @@ def plot_subdivision():
     print("  Plot C complete.\n")
 
 
+# ── Plot D: Ecology Mechanism Decomposition ─────────────────────────
+
+def plot_ecology():
+    """Grouped bar chart: posteriors before and after decomposing predation mechanism.
+
+    Uses Example 3 from proof.md (ecology).
+    Before: {Invasive, Climate} = {0.55, 0.45}, liks = {0.70, 0.50}
+    After:  {Predation, Competition, Climate} = {0.30, 0.25, 0.45}, liks = {0.35, 0.55, 0.50}
+    """
+    # Before decomposition
+    priors_before = np.array([0.55, 0.45])
+    lik_before = np.array([0.70, 0.50])
+    post_before = posteriors(priors_before, lik_before)
+
+    # After decomposition
+    priors_after = np.array([0.30, 0.25, 0.45])
+    lik_after = np.array([0.35, 0.55, 0.50])
+    post_after = posteriors(priors_after, lik_after)
+
+    fig, axes = plt.subplots(1, 2, figsize=(14, 6), sharey=True)
+
+    # Left panel: Before
+    ax = axes[0]
+    labels_before = ['Invasive\nPredator ($H_1$)', 'Climate\nChange ($H_2$)']
+    colors_before = [COLORS['H1'], COLORS['H2']]
+    bars = ax.bar(labels_before, post_before, color=colors_before, width=0.5,
+                  edgecolor='black', linewidth=0.8)
+    for bar, val in zip(bars, post_before):
+        ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 0.01,
+                f'{val:.3f}', ha='center', va='bottom', fontsize=12, fontweight='bold')
+    win_idx = np.argmax(post_before)
+    bars[win_idx].set_edgecolor('red')
+    bars[win_idx].set_linewidth(3)
+    ax.set_title('Before Decomposition\n{Invasive Predator, Climate Change}', fontsize=12)
+    ax.set_ylabel('Posterior $P(H_i | E)$', fontsize=12)
+    ax.set_ylim(0, 0.70)
+    ax.text(0.02, 0.95, f'Winner: Invasive Predator',
+            transform=ax.transAxes, fontsize=11, fontweight='bold',
+            verticalalignment='top',
+            bbox=dict(boxstyle='round', facecolor=COLORS['H1'], alpha=0.3))
+
+    # Right panel: After
+    ax = axes[1]
+    labels_after = ['Direct\nPredation ($H_{1A}$)', 'Nesting\nCompetition ($H_{1B}$)',
+                    'Climate\nChange ($H_2$)']
+    colors_after = [COLORS['H1'], COLORS['H3'], COLORS['H2']]
+    bars = ax.bar(labels_after, post_after, color=colors_after, width=0.4,
+                  edgecolor='black', linewidth=0.8)
+    for bar, val in zip(bars, post_after):
+        ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 0.01,
+                f'{val:.3f}', ha='center', va='bottom', fontsize=12, fontweight='bold')
+    win_idx = np.argmax(post_after)
+    bars[win_idx].set_edgecolor('red')
+    bars[win_idx].set_linewidth(3)
+    ax.set_title('After Mechanism Decomposition\n{Predation, Competition, Climate}', fontsize=12)
+    ax.set_ylim(0, 0.70)
+    ax.text(0.02, 0.95, f'Winner: Climate Change',
+            transform=ax.transAxes, fontsize=11, fontweight='bold',
+            verticalalignment='top',
+            bbox=dict(boxstyle='round', facecolor=COLORS['H2'], alpha=0.3))
+
+    fig.suptitle('Winner Reversal via Mechanism Decomposition (Ecology)\n'
+                 'Asking "how does the predator cause decline?" changes "whether" it does',
+                 fontsize=13, y=1.02)
+    fig.tight_layout()
+    save_figure(fig, 'plot_d_ecology')
+    plt.close()
+    print("  Plot D complete.\n")
+
+
 # ── Terminal summary ────────────────────────────────────────────────
 
 def print_summary():
@@ -342,6 +412,20 @@ def print_summary():
     print(f"  {'Winner':>20}:  Healthy  (ratio VarA/Healthy = {post_after[0]/post_after[2]:.3f})")
     print(f"  {'REVERSAL':>20}:  Disease → Healthy  ✓")
 
+    print("\n─── Example 3: Ecology Mechanism Decomposition ───")
+    priors_eco = np.array([0.55, 0.45])
+    lik_eco = np.array([0.70, 0.50])
+    post_eco = posteriors(priors_eco, lik_eco)
+    print(f"  {'Before':>20}:  P(Invasive|E) = {post_eco[0]:.4f},  P(Climate|E) = {post_eco[1]:.4f}")
+    print(f"  {'Winner':>20}:  Invasive  (ratio = {post_eco[0]/post_eco[1]:.3f})")
+
+    priors_eco3 = np.array([0.30, 0.25, 0.45])
+    lik_eco3 = np.array([0.35, 0.55, 0.50])
+    post_eco3 = posteriors(priors_eco3, lik_eco3)
+    print(f"  {'After':>20}:  P(Predation|E) = {post_eco3[0]:.4f},  P(Competition|E) = {post_eco3[1]:.4f},  P(Climate|E) = {post_eco3[2]:.4f}")
+    print(f"  {'Winner':>20}:  Climate  (ratio Predation/Climate = {post_eco3[0]/post_eco3[2]:.3f})")
+    print(f"  {'REVERSAL':>20}:  Invasive → Climate  ✓")
+
     print("\n─── Theorem 1 check (proportional redistribution) ───")
     # Take 40% of mass proportionally: P'(H1) = 0.6*0.6 = 0.36, P'(H2) = 0.4*0.6 = 0.24
     priors_prop = np.array([0.36, 0.24, 0.40])
@@ -362,6 +446,7 @@ def main():
     plot_reversal_zone()
     plot_redistribution_sweep()
     plot_subdivision()
+    plot_ecology()
     print("All plots saved to:", OUTPUT_DIR)
 
 
