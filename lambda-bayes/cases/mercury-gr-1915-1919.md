@@ -18,6 +18,7 @@ What is not yet checked:
 - sourced numerical priors
 - the domain-constrained catch-all band for gravity theories
 - whether the first-pass relativistic competitor bucket should be only `Nordstrom` or a broader family
+- full-envelope scans rather than only representative-point checks
 
 ## Time Slice
 
@@ -212,6 +213,7 @@ The most defensible present stance is now:
 - treat `Envelope C` as a useful upper-end pro-GR sensitivity case
 - treat `Envelope A` and `Envelope B` as the real historical contenders
 - give `Envelope B` a mild edge over `Envelope A` on the current source base
+- tighten `Envelope B` toward a lower-`u`, GR-led transition rather than a looser plurality compromise
 
 Why `B` now gets a mild edge:
 
@@ -270,20 +272,21 @@ Interpretation:
 
 Constraints:
 
-- `u in [0.05, 0.12]`
-- `p_GR in [0.30, 0.45]`
-- `p_NR in [0.08, 0.16]`
-- `p_NM + p_IL in [0.28, 0.52]`
+- `u in [0.05, 0.10]`
+- `p_GR in [0.33, 0.45]`
+- `p_NR in [0.08, 0.14]`
+- `p_NM + p_IL in [0.30, 0.55]`
+- `p_NM >= p_IL`
 
 Representative point:
 
-- `p_GR = 0.38`
+- `p_GR = 0.40`
 - `p_NM = 0.22`
-- `p_IL = 0.14`
-- `p_NR = 0.14`
-- `u = 0.12`
+- `p_IL = 0.16`
+- `p_NR = 0.12`
+- `u = 0.10`
 
-### Envelope C: GR-favorable but non-consensus
+### Envelope C: GR-favorable upper-end sensitivity case
 
 Interpretation:
 
@@ -323,8 +326,8 @@ Using that placeholder profile, the representative points give:
   `ell_GR p_GR = 0.2475`, `D = 0.4405`, robust-0.5 threshold `u < 0.0545`,
   posterior interval `(0.4416, 0.5619)`
 - Envelope B:
-  `ell_GR p_GR = 0.3762`, `D = 0.5272`, robust-0.5 threshold `u < 0.2252`,
-  posterior interval `(0.5813, 0.7136)`
+  `ell_GR p_GR = 0.3960`, `D = 0.5480`, robust-0.5 threshold `u < 0.2440`,
+  posterior interval `(0.6111, 0.7226)`
 - Envelope C:
   `ell_GR p_GR = 0.4752`, `D = 0.6022`, robust-0.5 threshold `u < 0.3482`,
   posterior interval `(0.6966, 0.7891)`
@@ -336,6 +339,28 @@ What this already shows:
 - the case is now sensitive in a historically interesting way, rather than only because of an obviously loaded `u = 0.4` toy setup
 - because `Envelope C` is probably too favorable as a baseline, the real live comparison is now mostly `A` versus `B`
 - on the current source base, `B` is now the provisional baseline favorite, though not decisively
+
+## Envelope-Level Range Scan
+
+The dossier now also treats the full current envelopes as objects of analysis rather than relying only on representative points.
+
+Across the current envelope corners and the first likelihood-band corners:
+
+- Envelope A full box:
+  - `u in [0.08, 0.15]`
+  - `u-threshold in [-0.1740, 0.2260]`
+  - posterior interval for `GR in [0.2849, 0.8046]`
+- Envelope B full box:
+  - `u in [0.05, 0.10]`
+  - `u-threshold in [-0.0005, 0.3927]`
+  - posterior interval for `GR in [0.4482, 0.8906]`
+
+Interpretation:
+
+- the tightened `Envelope B` is still clearly less fragile than `A`
+- but the full `B` box still contains near-boundary subregions, so the Mercury case is not yet a settled clean win
+- this keeps the project honest:
+  Mercury is robust-leaning, not immune to all reasonable historical reconstruction
 
 ## First Likelihood Bands
 

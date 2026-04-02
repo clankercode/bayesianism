@@ -73,15 +73,32 @@ These are not the whole cases. They are the current representative points used i
 ### Mercury: Envelope B representative point
 
 - status: current baseline favorite
-- posterior interval for GR: `(0.5813, 0.7136)`
-- `u` threshold: `0.2252`
-- `q` threshold: `1.8767`
+- posterior interval for GR: `(0.6111, 0.7226)`
+- `u` threshold: `0.2440`
+- `q` threshold: `2.4400`
 - result: robust above `0.5`
 
 Interpretation:
 
 - Mercury does not currently look fragile by default
 - domain-constrained catch-all work matters mainly if the history lands nearer Mercury Envelope A than B
+
+### Mercury: full tightened-envelope scan
+
+- Envelope A full box:
+  - `u in [0.08, 0.15]`
+  - `u-threshold in [-0.1740, 0.2260]`
+  - posterior interval for `GR in [0.2849, 0.8046]`
+- Envelope B full box:
+  - `u in [0.05, 0.10]`
+  - `u-threshold in [-0.0005, 0.3927]`
+  - posterior interval for `GR in [0.4482, 0.8906]`
+
+Interpretation:
+
+- Mercury still leans robust under the tightened working baseline
+- but the full `B` box is not a trivial clean win; it still contains near-boundary subregions
+- that keeps the case robust-leaning rather than overclaimed
 
 ### Eddington: source-constrained Envelope A
 

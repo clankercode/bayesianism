@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from itertools import product as cartesian_product
+
 
 def posterior_interval(target_mass: float, conceived_mass: float, catch_all_mass: float) -> tuple[float, float]:
     best = target_mass / conceived_mass
@@ -110,6 +112,45 @@ def check_q_threshold_band(name: str, *, threshold_min: float, threshold_max: fl
     print_q_threshold_band(name, q_threshold_min=q_threshold_min, q_threshold_max=q_threshold_max)
 
 
+def scan_envelope_box(
+    *,
+    p_gr_values: list[float],
+    p_nm_values: list[float],
+    p_il_values: list[float],
+    p_nr_values: list[float],
+    u_range: tuple[float, float],
+    nm_il_range: tuple[float, float],
+    require_nm_ge_il: bool,
+    ell_gr_values: list[float],
+    ell_nm_values: list[float],
+    ell_il_values: list[float],
+    ell_nr_values: list[float],
+) -> tuple[tuple[float, float], tuple[float, float], tuple[float, float]]:
+    u_values = []
+    thresholds = []
+    worsts = []
+    bests = []
+
+    for p_gr, p_nm, p_il, p_nr in cartesian_product(p_gr_values, p_nm_values, p_il_values, p_nr_values):
+        if require_nm_ge_il and p_nm < p_il:
+            continue
+        if not (nm_il_range[0] <= p_nm + p_il <= nm_il_range[1]):
+            continue
+        u = 1.0 - p_gr - p_nm - p_il - p_nr
+        if not (u_range[0] - 1e-12 <= u <= u_range[1] + 1e-12):
+            continue
+        u_values.append(u)
+        for ell_gr, ell_nm, ell_il, ell_nr in cartesian_product(ell_gr_values, ell_nm_values, ell_il_values, ell_nr_values):
+            target_mass = ell_gr * p_gr
+            conceived_mass = target_mass + ell_nm * p_nm + ell_il * p_il + ell_nr * p_nr
+            thresholds.append(robust_threshold_half(target_mass, conceived_mass))
+            worst, best = posterior_interval(target_mass, conceived_mass, u)
+            worsts.append(worst)
+            bests.append(best)
+
+    return (min(u_values), max(u_values)), (min(thresholds), max(thresholds)), (min(worsts), max(bests))
+
+
 def main() -> None:
     print("Inherited toy scenarios")
     print("----------------------")
@@ -156,11 +197,11 @@ def main() -> None:
 
     check_envelope_probe(
         "Envelope B representative point",
-        p_gr=0.38,
+        p_gr=0.40,
         p_nm=0.22,
-        p_il=0.14,
-        p_nr=0.14,
-        u=0.12,
+        p_il=0.16,
+        p_nr=0.12,
+        u=0.10,
         ell_gr=0.99,
         ell_nm=0.40,
         ell_il=0.25,
@@ -207,10 +248,10 @@ def main() -> None:
 
     check_threshold_band(
         "Envelope B representative point",
-        p_gr=0.38,
+        p_gr=0.40,
         p_nm=0.22,
-        p_il=0.14,
-        p_nr=0.14,
+        p_il=0.16,
+        p_nr=0.12,
         ell_gr_low=0.95,
         ell_gr_high=0.995,
         ell_nm_low=0.20,
@@ -247,9 +288,9 @@ def main() -> None:
     )
     check_q_threshold(
         "Envelope B representative point",
-        target_mass=0.3762,
-        conceived_mass=0.5272,
-        catch_all_mass=0.12,
+        target_mass=0.3960,
+        conceived_mass=0.5480,
+        catch_all_mass=0.10,
     )
     check_q_threshold(
         "Envelope C representative point",
@@ -268,9 +309,9 @@ def main() -> None:
     )
     check_q_threshold_band(
         "Envelope B representative point",
-        threshold_min=0.1310,
-        threshold_max=0.3131,
-        catch_all_mass=0.12,
+        threshold_min=0.1460,
+        threshold_max=0.3320,
+        catch_all_mass=0.10,
     )
     check_q_threshold_band(
         "Envelope C representative point",
@@ -278,6 +319,46 @@ def main() -> None:
         threshold_max=0.4251,
         catch_all_mass=0.08,
     )
+
+    print("Late-1915 full-envelope scans")
+    print("-----------------------------")
+    u_band, threshold_band, posterior_band = scan_envelope_box(
+        p_gr_values=[0.20, 0.25, 0.30],
+        p_nm_values=[0.22, 0.28, 0.36, 0.40],
+        p_il_values=[0.10, 0.16, 0.22],
+        p_nr_values=[0.10, 0.13, 0.18],
+        u_range=(0.08, 0.15),
+        nm_il_range=(0.42, 0.62),
+        require_nm_ge_il=True,
+        ell_gr_values=[0.95, 0.995],
+        ell_nm_values=[0.20, 0.60],
+        ell_il_values=[0.10, 0.45],
+        ell_nr_values=[0.05, 0.25],
+    )
+    print("Envelope A full box")
+    print(f"  u in ({u_band[0]:.7f}, {u_band[1]:.7f})")
+    print(f"  u-threshold in ({threshold_band[0]:.7f}, {threshold_band[1]:.7f})")
+    print(f"  posterior interval for GR in ({posterior_band[0]:.7f}, {posterior_band[1]:.7f})")
+    print()
+
+    u_band, threshold_band, posterior_band = scan_envelope_box(
+        p_gr_values=[0.33, 0.40, 0.45],
+        p_nm_values=[0.16, 0.22, 0.28, 0.34, 0.40],
+        p_il_values=[0.08, 0.12, 0.16, 0.20],
+        p_nr_values=[0.08, 0.12, 0.14],
+        u_range=(0.05, 0.10),
+        nm_il_range=(0.30, 0.55),
+        require_nm_ge_il=True,
+        ell_gr_values=[0.95, 0.995],
+        ell_nm_values=[0.20, 0.60],
+        ell_il_values=[0.10, 0.45],
+        ell_nr_values=[0.05, 0.25],
+    )
+    print("Envelope B full box")
+    print(f"  u in ({u_band[0]:.7f}, {u_band[1]:.7f})")
+    print(f"  u-threshold in ({threshold_band[0]:.7f}, {threshold_band[1]:.7f})")
+    print(f"  posterior interval for GR in ({posterior_band[0]:.7f}, {posterior_band[1]:.7f})")
+    print()
 
 
 if __name__ == "__main__":

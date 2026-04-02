@@ -144,6 +144,8 @@ Combined with:
 
 this gives a modest reason to prefer a GR-led transition baseline over a fully cautious plurality baseline.
 
+It still falls well short of supporting a consensus-victory reconstruction.
+
 This is not decisive, because the same Norton discussion also stresses that Laue still saw no decisive grounds for accepting Einstein's theory. But it is enough to make `B` the current working favorite over `A`.
 
 ## Current Research Standard
@@ -176,6 +178,32 @@ So they should be treated as:
 - `Envelope C`: GR-favorable but still non-retrospective
 
 The next sourcing pass should try to eliminate at least one of these envelopes or tighten their overlap.
+
+## Strongest Current Narrowing Recommendation
+
+The current best non-overclaiming tightening is:
+
+- keep `Envelope B` as the working favorite
+- keep `Envelope A` as the conservative stress case
+- demote `Envelope C` to upper-end sensitivity only
+
+Current suggested working-baseline shift:
+
+- `u in [0.05, 0.10]`
+- `p_GR in [0.33, 0.45]`
+- `p_NR in [0.08, 0.14]`
+- `p_NM + p_IL in [0.30, 0.55]`
+- `p_NM >= p_IL`
+
+Why:
+
+- late November 1915 supports a real GR-favorable update
+- but the source base still keeps Nordstrom live and still leaves nontrivial weight on Newtonian repair families
+- the evidence moves mass out of `H_c` into explicit rivals and into `H_GR`, but not enough to justify a heroic GR prior
+
+So the present best reading is:
+
+- GR-led transition, not settled victory
 
 ## What the First Likelihood Bands Are
 

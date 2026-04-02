@@ -44,10 +44,10 @@ def main() -> None:
 
     print_case(
         "Mercury: Envelope B representative point",
-        target_mass=0.3762,
-        conceived_mass=0.5272,
-        catch_all_mass=0.12,
-        note="Late-1915 GR-led transition baseline favorite",
+        target_mass=0.3960,
+        conceived_mass=0.5480,
+        catch_all_mass=0.10,
+        note="Late-1915 tightened GR-led transition baseline favorite",
     )
 
     print_case(

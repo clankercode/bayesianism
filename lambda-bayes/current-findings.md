@@ -37,6 +37,10 @@ Current best reading:
 - the old `u = 0.4` fragility story is not the best baseline
 - the best present baseline is Mercury Envelope B
 - Mercury fragility remains live mainly if the history lands near Envelope A
+- the tightened Envelope B representative point is stronger than before:
+  GR now sits at `(0.6111, 0.7226)` with `u` threshold `0.2440`
+- the full tightened `B` box still reaches near-boundary subregions,
+  so Mercury is robust-leaning rather than an unqualified clean win
 
 Current practical implication:
 
