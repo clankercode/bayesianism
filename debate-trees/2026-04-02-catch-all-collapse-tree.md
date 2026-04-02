@@ -3,6 +3,7 @@ title: Debate Tree: The Catch-All Collapse
 slug: catch-all-collapse-tree
 created: 2026-04-02
 mode: docs
+tree_type: working
 status: draft
 scope: Core argument structure of the paper, major objections/replies, and unresolved leaves
 root: Does the paper establish that Bayesian epistemology fails as a general epistemology of science in open-world reasoning?
@@ -12,7 +13,9 @@ root: Does the paper establish that Bayesian epistemology fails as a general epi
 
 ## Goal
 
-Map the paper's core claim, the strongest objections and replies it addresses, and the open leaves it still leaves unresolved. This is a docs-first working tree, not a strict decisive-only tree.
+Map the paper's core claim, the strongest objections and replies it addresses, and the open leaves it still leaves unresolved.
+
+Current status: this file is a docs-first working tree, not yet a strict decisive-only debate tree under the repo's default CF-style standard.
 
 ## Scope
 
@@ -88,3 +91,4 @@ Map the paper's core claim, the strongest objections and replies it addresses, a
 
 - 2026-04-02: created as the first docs-first debate tree for the catch-all-collapse paper.
 - 2026-04-02: revised after structural review to use a root question, explicit alternatives, and actual criticism/reply relationships.
+- 2026-04-02: marked explicitly as a `working` tree after the repo standard changed so that `debate tree` means decisive-only by default.

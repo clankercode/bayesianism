@@ -27,8 +27,8 @@ Useful source material:
 - `leaf`: a node with no reply yet.
 - `group`: a node plus descendants that together make one larger argument.
 - `decisive criticism`: a criticism that, if correct, refutes its parent.
-- `strict debate tree`: a tree that keeps only decisive criticisms.
-- `working tree`: a practical tree that may include decisive and non-decisive material, but labels the difference clearly.
+- `debate tree`: a tree that keeps only decisive criticisms and the replies needed to assess them.
+- `working tree`: a looser discussion map that may include support, context, non-decisive objections, and open questions.
 
 ## Working Rules
 
@@ -37,7 +37,8 @@ Useful source material:
 - Use children only for replies to the parent.
 - Preserve important failed arguments instead of deleting them. Mark them resolved or refuted.
 - Do not gatekeep arguments out of the tree just because they seem weak. Add them, then answer or mark them.
-- Keep decisive and non-decisive material visibly distinct.
+- In a debate tree, keep only decisive criticisms and their replies.
+- Put background explanation, support, and non-decisive material in notes or in a separate working tree.
 - If a relationship needs explanation, add a node explaining the relationship instead of hiding the logic in prose.
 - If the tree gets broad and messy, work one subtree at a time.
 - If many leaves repeat the same pattern, collapse them into one pattern-level node and link the repeated instances in notes.
@@ -78,7 +79,7 @@ scripts/show-debate-tree.sh debate-trees/2026-04-02-catch-all-collapse-tree.md
 
 ## Required Sections
 
-Every saved tree should contain:
+Every saved debate tree should contain:
 
 1. A clear root topic or question.
 2. A scope note saying what is in and out of scope.
@@ -97,9 +98,9 @@ Use concise tags in square brackets.
 - `topic`: root topic or main claim
 - `D`: decisive criticism
 - `R`: reply or rebuttal
-- `S`: support, clarification, or explanatory note
-- `Q`: open question
-- `Alt`: alternative framing or competing option
+- `S`: support or explanatory note, used sparingly and only when needed to state a decisive issue clearly
+- `Q`: open question, used only if answering it is necessary to resolve a decisive branch
+- `Alt`: alternative framing or competing option, used only when the alternative is itself a decisive rival to the parent framing
 
 Use one status tag per node.
 
@@ -120,7 +121,7 @@ Example:
 - [R0][topic][open][src] Bayesian epistemology fails as a general epistemology of science.
   - [D1][D][open][src] The argument only shows indeterminacy for one nuisance parameter, not the whole framework.
     - [R1.1][R][open][src] The paper argues the nuisance parameter is structurally unavoidable in open-world settings.
-  - [Q1][Q][open][todo] What decision procedure replaces precise credences when action is required?
+  - [Q1][Q][open][todo] Which unanswered question must be settled before the criticism can be resolved?
 ```
 
 ## Research-First Workflow
@@ -131,33 +132,31 @@ Use this when starting from a topic, debate, or question rather than a curated l
 2. Set scope before collecting nodes.
 3. Gather the strongest available positions and counterpositions.
 4. Add the best decisive criticisms first.
-5. Add replies beneath those criticisms.
+5. Add only the replies needed to assess those criticisms.
 6. Mark unsupported synthesis as `inferred` or `todo`.
 7. Save the tree in this folder.
 8. End with open leaves and next research targets.
-
-Good default: build a working tree first, then prune to a stricter debate tree if the user wants decisive-only structure.
 
 ## Docs-First Workflow
 
 Use this when starting from repo docs, a transcript, or a known bundle of text.
 
 1. Read the provided or local material before inventing nodes.
-2. Extract explicit claims, objections, replies, questions, and unresolved gaps.
+2. Extract the explicit decisive objections and the replies that bear on them.
 3. Cite local files with line references where possible.
 4. Keep directly extracted nodes distinct from inferred editor compression.
-5. If obvious missing objections matter, add them only when clearly labeled `inferred`.
+5. If obvious missing objections matter, add them only when they are potentially decisive and clearly labeled `inferred`.
 6. Save the tree in this folder.
-7. End with open leaves that the current documentation does not answer.
+7. End with open leaves that block resolution of a decisive branch.
 
-Good default: be conservative about invention. A docs-first tree should mostly mirror the source material, not rewrite it into a new argument.
+Good default: be conservative about invention. A docs-first debate tree should isolate the decisive structure, not mirror every part of the source material.
 
 ## Quality Bar
 
 A good tree:
 
 - makes unresolved criticisms obvious
-- separates support from refutation clearly
+- separates decisive criticism from non-decisive material clearly
 - avoids giant paragraph-nodes
 - can be extended without rewriting the whole file
 - preserves provenance
@@ -182,9 +181,10 @@ A bad tree:
 
 CF discussion-tree practice distinguishes between general discussion trees and stricter debate trees. In this repo:
 
-- default to a labeled working tree
-- upgrade to a strict debate tree when the user asks for decisive-only structure
-- do not silently drop explanatory or contextual nodes; either keep them labeled or prune them intentionally
+- `debate tree` means decisive-only by default
+- use `working tree` only when the user explicitly asks for a broader map or exploratory extraction
+- do not silently mix the two
+- if a file is not decisive-only, label it as a working tree in the goal section and frontmatter
 
 ## Source Notes
 

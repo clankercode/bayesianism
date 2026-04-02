@@ -3,6 +3,7 @@ title: Debate Tree: <title>
 slug: <slug>
 created: YYYY-MM-DD
 mode: research | docs
+tree_type: debate | working
 status: draft
 scope: <what this tree covers and excludes>
 root: <root question or main claim>
@@ -14,6 +15,8 @@ root: <root question or main claim>
 
 State what this tree is trying to resolve.
 
+Unless explicitly marked `working`, this file should be a decisive-only debate tree.
+
 ## Scope
 
 - In scope: <items>
@@ -24,9 +27,9 @@ State what this tree is trying to resolve.
 - `topic`: root topic or claim
 - `D`: decisive criticism
 - `R`: reply or rebuttal
-- `S`: support or explanation
-- `Q`: open question
-- `Alt`: alternative framing or competing option
+- `S`: support or explanation, only when needed to state a decisive issue clearly
+- `Q`: open question, only when it blocks resolution of a decisive branch
+- `Alt`: alternative framing or competing option, only when it is itself a decisive rival
 - `open`: unresolved
 - `resolved-correct`: accepted as correct
 - `resolved-incorrect`: answered or rejected
@@ -40,14 +43,13 @@ State what this tree is trying to resolve.
 - [R0][topic][open][src] <root question or main claim>
   - [D1][D][open][src] <decisive criticism of the root>
     - [R1.1][R][open][src] <reply to that criticism>
-  - [S1][S][open][src] <support, clarification, or context>
-  - [Q1][Q][open][todo] <question that blocks resolution>
-  - [Alt1][Alt][open][inferred] <competing framing or alternative>
+  - [D2][D][open][src] <second decisive criticism of the root>
+    - [R2.1][R][open][src] <reply to that criticism>
 
 ## Open Leaves Requiring Work
 
 - [D1] <what evidence, reply, or subtree is still missing>
-- [Q1] <what would answer it>
+- [D2] <what evidence, reply, or subtree is still missing>
 
 ## Provisional Resolutions
 
@@ -61,3 +63,4 @@ State what this tree is trying to resolve.
 ## Change Log
 
 - YYYY-MM-DD: created from <topic, discussion, or docs bundle>
+- YYYY-MM-DD: if this is a working tree instead of a debate tree, explain why

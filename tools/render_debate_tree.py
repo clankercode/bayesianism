@@ -326,6 +326,37 @@ def render_html(source_path: Path, frontmatter: dict[str, str], body: str) -> st
       margin: 0;
     }}
 
+    .tree-toolbar {{
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin: 0 0 1.5rem;
+      padding: 0.9rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: rgba(255, 253, 248, 0.94);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 26px rgba(34, 44, 58, 0.08);
+    }}
+
+    .tree-toolbar button {{
+      appearance: none;
+      border: 1px solid rgba(55, 90, 127, 0.18);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--ink);
+      font: 600 0.9rem/1 "Avenir Next", "Gill Sans", "Trebuchet MS", sans-serif;
+      padding: 0.55rem 0.9rem;
+      cursor: pointer;
+    }}
+
+    .tree-toolbar button:hover {{
+      background: #f5f8fb;
+    }}
+
     ul.plain {{
       margin: 0 0 1rem 1.2rem;
       padding: 0;
@@ -362,13 +393,37 @@ def render_html(source_path: Path, frontmatter: dict[str, str], body: str) -> st
     }}
 
     .node {{
-      display: inline-block;
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 0.65rem;
       max-width: min(100%, 900px);
       padding: 0.85rem 1rem;
       border-radius: 16px;
       background: var(--paper);
       border: 1px solid rgba(216, 208, 194, 0.95);
       box-shadow: 0 8px 20px rgba(34, 44, 58, 0.08);
+    }}
+
+    .node-content {{
+      flex: 1 1 auto;
+      min-width: 0;
+    }}
+
+    .branch-toggle {{
+      flex: 0 0 auto;
+      width: 1.9rem;
+      height: 1.9rem;
+      margin: 0.05rem 0 0;
+      border: 0;
+      border-radius: 999px;
+      background: #edf1f4;
+      color: #32414d;
+      font: 700 1rem/1 "Avenir Next", "Gill Sans", "Trebuchet MS", sans-serif;
+      cursor: pointer;
+    }}
+
+    .branch-toggle:hover {{
+      background: #dfe7ee;
     }}
 
     .chip {{
@@ -426,6 +481,22 @@ def render_html(source_path: Path, frontmatter: dict[str, str], body: str) -> st
       font-size: 1rem;
     }}
 
+    ul.tree li.collapsed > ul.tree {{
+      display: none;
+    }}
+
+    ul.tree li.has-children > .node {{
+      border-color: rgba(55, 90, 127, 0.2);
+    }}
+
+    ul.tree li.resolved-branch > .node {{
+      background: #f8f8f6;
+    }}
+
+    .tree-toolbar[hidden] {{
+      display: none;
+    }}
+
     @media (max-width: 720px) {{
       main {{
         padding: 28px 14px 72px;
@@ -452,9 +523,86 @@ def render_html(source_path: Path, frontmatter: dict[str, str], body: str) -> st
       {meta}
     </section>
     <article>
+      <section class="tree-toolbar" id="tree-toolbar" hidden>
+        <button type="button" data-tree-action="collapse-resolved">Collapse Resolved</button>
+        <button type="button" data-tree-action="expand-all">Expand All</button>
+        <button type="button" data-tree-action="collapse-all">Collapse All</button>
+      </section>
       {content}
     </article>
   </main>
+  <script>
+    (() => {{
+      const treeRoots = Array.from(document.querySelectorAll('ul.tree.depth-1'));
+      if (treeRoots.length === 0) {{
+        return;
+      }}
+
+      const toolbar = document.getElementById('tree-toolbar');
+      if (toolbar) {{
+        toolbar.hidden = false;
+      }}
+
+      const treeItems = Array.from(document.querySelectorAll('ul.tree li'));
+
+      function setCollapsed(item, collapsed) {{
+        item.classList.toggle('collapsed', collapsed);
+        const toggle = item.querySelector(':scope > .node > .branch-toggle');
+        if (toggle) {{
+          toggle.textContent = collapsed ? '+' : '−';
+          toggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+          toggle.setAttribute('title', collapsed ? 'Expand branch' : 'Collapse branch');
+        }}
+      }}
+
+      treeItems.forEach((item) => {{
+        const node = item.querySelector(':scope > .node');
+        const childTree = item.querySelector(':scope > ul.tree');
+        if (!node || !childTree) {{
+          return;
+        }}
+
+        item.classList.add('has-children');
+        if (node.querySelector('.chip-resolved-correct, .chip-resolved-incorrect')) {{
+          item.classList.add('resolved-branch');
+        }}
+
+        const content = document.createElement('div');
+        content.className = 'node-content';
+        while (node.firstChild) {{
+          content.appendChild(node.firstChild);
+        }}
+
+        const toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.className = 'branch-toggle';
+        toggle.addEventListener('click', (event) => {{
+          event.stopPropagation();
+          setCollapsed(item, !item.classList.contains('collapsed'));
+        }});
+
+        node.appendChild(toggle);
+        node.appendChild(content);
+        setCollapsed(item, false);
+      }});
+
+      const resolvedBranches = treeItems.filter((item) => item.classList.contains('resolved-branch'));
+      const collapsibleItems = treeItems.filter((item) => item.classList.contains('has-children'));
+
+      document.querySelectorAll('[data-tree-action]').forEach((button) => {{
+        button.addEventListener('click', () => {{
+          const action = button.getAttribute('data-tree-action');
+          if (action === 'collapse-resolved') {{
+            resolvedBranches.forEach((item) => setCollapsed(item, true));
+          }} else if (action === 'expand-all') {{
+            collapsibleItems.forEach((item) => setCollapsed(item, false));
+          }} else if (action === 'collapse-all') {{
+            collapsibleItems.forEach((item) => setCollapsed(item, true));
+          }}
+        }});
+      }});
+    }})();
+  </script>
 </body>
 </html>
 """
