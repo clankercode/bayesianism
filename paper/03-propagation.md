@@ -195,6 +195,6 @@ Section 4 examines whether the standard Bayesian defenses --- convergence theore
 
 - Earman, J. (1992). *Bayes or Bust? A Critical Examination of Bayesian Confirmation Theory*. MIT Press.
 - Edwards, W., Lindman, H., and Savage, L. J. (1963). "Bayesian Statistical Inference for Psychological Research." *Psychological Review*, 70(3), 193--242. DOI: 10.1037/h0044139.
-- Savage, L. J. (1954). *The Foundations of Statistics*. Wiley.
+- Savage, L. J. (1954). *The Foundations of Statistics*. John Wiley & Sons.
 - Shimony, A. (1970). "Scientific Inference." In R. G. Colodny (ed.), *The Nature and Function of Scientific Theories*, 79--172. Pittsburgh: University of Pittsburgh Press.
 - Stanford, P. K. (2006). *Exceeding Our Grasp: Science, History, and the Problem of Unconceived Alternatives*. Oxford University Press.
