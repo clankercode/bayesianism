@@ -68,7 +68,7 @@ The root-resolving frontier is now narrower than the full set of open-looking br
           - [D11][D][resolved-correct][inferred] No epistemology delivers determinate credences in open-world settings. The criterion condemns everything — vacuously unattainable.
           - [D12][D][resolved-correct][inferred] The criterion ignores the difference between narrow intervals (useful) and wide intervals (useless).
           - [S8][S][resolved-correct][inferred] D6-D12 collectively show R2.2 cannot work. R2.2 is therefore resolved-incorrect. The revised criterion R2.3 addresses these criticisms.
-          - [S8][S][resolved-correct][inferred] D10+D11 together show this criterion cannot work: it demands something no framework delivers, while ignoring what Bayesianism does deliver. R2.2 is therefore resolved-incorrect.
+          - [S8.1][S][resolved-correct][inferred] D10+D11 together show this criterion cannot work: it demands something no framework delivers, while ignoring what Bayesianism does deliver. R2.2 is therefore resolved-incorrect.
         - [R2.3][R][resolved-correct][inferred] Revised criterion: rescue requires delivering epistemically actionable guidance not achievable by simpler means (e.g., likelihoodism without Bayesian priors).
           - [S9][S][resolved-correct][inferred] Addresses D10: ratio invariance alone is achievable by likelihoodism. Addresses D11: the standard is comparative, not absolute. Addresses D6/D7: tests distinctive contribution, not output format.
           - [D13][D][resolved-incorrect][inferred] The boundary between "Bayesian" and "non-Bayesian" is contested. Is imprecise Bayesianism Bayesian?

@@ -132,12 +132,13 @@ def main() -> int:
     errors: list[str] = []
     warnings: list[str] = []
 
+    frontier_present = "root-resolving frontier" in sections
     frontier_ids = set(sections.get("root-resolving frontier", []))
     secondary_ids = set(sections.get("secondary open questions", []))
     legacy_open_ids = set(sections.get("open leaves requiring work", []))
     categorized_ids = frontier_ids | secondary_ids | legacy_open_ids
 
-    if not frontier_ids and not legacy_open_ids:
+    if not frontier_present and not legacy_open_ids:
         warnings.append(
             "Missing `Root-Resolving Frontier` section; checker has less confidence about what resolves the root."
         )
