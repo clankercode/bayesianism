@@ -1,5 +1,58 @@
 # Research Log
 
+## 2026-04-03: The Evidence Individuation Problem — Paper v1
+
+### What we did
+Built the second paper: "The Evidence Individuation Problem: A Foundational Gap in Bayesian Epistemology." This is a standalone paper (Approach D) arguing that Bayesianism specifies *how* to update on evidence but is silent on *what counts as one piece of evidence*.
+
+### Key findings
+
+1. **Two independent arguments**: (a) The Gap — Bayesianism presupposes evidence arrives pre-individuated but provides no internal procedure for individuation. (b) The Fragility — misindividuation produces arbitrarily wrong posteriors undetectable by standard Bayesian self-consistency criteria.
+
+2. **Divergence Theorem**: Alice (knows dependency) vs Bob (treats as independent) diverge by up to 95.5pp. Alice's information is O(1), Bob's is O(n). Verified numerically across 19,400+ parameter configurations.
+
+3. **Undetectability**: Bob passes all 5 standard Bayesian self-consistency checks (probability axioms, conditionalization, Dutch book immunity, probability axioms, self-calibration). Error is in the model, not the procedure.
+
+4. **Literature gap confirmed**: Fitelson (2001) defines confirmational independence but presupposes individuation. Bovens & Hartmann (2003) model dependency as input. Titelbaum (2022) doesn't address it at all. Moretti & Akiba (2007) showed the same problem for *belief* individuation — our paper is the evidence-side counterpart.
+
+5. **Connection to catch-all collapse**: Both inputs to Bayes' theorem are underdetermined. The electromagnetism case shows they compound (triple failure: catch-all x2 + individuation failure + hypothesis space fragmentation).
+
+6. **Confidence Inflation Lemma**: Initially stated as universal, found FALSE via counterexample (p=0.06, q=0.01). Restricted to r_H > 0.5 > r_{¬H} regime, which covers all main examples. Math review caught this — good catch.
+
+### Artifacts
+
+- **Paper**: `papers/evidence-individuation/paper/` (9 markdown sections, ~23,800 words)
+- **PDF**: `papers/evidence-individuation/paper/evidence-individuation.pdf` (44 pages)
+- **Demos**: 4 computational demos in `papers/evidence-individuation/demos/`
+  - Demo 1: Divergence growth (Alice 70% vs Bob 100%)
+  - Demo 2: Medical diagnosis (Alice 22% vs Bob 67%, 45pp gap)
+  - Demo 3: News cascade (10 outlets: Alice 82% vs Bob 100%)
+  - Demo 4: Correlation sensitivity surface
+- **Verification**: 3 scripts, 13 checks, all passing
+- **Literature review**: `papers/evidence-individuation/docs/literature-review.md`
+- **Reviews**: 4 specialist reviews (bayesian, math, argument, quotes)
+
+### Review findings addressed
+- Added Solomonoff induction defense (Section 5.7)
+- Fixed Confidence Inflation Lemma (restricted parameter regime)
+- Fixed Moretti & Akiba citation (wrong year/volume/pages)
+- Fixed Pearl quote (was composite paraphrase, now paraphrased properly)
+- Scoped "undetectable" claim to standard self-consistency criteria
+- Sharpened chicken-and-egg to distinguish from bootstrapping
+
+### What worked well
+- Literature review as decision gate (confirmed genuine gap)
+- Parallel agent dispatch for demos, sections, reviews
+- 4-reviewer specialist review caught real issues (false lemma, wrong citations)
+- Building verification scripts before prose (formalize → verify → write)
+
+### Remaining work
+- Resolve ~18 CITATION_NEEDED markers (13 confirmed correct, 5 need fixes)
+- Some moderate review issues still open (see REVIEW-*.md files)
+- Consider adding convergence theorem discussion to rebuttals
+
+---
+
 ## 2026-04-02: The Catch-All Collapse — Paper v1
 
 ### What we did

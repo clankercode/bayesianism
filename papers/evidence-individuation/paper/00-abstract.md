@@ -1,0 +1,11 @@
+# The Evidence Individuation Problem: A Foundational Gap in Bayesian Epistemology
+
+## Abstract
+
+Bayesian epistemology specifies *how* to update beliefs in light of evidence but is silent on *what counts as one piece of evidence*. We argue that this silence constitutes two independent problems. First, a **foundational gap**: Bayes' theorem takes evidence $E$ as input, yet the framework provides no internal procedure for determining how to individuate observations into evidence items. The individuation chosen --- whether a patient's fever and rash constitute one observation or two, whether ten news reports sharing a common source represent ten data points or one --- determines the posterior. Since Bayesian updating presupposes that evidence arrives pre-individuated, the framework relies on an input it cannot produce.
+
+Second, a **fragility result**: misindividuation does not merely introduce noise but produces arbitrarily distorted posteriors that are undetectable by standard Bayesian self-consistency criteria. An agent who treats correlated observations as independent --- double-counting evidence driven by a common cause --- will compute posteriors that satisfy every standard Bayesian self-consistency criterion: they sum to one, obey conditionalization, respect the probability axioms, and are immune to Dutch books. Yet these posteriors can diverge from the correct values by more than 95 percentage points. The agent's information scales as $O(n)$ in the number of observations, while the true information content is $O(1)$. No standard self-consistency check reveals the error.
+
+These results connect to the catch-all collapse problem: both concern underdetermined inputs to Bayes' theorem. The catch-all problem shows the likelihood term $P(E \mid H_c)$ is unassignable for unconceived alternatives; the individuation problem shows the evidence term $E$ itself is ambiguous. Together, they demonstrate that both sides of the conditionalization --- the hypothesis space and the evidence space --- are underdetermined in precisely the cases where Bayesian epistemology claims its greatest ambitions.
+
+We develop the argument through formal analysis, computational demonstrations with verified numerical results, and connections to the existing literature on confirmational independence, pseudoreplication, and belief individuation.
