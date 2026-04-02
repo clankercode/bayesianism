@@ -46,4 +46,4 @@ The aspiration behind Bayesian epistemology is admirable: a single, mathematical
 
 - Deutsch, D. (2011). *The Beginning of Infinity: Explanations That Transform the World*. New York: Viking (Penguin). ISBN: 978-0-670-02275-5.
 - Jaynes, E. T. (2003). *Probability Theory: The Logic of Science*. Cambridge University Press.
-- Popper, K. R. (1963). *Conjectures and Refutations: The Growth of Scientific Knowledge*. Routledge.
+- Popper, K. R. (1963). *Conjectures and Refutations: The Growth of Scientific Knowledge*. London: Routledge and Kegan Paul.
