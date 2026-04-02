@@ -186,6 +186,8 @@ def _latex_math_to_typst(expr: str) -> str:
         (r"\\notin",    r" in.not "),
         (r"\\subset",   r" subset "),
         (r"\\setminus", r" without "),
+        (r"\\cup",      r" union "),
+        (r"\\cap",      r" sect "),
         # Logic
         (r"\\lor",      r" or "),
         (r"\\land",     r" and "),
@@ -211,7 +213,8 @@ def _latex_math_to_typst(expr: str) -> str:
         (r"\\rightarrow", r" -> "),
         (r"\\leftarrow",  r" <- "),
         (r"\\Rightarrow", r" => "),
-        (r"\\Leftrightarrow", r" <=> "),
+        (r"\\Leftrightarrow", r" <==> "),
+        (r"\\iff",             r" <==> "),
         # Greek letters (lowercase)
         (r"\\alpha",    r"alpha"),
         (r"\\beta",     r"beta"),
@@ -538,6 +541,26 @@ def rule_references_section(text: str) -> str:
     return text
 
 
+def rule_images(text: str) -> str:
+    """Convert ![caption](path) markdown images to typst #figure(image(...), caption: [...]).
+
+    Handles both local paths and URLs. Produces a centered figure with caption.
+    """
+    def _replace_image(m: re.Match) -> str:
+        caption = m.group(1)
+        path = m.group(2)
+        if caption:
+            return f'#figure(\n  image("{path}", width: 90%),\n  caption: [{caption}],\n)'
+        else:
+            return f'#figure(\n  image("{path}", width: 90%),\n)'
+
+    return re.sub(
+        r"!\[([^\]]*)\]\(([^\)]+)\)",
+        _replace_image,
+        text,
+    )
+
+
 def rule_links(text: str) -> str:
     """Convert [text](url) markdown links to typst #link("url")[text]."""
     return re.sub(
@@ -567,6 +590,7 @@ RULES: list[tuple[str, Callable[[str], str]]] = [
     ("italic", rule_italic),
     ("numbered_lists", rule_numbered_lists),
     ("unordered_lists", rule_unordered_lists),
+    ("images", rule_images),
     ("links", rule_links),
     ("references_section", rule_references_section),
 ]

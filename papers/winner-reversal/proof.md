@@ -44,7 +44,7 @@ The last inequality holds because $H_1$ wins in the original space. **QED.** $\s
 
 **Theorem 2.** *For any pair of hypotheses $\{H_1, H_2\}$ where $H_1$ wins, there exists a hypothesis $H_3$ and a prior redistribution such that $H_2$ wins in $\{H_1, H_2, H_3\}$ and $H_3$ does not win.*
 
-**Proof (constructive).** Let $R = P(E \mid H_1) / P(E \mid H_2)$ be the likelihood ratio and $r = P(H_1) / P(H_2)$ the prior ratio. Since $H_1$ wins, $Rr > 1$.
+**Proof (constructive).** Let $R = P(E \mid H_1) / P(E \mid H_2)$ be the likelihood ratio and $r = P(H_1) / P(H_2)$ the prior ratio. Since $H_1$ wins, $R r > 1$.
 
 Choose any $H_3$ with $P(E \mid H_3)$ small enough that $H_3$ will not win (e.g., $P(E \mid H_3) = 0$). Set new priors:
 
@@ -52,11 +52,11 @@ $$P'(H_1) = \varepsilon, \quad P'(H_2) = \frac{\varepsilon}{R} + \delta, \quad P
 
 for small $\varepsilon > 0$ and $\delta > 0$ (choosing $\varepsilon$ small enough that $P'(H_3) = 1 - \varepsilon - \varepsilon/R - \delta > 0$). Then:
 
-$$\frac{P'(H_1 \mid E)}{P'(H_2 \mid E)} = R \cdot \frac{\varepsilon}{\varepsilon/R + \delta} = \frac{R\varepsilon}{\varepsilon/R + \delta} = \frac{R^2 \varepsilon}{\varepsilon + R\delta}$$
+$$\frac{P'(H_1 \mid E)}{P'(H_2 \mid E)} = R \cdot \frac{\varepsilon}{\varepsilon/R + \delta} = \frac{R \varepsilon}{\varepsilon/R + \delta} = \frac{R^2 \varepsilon}{\varepsilon + R \delta}$$
 
 As $\delta \to 0^+$ this approaches $R^2$. If $R > 1$ (the likelihood ratio itself favours $H_1$), then $R^2 > 1$ and there is no flip at this limit. If $R < 1$ (so $H_1$ wins only because of its prior advantage), then $R^2 < 1$ and the reversal already holds without any $\delta$. In either case, for $\delta$ large enough:
 
-$$\frac{R^2 \varepsilon}{\varepsilon + R\delta} < 1 \quad \iff \quad \delta > \frac{(R^2 - 1)\varepsilon}{R}$$
+$$\frac{R^2 \varepsilon}{\varepsilon + R \delta} < 1 \quad \iff \quad \delta > \frac{(R^2 - 1)\varepsilon}{R}$$
 
 (When $R < 1$, the right-hand side is negative, so any positive $\delta$ suffices.) Choosing such $\delta$ gives $P'(H_2 \mid E) > P'(H_1 \mid E)$. Since $P(E \mid H_3) = 0$, we have $P'(H_3 \mid E) = 0$, so $H_3$ does not win. **QED.** $\square$
 
@@ -128,6 +128,8 @@ Climate wins over every individual predator mechanism ($0.369 > 0.336 > 0.295$),
 A Bayesian may object that comparing maximum a posteriori (MAP) estimates is naive; a proper decision analysis uses expected utility over all hypotheses. But this does not escape the problem. When the actions available to the decision-maker depend on the granularity (e.g., "fund anti-predation measures" vs. "fund nesting-site protection" vs. "fund climate adaptation"), the expected utility of each action depends on the sub-hypothesis posteriors, which are granularity-dependent. The decomposition changes not only which hypothesis has the highest posterior but also which *action* has the highest expected payoff.
 
 **Refinement view (inconsistent decomposition):** The original 0.70 was an overconfident estimate blending a mechanism that fits the data poorly (direct predation, 0.35) with one that fits moderately (competition, 0.55). The decomposition reveals the composite was inflated by ignorance. Under this view the reversal is genuine.
+
+![Consistent vs inconsistent decomposition: Climate wins individually in both cases.](output/plot_e_consistent_vs_inconsistent.png)
 
 ### What happened
 
@@ -241,6 +243,10 @@ The prior ratio flipped from $P(H_1)/P(H_2) = 1.5$ to $P'(H_1)/P'(H_2) = 0.5$. T
 
 The evidence did not change. The likelihoods did not change. Only the *decision about how to allocate prior mass to a new hypothesis* changed the winner. This is winner reversal in its purest form: two agents who agree on all likelihoods and on the original priors for $H_1$ and $H_2$, but disagree on how to fund $H_3$, reach opposite conclusions from the same evidence.
 
+![Winner reversal zone: which hypothesis wins as priors are redistributed over the simplex. The dashed line shows proportional redistribution (safe); any departure enters the reversal zone.](output/plot_a_reversal_zone.png)
+
+![Redistribution sweep: the posterior ratio crosses 1 (winner flips) as the fraction of prior mass taken from $H_1$ increases.](output/plot_b_redistribution_sweep.png)
+
 ---
 
 ## 7. The Philosophical Upshot
@@ -328,7 +334,7 @@ Theorem 1 shows that preserving the prior ratio is *sufficient* to prevent winne
 
 **Theorem 1' (Converse).** *If $P'(H_1)/P'(H_2) \neq P(H_1)/P(H_2)$, then there exists evidence $E$ such that the posterior ordering of $H_1$ and $H_2$ is reversed.*
 
-**Proof.** Suppose $P'(H_1)/P'(H_2) < P(H_1)/P(H_2)$ (the case $>$ is symmetric). Let $r = P(H_1)/P(H_2)$ and $r' = P'(H_1)/P'(H_2)$, so $r' < r$. Choose evidence $E$ with likelihood ratio $L = P(E \mid H_1)/P(E \mid H_2)$ satisfying $1/r < L < 1/r'$. Then $Lr > 1$ (so $H_1$ wins in the original space) but $Lr' < 1$ (so $H_2$ wins in the expanded space). Such an $L$ exists because $1/r < 1/r'$. **QED.** $\square$
+**Proof.** Suppose $P'(H_1)/P'(H_2) < P(H_1)/P(H_2)$ (the case $>$ is symmetric). Let $r = P(H_1)/P(H_2)$ and $r' = P'(H_1)/P'(H_2)$, so $r' < r$. Choose evidence $E$ with likelihood ratio $L = P(E \mid H_1)/P(E \mid H_2)$ satisfying $1/r < L < 1/r'$. Then $L r > 1$ (so $H_1$ wins in the original space) but $L r' < 1$ (so $H_2$ wins in the expanded space). Such an $L$ exists because $1/r < 1/r'$. **QED.** $\square$
 
 Together, Theorems 1 and 1' establish: **the prior ratio is preserved if and only if the posterior ordering is preserved for all possible evidence.**
 
