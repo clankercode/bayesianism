@@ -1,6 +1,6 @@
 ## 4. Failed Defenses
 
-The catch-all trilemma (Section 2) and the propagation results (Section 3) present a structural challenge to Bayesian epistemology: in open-world reasoning, posteriors depend on an unassignable parameter, and this dependence is not small. This section considers eight defenses a Bayesian might offer. We present each at its strongest before showing why it fails against the specific problem of the catch-all likelihood. Where a defense has partial validity --- where it succeeds in a restricted domain or establishes something genuinely useful --- we say so.
+The catch-all trilemma (Section 2) and the propagation results (Section 3) present a structural challenge to Bayesian epistemology: in open-world reasoning, posteriors depend on an unassignable parameter, and this dependence is not small. This section considers fourteen defenses a Bayesian might offer. We present each at its strongest before showing why it fails against the specific problem of the catch-all likelihood. Where a defense has partial validity --- where it succeeds in a restricted domain or establishes something genuinely useful --- we say so.
 
 ### 4.1 "Priors Wash Out" --- The Convergence Defense
 
@@ -231,9 +231,145 @@ The hierarchical Bayes defense is a more sophisticated version of Horn A (assign
 
 Hierarchical Bayesian modeling is a powerful and well-motivated technique when applied to parameters that are informed by data at some level of the hierarchy. In multi-level models where group-level data constrains the hyperprior, the approach is genuinely informative and represents real learning. The failure is specific to the catch-all, where no level of the hierarchy has access to data about what unconceived theories predict. The technique's legitimacy in other domains does not transfer to this one, because the epistemic access problem --- the core of the catch-all trilemma --- persists at every level of the hierarchy.
 
-### 4.9 Summary: What the Defenses Establish and What They Do Not
+### 4.9 Bayesian Nonparametrics
 
-The eight defenses considered in this section form a pattern. Each succeeds in a restricted domain and fails in the domain where Bayesian epistemology stakes its strongest claims:
+#### The Defense, Steelmanned
+
+Bayesian nonparametric methods --- Dirichlet process priors (Ferguson 1973), infinite mixture models, the Indian buffet process --- provide a framework in which the hypothesis space *grows automatically* with the data. <!-- CITATION_NEEDED: Ferguson 1973, "A Bayesian Analysis of Some Nonparametric Problems" --> A Dirichlet process (DP) mixture model allows the number of clusters to grow without bound as more data arrive. New hypotheses are "born" from the data as needed. The agent need not specify the hypothesis space in advance; the space is already infinite, and the prior covers it.
+
+The strongest version: "Your argument assumes a fixed, finite hypothesis space plus a catch-all. Modern Bayesian methods transcend this. A Dirichlet process prior places probability on every possible distribution, not just a finite list. There is no catch-all because the space is already infinite and the prior covers it. New hypotheses emerge from the prior as the data demand them."
+
+#### Why It Fails Against the Catch-All
+
+Bayesian nonparametrics are a genuine technical achievement, but they repackage the catch-all rather than eliminating it. Three structural problems:
+
+**First, the base measure of a Dirichlet process IS the catch-all in disguise.** A DP is parameterized by a base measure $G_0$ and a concentration parameter $\alpha$. The base measure specifies the distribution from which "new" hypotheses are drawn. Choosing $G_0$ is choosing what unconceived hypotheses look like --- their distribution over parameter space. Why a Gaussian base measure rather than Cauchy? Why this location-scale family rather than that one? The base measure is an arbitrary choice that shapes posteriors for novel clusters, and the justification problem is identical to the original catch-all likelihood problem. The catch-all has been absorbed into the base measure, not solved.
+
+**Second, the concentration parameter $\alpha$ IS the catch-all prior.** A large $\alpha$ means the model readily admits new hypotheses (high openness to novelty); a small $\alpha$ means it resists them. This is structurally analogous to $P(H_c)$: it controls how much probability mass is available for unconceived alternatives. The concentration parameter can be given a hyperprior, but then we are back to the hierarchical Bayes defense (Section 4.8), with its attendant regress.
+
+**Third, the hypothesis space is infinite but parametrically constrained.** A DP mixture of Gaussians can grow to include arbitrarily many Gaussian components, but it will never produce a qualitatively different kind of model --- a neural network, a causal theory, a new physical law. The "hypotheses" in a DP mixture are distributions over data, not scientific theories. The question "is Newtonian mechanics or general relativity correct?" cannot be formulated as a nonparametric clustering problem. The epistemologically relevant catch-all --- "the true theory might be of a kind you have not imagined" --- is not addressed by adding more components of the same parametric type.
+
+#### Partial Validity
+
+Bayesian nonparametrics are a powerful tool for flexible statistical modeling, and their capacity to grow the model with the data is genuinely valuable. The failure is specific to the epistemological claim: infinite-dimensional priors over a fixed parametric family do not cover the space of possible scientific theories, and the base measure and concentration parameter carry the same arbitrary commitments the catch-all was supposed to eliminate.
+
+### 4.10 Iterative Model Expansion
+
+#### The Defense, Steelmanned
+
+A sophisticated Bayesian does not commit to a fixed hypothesis space forever. In practice, Bayesian reasoning is *iterative*: start with a model, collect data, run posterior predictive checks, and when the model fails --- when the data look implausible under all named hypotheses --- expand the model. Add new hypotheses, restructure the space, re-initialize. The catch-all is never a permanent fixture; it is a temporary placeholder that triggers model expansion when its posterior grows large enough.
+
+This defense can be formalized. Gelman's workflow of "model building, inference, model checking, model expansion" (Gelman et al. 2013, Ch. 6) treats the Bayesian apparatus as one phase within a larger loop. Box's dictum --- "all models are wrong, but some are useful" --- is operationalized: use a model until it breaks, then fix it.
+
+The strongest version: "You are attacking a straw Bayesian who picks a hypothesis space once and is stuck forever. Real Bayesian reasoning is a dynamic process. The catch-all never needs a precise likelihood because it never stays in the model long enough to matter."
+
+#### Why It Fails Against the Catch-All
+
+The iterative defense has genuine force as a description of Bayesian *practice*, but it does not resolve the catch-all problem for Bayesian *epistemology*. Four issues:
+
+**First, at every snapshot, the catch-all problem is fully present.** The agent at time $t$ has a model $\{H_1, \ldots, H_n, H_c\}$ and needs posteriors. Those posteriors depend on $P(E \mid H_c)$. The fact that the agent will later expand the model does not help her *now*. At every time step, the formalism demands a number it cannot supply. The iterative defense defers the problem rather than solving it; it trades one instance of the catch-all problem for a sequence of instances.
+
+**Second, the anomaly detection step is extra-Bayesian.** What triggers model expansion? Not Bayes' theorem --- Bayes' theorem has no "model failure" output. The decision to expand the model is driven by posterior predictive checks, residual analysis, or domain expertise --- all of which are judgments that sit outside the Bayesian calculus. If the justification for Bayesian epistemology is "Bayes plus extra-Bayesian anomaly detection," then the epistemological work is partly non-Bayesian, and the claim that Bayesianism is "the logic of science" is weakened.
+
+**Third, each expansion reintroduces the catch-all.** When the agent adds $H_{n+1}$ to the space, the new model has a new catch-all $H_c' = H_c \setminus H_{n+1}$. Where do the new priors and likelihoods come from? Section 5.2 already shows that hypothesis-space refinement is the catch-all problem in a different costume: the posterior shift depends entirely on the relationship between $P(E \mid H_{n+1})$ and the old $P(E \mid H_c)$, and the latter was never determined. The iterative process does not escape the catch-all; it re-encounters it at every expansion step.
+
+**Fourth, the iterative process has no convergence guarantee toward the true theory.** There is no theorem showing that the sequence of model expansions approaches the truth. The agent might expand in the wrong direction indefinitely, guided by anomaly detection heuristics that are themselves unconstrained by the Bayesian formalism.
+
+#### Partial Validity
+
+The iterative workflow is how good Bayesian practice actually operates, and its successes are real. But the epistemological burden is carried by the extra-Bayesian steps --- the anomaly detection, the creative act of conceiving new hypotheses, the judgment about when and how to expand. The Bayesian updating within each snapshot is bookkeeping. The defense inadvertently reveals that the epistemological work in science is done by the parts that are *not* Bayesian.
+
+### 4.11 The Bayesian Brain / Free Energy Principle
+
+#### The Defense, Steelmanned
+
+If biological cognition is fundamentally Bayesian --- as the free energy principle (Friston 2010) and the Bayesian brain hypothesis (Knill and Pouget 2004) propose --- then the catch-all problem must have a practical solution, because brains clearly work. <!-- CITATION_NEEDED: Friston 2010, "The free-energy principle: a unified brain theory?"; Knill and Pouget 2004, "The Bayesian brain: the role of uncertainty in neural coding and computation" --> Organisms successfully navigate open-world environments, deal with novel stimuli, and revise their models. If the brain is implementing approximate Bayesian inference, and this process handles novelty, then the catch-all is solved in practice by whatever the brain does.
+
+The strongest version: "You say the catch-all makes Bayesian epistemology unworkable. But billions of Bayesian brains are working right now. If you think the catch-all is fatal, explain why the Bayesian brain works."
+
+#### Why It Fails Against the Catch-All
+
+This defense trades on an equivocation between descriptive neuroscience and normative epistemology.
+
+**First, the Bayesian brain hypothesis is empirical and contested.** Whether the brain actually implements Bayesian inference is a live scientific question. The free energy principle has been criticized as unfalsifiable (Colombo and Series 2012), and alternative computational frameworks explain the same phenomena without Bayesian commitments. <!-- CITATION_NEEDED: Colombo and Series 2012, specific critique of the free energy principle -->
+
+**Second, the free energy framework operates in effectively closed worlds.** Friston's generative models have fixed structure within an inference episode. The brain's "hypothesis space" for perceptual inference is defined by model architecture --- hierarchical Gaussian models of sensory input, fixed sensory modalities. There is no catch-all in the epistemologically relevant sense: the brain is not doing open-world theory choice among scientific hypotheses. It is doing closed-world inference within a neurally implemented model class --- exactly the domain where the paper concedes Bayesian methods work (Section 4.5).
+
+**Third, it commits the naturalistic fallacy.** Even if the brain is Bayesian, it does not follow that Bayesian epistemology is normatively correct. The brain has many biases and failure modes. "The brain does X, therefore X is rational" is not a valid inference. Bayesian epistemology is supposed to be a normative theory of rational belief, not a description of what brains happen to do.
+
+#### Partial Validity
+
+The Bayesian brain hypothesis is a productive research program in cognitive science. But it operates in a domain --- perceptual inference with fixed sensory modalities --- that is categorically different from open-world scientific reasoning. Its successes do not transfer to the epistemological claim.
+
+### 4.12 PAC-Bayes Learning Theory
+
+#### The Defense, Steelmanned
+
+PAC-Bayes theory (McAllester 1999; Catoni 2007) provides performance guarantees for Bayesian-like learning algorithms that hold *regardless of whether the prior is correctly specified*. <!-- CITATION_NEEDED: McAllester 1999, "PAC-Bayesian Model Averaging"; Catoni 2007, "PAC-Bayesian Supervised Classification" --> A PAC-Bayes bound states that the generalization error of the posterior distribution is bounded by a function of the empirical risk plus a complexity penalty (the KL divergence between posterior and prior). Crucially, this bound holds for *any* prior.
+
+The strongest version: "You worry that the catch-all likelihood is arbitrary. But PAC-Bayes shows that even with a misspecified prior, Bayesian methods generalize well. The catch-all can be assigned any value; the guarantee ensures the resulting predictions are good."
+
+#### Why It Fails Against the Catch-All
+
+This defense confuses predictive performance with epistemological correctness.
+
+**First, PAC-Bayes bounds are about generalization error, not about posterior correctness.** The bound says the posterior's predictions will be close to those of the best hypothesis in the model class, up to a complexity penalty. It does not say the posterior probabilities are *correct* --- that they reflect rational degrees of belief. An agent can have excellent generalization while assigning wildly wrong posteriors. The paper's argument is about posteriors as degrees of belief, not about prediction accuracy. PAC-Bayes is silent on the former.
+
+**Second, PAC-Bayes guarantees are relative to the model class.** If the true hypothesis is not in the prior's support --- if it is in the catch-all --- the guarantee says only that you will do as well as the best wrong hypothesis. This is model conditioning (Section 4.5) with a performance guarantee attached.
+
+**Third, PAC-Bayes is a frequentist guarantee about a Bayesian procedure.** It evaluates Bayesian methods by non-Bayesian standards (worst-case generalization over data draws). If the defense of Bayesian epistemology rests on frequentist guarantees, the epistemological work is being done by frequentist reasoning. This is structurally analogous to the calibration defense (Section 4.6).
+
+#### Partial Validity
+
+PAC-Bayes bounds are genuinely useful for understanding the generalization properties of Bayesian methods. The failure is that they address the wrong question: they guarantee predictive accuracy within a model class, not epistemic correctness about which theory is true. The distinction between prediction and belief is precisely where the catch-all problem bites.
+
+### 4.13 The Pragmatic / Decision-Theoretic Defense
+
+#### The Defense, Steelmanned
+
+Even if posteriors are indeterminate, Bayesian decision theory may still be the best available framework for making decisions under uncertainty. The expected utility framework (Savage 1954) says: choose the action that maximizes expected utility, computed using your posterior. If the posterior is indeterminate --- a range rather than a point --- one can use robust decision theory (minimax regret, $\Gamma$-maximin, or maximality) to select actions that perform well across the range of possible posteriors.
+
+The strongest version: "Epistemology is in the service of action. Even when the catch-all makes posteriors indeterminate, Bayesian decision theory with imprecise probabilities gives the best available decision procedures. What alternative do you propose?"
+
+#### Why It Concedes the Epistemological Thesis
+
+This defense has genuine pragmatic merit but explicitly abandons the epistemological claim.
+
+**First, if posteriors are indeterminate, expected utility calculations are also indeterminate.** The expected utility of an action $a$ is $\text{EU}(a) = \sum_i P(H_i \mid E) \, U(a, H_i)$. If $P(H_i \mid E)$ ranges over a 37-percentage-point interval (Section 3), the expected utility inherits this indeterminacy. The optimal action may differ depending on where in the interval the true posterior falls. Robust decision theory handles this by computing over the full range, but the output is often "suspend judgment" or "hedge" --- which is also the output of non-Bayesian frameworks that acknowledge uncertainty without quantifying it.
+
+**Second, the defense concedes the paper's thesis rather than rebutting it.** If the best that can be said is "posteriors are indeterminate, but we can still make decisions," then Bayesianism has been demoted from "the logic of science" to "a useful decision-making heuristic under uncertainty." This is consistent with the paper's conclusion (Section 7): Bayesianism is a powerful tool, not a general epistemology. The pragmatic defense *agrees* with the paper.
+
+**Third, to the extent that robust decision theory works, it inherits the imprecise probabilities framework (Section 4.7) and its attendant difficulties.** The intervals widen with sequential evidence, the bounds on $P(E \mid H_c)$ require the same unjustifiable commitments, and the decision outputs are only as sharp as the posterior intervals allow.
+
+#### Partial Validity
+
+The pragmatic defense is the most honest retreat position short of abandoning Bayesian epistemology entirely. Decision theory under imprecise probabilities is a legitimate and active field. But the defense succeeds by conceding the epistemological point: what remains is a useful framework for action under uncertainty, not a theory of how evidence bears on the truth of scientific hypotheses.
+
+### 4.14 Falsificationist Bayesianism (Gelman-style)
+
+#### The Defense, Steelmanned
+
+Some Bayesians --- notably Gelman, who describes himself as a "falsificationist" --- argue that Bayesian tools should be used for model checking and criticism, not as the final word on what to believe. <!-- CITATION_NEEDED: Gelman's self-description as "falsificationist Bayesian," see e.g. Gelman and Shalizi 2013, "Philosophy and the practice of Bayesian statistics" --> On this view, the catch-all posterior is not meant to quantify belief in unconceived alternatives but to serve as a *diagnostic signal*. If the posterior predictive distribution fails to match the data, this signals model inadequacy. The precise value of $P(H_c \mid E)$ does not matter; what matters is whether it is "high enough" to trigger concern.
+
+The strongest version: "We agree that $P(E \mid H_c)$ is imprecise. But we don't use it for precise inference. We use the catch-all posterior as a qualitative check: if it's uncomfortably high, we go back to the drawing board. This is how good science works."
+
+#### Why It Concedes More Than It Claims
+
+This is the most intellectually honest retreat available to the Bayesian, and it deserves credit for that honesty. But it concedes more than its proponents acknowledge.
+
+**First, it abandons the "logic of science" claim.** If the catch-all posterior is a diagnostic rather than an epistemic output, then Bayesian epistemology has given up the claim that posteriors are degrees of belief. What remains is a *statistical methodology* --- powerful and valuable, but a different and weaker claim than "Bayesianism tells us which theory to believe."
+
+**Second, the diagnostic itself is indeterminate.** "High enough to trigger concern" depends on $P(E \mid H_c)$. With $\lambda = 0.1$, the catch-all posterior stays low; with $\lambda = 0.8$, it grows large. The alarm sounds early or late depending on a parameter the agent cannot determine. A diagnostic whose sensitivity is set by an unknown parameter is unreliable in precisely the cases where it is most needed.
+
+**Third, the epistemological work is done by the drawing board, not by Bayes' theorem.** If the response to a high catch-all posterior is to conceive new theories and test them, the creative and critical acts --- conceiving alternatives, subjecting them to criticism --- are the engines of scientific progress. Bayesian updating within a model class is bookkeeping. The falsificationist Bayesian has, in effect, become a falsificationist who uses Bayesian bookkeeping --- closer to the paper's own recommendation (Section 7.4) than to the standard Bayesian epistemological program.
+
+#### Partial Validity
+
+Falsificationist Bayesianism is arguably the right way to use Bayesian tools in scientific practice. Gelman's workflow of model building, checking, and expansion is genuinely productive. The critique is not that this workflow is bad science --- it is excellent science. The critique is that what makes it excellent is the non-Bayesian parts: the model checking, the creative expansion, the willingness to abandon a model. What remains of Bayesianism is a useful set of computational techniques, not an epistemology.
+
+### 4.15 Summary: What the Defenses Establish and What They Do Not
+
+The fourteen defenses considered in this section form a pattern. Each succeeds in a restricted domain and fails in the domain where Bayesian epistemology stakes its strongest claims:
 
 | Defense | Succeeds For | Fails For |
 |---------|-------------|-----------|
@@ -245,10 +381,18 @@ The eight defenses considered in this section form a pattern. Each succeeds in a
 | Calibration (4.6) | Well-defined prediction problems | Open-world reasoning where the catch-all is mandatory |
 | Imprecise probabilities (4.7) | Honest representation of structural ignorance | Delivering the determinate credences Bayesian epistemology promises |
 | Hierarchical Bayes (4.8) | Parameters informed by data at some level of the hierarchy | The catch-all, where no level has empirical access |
+| Bayesian nonparametrics (4.9) | Flexible statistical modeling within a parametric family | Open-world reasoning (base measure IS the catch-all) |
+| Iterative model expansion (4.10) | Practical Bayesian workflow | Every snapshot still has the catch-all; expansion is extra-Bayesian |
+| Bayesian brain (4.11) | Closed-world perceptual inference | Open-world scientific reasoning (equivocation: descriptive vs. normative) |
+| PAC-Bayes (4.12) | Generalization guarantees within a model class | Posterior correctness as degrees of belief |
+| Pragmatic / decision-theoretic (4.13) | Decision-making under uncertainty | Epistemological claims (concedes the thesis) |
+| Falsificationist Bayesianism (4.14) | Scientific workflow and model checking | The "logic of science" claim (concedes it for a weaker claim) |
 
 The common thread is a scope restriction. Each defense works where the catch-all is absent or ignorable, and fails where the catch-all is present and consequential. This is not a coincidence. The catch-all problem is a *structural* feature of Bayesian inference applied to open-world reasoning, and no defense that operates within the framework's own resources can eliminate it --- because the framework's own resources (priors, likelihoods, conditionalization) are what generate the problem.
 
-A sophisticated Bayesian who accepts all eight rebuttals faces a choice. She can retreat to the modest claim --- "Bayesianism is a useful set of statistical tools for reasoning within specified model classes" --- in which case the catch-all problem is acknowledged and contained. Or she can maintain the ambitious claim --- "Bayesianism is the logic of science, a universal framework for rational belief" --- in which case the catch-all problem is unmet, and the framework's posteriors are indeterminate in precisely the cases that matter most. The defenses collectively show that the first option is defensible and the second is not. That is a significant conclusion, and it is what this section establishes.
+A notable pattern emerges in the later defenses (4.9--4.14): several of the more sophisticated responses --- the pragmatic defense, falsificationist Bayesianism, and to some extent the iterative model expansion defense --- succeed not by resolving the catch-all problem but by *conceding* the paper's thesis and retreating to a more modest claim. This is itself evidence that the catch-all problem is genuine: the most defensible versions of Bayesianism are precisely the ones that abandon the "logic of science" claim and treat Bayesian inference as a useful tool within a broader, partly non-Bayesian epistemological practice.
+
+A sophisticated Bayesian who accepts all fourteen rebuttals faces a choice. She can retreat to the modest claim --- "Bayesianism is a useful set of statistical tools for reasoning within specified model classes" --- in which case the catch-all problem is acknowledged and contained. Or she can maintain the ambitious claim --- "Bayesianism is the logic of science, a universal framework for rational belief" --- in which case the catch-all problem is unmet, and the framework's posteriors are indeterminate in precisely the cases that matter most. The defenses collectively show that the first option is defensible and the second is not. That is a significant conclusion, and it is what this section establishes.
 
 #### Objection: This Proves Too Much --- Every Framework Faces Analogous Problems
 
@@ -264,14 +408,21 @@ The argument is not that Bayesianism is uniquely flawed. It is that the catch-al
 
 - Berger, J. O. (1985). *Statistical Decision Theory and Bayesian Analysis*, 2nd ed. Springer. <!-- CITATION_NEEDED: verify edition and year -->
 - Box, G. E. P. (1976). "Science and Statistics." *Journal of the American Statistical Association*, 71(356), 791--799.
+- Catoni, O. (2007). *PAC-Bayesian Supervised Classification: The Thermodynamics of Statistical Learning*. Institute of Mathematical Statistics. <!-- CITATION_NEEDED: verify publisher and year -->
+- Colombo, M. and Seriès, P. (2012). "Bayes in the Brain --- On Bayesian Modelling in Neuroscience." *The British Journal for the Philosophy of Science*, 63(3), 697--723. <!-- CITATION_NEEDED: verify exact volume and pages -->
 - de Finetti, B. (1937). "La prévision: ses lois logiques, ses sources subjectives." *Annales de l'Institut Henri Poincaré*, 7(1), 1--68.
 - Earman, J. (1992). *Bayes or Bust? A Critical Examination of Bayesian Confirmation Theory*. MIT Press.
+- Ferguson, T. S. (1973). "A Bayesian Analysis of Some Nonparametric Problems." *The Annals of Statistics*, 1(2), 209--230. <!-- CITATION_NEEDED: verify exact volume and pages -->
+- Friston, K. (2010). "The Free-Energy Principle: A Unified Brain Theory?" *Nature Reviews Neuroscience*, 11(2), 127--138. <!-- CITATION_NEEDED: verify exact volume and pages -->
 - Edwards, W., Lindman, H., and Savage, L. J. (1963). "Bayesian Statistical Inference for Psychological Research." *Psychological Review*, 70(3), 193--242. <!-- CITATION_NEEDED: verify exact volume and pages for Edwards, Lindman, and Savage 1963 -->
 - Gelman, A., Carlin, J. B., Stern, H. S., Dunson, D. B., Vehtari, A., and Rubin, D. B. (2013). *Bayesian Data Analysis*, 3rd ed. CRC Press.
+- Gelman, A. and Shalizi, C. R. (2013). "Philosophy and the Practice of Bayesian Statistics." *British Journal of Mathematical and Statistical Psychology*, 66(1), 8--38. <!-- CITATION_NEEDED: verify exact volume and pages -->
 - Howson, C. and Urbach, P. (2006). *Scientific Reasoning: The Bayesian Approach*, 3rd ed. Open Court.
 - Hutter, M. (2005). *Universal Artificial Intelligence: Sequential Decisions Based on Algorithmic Probability*. Springer.
 - Jaynes, E. T. (2003). *Probability Theory: The Logic of Science*. Cambridge University Press.
 - Joyce, J. M. (2010). "A Defense of Imprecise Credences in Inference and Decision Making." *Philosophical Perspectives*, 24(1), 281--323. <!-- CITATION_NEEDED: verify exact volume and pages for Joyce 2010 -->
+- Knill, D. C. and Pouget, A. (2004). "The Bayesian Brain: The Role of Uncertainty in Neural Coding and Computation." *Trends in Neurosciences*, 27(12), 712--719. <!-- CITATION_NEEDED: verify exact volume and pages -->
+- McAllester, D. A. (1999). "PAC-Bayesian Model Averaging." *Proceedings of the Twelfth Annual Conference on Computational Learning Theory (COLT)*, 164--170. <!-- CITATION_NEEDED: verify exact pages -->
 - Levi, I. (1980). *The Enterprise of Knowledge: An Essay on Knowledge, Credal Probability, and Chance*. MIT Press. <!-- CITATION_NEEDED: verify publisher and year -->
 - Li, M. and Vitányi, P. (2008). *An Introduction to Kolmogorov Complexity and Its Applications*, 3rd ed. Springer.
 - Ramsey, F. P. (1926). "Truth and Probability." In *The Foundations of Mathematics and Other Logical Essays*, R. B. Braithwaite (ed.), 156--198. Routledge and Kegan Paul, 1931. <!-- CITATION_NEEDED: verify publication history of Ramsey 1926 -->
