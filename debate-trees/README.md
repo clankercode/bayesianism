@@ -92,7 +92,7 @@ Every saved debate tree should contain:
 2. A scope note saying what is in and out of scope.
 3. A legend for node tags and statuses.
 4. The tree itself.
-5. A `Root-Resolving Frontier` section listing the nodes that still need criticism or answering to resolve the root question.
+5. A `Root-Resolving Frontier` section listing the unresolved decisive items that still need criticism or answering to resolve the root question.
 6. An optional `Secondary Open Questions` section for important open issues that do not block root resolution.
 7. A sources section.
 8. A short change log when the tree is updated repeatedly.
@@ -107,7 +107,7 @@ Use concise tags in square brackets.
 - `D`: decisive criticism
 - `R`: reply or rebuttal
 - `S`: support or explanatory note, used sparingly and only when needed to state a decisive issue clearly
-- `Q`: open question, used only if answering it is necessary to resolve a decisive branch
+- `Q`: open question. A `Q` does not block by default. It is resolution-relevant only if lack of an answer would refute its parent or leave a decisive criticism unresolved.
 - `Alt`: alternative framing or competing option, used only when the alternative is itself a decisive rival to the parent framing
 
 Use one status tag per node.
@@ -129,7 +129,7 @@ Example:
 - [R0][topic][open][src] Bayesian epistemology fails as a general epistemology of science.
   - [D1][D][open][src] The argument only shows indeterminacy for one nuisance parameter, not the whole framework.
     - [R1.1][R][open][src] The paper argues the nuisance parameter is structurally unavoidable in open-world settings.
-  - [Q1][Q][open][todo] Which unanswered question must be settled before the criticism can be resolved?
+  - [Q1][Q][open][todo] Which unanswered question must be settled before the criticism can be resolved? If not answering it would not refute the parent, it should not stay on the root-resolving frontier.
 ```
 
 ## Research-First Workflow
@@ -164,6 +164,7 @@ Good default: be conservative about invention. A docs-first debate tree should i
 A good tree:
 
 - makes unresolved criticisms obvious
+- does not treat generic unanswered questions as if they were decisive blockers
 - separates decisive criticism from non-decisive material clearly
 - avoids giant paragraph-nodes
 - can be extended without rewriting the whole file
@@ -193,6 +194,7 @@ CF discussion-tree practice distinguishes between general discussion trees and s
 - use `working tree` only when the user explicitly asks for a broader map or exploratory extraction
 - do not silently mix the two
 - if a file is not decisive-only, label it as a working tree in the goal section and frontmatter
+- an unresolved `Q` blocks only when unanswered `Q` would mean the parent may be wrong; otherwise move it to `Secondary Open Questions`, mark it `parked`, or rewrite it as a decisive `D`
 
 ## Source Notes
 

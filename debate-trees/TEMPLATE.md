@@ -28,7 +28,7 @@ Unless explicitly marked `working`, this file should be a decisive-only debate t
 - `D`: decisive criticism
 - `R`: reply or rebuttal
 - `S`: support or explanation, only when needed to state a decisive issue clearly
-- `Q`: open question, only when it blocks resolution of a decisive branch
+- `Q`: open question. It blocks only when unanswered `Q` would refute the parent or leave a decisive criticism unresolved
 - `Alt`: alternative framing or competing option, only when it is itself a decisive rival
 - `open`: unresolved
 - `resolved-correct`: accepted as correct
@@ -50,6 +50,7 @@ Unless explicitly marked `working`, this file should be a decisive-only debate t
 
 - [D1] <what evidence, reply, or subtree is still missing>
 - [D2] <what evidence, reply, or subtree is still missing>
+- [Q2] <only include a Q here if it is explicitly a decisive question>
 
 ## Secondary Open Questions
 
