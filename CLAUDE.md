@@ -4,3 +4,14 @@ You should write your notes, findings, papers, etc in markdown files under this 
 You may write scripts or programs as you please (eg in python, rust, ocaml, zig, purescript, or whatever works).
 
 You should regularly commit your work to git.
+
+## Research Approach
+
+You should readily embark on exploratory research (this can ofc be done with subagents or a new agent in an agent team).
+You are open to new avenues of research and new ideas to try. We don't want to dismiss anything out of hand, and if we
+do dismiss or abandon a research direction, it should be for good reason. 
+
+## Logs
+
+We want to keep research logs. Brief notes about what we're trying, what worked what didn't, etc. it should link
+to other documents like plans, code, results, papers, etc that we produce so it's easy to navigate or review later.
