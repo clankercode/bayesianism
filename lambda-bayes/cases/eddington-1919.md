@@ -46,6 +46,10 @@ Current source-backed claims:
 - the measurement was close to the limit of the available technique
 - contemporaries immediately discussed possible atmospheric/systematic-error explanations
 - the announcement of favorable results in November 1919 was treated as a major confirmation event
+- the accepted result combined:
+  a sparse Principe result (`1.61 +/- 0.31 arcsec`),
+  a stronger Sobral 4-inch result (`1.98 +/- 0.12 arcsec`),
+  and an unreliable Sobral 16-inch result with controversial reductions (`0.93` or `1.52 arcsec`)
 
 ## Provisional Hypothesis Roster
 
@@ -96,6 +100,64 @@ Later refinements should distinguish:
 - which plate sets were treated as trustworthy
 - the significance of immediate systematic-error objections
 
+## Mixed-Evidence Structure
+
+The first serious lesson from the source base is that this case is not one clean datum.
+
+A better first-pass decomposition is:
+
+- `E_P`: sparse but supportive Principe result
+- `E_S4`: stronger Sobral 4-inch supportive result
+- `E_S16`: unreliable Sobral 16-inch result with controversial reductions
+
+That decomposition matters because:
+
+- `H_GR` fits the accepted `E_P + E_S4` story well
+- `H_N` is pressured because the accepted central values are closer to the Einstein prediction than the Newtonian one
+- `H_SYS` remains live because the whole episode involved few stars, difficult observing conditions, and an explicit argument over whether one instrument's scale had changed
+
+## First Modeling Consequence
+
+Unlike Mercury, this case probably should not begin with a single catch-all-sensitive posterior formula over one lumped `E`.
+
+The better first target is:
+
+- a coarse multi-component likelihood structure over `E_P`, `E_S4`, and `E_S16`
+- with `H_SYS` explicit from the start
+
+That will let us ask a sharper question:
+
+> how much of the pro-GR force in 1919 comes from the accepted signal itself, and how much is offset by the fact that the data were visibly vulnerable to systematics?
+
+## First Qualitative Likelihood Order
+
+Without assigning numerical values yet, the current source base already suggests a first ordering.
+
+### On the accepted 1919 evidence package
+
+Most plausible present ordering:
+
+- `P(E | H_GR)` is high
+- `P(E | H_SYS)` is non-negligible
+- `P(E | H_N)` is lower than `P(E | H_GR)` and may be lower than `P(E | H_SYS)`
+
+Reason:
+
+- the accepted Principe and Sobral 4-inch results lie much closer to the Einstein prediction than to the Newtonian one
+- but the whole exercise was at the edge of observational reliability, and the Sobral 16-inch controversy shows that systematic-error explanations were live immediately
+
+### Modeling implication
+
+The first serious quantitative comparison in this case may not be:
+
+- `GR` versus `Newtonian`
+
+but rather:
+
+- `GR` versus `systematics`
+
+That is a substantive difference from Mercury, where the main issue was open-world theory space rather than visible observational unreliability.
+
 ## Current Research Expectations
 
 Provisional expectation:
@@ -103,6 +165,7 @@ Provisional expectation:
 - this case will likely be more fragile than Mercury
 - the main reason will be evidence quality, not necessarily larger prior catch-all mass
 - the role of `H_SYS` may be as important as the role of `H_c`
+- the accepted result may still be strong enough that `H_N` is not the main surviving rival; `H_SYS` may be the real competitor
 
 That makes this case important even if Mercury ultimately leans robust.
 
@@ -111,5 +174,5 @@ That makes this case important even if Mercury ultimately leans robust.
 1. Build a source memo like the Mercury case has.
 2. Fix the exact November 1919 time slice and announcement context.
 3. Decide how to model `H_SYS` without double-counting it inside `H_c`.
-4. Identify a first-pass likelihood structure for `H_GR`, `H_N`, and `H_SYS`.
+4. Build a first-pass likelihood structure over `E_P`, `E_S4`, and `E_S16`.
 5. Only after that, introduce numerical scenarios and checks.

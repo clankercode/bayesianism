@@ -53,6 +53,29 @@ The page says:
 - this case should probably assign substantial mass to an explicit systematic-error bucket
 - even before introducing a catch-all, this confirmation episode may be less robust than Mercury
 
+### Longair, "Bending space-time" (2015)
+
+- **Work type:** historical commentary on the 1920 paper
+- **Available at:** https://pmc.ncbi.nlm.nih.gov/articles/PMC4360090/
+- **Key relevance:** gives the clearest concise summary of the actual 1919 result structure
+- **Confidence:** VERIFIED
+
+### What the source says
+
+Longair reports that:
+
+- at Principe, most plates were unusable because of cloud cover; only a few stars were usable, with most weight on two stars, producing `1.61 +/- 0.31 arcsec`
+- at Sobral, the 16-inch instrument suffered focus/scale problems and was considered too unreliable to carry much weight
+- the Sobral 4-inch backup instrument yielded seven usable stars and a result of `1.98 +/- 0.12 arcsec`
+- the controversial 16-inch reductions could give `0.93 arcsec` if scale change was fitted or `1.52 arcsec` if no real scale change was assumed
+
+### What the dossier infers
+
+- the case should not be modeled as one homogeneous observation
+- the accepted 1919 evidence is really a mixed bundle:
+  one sparse-but-supportive Principe result, one stronger Sobral 4-inch result, and one unreliable controversial Sobral 16-inch result
+- `H_SYS` is not just a generic skeptic bucket; it is directly motivated by the actual structure of the dataset
+
 ## Why 1919 Was Seen as the Right Eclipse
 
 ### Eclipse1919 / Royal Observatory Greenwich historical overview
@@ -100,6 +123,7 @@ Even without full-text access to all letters here, the publication sequence itse
 
 - systematic-error challenges were not a retrospective invention
 - the eclipse result was publicly contested in technically specific ways almost immediately
+- the 1919 announcement did not instantly close the measurement discussion
 
 ### What the dossier infers
 
