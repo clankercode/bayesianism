@@ -24,6 +24,10 @@ This is an Arch Linux system.
 - **Never fabricate citations.** If you cannot verify a citation, mark it with `<!-- UNVERIFIABLE: [what you tried] -->` rather than guessing.
 - **LessWrong and web sources need URLs.** These sources change — pin to a specific post or version.
 
+## Markdown to Typst Converter
+
+Papers are drafted in markdown sections, then converted to typst for final output using `shared/tools/md_to_typst.py`. Run `python shared/tools/md_to_typst.py --help` for options. It supports multi-file input, template injection, and citation/math conversion.
+
 ## Research Approach
 
 You should readily embark on exploratory research (this can ofc be done with subagents or a new agent in an agent team).
