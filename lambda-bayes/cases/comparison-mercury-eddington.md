@@ -163,6 +163,8 @@ Interpretation:
 
 - the galaxy case is not currently a decisive anti-Bayesian case
 - but it does show that a serious Bayesian treatment needs persistent catch-all bookkeeping and event-based hypothesis splitting
+- that requirement is now numerically bounded too:
+  once descendants have distinct likelihoods, delaying the split until the end of a coarse batch can change the result by anything from about `0.0043` to about `0.9426` in the current representative sweep, depending on where the real split event lies
 
 ## Current Comparative Verdict
 

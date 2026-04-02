@@ -27,6 +27,8 @@ This is stronger than a vague mixed thesis and weaker than a universal anti-Baye
 - one prior state plus a catch-all can be carried from pre-anomaly background to later dark-matter versus modified-gravity competition
 - the end-to-end trace is stable in both the broad and narrower sourced boxes
 - the historically tightened steelman still leaves overlap between derived and acceptable split ranges
+- the discipline requirement is now sharper:
+  once descendants have distinct likelihoods, coarse loop-based splitting is harmless only if the real split event already lies on the batch boundary
 - so galaxy rotation does not currently give a decisive anti-Bayesian result either
 
 ## What We Can Say Against Bayesianism
@@ -58,6 +60,10 @@ The work does not support those stronger conclusions at present.
 If forced to give the paper's bottom line now, it is:
 
 > The current evidence supports a disciplined mixed thesis. Bayesian confirmation can survive some canonical cases, fails more seriously in others, and becomes methodologically demanding in longitudinal open-world science. The main philosophical lesson is not that Bayesianism is everywhere refuted, but that its success conditions are narrower, more historically structured, and less automatic than standard Bayesian epistemology often suggests.
+
+The longitudinal limit is now clearer than before:
+
+> If a Bayesian reconstruction cannot specify historically defensible event-based split points, or if its historically derived split ranges lose overlap with the acceptable explicit-trace ranges, then the reconstruction fails on its own terms rather than merely looking inconvenient.
 
 ## Best Paper Shape From Here
 

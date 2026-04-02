@@ -51,6 +51,8 @@ Current source-backed claims:
   a sparse Principe result (`1.61 +/- 0.31 arcsec`),
   a stronger Sobral 4-inch result (`1.98 +/- 0.12 arcsec`),
   and an unreliable Sobral astrographic / 16-inch result with controversial reductions (`0.93` or `1.52 arcsec`)
+- the best current coarse post-announcement ordering is:
+  `p_GR > p_SYS > p_N`
 
 ## Provisional Hypothesis Roster
 
@@ -196,6 +198,7 @@ The numerical details remain provisional, but the qualitative lesson now looks f
 
 - Eddington is not mainly a `GR` vs `Newtonian` case
 - it is mainly a `GR` vs `systematics` case, with the catch-all as a further layer on top
+- the immediate source record supports `H_SYS` as substantial but not dominant
 - in both source-constrained representative scenarios, `GR` is not robust above `0.5` once the explicit `H_SYS` bucket and the catch-all are included
 
 Checked source-constrained representative intervals:
@@ -355,6 +358,7 @@ Interpretation:
 - Envelope A remains clearly fragile under pessimistic readings
 - Envelope B is materially less fragile than A, but still not overwhelmingly secure
 - in both envelopes, `H_SYS` remains the key pressure point
+- the source-backed coarse ranking `p_GR > p_SYS > p_N` still fits both envelopes
 
 ## Envelope-Level Range Scan
 
@@ -400,4 +404,4 @@ That makes this case important even if Mercury ultimately leans robust.
 
 1. Decide whether the current narrowed bands should be split further into separate trust regimes for Principe versus Sobral.
 2. Decide whether the final presentation should emphasize the representative points or the full envelope-level range scan.
-3. Deepen the exact post-`6 November 1919` slice if we want to distinguish scientific acceptance from newspaper prestige more finely.
+3. Decide whether the December 1919 to January 1920 correspondence should become a separate follow-on slice rather than remaining only background pressure on the `6-13 November 1919` dossier.

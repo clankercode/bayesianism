@@ -143,6 +143,8 @@ The review argues that:
 - the source base supports a nuanced reading:
   systematics remained explicit and serious, but they did not prevent acceptance of the reported GR result
 - this supports a modeling stance where `H_SYS` stays substantial without becoming the default winner
+- a good coarse post-announcement ordering is therefore:
+  `p_GR > p_SYS > p_N`
 
 ### Main systematic worries now source-backed
 
@@ -230,6 +232,9 @@ Why:
 Modeling consequence:
 
 - a source-constrained prior should not drive `p_SYS` down to a negligible value
+- but the same source base does not support `p_SYS` as the dominant prior bucket after the `6 November 1919` announcement
+- the cleanest coarse prior ordering is:
+  `p_GR > p_SYS > p_N`
 - the cleanest modeling rule is:
   keep articulated measurement-error concerns inside `H_SYS`, and reserve `H_c` for unconceived alternatives beyond that articulated systematic family
 - that avoids double counting the same concern inside both `H_SYS` and `H_c`
@@ -280,6 +285,7 @@ Even without full-text access to all letters here, the publication sequence itse
 
 - `H_SYS` must be explicit in the case model
 - this episode may be a better place than Mercury to study how measurement unreliability interacts with catch-all reasoning
+- the immediate post-announcement record supports keeping `H_SYS` substantial but not dominant
 
 ## Current Modeling Standard
 
@@ -354,3 +360,19 @@ So they should be read mainly as:
 
 - historically structured sensitivity bands
 - not final historical estimates
+
+## Strongest Current Source-Backed Ordering
+
+The current source base now supports the following coarse ordering for the accepted package:
+
+- `H_GR` should lead
+- `H_SYS` should remain the main explicit rival
+- `H_N` should sit below `H_SYS`
+
+And the parallel likelihood picture is:
+
+- `P(E_P | H_GR)` high
+- `P(E_S4 | H_GR)` high
+- `P(E_S16 | H_SYS)` high
+- `P(E_P | H_SYS)` and `P(E_S4 | H_SYS)` moderate rather than negligible
+- `H_N` weaker than `H_SYS` once the accepted 4-inch-centered package is in view

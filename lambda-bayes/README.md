@@ -28,6 +28,7 @@ That is more defensible and more original than claiming a brand-new Bayesian fra
 - `checks/`: reproducible arithmetic and sensitivity scripts
 - `longitudinal-trace-plan.md`: rules for stage-by-stage dynamic cases
 - `split-discipline.md`: minimum admissible rules for event-based hypothesis splitting and batch invariance
+- `checks/split_discipline_sweep.py`: exact safe/failure boundary for coarse batching once descendants have distinct likelihoods
 
 ## Near-term priority
 
@@ -37,3 +38,9 @@ Current priority is now:
 - use the sourced galaxy-rotation dossier as the first end-to-end dynamic test
 - tighten the historical envelopes rather than widening the project into more unfinished cases
 - keep the headline claim disciplined: mixed result, not universal collapse
+
+## Verification
+
+Run the full current arithmetic and discipline suite with:
+
+- `scripts/check-lambda-bayes.sh`

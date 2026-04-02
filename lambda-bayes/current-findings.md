@@ -104,15 +104,19 @@ Current checked end-to-end result:
   - sourced acceptable `dm_split in [0.3333, 0.6961]`
   - so the source-tightened steelman still survives with non-empty overlap
 - the current split-discipline standard is now explicit in [split-discipline.md](/home/xertrov/src/bayesian-inconsistencies/lambda-bayes/split-discipline.md)
-- its clearest current lower-bound failure is numerical:
-  delaying a distinct-likelihood split past the event threshold changes the representative galaxy state by about `0.3272` in max norm
+- its clearest current lower-bound failures are now numerical:
+  delaying a distinct-likelihood split past the event threshold changes the representative galaxy state by about `0.3272` in max norm in the `10 + 10` comparison,
+  and the broader sweep reaches about `0.9426` in the worst `20`-at-once mis-timed case
+- the broader sweep also shows the exact safe region:
+  once descendants have distinct likelihoods, loop-based splitting is harmless only when the real split event already lies on the batch boundary
 
 ## What Is Most Important Now
 
 1. tighten Mercury Envelope A versus B
 2. deepen the Eddington source base around the exact post-`6 November 1919` slice
-3. keep the paper-level claim disciplined: mixed result, not universal collapse
-4. use galaxy rotation as the dynamic stress test, not as a forced anti-Bayesian showpiece
+3. keep turning "discipline" into explicit case-independent rules and failure boundaries
+4. keep the paper-level claim disciplined: mixed result, not universal collapse
+5. use galaxy rotation as the dynamic stress test, not as a forced anti-Bayesian showpiece
 
 ## Current Warning
 
