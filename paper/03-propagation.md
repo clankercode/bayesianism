@@ -151,7 +151,7 @@ After all eight evidence items, Agent 1 holds $P(H_1 \mid E) = 96\%$ --- near ce
 
 Moreover, the divergence *increases* over time. After the first evidence item, the gap in their $H_1$ posteriors is 18 percentage points. After all eight items, it is 75 percentage points. Each piece of evidence does not narrow the disagreement --- it amplifies it. This happens because $\lambda$ enters *every* update. Unlike a prior, which enters once and whose influence diminishes as evidence accumulates, the catch-all likelihood is a structural feature of every application of Bayes' theorem to the updated hypothesis space. It compounds rather than washes out.
 
-This directly challenges the most common Bayesian defense of prior sensitivity: that differences in priors are swamped by sufficient evidence (Savage 1954; Edwards, Lindman, and Savage 1963). <!-- CITATION_NEEDED: verify specific convergence theorem references --> The convergence theorems apply to agents who differ in their priors but agree on the likelihood function. When agents differ in $\lambda$ --- a likelihood, not a prior --- the convergence theorems do not apply. There is no theorem guaranteeing that agents with different catch-all likelihoods converge, and the demonstration shows they do not. The "priors wash out" defense is a defense against a different problem.
+This directly challenges the most common Bayesian defense of prior sensitivity: that differences in priors are swamped by sufficient evidence (Savage 1954; Edwards, Lindman, and Savage 1963, pp. 193--242). The convergence theorems apply to agents who differ in their priors but agree on the likelihood function. When agents differ in $\lambda$ --- a likelihood, not a prior --- the convergence theorems do not apply. There is no theorem guaranteeing that agents with different catch-all likelihoods converge, and the demonstration shows they do not. The "priors wash out" defense is a defense against a different problem.
 
 Unlike a coin whose bias can be estimated from data, $\lambda$ is not an empirical parameter. No sequence of observations constrains it, because any observation is consistent with any $\lambda \in [0,1]$. The catch-all says "the true theory is something I haven't thought of," and no amount of evidence tells you what that unconceived theory would predict about the next observation. The divergence between agents with different $\lambda$ values is therefore permanent and principled, not a temporary disagreement that evidence could resolve.
 
@@ -194,7 +194,7 @@ Section 4 examines whether the standard Bayesian defenses --- convergence theore
 ### References
 
 - Earman, J. (1992). *Bayes or Bust? A Critical Examination of Bayesian Confirmation Theory*. MIT Press.
-- Edwards, W., Lindman, H., and Savage, L. J. (1963). "Bayesian Statistical Inference for Psychological Research." *Psychological Review*, 70(3), 193--242. <!-- CITATION_NEEDED: verify exact pages -->
+- Edwards, W., Lindman, H., and Savage, L. J. (1963). "Bayesian Statistical Inference for Psychological Research." *Psychological Review*, 70(3), 193--242. DOI: 10.1037/h0044139.
 - Savage, L. J. (1954). *The Foundations of Statistics*. Wiley.
 - Shimony, A. (1970). "Scientific Inference." In R. G. Colodny (ed.), *The Nature and Function of Scientific Theories*, 79--172. Pittsburgh: University of Pittsburgh Press.
 - Stanford, P. K. (2006). *Exceeding Our Grasp: Science, History, and the Problem of Unconceived Alternatives*. Oxford University Press.
