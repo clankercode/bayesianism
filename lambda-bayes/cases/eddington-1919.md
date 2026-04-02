@@ -158,6 +158,52 @@ but rather:
 
 That is a substantive difference from Mercury, where the main issue was open-world theory space rather than visible observational unreliability.
 
+## Exploratory Quantitative Scaffold
+
+This case now has a deliberately exploratory check script:
+
+- `lambda-bayes/checks/eddington_case_checks.py`
+
+It does **not** claim sourced numerical likelihoods yet.
+
+Instead, it encodes two explicit exploratory scenarios built around the mixed-evidence structure:
+
+- `Scenario A`: systematics-heavy but still pro-GR
+- `Scenario B`: stronger trust in the accepted reduction
+
+The reason to do this before final sourcing is simple:
+
+- it tests whether the structure of the case really makes `H_SYS` the key rival
+- it shows what sort of robustness questions will matter once we narrow the numbers
+
+### Current exploratory result
+
+On the first exploratory scenarios, the main rival to `GR` is indeed `H_SYS`, not `H_N`.
+
+That is the core structural claim this case was supposed to test.
+
+The numerical details are provisional, but the qualitative lesson already looks stable:
+
+- Eddington is not mainly a `GR` vs `Newtonian` case
+- it is mainly a `GR` vs `systematics` case, with the catch-all as a further layer on top
+- in both first exploratory scenarios, `GR` is not robust above `0.5` once the explicit `H_SYS` bucket and the catch-all are included
+
+Checked exploratory intervals:
+
+- Scenario A:
+  posterior interval for `GR = (0.3781, 0.7586)`,
+  `u` threshold `0.0668`,
+  `q` threshold `0.5140`
+- Scenario B:
+  posterior interval for `GR = (0.4748, 0.8842)`,
+  `u` threshold `0.1069`,
+  `q` threshold `0.8911`
+
+So the first exploratory lesson is stronger than expected:
+
+- the main rival is `H_SYS`
+- and the case may be more fragile than Mercury even under a fairly pro-GR exploratory setup
+
 ## Current Research Expectations
 
 Provisional expectation:
@@ -166,13 +212,14 @@ Provisional expectation:
 - the main reason will be evidence quality, not necessarily larger prior catch-all mass
 - the role of `H_SYS` may be as important as the role of `H_c`
 - the accepted result may still be strong enough that `H_N` is not the main surviving rival; `H_SYS` may be the real competitor
+- the first exploratory script already points in that direction
 
 That makes this case important even if Mercury ultimately leans robust.
 
 ## Open Tasks
 
-1. Build a source memo like the Mercury case has.
-2. Fix the exact November 1919 time slice and announcement context.
-3. Decide how to model `H_SYS` without double-counting it inside `H_c`.
-4. Build a first-pass likelihood structure over `E_P`, `E_S4`, and `E_S16`.
-5. Only after that, introduce numerical scenarios and checks.
+1. Tighten the exact early-November-1919 announcement context.
+2. Decide how to model `H_SYS` without double-counting it inside `H_c`.
+3. Replace the exploratory scenario numbers with tighter historically argued bands.
+4. Decide whether the first serious quantitative comparison should be a single posterior interval or a multi-stage update over `E_P`, `E_S4`, and `E_S16`.
+5. Compare the resulting Eddington thresholds directly with the current Mercury baseline.
