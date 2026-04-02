@@ -1,0 +1,20 @@
+{"log":
+ [{"message":
+   ".> LEAN_PATH=././.lake/packages/Cli/.lake/build/lib:././.lake/packages/batteries/.lake/build/lib:././.lake/packages/Qq/.lake/build/lib:././.lake/packages/aesop/.lake/build/lib:././.lake/packages/proofwidgets/.lake/build/lib:././.lake/packages/importGraph/.lake/build/lib:././.lake/packages/LeanSearchClient/.lake/build/lib:././.lake/packages/plausible/.lake/build/lib:././.lake/packages/mathlib/.lake/build/lib:././.lake/build/lib LD_LIBRARY_PATH= /home/xertrov/.elan/toolchains/leanprover--lean4---v4.14.0/bin/lean -DautoImplicit=false ././././CatchAllCollapse/Propagation.lean -R ./././. -o ././.lake/build/lib/CatchAllCollapse/Propagation.olean -i ././.lake/build/lib/CatchAllCollapse/Propagation.ilean -c ././.lake/build/ir/CatchAllCollapse/Propagation.c --json",
+   "level": "trace"},
+  {"message":
+   "././././CatchAllCollapse/Propagation.lean:24:5: unused variable `hS`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`",
+   "level": "warning"},
+  {"message":
+   "././././CatchAllCollapse/Propagation.lean:33:5: unused variable `hS`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`",
+   "level": "warning"},
+  {"message":
+   "././././CatchAllCollapse/Propagation.lean:41:5: unused variable `hS`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`",
+   "level": "warning"},
+  {"message":
+   "././././CatchAllCollapse/Propagation.lean:49:5: unused variable `hS`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`",
+   "level": "warning"},
+  {"message":
+   "././././CatchAllCollapse/Propagation.lean:67:29: unused variable `hlam`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`",
+   "level": "warning"}],
+ "depHash": "9808811413380085795"}

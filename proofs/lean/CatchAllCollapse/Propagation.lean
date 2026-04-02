@@ -64,15 +64,14 @@ theorem posteriorCatchall_at_one {n : ℕ} (s : BayesianScenario n)
     The algebraic step (a/c) / (b/c) = a/b when c ≠ 0 holds since
     totalEvidence > 0, via div_div_div_cancel_right. -/
 theorem posterior_ratio_invariant {n : ℕ} (s : BayesianScenario n)
-    (i j : Fin n) (λ : ℝ) (hλ : 0 ≤ λ)
+    (i j : Fin n) (lam : ℝ) (hlam : 0 ≤ lam)
     (hj : 0 < s.priors j * s.likelihoods j)
-    (hE : 0 < totalEvidence s λ) :
-    posterior s i λ / posterior s j λ =
+    (hE : 0 < totalEvidence s lam) :
+    posterior s i lam / posterior s j lam =
     (s.priors i * s.likelihoods i) / (s.priors j * s.likelihoods j) := by
-  simp [posterior]
-  rw [div_div_div_cancel_right]
-  · exact ne_of_gt hE
-  · exact ne_of_gt hE
+  simp only [posterior]
+  have hE' : totalEvidence s lam ≠ 0 := ne_of_gt hE
+  field_simp
 
 /-! ### Width formula (Corollary 1)
 

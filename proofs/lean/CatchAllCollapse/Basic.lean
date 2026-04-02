@@ -10,9 +10,10 @@
   - posterior: P(Hi|E) for named hypotheses
   - posteriorCatchall: P(Hc|E) for the catch-all
 -/
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Topology.Algebra.Order.Compact
 import Mathlib.Data.Real.Basic
+import Mathlib.Algebra.BigOperators.Group.Finset
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
 
 namespace CatchAllCollapse
 
@@ -50,18 +51,18 @@ noncomputable def namedEvidenceTotal {n : ℕ} (s : BayesianScenario n) : ℝ :=
 
     The total evidence depends on the catch-all likelihood λ = P(E|Hc),
     which is the free parameter in the Propagation Theorem. -/
-noncomputable def totalEvidence {n : ℕ} (s : BayesianScenario n) (λ : ℝ) : ℝ :=
-  namedEvidenceTotal s + s.priorCatchall * λ
+noncomputable def totalEvidence {n : ℕ} (s : BayesianScenario n) (lam : ℝ) : ℝ :=
+  namedEvidenceTotal s + s.priorCatchall * lam
 
 /-- Posterior of named hypothesis Hi given catch-all likelihood λ:
 
     P(Hi|E) = P(Hi) * P(E|Hi) / P(E)
             = (pi * li) / (S + pc * λ)
 
-    This is the central object of study. The theorem shows that as λ varies
+    This is the central object of study. The theorem shows that as lam varies
     over [0,1], this posterior ranges over a non-trivial interval. -/
-noncomputable def posterior {n : ℕ} (s : BayesianScenario n) (i : Fin n) (λ : ℝ) : ℝ :=
-  (s.priors i * s.likelihoods i) / totalEvidence s λ
+noncomputable def posterior {n : ℕ} (s : BayesianScenario n) (i : Fin n) (lam : ℝ) : ℝ :=
+  (s.priors i * s.likelihoods i) / totalEvidence s lam
 
 /-- Posterior of the catch-all hypothesis given catch-all likelihood λ:
 
@@ -70,7 +71,7 @@ noncomputable def posterior {n : ℕ} (s : BayesianScenario n) (i : Fin n) (λ :
 
     At λ=0 this is 0; at λ=1 this is pc/(S+pc). When pc > S, the catch-all
     dominates all named hypotheses at λ=1 (Corollary 3). -/
-noncomputable def posteriorCatchall {n : ℕ} (s : BayesianScenario n) (λ : ℝ) : ℝ :=
-  (s.priorCatchall * λ) / totalEvidence s λ
+noncomputable def posteriorCatchall {n : ℕ} (s : BayesianScenario n) (lam : ℝ) : ℝ :=
+  (s.priorCatchall * lam) / totalEvidence s lam
 
 end CatchAllCollapse
