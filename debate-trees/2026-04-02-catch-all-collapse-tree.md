@@ -56,20 +56,22 @@ The root-resolving frontier is now narrower than the full set of open-looking br
     - [D2][D][open][src] Imprecise probabilities, hierarchical Bayes, and iterative model expansion may preserve a viable Bayesian epistemology rather than conceding defeat. (paper/02-trilemma.md:121-127; paper/04-failed-defenses.md:182-234, 258-282)
       - [R2.1][R][resolved-correct][src] The paper argues these are real and often useful moves, but they either surrender determinate credences, shift the arbitrariness upward, or move the crucial epistemic work outside Bayes' theorem. (paper/04-failed-defenses.md:194-206, 220-234, 270-282, 395-397)
       - [Q2][Q][open][inferred] What criterion would distinguish a genuine Bayesian rescue from a retreat to a weaker, partly non-Bayesian practice?
-        - [R2.2][R][open][inferred] Proposed criterion (tentative): A response counts as a *rescue* of Bayesian epistemology (rather than a retreat) if and only if it preserves the capacity to deliver **determinate, evidence-responsive credences** for scientific hypotheses in open-world settings. If the response concedes that credences are indeterminate, interval-valued, or dependent on unjustifiable free parameters, it has conceded the paper's central claim — regardless of whether the resulting framework is still useful. Under this criterion: imprecise Bayes concedes indeterminacy (intervals, not numbers); hierarchical Bayes shifts arbitrariness to the hyperprior (still has free parameters); iterative expansion has the catch-all at every snapshot; model conditioning abandons open-world scope. All are retreats, not rescues.
-          - [D6][D][open][inferred] A Bayesian may reject the criterion: demanding point-valued credences for structurally unknowable quantities is demanding false precision. Interval-valued credences may be what honest epistemology delivers. (See debate-rescue-criterion-attack.md for full argument.)
-            - [R6][R][open][inferred] The criterion tracks Bayesianism's own promises (Jaynes: "the logic of science"), not an external standard. If the Bayesian now offers intervals, they've changed what they're selling. That may be correct, but it IS a retreat from the original claim. (See debate-rescue-criterion-defend.md.)
-          - [D7][D][open][inferred] The criterion begs the question by defining "rescue" in terms only precise Bayesianism satisfies. Imprecise Bayesians (Joyce, Walley, Levi) never made the promises the criterion demands they keep.
-            - [R7][R][open][inferred] The criterion identifies what is *distinctive* about Bayesian epistemology. A "rescue" that preserves nothing distinguishing Bayesianism from generic reasoning under uncertainty is not a rescue of Bayesianism specifically.
-          - [D8][D][open][inferred] Hierarchical Bayes with empirical hyperpriors (from historical theory succession rates) may deliver approximately determinate credences even in open-world settings.
-            - [R8][R][open][inferred] "In practice" means "in domains with calibration data" — near-closed-world domains. For open-world theory choice, no calibration data exists for the catch-all hyperprior. The approximate determinacy is an artifact of domain closure.
-          - [D9][D][open][inferred] The criterion conflates the formal framework (which makes no promises) with specific advocates (Jaynes, Yudkowsky). Bayes' theorem says "given inputs, here is the posterior" — it doesn't say "I am the logic of science."
-          - [D10][D][open][inferred] The paper's own Corollary 4 shows Bayes delivers fully determinate posterior RATIOS in open-world settings. A composite framework (determinate ratios + honest intervals + robust decision theory) provides genuine epistemic guidance the criterion excludes by fiat.
-          - [D11][D][open][inferred] No epistemology delivers determinate credences in open-world settings. The criterion is vacuously unattainable — it condemns everything, so it discriminates nothing.
-          - [D12][D][open][inferred] The criterion ignores the distinction between fundamental and practical indeterminacy. Narrow intervals ([0.55, 0.62]) are epistemologically valuable; the criterion treats them identically to vacuously wide intervals.
-        - [R2.3][R][open][inferred] REVISED CRITERION (responding to D6-D12): A response counts as a rescue of Bayesian epistemology's claim to be a general logic of science if it delivers **epistemically actionable, evidence-responsive guidance** about open-world scientific hypotheses that is **not achievable by simpler means** (e.g., likelihoodist comparison without Bayesian priors). If the response delivers only what non-Bayesian frameworks also deliver (relative rankings, honest acknowledgment of ignorance), it has not rescued the *distinctively Bayesian* contribution. This addresses: D10 (ratio invariance alone is achievable by likelihoodism), D11 (the standard is comparative not absolute), and D6/D7 (the standard is about distinctive contribution, not about output format).
-          - [D13][D][open][inferred] What counts as "simpler means"? The boundary between Bayesian and non-Bayesian is itself contested. Is imprecise Bayesianism "Bayesian" or "non-Bayesian"?
-          - [D14][D][open][inferred] The revised criterion may still be too demanding if ALL epistemologies converge on the same outputs in open-world settings. Then none passes the "not achievable by simpler means" test.
+        - [R2.2][R][resolved-incorrect][inferred] Tentative criterion: rescue requires preserving determinate, evidence-responsive credences in open-world settings. Retreats concede indeterminacy.
+          - [D6][D][open][inferred] Demanding point-valued credences for structurally unknowable quantities is demanding false precision. Honest epistemology may deliver intervals.
+            - [R6][R][open][inferred] The criterion tracks Bayesianism's own promises ("the logic of science"), not an external standard. Offering intervals is a change in claim — a retreat.
+          - [D7][D][open][inferred] The criterion begs the question: it defines "rescue" so only precise Bayesianism qualifies. Imprecise Bayesians never promised point values.
+            - [R7][R][open][inferred] A rescue that preserves nothing distinctive about Bayesianism is not a rescue of Bayesianism specifically.
+          - [D8][D][open][inferred] Empirical hyperpriors from historical theory succession rates may deliver approximately determinate credences in open-world settings.
+            - [R8][R][open][inferred] "Approximately determinate" only in domains with calibration data — near-closed-world domains. Open-world theory choice lacks such data.
+          - [D9][D][open][inferred] The criterion conflates the formal framework (no promises) with specific advocates (Jaynes, Yudkowsky).
+          - [D10][D][open][inferred] Corollary 4 shows Bayes delivers determinate posterior ratios in open-world settings. Ratios + honest intervals + robust decision theory = genuine epistemic guidance.
+          - [D11][D][open][inferred] No epistemology delivers determinate credences in open-world settings. The criterion condemns everything — vacuously unattainable.
+          - [D12][D][open][inferred] The criterion ignores the difference between narrow intervals (useful) and wide intervals (useless).
+          - [S8][S][resolved-correct][inferred] D10+D11 together show this criterion cannot work: it demands something no framework delivers, while ignoring what Bayesianism does deliver. R2.2 is therefore resolved-incorrect.
+        - [R2.3][R][open][inferred] Revised criterion: rescue requires delivering epistemically actionable guidance not achievable by simpler means (e.g., likelihoodism without Bayesian priors).
+          - [S9][S][open][inferred] Addresses D10: ratio invariance alone is achievable by likelihoodism. Addresses D11: the standard is comparative, not absolute. Addresses D6/D7: tests distinctive contribution, not output format.
+          - [D13][D][open][inferred] The boundary between "Bayesian" and "non-Bayesian" is contested. Is imprecise Bayesianism Bayesian?
+          - [D14][D][open][inferred] If all epistemologies converge on the same outputs in open-world settings, none passes the distinctiveness test.
     - [D3][D][resolved-incorrect][src] The objection proves too much: every epistemology faces unconceived alternatives, so Bayesianism is not specially damaged. (paper/02-trilemma.md:131-141; paper/04-failed-defenses.md:399-407)
       - [R3.1][R][resolved-correct][src] The paper's reply is that Bayesianism is specially vulnerable because it requires precise quantitative inputs over an exhaustive partition; in any case, showing that others may also face problems would not rescue Bayesian epistemology on the root question. (paper/02-trilemma.md:137-141; paper/07-conclusion.md:29-31)
     - [D4][D][resolved-incorrect][src] A modest Bayesian can condition on the model class and keep Bayesianism as a successful statistical tool, which may be enough. (paper/02-trilemma.md:99-115; paper/04-failed-defenses.md:128-156)
@@ -82,13 +84,13 @@ The root-resolving frontier is now narrower than the full set of open-looking br
 
 ## Root-Resolving Frontier
 
-The original criterion (R2.2, "determinate credences") was challenged by 7 criticisms (D6-D12). The strongest package (D10+D11) showed the original criterion was vacuously unattainable. A revised criterion (R2.3, "distinctively Bayesian actionable guidance") addresses this but faces two new challenges:
+Open nodes that block root resolution:
 
-- [R2.3] Revised criterion: rescue requires delivering epistemically actionable guidance not achievable by simpler (non-Bayesian) means.
-- [D13] What counts as "simpler means"? The Bayesian/non-Bayesian boundary is contested.
-- [D14] If all epistemologies converge on the same outputs in open-world settings, none passes the "not achievable by simpler means" test.
+- [R2.3] Does the revised criterion (distinctively Bayesian actionable guidance) hold?
+- [D13] What counts as "simpler means"?
+- [D14] Do all epistemologies converge on the same open-world outputs?
 
-The debate has narrowed to: **does Bayesian machinery add anything to open-world reasoning that you can't get from likelihoodism + honest acknowledgment of ignorance?** If yes, Bayesian epistemology survives (in some form). If no, it's a useful tool but not a distinctive epistemology.
+Core question: does Bayesian machinery add anything to open-world reasoning beyond likelihoodism + honest acknowledgment of ignorance?
 
 ## Secondary Open Questions
 
