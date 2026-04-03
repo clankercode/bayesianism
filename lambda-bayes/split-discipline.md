@@ -68,6 +68,11 @@ If evidence from observation `11` onward should be treated differently because `
 
 Otherwise the result becomes an artifact of loop size rather than of Bayesian content.
 
+This yields the current sharp batching rule:
+
+- if descendants have distinct likelihoods, coarse cycle-based splitting is safe only when the real split event already lies exactly on the batch boundary
+- otherwise, the batch must be subdivided at the event
+
 ### 5. New explicit mass must come from the previous `H_c` or a parent bucket
 
 For a genuine emergence-from-the-catch-all step:
@@ -149,6 +154,12 @@ The sweep shows the stronger universal rule:
 
 - if descendants have distinct likelihoods, cycle-based splitting is harmless only when the real split event already lies on the batch boundary
 - otherwise, the result is representation-dependent and so not a stable Bayesian verdict about the case itself
+
+For the current finite-step setup that means:
+
+- with batch size `m`, delayed cycle-based splitting is safe only when `split_obs` is a multiple of `m`
+
+That is not just an empirical pattern in the sweep. It is the exact condition in this update architecture.
 
 ## Current Case-Level Limit
 

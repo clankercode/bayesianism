@@ -137,6 +137,7 @@ def main() -> None:
     print("Interpretation")
     print("--------------")
     print("Cycle-based splitting is harmless only when the split event already lies on a batch boundary.")
+    print("Equivalently: with batch size m, the delayed cycle-based rule is safe only when split_obs is a multiple of m.")
     print("Otherwise, delaying the split until the end of the current batch changes the state materially.")
     print(
         "Worst case in this representative setup: "

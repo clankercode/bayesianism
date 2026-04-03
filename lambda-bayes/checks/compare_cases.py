@@ -37,8 +37,8 @@ def print_case(
 
 
 def main() -> None:
-    print("Mercury, Eddington, and Galaxy comparison")
-    print("=========================================")
+    print("Mercury, Eddington, Phlogiston, and Galaxy comparison")
+    print("=====================================================")
     print("Representative points only; see case-specific scripts for bands, sourced boxes, and exploratory variants.")
     print()
 
@@ -66,6 +66,33 @@ def main() -> None:
         note="Accepted reduction trusted, but not treated as overwhelming",
     )
 
+    print_case(
+        "Phlogiston: cautious strict-1773 representative point",
+        target_mass=0.3264,
+        conceived_mass=0.4884,
+        catch_all_mass=0.20,
+        note="Strict pre-August-1774 truth-in-the-catch-all stress case",
+    )
+
+    print_case(
+        "Phlogiston: framework-confident representative point",
+        target_mass=0.4292,
+        conceived_mass=0.5488,
+        catch_all_mass=0.16,
+        note="Broader 1772-to-early-1774 steelman window",
+    )
+
+    print("Phlogiston: constrained-envelope pass")
+    print("  Envelope A u range = [0.18, 0.24]")
+    print("  Envelope A u-threshold band = [0.0592, 0.2268]")
+    print("  Envelope A posterior band = [0.3864, 0.7396]")
+    print("  Envelope B u range = [0.12, 0.18]")
+    print("  Envelope B u-threshold band = [0.2004, 0.3792]")
+    print("  Envelope B posterior band = [0.5245, 0.8366]")
+    print("  factorized 3-part evidence check reproduces bundled results up to numerical precision")
+    print("  result: strict-1773 remains materially fragile, broader framework-confident window remains robust")
+    print()
+
     print("Galaxy rotation: representative longitudinal baseline")
     print("  note: sourced stage structure with one prior state plus catch-all")
     print("  stage0: H_STD=0.6500, H_SYS=0.2000, H_c=0.1500")
@@ -81,10 +108,13 @@ def main() -> None:
     print("-------")
     print("Mercury representative baseline is robust above 0.5.")
     print("Both current Eddington source-constrained representative scenarios are non-robust above 0.5.")
+    print("The phlogiston source-constrained pass currently spans both sides: the stricter 1773")
+    print("reconstruction is materially fragile, while the broader framework-confident window is robust.")
     print("Galaxy rotation is dynamically tractable from pre-anomaly background to later explicit competition.")
     print("The structural differences are:")
     print("  Mercury: open-world alternatives dominate the pressure.")
     print("  Eddington: explicit systematics dominate the pressure.")
+    print("  Phlogiston: the later winner plausibly sits in the earlier catch-all.")
     print("  Galaxy rotation: the main question is whether a historically evolved catch-all can")
     print("  feed later explicit dark-matter and modified-gravity buckets without inconsistency.")
 

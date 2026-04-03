@@ -26,8 +26,12 @@ Eddington is the best current fragile case. The right slice is the period immedi
 
 That structure justifies making `H_SYS` explicit rather than burying it inside the catch-all. The current source base supports the coarse ranking `p_GR > p_SYS > p_N`, with `H_SYS` substantial but not dominant. On both current representative envelopes, GR remains non-robust above `0.5`: `(0.3720, 0.8088)` with `u` threshold `0.0631` for the cautious envelope, and `(0.4672, 0.9196)` with `u` threshold `0.0953` for the more trustful one. The full narrowed boxes remain fragile too, which shows that this is not an artifact of one cherry-picked representative point.
 
+The paper should nevertheless keep the main Eddington treatment static. The later December `1919` to January `1920` dispute over atmospheric refraction and related systematics is best treated as a follow-on credibility slice, not as part of the raw eclipse evidence package itself. That material is useful, but it belongs in an appendix-style extension unless the project later decides to build a full two-slice Eddington trace.
+
 The lesson from Eddington is therefore different from Mercury's. The pressure on Bayesian confirmation comes less from sheer catch-all mass and more from the persistence of an explicit systematic-error rival. That makes Eddington a strong counterweight to any paper that would otherwise drift toward a complacent pro-Bayesian reading of the static cases.
 
 ## Static Comparison
 
 Taken together, Mercury and Eddington already support the paper's mixed thesis. Bayesian confirmation is not uniformly fragile. But neither is it generically robust. A cleaner case with manageable explicit rivals can survive. A noisier case with live articulated systematics can remain fragile even when the headline theory is clearly favored over its classical rival. That comparison is the main reason the project is stronger now than it was when it aimed at a blanket anti-Bayesian slogan.
+
+The appendix-level phlogiston boundary test sharpens that point further. It now behaves like a source-constrained truth-in-the-catch-all case rather than a mere slogan, but it still belongs outside the main line until its evidence factorization and audience-relative envelopes are tighter. That is exactly the right status for it at this stage: strong enough to test the framework's limits, but not yet strong enough to carry the main paper by itself.

@@ -84,10 +84,16 @@ The project now also has a first retrospective-failure dossier:
 
 Current status:
 
-- it is still a scaffold rather than a final sourced case
-- but it gives the project a direct truth-in-the-catch-all diagnostic
-- the first representative scenarios already show the kind of result we need:
-  a cautious open-world reconstruction can make phlogiston non-robust, while a more framework-confident reconstruction can still make it look robust
+- it is still not a final archival case
+- but it is no longer just a toy scaffold
+- the current best strict default is `1773`, with a broader `1772` to early `1774` steelman window
+- the current best repair bucket is now concrete rather than generic:
+  phlogiston-family pneumatic-air and air-saturation variants
+- the first constrained-envelope pass already shows the kind of result the project needs:
+  the stricter `1773` envelope remains materially fragile,
+  while the broader framework-confident window remains robust
+- the case now also has a first three-part factorization of the evidence package,
+  so it no longer depends entirely on one opaque omnibus likelihood
 
 ## Longitudinal Extension
 
@@ -136,7 +142,7 @@ Current checked end-to-end result:
 
 1. turn the current notes into a real paper draft rather than leaving them as research fragments
 2. decide whether Eddington should stay a single static case or become a two-slice November-plus-credibility trace
-3. tighten the retrospective phlogiston scaffold into a source-constrained failure dossier
+3. decide whether the current source-constrained phlogiston case stays appendix-level or moves into the main comparative text
 4. keep turning "discipline" into explicit case-independent rules and failure boundaries
 5. keep the paper-level claim disciplined: mixed result, not universal collapse
 

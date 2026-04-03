@@ -19,3 +19,4 @@ Main-text rule:
 Appendix rule:
 
 - push the full envelope scans, alternative boxes, sequential-vs-bundled equivalence details, and broader sensitivity sweeps out of the main line
+- keep Eddington's later credibility dispute and the phlogiston retrospective-failure pass in appendix-style notes unless they become fully sourced headline cases

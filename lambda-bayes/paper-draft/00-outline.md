@@ -21,6 +21,7 @@ Bayesian confirmation in open-world science is neither uniformly fragile nor aut
 
 4. Eddington
    Present Eddington as the fragile static case, with explicit `H_SYS`.
+   Keep the December `1919` to January `1920` credibility dispute as a follow-on appendix slice unless a full two-slice trace becomes necessary.
 
 5. Comparison
    Explain why the cases differ for principled structural reasons.
@@ -39,6 +40,7 @@ Bayesian confirmation in open-world science is neither uniformly fragile nor aut
 - full envelope scans
 - alternative Mercury and Eddington scenarios
 - bundled vs sequential equivalence for Eddington
+- Eddington follow-on credibility slice
 - galaxy sourced boxes and overlap tables
 - split-discipline sweeps
-- retrospective failure-case scaffold
+- source-constrained retrospective failure-case pass

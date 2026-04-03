@@ -20,6 +20,8 @@ That is more defensible and more original than claiming a brand-new Bayesian fra
 ## Directory roles
 
 - `prior-work/`: archived drafts, critiques, and handoff notes from the earlier exploratory phase
+- `research-log.md`: concise dated checkpoint log for the active research pass
+- `2026-04-03-progress.md`: detailed snapshot of the current uncommitted research state
 - `research-plan.md`: current plan for the main paper-sized contribution
 - `current-findings.md`: current best reading across the active cases
 - `paper-thesis.md`: current best paper-level thesis and limits of the result

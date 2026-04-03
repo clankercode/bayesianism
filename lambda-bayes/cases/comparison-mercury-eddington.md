@@ -1,8 +1,8 @@
-# Mercury, Eddington, and Galaxy Rotation
+# Mercury, Eddington, Galaxy Rotation, and Phlogiston
 
 ## Purpose
 
-This note compares the current state of the two leading static cases in `lambda-bayes` and the first longitudinal case.
+This note compares the current state of the two leading static cases in `lambda-bayes`, the first longitudinal case, and the first retrospective-failure case.
 
 The point is not to collapse them into one average result. The point is to make the current contrast explicit.
 
@@ -15,6 +15,7 @@ Current best reading:
 - Mercury is a case where Bayesian confirmation may survive reasonably well once the explicit hypothesis space is reconstructed more carefully.
 - Eddington is a case where confirmation pressure is much more vulnerable because visible observational-systematic explanations remain live.
 - Galaxy rotation is a case where the main issue is not one static posterior but whether a Bayesian agent can carry one state forward through anomaly growth and later explicit hypothesis splitting.
+- Phlogiston is the first compact case where the later winning theory plausibly sits inside the earlier catch-all.
 
 That is already a substantive project result.
 
@@ -65,6 +66,21 @@ Secondary issues:
 So galaxy rotation is mainly a:
 
 - `dynamic hypothesis-growth` problem
+
+### Phlogiston
+
+Main live pressure:
+
+- whether the method can recognize a case where the later truth is not yet a live explicit option
+
+Secondary issues:
+
+- how much framework confidence pre-Lavoisier chemists should receive
+- how much explicit repair pressure should remain inside phlogiston chemistry
+
+So phlogiston is mainly a:
+
+- `truth-in-the-catch-all` diagnostic problem
 
 ## Representative-Point Comparison
 
@@ -166,11 +182,38 @@ Interpretation:
 - that requirement is now numerically bounded too:
   once descendants have distinct likelihoods, delaying the split until the end of a coarse batch can change the result by anything from about `0.0043` to about `0.9426` in the current representative sweep, depending on where the real split event lies
 
+### Phlogiston: first source-constrained retrospective-failure pass
+
+- Representative Scenario A:
+  - posterior interval for phlogiston `(0.4741, 0.6683)`
+  - `u` threshold `0.1644`
+  - result: not robust above `0.5`
+- Representative Scenario B:
+  - posterior interval for phlogiston `(0.6055, 0.7821)`
+  - `u` threshold `0.3096`
+  - result: robust above `0.5`
+- Envelope A full box:
+  - `u in [0.18, 0.24]`
+  - `u-threshold in [0.0592, 0.2268]`
+  - posterior interval band for phlogiston in `[0.3864, 0.7396]`
+- Envelope B full box:
+  - `u in [0.12, 0.18]`
+  - `u-threshold in [0.2004, 0.3792]`
+  - posterior interval band for phlogiston in `[0.5245, 0.8366]`
+
+Interpretation:
+
+- this is still not a final archival verdict
+- but it is no longer only a toy scaffold
+- the stricter `1773` envelope remains materially fragile
+- the broader `1772` to early `1774` framework-confident envelope remains robust
+- and a first three-part factorization now reproduces the bundled results, so the case no longer depends entirely on one omnibus likelihood
+
 ## Current Comparative Verdict
 
-If forced to summarize the three cases now:
+If forced to summarize the four current cases now:
 
-> Mercury currently leans robust, Eddington currently leans fragile, and galaxy rotation currently looks dynamically tractable under a disciplined Bayesian trace.
+> Mercury currently leans robust, Eddington currently leans fragile, galaxy rotation currently looks dynamically tractable under a disciplined Bayesian trace, and phlogiston currently functions as a source-constrained truth-in-the-catch-all diagnostic rather than a settled verdict.
 
 That is not because one case supports GR and the other does not.
 
@@ -178,6 +221,7 @@ It is because:
 
 - Mercury's evidence is cleaner but open-world-theory-sensitive
 - Eddington's evidence is noisier and explicitly systematics-sensitive
+- phlogiston directly tests whether the method can diagnose a case where the later winning theory was not yet explicit
 - galaxy rotation is an anomaly-growth case where the main challenge is carrying priors and explicitness forward coherently
 
 This makes the project stronger, not weaker.

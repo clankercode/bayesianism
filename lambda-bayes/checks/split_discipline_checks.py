@@ -145,6 +145,8 @@ def main() -> None:
     print("  - pure evidence updates must be batch-invariant")
     print("  - split events must be tied to explicitness thresholds, not loop counts")
     print("  - if a split falls inside a large batch, the batch must be subdivided there")
+    print("  - with batch size m, delayed cycle-based splitting is safe only when")
+    print("    the real split event is already on an m-sized batch boundary")
     print("  - new explicit mass must come from the previous H_c")
     print("  - a case fails when the historically derived split range loses overlap with")
     print("    the acceptable explicit-trace range")
