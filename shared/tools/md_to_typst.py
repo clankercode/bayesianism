@@ -916,7 +916,7 @@ def _extract_reference_extras(text: str) -> tuple[str, dict[str, str], list[str]
     working = text
 
     doi_match = re.search(
-        r"(?i)\bdoi\s*:?\s*(?:\[(?P<label>[^\]]+)\]\((?P<link>https?://doi\.org/[^)]+)\)|(?P<url>https?://doi\.org/\S+)|(?P<doi>10\.\S+))",
+        r"(?i)\bdoi\s*:?\s*(?:\[(?P<label>[^\]]+)\]\((?P<link>https?://doi\.org/(?:[^()]+|\([^)]*\))+)\)|(?P<url>https?://doi\.org/\S+)|(?P<doi>10\.\S+))",
         working,
     )
     if doi_match:
@@ -1028,7 +1028,7 @@ def _parse_volume_issue_pages(text: str) -> dict[str, str]:
     cleaned = text.strip(" ,.")
 
     match = re.search(
-        r"(?P<volume>\d+[A-Za-z]?)\s*(?:\((?P<number>[^)]+)\))?\s*[:;,]\s*(?P<pages>[A-Z]?\d+\s*(?:--|-|–)\s*[A-Z]?\d+)$",
+        r"(?P<volume>\d+[A-Za-z]?)\s*(?:\((?P<number>[^)]+)\))?\s*[:,;]\s*(?:pp?\.\s*)?(?P<pages>[A-Z]?\d+\s*(?:--|-|–)\s*[A-Z]?\d+)$",
         cleaned,
     )
     if match:
@@ -1263,6 +1263,59 @@ def _escape_bibtex_value(value: str) -> str:
     return value
 
 
+def _flip_name(name: str) -> str:
+    """Convert 'First Last' to 'Last, First' for BibLaTeX.
+
+    Handles lowercase particles (de, van, von, etc.) as part of the last name.
+    If already in 'Last, First' format (contains a comma), returns as-is.
+    """
+    name = name.strip()
+    if "," in name:
+        return name  # Already Last, First
+    parts = name.split()
+    if len(parts) <= 1:
+        return name
+    # Lowercase particles belong with the last name
+    particles = {"de", "del", "van", "von", "di", "la", "le", "du", "den", "der"}
+    last_start = len(parts) - 1
+    while last_start > 0 and parts[last_start - 1].lower() in particles:
+        last_start -= 1
+    if last_start == 0:
+        last_start = len(parts) - 1
+    first = " ".join(parts[:last_start])
+    last = " ".join(parts[last_start:])
+    return f"{last}, {first}"
+
+
+def _format_bibtex_authors(raw: str) -> str:
+    """Convert a raw author string to proper BibLaTeX author format.
+
+    Input:  "Last1, First1, First2 Last2, and First3 Last3"
+    Output: "Last1, First1 and Last2, First2 and Last3, First3"
+    """
+    # Split on ", and " or " and " to separate the final author
+    groups = re.split(r",?\s+and\s+", raw.strip())
+    authors: list[str] = []
+    for i, group in enumerate(groups):
+        group = group.strip().rstrip(",")
+        if i == 0:
+            # First group: "Last, First, First2 Last2, First3 Last3, ..."
+            sub = [s.strip() for s in group.split(",")]
+            if len(sub) >= 2:
+                # First author: Last, First (first two comma-separated parts)
+                authors.append(f"{sub[0]}, {sub[1]}")
+                # Remaining entries are in "First Last" format
+                for sp in sub[2:]:
+                    if sp.strip():
+                        authors.append(_flip_name(sp))
+            else:
+                authors.append(group)
+        else:
+            # After "and": "First Last" format
+            authors.append(_flip_name(group))
+    return " and ".join(authors)
+
+
 def render_bibliography(entries: list[BibliographyEntry]) -> str:
     field_order = [
         "author",
@@ -1297,7 +1350,7 @@ def render_bibliography(entries: list[BibliographyEntry]) -> str:
             chunks.append(f"% WARNING: {warning}")
 
         chunks.append(f"@{entry.entry_type}{{{entry.key},")
-        chunks.append(f"  author = {{{{{_escape_bibtex_value(entry.authors)}}}}},")
+        chunks.append(f"  author = {{{_format_bibtex_authors(entry.authors)}}},")
         chunks.append(f"  title = {{{{{_escape_bibtex_value(entry.title)}}}}},")
         if entry.date:
             chunks.append(f"  date = {{{_escape_bibtex_value(entry.date)}}},")

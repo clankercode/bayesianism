@@ -1,0 +1,3 @@
+fix in pdf: "The algebra reported in this section was also checked numerically in
+[check_b_toy_model.py](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-prob­
+lem/checks/check_b_toy_model.py), which repro"
