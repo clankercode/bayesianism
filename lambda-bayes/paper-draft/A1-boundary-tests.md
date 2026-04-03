@@ -6,7 +6,7 @@ This appendix note clarifies two limits on how the static robustness dossiers sh
 
 The main Eddington dossier is centered on the `6-13 November 1919` announcement slice. That is the right place to analyze the mixed eclipse evidence package itself: the sparse but supportive Principe result, the stronger Sobral 4-inch result, and the problematic Sobral 16-inch subset. The later December `1919` to January `1920` correspondence should not be folded back into that same observational package. It is better treated as a second credibility-updating phase, because its main subject is not the raw deflection measurements themselves but whether atmospheric refraction, scale change, focus problems, and related systematics should reduce confidence in the accepted November result.
 
-This distinction matters methodologically. A static confirmation result should not absorb every later debate into the original evidence package, because doing so blurs the line between evidence and later argument about evidence. The cleanest current treatment is therefore: keep the November slice in the main text, and treat the later credibility dispute as an appendix-level follow-on that mainly updates `H_SYS`, not `H_N`.
+This distinction matters methodologically. A static confirmation result should not absorb every later debate into the original evidence package, because doing so blurs the line between evidence and later argument about evidence. The cleanest current treatment is therefore: keep the November slice in the main text, and treat the later credibility dispute as an appendix-level follow-on that mainly updates $H_{\mathrm{SYS}}$, not $H_{\mathrm{N}}$.
 
 ## Phlogiston As A Truth-In-The-Catch-All Test
 

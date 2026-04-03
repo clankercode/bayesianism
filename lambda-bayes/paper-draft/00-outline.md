@@ -14,13 +14,13 @@ Bayesian confirmation in open-world science is neither uniformly fragile nor aut
    Stanford-style unconceived alternatives pose a familiar challenge, but the literature remains mostly qualitative. This paper turns the dispute into a comparative quantitative question.
 
 2. Framework
-   Define the catch-all setup, posterior interval, `u` threshold, and the role of constrained `q`.
+   Define the catch-all setup, posterior interval, $u$ threshold, and the role of constrained $q$.
 
 3. Mercury
    Present Mercury as the robust-leaning static case.
 
 4. Eddington
-   Present Eddington as the fragile static case, with explicit `H_SYS`.
+   Present Eddington as the fragile static case, with explicit $H_{\mathrm{SYS}}$.
    Keep the December `1919` to January `1920` credibility dispute as a follow-on appendix slice unless a full two-slice trace becomes necessary.
 
 5. Comparison
