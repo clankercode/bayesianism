@@ -56,7 +56,7 @@ A sophisticated Bayesian can accept everything in the previous section and still
 
 This reply succeeds only in a restricted sense that already grants the paper's main point.
 
-**First, it works only relative to a pre-specified meta-model space.** If the relevant candidates are already in hand --- for example, `{M_{\text{iid}}, M_{\text{common cause}}}` --- then Bayesian updating can indeed choose between them. We grant this. But the crucial question is where that meta-space comes from. The recursive move does not generate it; it presupposes it.
+**First, it works only relative to a pre-specified meta-model space.** If the relevant candidates are already in hand --- for example, an i.i.d. model and a latent-common-cause model --- then Bayesian updating can indeed choose between them. We grant this. But the crucial question is where that meta-space comes from. The recursive move does not generate it; it presupposes it.
 
 **Second, the same representation problem recurs one level up.** To compare evidence models, the agent must already have decided how to represent the observations: as fever/rash/joint-pain, as inflammatory syndrome, as wire reports plus echoes, and so on. Those are individuation choices. The higher-order Bayesian machinery operates *after* the data have been carved into variables and discrepancy statistics.
 

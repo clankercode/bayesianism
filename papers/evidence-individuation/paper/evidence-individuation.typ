@@ -1,4 +1,4 @@
-#import "template.typ": *
+#import "../../../shared/templates/academic-paper.typ": *
 
 #show: paper-template.with(
   title: "The Evidence Individuation Problem",
@@ -6,7 +6,7 @@
   author: "Max Kaye, Claude Opus 4.6 (Anthropic)",
   date: "2026",
   abstract: [
-    This paper targets orthodox precise-credence Bayesian epistemology construed as a self-sufficient account of rational belief revision. Its normative core is silent on how observations should be individuated into evidence items. We formalise and quantify this gap, showing that it can produce arbitrarily large posterior errors, a broad proved regime of confidence inflation, and failures that are not exposed by the standard internal self-consistency criteria canvassed here.
+    Bayesian epistemology, applied to open-world scientific reasoning, requires a catch-all hypothesis representing \"none of the above.\" We argue that the likelihood of this catch-all is irreducibly arbitrary, and that the resulting indeterminacy undermines Bayesianism's claim to be the \"logic of science.\"
   ],
   show-toc: true,
 )
@@ -394,13 +394,13 @@ The condition $p + q  >=  1$ has a natural interpretation: it requires that the 
 
 The condition holds whenever $q  >=  1 - p$. It is satisfied by the paper's standard example ($p = 0.7, q = 0.3$, where $p + q = 1.0$), by the news cascade example ($p = 0.9, q = 0.2$, where $p + q = 1.1$), and by the Section 1.2 medical example ($p = 0.90, q = 0.10$, where $p + q = 1.0$, on the boundary). The Section 3.5 medical example ($p = 0.80, q = 0.15$, where $p + q = 0.95$) falls just below the condition but has been verified numerically to satisfy the inequality for its specific parameters across all $n$ from 2 to 100. Below $p + q = 1$, violations can occur for sufficiently large $delta$: when $q$ is small relative to $1 - p$, Alice's marginalisation over $Z$ extracts more discriminative information from the rare-$Z$ branch than Bob's product formula does.
 
-_Proof sketch._ The proof proceeds in three steps. Set $a = 1 - delta$, $b = delta$, $r = a/b > 1$. Both agents' likelihood ratios are expressible in terms of the Mobius transformation $f(t) = ((p dot t) + 1 - p)/((q dot t) + 1 - q)$: Alice computes $("LR")_A(n) = f(r^n)$ and Bob computes $("LR")_B(n) = [f(r)]^n$. The theorem thus reduces to showing $[f(r)]^n  >=  f(r^n)$ for all $n  >=  1$ and $r > 1$.
+_Proof sketch._ The proof proceeds in three steps. Set $a = 1 - delta$, $b = delta$, $r = a/b > 1$. Both agents' likelihood ratios are expressible in terms of the Mobius transformation $f(t) = ((p dot t) + 1-p)/((q dot t) + 1-q)$: Alice computes $L_A(n) = f(r^n)$ and Bob computes $L_B(n) = [f(r)]^n$. The theorem thus reduces to showing $[f(r)]^n  >=  f(r^n)$ for all $n  >=  1$ and $r > 1$.
 
-*Step 1 (Reformulation).* Define $h(s) =  log  f(e^s)$ for $s  >=  0$. Then $("LR")_A(n) = e^(h(n dot u))$ and $("LR")_B(n) = e^(n  dot  h(u))$ where $u =  log  r > 0$. The inequality becomes $n  dot  h(u)  >=  h(n dot u)$.
+*Step 1 (Reformulation).* Define $h(s) =  log  f(e^s)$ for $s  >=  0$. Then $L_A(n) = e^(h(n dot u))$ and $L_B(n) = e^(n  dot  h(u))$ where $u =  log  r > 0$. The inequality becomes $n  dot  h(u)  >=  h(n dot u)$.
 
-*Step 2 (Concavity).* We have $h(0) = 0$ (since $f(1) = 1$). Computing the second derivative yields $h''(s) = (p-q)  dot  e^s  dot  [((1-p) dot (1-q)) - (p dot q)  dot  e^(2s)] / D(s)^2$ where $D(s) > 0$. The sign factor $((1-p) dot (1-q)) - (p dot q)  dot  e^(2s)$ equals $1 - p - q$ at $s = 0$ --- which is $ <=  0$ when $p + q  >=  1$ --- and is strictly decreasing in $s$. Hence $h''(s)  <=  0$ for all $s  >=  0$, establishing that $h$ is concave on $[0, oo)$.
+*Step 2 (Concavity).* We have $h(0) = 0$ (since $f(1) = 1$). Computing the second derivative yields $h''(s) = (p-q)  dot  e^s  dot  [(1-p)(1-q) - (p  dot  q)  dot  e^(2s)] / D(s)^2$ where $D(s) > 0$. The sign factor $(1-p)(1-q) - (p  dot  q)  dot  e^(2s)$ equals $1 - p - q$ at $s = 0$ --- which is $ <=  0$ when $p + q  >=  1$ --- and is strictly decreasing in $s$. Hence $h''(s)  <=  0$ for all $s  >=  0$, establishing that $h$ is concave on $[0, oo)$.
 
-*Step 3 (Conclusion).* A concave function through the origin satisfies $h(s)/s$ non-increasing: for $0 < u  <=  n dot u$, we have $h(u)/u  >=  h(n dot u)/(n dot u)$, so $n  dot  h(u)  >=  h(n dot u)$. Exponentiating gives $[f(r)]^n  >=  f(r^n)$, i.e., $("LR")_B(n)  >=  ("LR")_A(n)$. Since both agents share the same prior and the posterior is a strictly increasing function of the likelihood ratio, Bob's posterior is at least as far from the prior as Alice's. The inequality is strict for $n  >=  2$ (by strict concavity on $(0, oo)$). $square$
+*Step 3 (Conclusion).* A concave function through the origin satisfies $h(s)/s$ non-increasing: for $0 < u  <=  nu$, we have $h(u)/u  >=  h(nu)/(nu)$, so $n  dot  h(u)  >=  h(nu)$. Exponentiating gives $[f(r)]^n  >=  f(r^n)$, i.e., $L_B(n)  >=  L_A(n)$. Since both agents share the same prior and the posterior is a strictly increasing function of the likelihood ratio, Bob's posterior is at least as far from the prior as Alice's. The inequality is strict for $n  >=  2$ (by strict concavity on $(0, oo)$). $square$
 
 The full proof, including the strictness argument and monotonicity of the gap, is given in the supplementary materials.
 
@@ -602,7 +602,7 @@ A sophisticated Bayesian can accept everything in the previous section and still
 
 This reply succeeds only in a restricted sense that already grants the paper's main point.
 
-*First, it works only relative to a pre-specified meta-model space.* If the relevant candidates are already in hand --- for example, `{M_{\text{iid}}, M_{\text{common cause}}}` --- then Bayesian updating can indeed choose between them. We grant this. But the crucial question is where that meta-space comes from. The recursive move does not generate it; it presupposes it.
+*First, it works only relative to a pre-specified meta-model space.* If the relevant candidates are already in hand --- for example, an i.i.d. model and a latent-common-cause model --- then Bayesian updating can indeed choose between them. We grant this. But the crucial question is where that meta-space comes from. The recursive move does not generate it; it presupposes it.
 
 *Second, the same representation problem recurs one level up.* To compare evidence models, the agent must already have decided how to represent the observations: as fever/rash/joint-pain, as inflammatory syndrome, as wire reports plus echoes, and so on. Those are individuation choices. The higher-order Bayesian machinery operates _after_ the data have been carved into variables and discrepancy statistics.
 

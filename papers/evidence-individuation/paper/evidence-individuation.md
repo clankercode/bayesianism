@@ -1,3 +1,10 @@
+# The Evidence Individuation Problem
+### A Structural Objection to Self-Sufficient Bayesian Epistemology
+
+Max Kaye, Claude Opus 4.6 (Anthropic) | 2026
+
+---
+
 # The Evidence Individuation Problem: A Structural Objection to Self-Sufficient Bayesian Epistemology
 
 ## Abstract
@@ -11,7 +18,6 @@ Second, a **fragility result**: misindividuation can produce arbitrarily distort
 These results connect to the catch-all collapse: the catch-all problem shows the likelihood term $P(E \mid H_c)$ is underdetermined for unconceived alternatives; the individuation problem shows the evidence term $E$ itself is underdetermined. Together, they reveal a two-input problem for any view that treats conditionalization alone as a complete epistemology for open-world inquiry.
 
 What is new is the formal characterisation of the gap's magnitude (95 percentage points in a worked low-base-rate case), its directional structure (a broad proved regime of confidence inflation, plus numerical confirmation in all examples discussed here), and the weakness of standard internal Bayesian checks as diagnostics of misindividuation. These are formal results about the character of a specific normative gap, not generic complaints that model specification matters.
-
 
 ## 1. The Evidence Individuation Problem
 
@@ -150,7 +156,6 @@ The paper proceeds as follows. Section 2 develops the Gap argument. Section 3 de
 - Strevens, Michael (2006). "The Bayesian Approach to the Philosophy of Science." In D. Borchert (ed.), *Encyclopedia of Philosophy*, 2nd ed. Detroit: Macmillan Reference USA. [PDF](https://strevens.org/research/simplexuality/Bayes.pdf)
 - Yudkowsky, Eliezer (2008). "Beautiful Probability." *LessWrong*, January 14, 2008. [LessWrong](https://www.lesswrong.com/s/js6nse2CokeER8Rex/p/CwWR8gJHj8hz4HChs)
 
-
 ## 2. The Foundational Incompleteness
 
 The first argument is straightforward. The normative core of Bayesian epistemology --- conditionalization, coherence, Dutch book immunity --- is silent on how observations should be individuated into evidence items. This silence is uncontroversial; practicing Bayesians have always acknowledged that model specification matters. The question of what counts as evidence for Bayesian conditionalization has been raised before --- most directly by Pollock, who argues that Bayesian epistemology faces a fundamental problem about the level at which evidence should be described (Pollock, "Problems for Bayesian Epistemology"). This section develops that observation by examining the total evidence requirement, considering the standard responses, and showing why each fails --- establishing that the gap between what the normative theory prescribes and what correct belief revision requires is not a minor practical nuisance but a foundational feature whose consequences the subsequent sections will quantify.
@@ -275,7 +280,6 @@ We have not yet shown that *getting the individuation wrong* is catastrophic. Th
 - Titelbaum, Michael G. (2022). *Fundamentals of Bayesian Epistemology*, Vols. 1--2. Oxford University Press.
 - Walley, Peter (1991). *Statistical Reasoning with Imprecise Probabilities*. Chapman & Hall.
 
-
 ## 3. Unbounded Posterior Divergence
 
 Section 2 established the foundational gap: orthodox precise Bayesian conditionalization requires evidence as input but provides no internal procedure for individuating observations into evidence items. This section makes the gap quantitatively precise. We construct a minimal model in which two agents --- identical in priors, identical in their likelihoods for the named hypothesis, differing only in whether they know the dependency structure among observations --- can diverge in their posteriors by an arbitrarily large amount. The divergence is not a rounding error. It exceeds 95 percentage points in low-base-rate regimes, it grows without bound as observations accumulate, and it is not exposed by the standard internal Bayesian self-consistency checks discussed below.
@@ -381,13 +385,13 @@ The condition $p + q \geq 1$ has a natural interpretation: it requires that the 
 
 The condition holds whenever $q \geq 1 - p$. It is satisfied by the paper's standard example ($p = 0.7, q = 0.3$, where $p + q = 1.0$), by the news cascade example ($p = 0.9, q = 0.2$, where $p + q = 1.1$), and by the Section 1.2 medical example ($p = 0.90, q = 0.10$, where $p + q = 1.0$, on the boundary). The Section 3.5 medical example ($p = 0.80, q = 0.15$, where $p + q = 0.95$) falls just below the condition but has been verified numerically to satisfy the inequality for its specific parameters across all $n$ from 2 to 100. Below $p + q = 1$, violations can occur for sufficiently large $\delta$: when $q$ is small relative to $1 - p$, Alice's marginalisation over $Z$ extracts more discriminative information from the rare-$Z$ branch than Bob's product formula does.
 
-*Proof sketch.* The proof proceeds in three steps. Set $a = 1 - \delta$, $b = \delta$, $r = a/b > 1$. Both agents' likelihood ratios are expressible in terms of the Mobius transformation $f(t) = (pt + 1-p)/(qt + 1-q)$: Alice computes $\text{LR}_A(n) = f(r^n)$ and Bob computes $\text{LR}_B(n) = [f(r)]^n$. The theorem thus reduces to showing $[f(r)]^n \geq f(r^n)$ for all $n \geq 1$ and $r > 1$.
+*Proof sketch.* The proof proceeds in three steps. Set $a = 1 - \delta$, $b = \delta$, $r = a/b > 1$. Both agents' likelihood ratios are expressible in terms of the Mobius transformation $f(t) = \frac{p \cdot t + 1-p}{q \cdot t + 1-q}$: Alice computes $L_A(n) = f(r^n)$ and Bob computes $L_B(n) = [f(r)]^n$. The theorem thus reduces to showing $[f(r)]^n \geq f(r^n)$ for all $n \geq 1$ and $r > 1$.
 
-**Step 1 (Reformulation).** Define $h(s) = \log f(e^s)$ for $s \geq 0$. Then $\text{LR}_A(n) = e^{h(nu)}$ and $\text{LR}_B(n) = e^{n \cdot h(u)}$ where $u = \log r > 0$. The inequality becomes $n \cdot h(u) \geq h(nu)$.
+**Step 1 (Reformulation).** Define $h(s) = \log f(e^s)$ for $s \geq 0$. Then $L_A(n) = e^{h(nu)}$ and $L_B(n) = e^{n \cdot h(u)}$ where $u = \log r > 0$. The inequality becomes $n \cdot h(u) \geq h(nu)$.
 
-**Step 2 (Concavity).** We have $h(0) = 0$ (since $f(1) = 1$). Computing the second derivative yields $h''(s) = (p-q) \cdot e^s \cdot [(1-p)(1-q) - pq \cdot e^{2s}] / D(s)^2$ where $D(s) > 0$. The sign factor $(1-p)(1-q) - pq \cdot e^{2s}$ equals $1 - p - q$ at $s = 0$ --- which is $\leq 0$ when $p + q \geq 1$ --- and is strictly decreasing in $s$. Hence $h''(s) \leq 0$ for all $s \geq 0$, establishing that $h$ is concave on $[0, \infty)$.
+**Step 2 (Concavity).** We have $h(0) = 0$ (since $f(1) = 1$). Computing the second derivative yields $h''(s) = (p-q) \cdot e^s \cdot [(1-p)(1-q) - (p \cdot q) \cdot e^{2s}] / D(s)^2$ where $D(s) > 0$. The sign factor $(1-p)(1-q) - (p \cdot q) \cdot e^{2s}$ equals $1 - p - q$ at $s = 0$ --- which is $\leq 0$ when $p + q \geq 1$ --- and is strictly decreasing in $s$. Hence $h''(s) \leq 0$ for all $s \geq 0$, establishing that $h$ is concave on $[0, \infty)$.
 
-**Step 3 (Conclusion).** A concave function through the origin satisfies $h(s)/s$ non-increasing: for $0 < u \leq nu$, we have $h(u)/u \geq h(nu)/(nu)$, so $n \cdot h(u) \geq h(nu)$. Exponentiating gives $[f(r)]^n \geq f(r^n)$, i.e., $\text{LR}_B(n) \geq \text{LR}_A(n)$. Since both agents share the same prior and the posterior is a strictly increasing function of the likelihood ratio, Bob's posterior is at least as far from the prior as Alice's. The inequality is strict for $n \geq 2$ (by strict concavity on $(0, \infty)$). $\square$
+**Step 3 (Conclusion).** A concave function through the origin satisfies $h(s)/s$ non-increasing: for $0 < u \leq nu$, we have $h(u)/u \geq h(nu)/(nu)$, so $n \cdot h(u) \geq h(nu)$. Exponentiating gives $[f(r)]^n \geq f(r^n)$, i.e., $L_B(n) \geq L_A(n)$. Since both agents share the same prior and the posterior is a strictly increasing function of the likelihood ratio, Bob's posterior is at least as far from the prior as Alice's. The inequality is strict for $n \geq 2$ (by strict concavity on $(0, \infty)$). $\square$
 
 The full proof, including the strictness argument and monotonicity of the gap, is given in the supplementary materials.
 
@@ -464,7 +468,6 @@ The information-theoretic perspective also clarifies why the Section 3.4 diagnos
 - Ramsey, F. P. (1926). "Truth and Probability." In *The Foundations of Mathematics and Other Logical Essays*, ed. R. B. Braithwaite. London: Kegan Paul (1931), pp. 156--198.
 - Scariano, S. M. and Davenport, J. M. (1987). "The Effects of Violations of Independence Assumptions in the One-Way ANOVA." *American Statistician* 41(2): 123--129. DOI: [10.1080/00031305.1987.10475459](https://doi.org/10.1080/00031305.1987.10475459)
 
-
 ## 4. Evidence Individuation in Practice
 
 The formal model of Section 3 establishes that misindividuation can produce arbitrarily large posterior distortions that are not exposed by the standard internal criteria discussed there. This section shows that the problem is not confined to an abstract parameter regime. We present four examples --- two practical, two from the history of physics. The first two are direct illustrations of the formal problem: two agents observe the same phenomena, individuate the evidence differently, and arrive at substantially different posteriors. The latter two are **interaction cases**: they show how evidence individuation can become entangled with theory change, catch-all failure, and conceptual unification.
@@ -531,7 +534,6 @@ Three patterns emerge. First, the practical examples instantiate the confidence-
 - Kaye, Max (2026). "Catch-All Collapse." Manuscript.
 - Walsh, D., Carswell, R.F., and Weymann, R.J. (1979). "0957+561 A, B: Twin Quasistellar Objects or Gravitational Lens?" *Nature* 279: 381--384. DOI: [10.1038/279381a0](https://doi.org/10.1038/279381a0)
 
-
 ## 5. Bayesian Defenses and Why They Fail
 
 The foundational gap (Section 2) and the formal divergence results (Section 3) present a structural challenge for self-sufficient Bayesian epistemology: it presupposes that evidence arrives pre-individuated, provides no internal procedure for individuation, and produces arbitrarily distorted posteriors when individuation is wrong. The examples in Section 4 show this is not an abstract worry but a recurring feature of actual scientific reasoning. This section considers the most important defenses a Bayesian might offer. We present each at its strongest before showing why it fails against the specific problem of evidence individuation.
@@ -590,7 +592,7 @@ A sophisticated Bayesian can accept everything in the previous section and still
 
 This reply succeeds only in a restricted sense that already grants the paper's main point.
 
-**First, it works only relative to a pre-specified meta-model space.** If the relevant candidates are already in hand --- for example, `{M_{\text{iid}}, M_{\text{common cause}}}` --- then Bayesian updating can indeed choose between them. We grant this. But the crucial question is where that meta-space comes from. The recursive move does not generate it; it presupposes it.
+**First, it works only relative to a pre-specified meta-model space.** If the relevant candidates are already in hand --- for example, an i.i.d. model and a latent-common-cause model --- then Bayesian updating can indeed choose between them. We grant this. But the crucial question is where that meta-space comes from. The recursive move does not generate it; it presupposes it.
 
 **Second, the same representation problem recurs one level up.** To compare evidence models, the agent must already have decided how to represent the observations: as fever/rash/joint-pain, as inflammatory syndrome, as wire reports plus echoes, and so on. Those are individuation choices. The higher-order Bayesian machinery operates *after* the data have been carved into variables and discrepancy statistics.
 
@@ -654,7 +656,6 @@ These restricted domains are precisely the cases where the individuation problem
 - Solomonoff, Ray J. (1964). "A Formal Theory of Inductive Inference." *Information and Control* 7(1): 1--22. DOI: [10.1016/S0019-9958(64)90131-7](https://doi.org/10.1016/S0019-9958(64)90131-7)
 - Stegenga, Jacob, and Tarun Menon (2017). "Robustness and Independent Evidence." *Philosophy of Science* 84(3): 414--435. DOI: [10.1086/692145](https://doi.org/10.1086/692145)
 - Wheeler, Gregory, and Richard Scheines (2013). "Coherence and Confirmation through Causation." *Mind* 122(485): 135--170.
-
 
 ## 6. Both Inputs Are Underdetermined
 
@@ -733,7 +734,6 @@ A brief connection to a further result. Winner reversal --- the phenomenon where
 
 - Kaye, Max (2026). "The Catch-All Collapse." Manuscript.
 
-
 ## 7. Computational Demonstrations
 
 The formal arguments in the preceding sections establish that Bayesian posteriors are sensitive to an input --- the individuation of evidence --- that the framework cannot determine. The two demonstrations below make the point in a different register: runnable Python programs that put specific numbers into the machinery and let the output speak. Each setup is representative rather than adversarial. The code is in `demos/` at the root of this paper's directory; running it requires only NumPy and Matplotlib.
@@ -804,7 +804,6 @@ Taken together, the demonstrations establish that the posterior divergence betwe
 
 The paper's 95-percentage-point headline comes from a less representative but still concrete low-base-rate regime rather than from these illustrative demos. With $\pi = 0.02$, $p = 0.70$, $q = 0.30$, and $\delta = 0.05$, ten correlated positive observations already yield Alice at 4.5% and Bob at 97.5%, a gap of 92.9 percentage points; by fifty observations the gap reaches 95.45 percentage points (Section 3.5). The demos in this section are therefore best read as representative decision-shifting cases, while Section 3.5 supplies the explicit worked instance of the theorem's extreme regime.
 
-
 ## 8. Conclusion
 
 ### 8.1 The Argument in Summary
@@ -862,5 +861,3 @@ We note this possibility with the same modesty we applied in the companion paper
 ---
 
 **Supplementary materials note.** Supplementary materials including additional examples (correlated datasets, LIGO, dark matter, wave-particle duality), additional computational demonstrations (news cascade, correlation sensitivity), and all verification code are available in the paper's repository.
-
-

@@ -1,4 +1,4 @@
-#import "template.typ": *
+#import "../../../shared/templates/academic-paper.typ": *
 
 #show: paper-template.with(
   title: "The Catch-All Collapse",
