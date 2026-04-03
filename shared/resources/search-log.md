@@ -541,3 +541,20 @@ Sci-Hub now returns an HTML landing page (with CAPTCHA/altcha challenge) when ac
 **Result:** Found the 2010 version from Sprenger's website. Verified: correct title "BAYESIAN EPISTEMOLOGY", correct authors (Stephan Hartmann and Jan Sprenger), dated February 2, 2010 (matches publication year). Replaced the initially downloaded 2016 revision with this original version.
 
 **Saved as:** `shared/resources/HartmannSprenger2010_BayesianEpistemology.pdf`
+
+## 2026-04-04 -- Research: Infinitism for the epistemology game
+
+**Query:** Comprehensive research on infinitism as an epistemological position for use in defending infinitism in the epistemology game. Focus on Peter Klein's infinitism, the finite mind objection, actual/potential infinite, self-application, and strategies for surviving Rule 7.2 (merely promissory regress as loss condition).
+
+**Sources checked:**
+
+| Source | URL | Result |
+|--------|-----|--------|
+| Wikipedia, "Infinitism" | https://en.wikipedia.org/wiki/Infinitism | Good summary of Klein's PAC, PAA, objective/subjective availability, finite mind objection. Cites Klein 1999, Klein & Turri 2015. |
+| SEP, "Infinite Regress Arguments" | https://plato.stanford.edu/entries/infinite-regress/ | General treatment of infinite regress arguments, not specifically about infinitism. |
+| PhilPapers, Infinitism browse | https://philpapers.org/browse/infinitism | 130 entries. Found key recent papers: Murday 2024, Oakley 2019 (×2), Zhao 2021, Inusah 2020, Demircioglu 2018, Steup 2019, etc. |
+| IEP, Epistemology | https://www.iep.utm.edu/epistemo/ | General epistemology article; mentions regress problem but doesn't cover infinitism. |
+| SEP, Infinitism entry | (not found — entry doesn't exist under this URL) | No dedicated SEP entry on infinitism found. |
+| Klein & Turri IEP entry | (multiple URLs attempted, 404) | Could not locate. |
+
+**Result:** Research summary written to `papers/epistemology-game/runs/inf-zzz-003/research-infinitism.md`. Key findings: (1) Klein's infinitism derives from PAC + PAA; (2) Klein uses availability (objective + subjective) rather than current entertainment; (3) Klein doesn't directly address self-application in published work — the reconstruction is inferential; (4) the Atkinson & Peijnenburg probabilistic approach is the most promising non-standard version for surviving Rule 7.2; (5) Zhao 2021 shows Klein's finite-mind and distinction defenses may be incompatible. Major limitation: most primary sources are behind paywalls and could not be directly verified.
