@@ -3,7 +3,7 @@
 #show: paper-template.with(
   title: "Hypothesis Space for What?",
   subtitle: "Bayesianism and the Scoping Problem",
-  author: "Max Kaye, GPT-5.4 (OpenAI)",
+  author: "Max Kaye, Claude Opus 4.6 (Anthropic), GPT-5.4 (OpenAI)",
   date: "2026",
   abstract: [
     Bayesian epistemology is usually presented as a theory of how to update on evidence once a hypothesis space, prior, and likelihood structure are in place. This paper targets an earlier question that open-world inquiry cannot avoid: what is the evidence evidence for? A persistent cough is obviously evidence about disease, but it may also be evidence about housing, medication, workplace exposure, or public-health conditions. Bayesian updating begins only after a live problem-space has already been selected. We argue that this scoping step is not supplied by the thin Bayesian core of priors, likelihoods, and conditionalization itself. The framework can be supplemented with causal, model-selection, or awareness-growth machinery, but then the distinctively Bayesian part functions inside a broader epistemic package rather than constituting a complete epistemology of inquiry on its own.

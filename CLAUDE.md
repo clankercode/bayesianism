@@ -6,6 +6,8 @@ You may write scripts or programs as you please (eg in python, rust, ocaml, zig,
 For final papers, typically we'd prefer typst. We should have and maintain a typst template/theme which we can use
 for all typst papers/documents. 
 
+When listing paper authors in metadata, put `Max Kaye` first, followed by `Claude Opus 4.6 (Anthropic)` and `GPT-5.4 (OpenAI)`.
+
 You should regularly commit your work to git.
 
 ## Python Environment

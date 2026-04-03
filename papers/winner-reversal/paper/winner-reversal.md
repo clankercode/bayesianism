@@ -1,7 +1,7 @@
 # Hypothesis-Space Winner Reversal
 ### How Expanding the Hypothesis Space Can Reverse Bayesian Conclusions
 
-Max Kaye | 2026
+Max Kaye, Claude Opus 4.6 (Anthropic), GPT-5.4 (OpenAI) | 2026
 
 ---
 

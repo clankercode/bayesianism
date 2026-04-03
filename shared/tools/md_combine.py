@@ -14,7 +14,7 @@ Usage
         --input papers/evidence-individuation/paper/[0-9][0-9]-*.md \\
         --output papers/evidence-individuation/paper/evidence-individuation.md \\
         --title "The Evidence Individuation Problem" \\
-        --author "Max Kaye, Claude Opus 4.6 (Anthropic)"
+        --author "Max Kaye, Claude Opus 4.6 (Anthropic), GPT-5.4 (OpenAI)"
 """
 
 from __future__ import annotations
