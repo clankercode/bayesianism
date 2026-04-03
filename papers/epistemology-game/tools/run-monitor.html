@@ -1230,12 +1230,17 @@
       els.timelineStamp.textContent = run.turns.length + " turn" + (run.turns.length === 1 ? "" : "s") + " \u00b7 " + run.shortcode;
       const latestTurnNumber = run.latestTurn?.turnNumber || 0;
       const newTurnCount = Math.max(0, latestTurnNumber - previousLatestTurn);
-      if (els.followLatest.checked && wasNearBottom) { scrollTimelineToBottom(); }
-      else {
-        els.timeline.scrollTop = previousScrollTop;
+      /* Restore scroll position first to avoid visible jump */
+      els.timeline.scrollTop = previousScrollTop;
+      if (els.followLatest.checked && wasNearBottom && newTurnCount > 0) {
+        /* Only auto-scroll when new turns arrived and we were already at bottom */
+        requestAnimationFrame(function() { els.timeline.scrollTop = els.timeline.scrollHeight; });
+        state.timelinePendingCount = 0;
+        state.timelineDetached = false;
+        updateTimelineNotice();
+      } else {
         if (newTurnCount > 0) state.timelinePendingCount += newTurnCount;
         state.timelineDetached = !isNearBottom(els.timeline);
-        if (previousScrollHeight !== els.timeline.scrollHeight && !state.timelineDetached) state.timelineDetached = !isNearBottom(els.timeline);
         updateTimelineNotice();
       }
       state.latestTurnSeen.set(run.shortcode, latestTurnNumber);
