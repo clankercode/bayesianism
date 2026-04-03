@@ -67,7 +67,7 @@ These three failures compound each other:
 
 3. **Hypothesis space fragmentation**: By running two separate inferences instead of one, the agent forecloses the possibility of the evidence *jointly* supporting a unified theory. The evidence that most supports unification --- observations where electrical and magnetic effects co-occur --- is split between two inference problems and cannot play its proper evidential role.
 
-The unification interaction shows that the catch-all collapse and evidence individuation are not just "two structural problems at the foundation." In cases of theoretical unification --- which are among the most important episodes in the history of science --- they are *the same problem* viewed from different angles, and they produce a failure more severe than either alone.
+The unification interaction illustrates --- through a single but historically important case --- that the catch-all collapse and evidence individuation are not merely parallel problems. In cases of theoretical unification, they are *the same problem* viewed from different angles, and they produce a compound failure more severe than either alone. Whether this compounding is a general feature of open-world reasoning or specific to unification episodes is an open question; but the electromagnetism case, together with the structurally parallel wave-particle duality case (Section 4.8), suggests the interaction is not an isolated curiosity.
 
 ### 6.5 Connection to Winner Reversal
 

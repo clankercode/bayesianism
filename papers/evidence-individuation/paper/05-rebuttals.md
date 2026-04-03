@@ -76,7 +76,7 @@ Pearl's (2009) causal Bayesian networks provide a rigorous framework for represe
 
 #### Why It Fails
 
-The defense relocates the problem rather than solving it. Pearl (2009, p. 40) is himself explicit about this: behind every causal conclusion there must lie some causal assumption that is not discernible from the joint distribution and hence not testable in observational studies; commencing causal analysis requires untested, judgmental assumptions about the directed acyclic graph.
+The defense relocates the problem rather than solving it. Pearl (2009, p. 40) is himself explicit about this: behind every causal claim there must lie some causal assumption that is not discernible from the joint distribution and hence not testable in observational studies; commencing causal analysis requires untested, judgmental assumptions about the directed acyclic graph.
 
 The DAG must come from outside the Bayesian framework. It must be supplied by domain expertise, theoretical knowledge, or experimental intervention --- none of which are outputs of Bayesian conditionalization. The question "what is the correct DAG for these observations?" is precisely the individuation question in causal clothing.
 
