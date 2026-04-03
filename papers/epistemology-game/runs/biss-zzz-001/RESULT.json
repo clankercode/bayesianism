@@ -1,0 +1,14 @@
+{
+  "shortcode": "biss-zzz-001",
+  "school": "because-i-said-so",
+  "status": "complete",
+  "winner_role": "challenger",
+  "winner_name": "Ivo",
+  "loser_role": "defender",
+  "loser_name": "Tamsin",
+  "termination_reason": "self-application-failure",
+  "final_turn": 9,
+  "referee_involved": true,
+  "referee_name": "Mira",
+  "recorded_at": "2026-04-04T00:29:25+11:00"
+}

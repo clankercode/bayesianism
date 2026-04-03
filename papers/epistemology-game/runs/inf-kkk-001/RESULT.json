@@ -1,0 +1,14 @@
+{
+  "shortcode": "inf-kkk-001",
+  "school": "infinitism",
+  "status": "ended",
+  "winner_role": "defender",
+  "winner_name": "Tamsin",
+  "loser_role": "challenger",
+  "loser_name": "Ivo",
+  "termination_reason": "mutual_agreement_defense_successful",
+  "final_turn": 21,
+  "referee_involved": true,
+  "referee_name": "Mira",
+  "recorded_at": "2026-04-04T01:40:53+11:00"
+}

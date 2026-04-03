@@ -1,0 +1,14 @@
+{
+  "shortcode": "dog-zzz-001",
+  "school": "dogmatism",
+  "status": "ended",
+  "winner_role": "defender",
+  "winner_name": "Tamsin",
+  "loser_role": "challenger",
+  "loser_name": "Ivo",
+  "termination_reason": "Mutual agreement after referee ruling. No decisive Rule 7 violation found.",
+  "final_turn": 19,
+  "referee_involved": true,
+  "referee_name": "Mira",
+  "recorded_at": "2026-04-04T01:24:05+11:00"
+}

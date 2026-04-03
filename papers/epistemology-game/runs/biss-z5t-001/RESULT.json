@@ -1,0 +1,14 @@
+{
+  "shortcode": "biss-z5t-001",
+  "school": "because-i-said-so",
+  "status": "ended",
+  "winner_role": "challenger",
+  "winner_name": "Ivo",
+  "loser_role": "defender",
+  "loser_name": "Tamsin",
+  "termination_reason": "Referee ruled BISS fails self-application demand on vicious circularity (Rule 7.1) and vacuous standard (Rule 7.7)",
+  "final_turn": 15,
+  "referee_involved": true,
+  "referee_name": "Mira",
+  "recorded_at": "2026-04-04T00:37:22+11:00"
+}

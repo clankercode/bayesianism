@@ -1,0 +1,29 @@
+[0m
+> build · glm-5.1
+[0m
+[0m→ [0mRead ../../docs/game-rules-sketch.md
+[0m→ [0mRead RUN-CONFIG.md
+[0m→ [0mRead RULES-SNAPSHOT.md
+[0m→ [0mRead ../turn.schema.json
+[0m→ [0mRead ../result.schema.json
+[0m→ [0mRead RESULT.json
+[0m→ [0mRead referee/LAUNCH-PROMPT.md
+[0m→ [0mRead referee/kb.md
+[0m→ [0mRead referee/sources.md
+[0m✱ [0mGlob "*-epistgame-*.md"[90m in . · 0 matches[0m
+Now let me check for existing transcript files and the tmp directory.
+[0m
+[0m$ [0mls -la /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/biss-zzz-001/tmp 2>&1 || echo "tmp dir does not exist"
+total 0
+drwxr-xr-x 1 xertrov xertrov   0 Apr  3 23:51 .
+drwxr-xr-x 1 xertrov xertrov 174 Apr  3 23:51 ..
+[0m
+All startup files read. No transcript turns exist yet. The game is in `running` status with the defender (Tamsin) to move first.
+
+I'm ready. As referee Mira, I will observe and only intervene when:
+1. A participant posts a `call-referee` turn, or
+2. Orderly control needs restoring.
+
+Waiting for the first turn.
+
+EXIT 0

@@ -1,0 +1,24 @@
+# Run Config
+
+- Shortcode: fnd-zzz-001
+- Short prefix: fnd-zzz
+- School: foundationalism
+- School abbreviation: fnd
+- Started: 2026-04-04T00:55:46+11:00
+- First role: defender
+- Defender: Tamsin
+- Defender launcher: opencode
+- Defender model: zai-coding-plan/glm-5-turbo
+- Challenger: Ivo
+- Challenger launcher: opencode
+- Challenger model: zai-coding-plan/glm-5-turbo
+- Referee enabled: true
+- Referee: Mira
+- Referee launcher: opencode
+- Referee model: zai-coding-plan/glm-5-turbo
+- Transcript pattern: <DDD>-epistgame-foundationalism.md
+- Transcript is append-only: yes
+- Rewind requires acceptance: yes
+- End requires mutual agreement: yes
+- Temp directory: /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/fnd-zzz-001/tmp
+- Notes: foundationalism glm-5-turbo

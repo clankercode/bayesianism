@@ -1,0 +1,14 @@
+{
+  "shortcode": "fnd-zzz-001",
+  "school": "foundationalism",
+  "status": "complete",
+  "winner_role": "defender",
+  "winner_name": "Tamsin",
+  "loser_role": "challenger",
+  "loser_name": "Ivo",
+  "termination_reason": "foundationalism-survived-self-application",
+  "final_turn": 22,
+  "referee_involved": true,
+  "referee_name": "Mira",
+  "recorded_at": "2026-04-04T01:22:08+11:00"
+}

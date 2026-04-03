@@ -1,0 +1,22 @@
+# Run Config
+
+- Shortcode: biss-zzz-001
+- Short prefix: biss-zzz
+- School: because-i-said-so
+- Started: 2026-04-03T23:41:06+11:00
+- First role: defender
+- Defender: Tamsin
+- Defender launcher: opencode
+- Defender model: zai-coding-plan/glm-5.1
+- Challenger: Ivo
+- Challenger launcher: opencode
+- Challenger model: zai-coding-plan/glm-5.1
+- Referee enabled: true
+- Referee: Mira
+- Referee launcher: opencode
+- Referee model: zai-coding-plan/glm-5.1
+- Transcript pattern: <DDD>-epistgame-because-i-said-so.md
+- Transcript is append-only: yes
+- Rewind requires acceptance: yes
+- End requires mutual agreement: yes
+- Notes: fresh all-glm referee test

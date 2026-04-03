@@ -1,0 +1,1873 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Epistemology Game Run Monitor</title>
+  <style>
+    :root {
+      --bg: #f4efe4;
+      --panel: #fffaf0;
+      --panel-2: #f7f0de;
+      --line: #c5b79a;
+      --ink: #201b15;
+      --muted: #6d6358;
+      --accent: #14532d;
+      --accent-2: #9a3412;
+      --alert: #991b1b;
+      --chip: #ece1c8;
+      --shadow: 0 10px 24px rgba(32, 27, 21, 0.08);
+      --mono: "Iosevka Term", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      --sans: "Alegreya Sans", "Segoe UI", sans-serif;
+      --serif: "Alegreya", Georgia, serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background:
+        radial-gradient(circle at top left, rgba(20, 83, 45, 0.08), transparent 28%),
+        radial-gradient(circle at top right, rgba(154, 52, 18, 0.08), transparent 24%),
+        linear-gradient(180deg, #f8f4ea 0%, var(--bg) 100%);
+      color: var(--ink);
+    }
+
+    .app {
+      max-width: 1680px;
+      margin: 0 auto;
+      padding: 18px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .hero,
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      padding: 18px 20px;
+      border-radius: 20px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: start;
+      flex-wrap: wrap;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      font-family: var(--serif);
+      letter-spacing: 0.01em;
+    }
+
+    h1 {
+      font-size: clamp(1.75rem, 3vw, 2.6rem);
+    }
+
+    .subtle {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .control-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    input,
+    select,
+    button,
+    textarea {
+      font: inherit;
+    }
+
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fffdf8;
+      padding: 10px 12px;
+      color: var(--ink);
+    }
+
+    button {
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff9ef;
+      padding: 10px 16px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    button.secondary {
+      background: transparent;
+      color: var(--ink);
+      border-color: var(--line);
+    }
+
+    button:hover {
+      filter: brightness(1.02);
+    }
+
+    .toggle-row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+
+    .toggle input {
+      accent-color: var(--accent);
+    }
+
+    .status-strip {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--chip);
+      color: var(--ink);
+      font-size: 0.92rem;
+      border: 1px solid rgba(32, 27, 21, 0.08);
+    }
+
+    .badge.live::before,
+    .badge.warn::before,
+    .badge.off::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+      background: var(--muted);
+    }
+
+    .badge.live::before {
+      background: #15803d;
+      box-shadow: 0 0 0 4px rgba(21, 128, 61, 0.14);
+    }
+
+    .badge.warn::before {
+      background: #b45309;
+    }
+
+    .badge.off::before {
+      background: #6b7280;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(360px, 1.6fr) minmax(320px, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .stack {
+      display: grid;
+      gap: 18px;
+    }
+
+    .panel {
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    .panel-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, var(--panel-2), var(--panel));
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .panel-body {
+      padding: 16px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fffdf8;
+      padding: 12px 14px;
+      min-height: 92px;
+    }
+
+    .card-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .card-value {
+      font-size: 1rem;
+      line-height: 1.35;
+      font-weight: 700;
+      word-break: break-word;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 14px;
+      max-height: 72vh;
+      overflow: auto;
+      padding-right: 4px;
+      scroll-behavior: smooth;
+    }
+
+    .turn {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fffdf8;
+      overflow: hidden;
+    }
+
+    .turn.changed {
+      outline: 3px solid rgba(20, 83, 45, 0.2);
+    }
+
+    .turn-head {
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(197, 183, 154, 0.7);
+      background: #faf4e5;
+      display: grid;
+      gap: 8px;
+    }
+
+    .turn-title {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      font-weight: 800;
+    }
+
+    .turn-meta {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: var(--chip);
+      font-size: 0.82rem;
+      color: var(--ink);
+      border: 1px solid rgba(32, 27, 21, 0.08);
+    }
+
+    .turn-body {
+      padding: 14px;
+    }
+
+    .markdown-body {
+      font-family: var(--serif);
+      line-height: 1.55;
+      font-size: 1rem;
+    }
+
+    .markdown-body > :first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body > :last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body h1,
+    .markdown-body h2,
+    .markdown-body h3,
+    .markdown-body h4,
+    .markdown-body h5,
+    .markdown-body h6 {
+      margin: 1.1em 0 0.45em;
+      font-family: var(--serif);
+      line-height: 1.2;
+    }
+
+    .markdown-body p,
+    .markdown-body ul,
+    .markdown-body ol,
+    .markdown-body blockquote,
+    .markdown-body table,
+    .markdown-body pre {
+      margin: 0 0 0.9em;
+    }
+
+    .markdown-body ul,
+    .markdown-body ol {
+      padding-left: 1.4em;
+    }
+
+    .markdown-body li + li {
+      margin-top: 0.2em;
+    }
+
+    .markdown-body blockquote {
+      border-left: 4px solid var(--line);
+      padding: 0.15em 0 0.15em 1em;
+      color: var(--muted);
+      background: rgba(247, 240, 222, 0.45);
+    }
+
+    .markdown-body code {
+      font-family: var(--mono);
+      font-size: 0.92em;
+      background: rgba(236, 225, 200, 0.7);
+      padding: 0.1em 0.32em;
+      border-radius: 6px;
+    }
+
+    .markdown-body pre {
+      background: #f7f0de;
+      border: 1px solid rgba(197, 183, 154, 0.7);
+      border-radius: 12px;
+      padding: 12px;
+      overflow: auto;
+    }
+
+    .markdown-body pre code {
+      background: transparent;
+      padding: 0;
+      border-radius: 0;
+    }
+
+    .markdown-body hr {
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin: 1.1em 0;
+    }
+
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+
+    .markdown-body th,
+    .markdown-body td {
+      border: 1px solid var(--line);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .markdown-body th {
+      background: #faf4e5;
+    }
+
+    .turn-body pre,
+    .log pre,
+    .artifact-preview pre,
+    .raw-box {
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 0.88rem;
+      line-height: 1.42;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .log-list,
+    .artifact-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .log,
+    .artifact-preview,
+    .run-list {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fffdf8;
+      overflow: hidden;
+    }
+
+    .log-head,
+    .artifact-head {
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(197, 183, 154, 0.7);
+      background: #faf4e5;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .log-body,
+    .artifact-body {
+      padding: 12px;
+      max-height: 280px;
+      overflow: auto;
+    }
+
+    .run-list {
+      max-height: 260px;
+      overflow: auto;
+    }
+
+    .run-row {
+      border-bottom: 1px solid rgba(197, 183, 154, 0.6);
+      padding: 10px 12px;
+      display: grid;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .run-row:last-child {
+      border-bottom: 0;
+    }
+
+    .run-row.active {
+      background: #f1ead7;
+    }
+
+    .run-row-title {
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .mini {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .artifact-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .artifact-button {
+      border: 1px solid var(--line);
+      background: #f7f0de;
+      color: var(--ink);
+      padding: 8px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      text-align: left;
+    }
+
+    .artifact-button.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff9ef;
+    }
+
+    .timeline-toolbar {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      min-height: 40px;
+    }
+
+    .timeline-notice {
+      font-size: 0.9rem;
+      color: var(--accent-2);
+      font-weight: 700;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .empty {
+      padding: 18px;
+      border: 1px dashed var(--line);
+      border-radius: 16px;
+      color: var(--muted);
+      background: rgba(255, 253, 248, 0.8);
+    }
+
+    .warning {
+      color: var(--alert);
+      font-weight: 700;
+    }
+
+    details.raw-details {
+      margin-top: 12px;
+    }
+
+    details.raw-details summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .muted-link {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px dotted currentColor;
+    }
+
+    .mono {
+      font-family: var(--mono);
+    }
+
+    @media (max-width: 1120px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .app {
+        padding: 12px;
+      }
+
+      .hero,
+      .panel-body {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <section class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>Epistemology Game Run Monitor</h1>
+          <div class="subtle">
+            Single-file local viewer for live dialogue runs. Best in Chromium-based browsers with directory access enabled.
+          </div>
+        </div>
+        <div class="status-strip" id="status-strip">
+          <span class="badge off">No directory selected</span>
+        </div>
+      </div>
+
+      <div class="control-grid">
+        <div class="field">
+          <label>Runs Directory</label>
+          <div class="toggle-row">
+            <button id="pick-dir">Choose Runs Directory</button>
+            <button id="quick-runs" class="secondary">Quick Load ../runs</button>
+            <button id="refresh" class="secondary">Refresh Now</button>
+            <button id="load-snapshot" class="secondary">Snapshot Fallback</button>
+          </div>
+          <div class="subtle mono" id="dir-label">Select <code>papers/epistemology-game/runs</code> or the repo root.</div>
+          <input id="snapshot-input" type="file" webkitdirectory multiple hidden>
+        </div>
+
+        <div class="field">
+          <label for="run-select">Selected Run</label>
+          <select id="run-select" disabled>
+            <option value="">No run selected</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="poll-ms">Poll Every</label>
+          <input id="poll-ms" type="number" min="1000" step="500" value="3000">
+        </div>
+
+        <div class="field">
+          <label>Viewer Options</label>
+          <div class="toggle-row">
+            <label class="toggle"><input id="auto-refresh" type="checkbox" checked> Auto refresh</label>
+            <label class="toggle"><input id="follow-latest" type="checkbox" checked> Follow latest turn</label>
+            <label class="toggle"><input id="show-thinking" type="checkbox" checked> Show thinking/log detail</label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="layout">
+      <div class="stack">
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Run Summary</h2>
+            <div class="mini" id="summary-stamp">No refresh yet.</div>
+          </div>
+          <div class="panel-body">
+            <div class="cards" id="summary-cards"></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Transcript Timeline</h2>
+            <div class="mini" id="timeline-stamp">Waiting for run selection.</div>
+          </div>
+          <div class="panel-body">
+            <div class="timeline-toolbar">
+              <div class="timeline-notice" id="timeline-notice"></div>
+              <button id="go-bottom" class="secondary hidden">Go to Bottom</button>
+            </div>
+            <div id="timeline" class="timeline">
+              <div class="empty">Choose a runs directory to load transcript turns.</div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="stack">
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Runs</h2>
+            <div class="mini" id="runs-count">0 runs</div>
+          </div>
+          <div class="panel-body">
+            <div id="run-list" class="run-list">
+              <div class="empty">No runs loaded.</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Logs</h2>
+            <div class="mini" id="logs-stamp">Latest log activity will appear here.</div>
+          </div>
+          <div class="panel-body">
+            <div id="logs" class="log-list">
+              <div class="empty">No log files loaded.</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Artifacts</h2>
+            <div class="mini" id="artifacts-stamp">Config, result, and raw file previews.</div>
+          </div>
+          <div class="panel-body">
+            <div id="artifact-toolbar" class="artifact-toolbar"></div>
+            <div id="artifact-preview" class="artifact-preview" style="margin-top:12px;">
+              <div class="artifact-head">No file selected</div>
+              <div class="artifact-body">
+                <div class="empty">Select a run and then choose a file to preview.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/lib/marked.umd.js"></script>
+  <script>
+    const state = {
+      sourceMode: null,
+      runsDirHandle: null,
+      runsDirLabel: "",
+      relativeBaseUrl: "",
+      snapshotFiles: null,
+      runs: [],
+      selectedShortcode: "",
+      pollMs: 3000,
+      timer: null,
+      lastRefreshAt: null,
+      previousTurnMap: new Map(),
+      latestTurnSeen: new Map(),
+      activeArtifactPath: "",
+      timelinePendingCount: 0,
+      timelineDetached: false,
+    };
+
+    const HANDLE_DB_NAME = "epistemology-game-run-monitor";
+    const HANDLE_STORE_NAME = "handles";
+    const HANDLE_KEY = "runs-dir";
+
+    const els = {
+      pickDir: document.getElementById("pick-dir"),
+      quickRuns: document.getElementById("quick-runs"),
+      refresh: document.getElementById("refresh"),
+      loadSnapshot: document.getElementById("load-snapshot"),
+      snapshotInput: document.getElementById("snapshot-input"),
+      dirLabel: document.getElementById("dir-label"),
+      runSelect: document.getElementById("run-select"),
+      pollMs: document.getElementById("poll-ms"),
+      autoRefresh: document.getElementById("auto-refresh"),
+      followLatest: document.getElementById("follow-latest"),
+      showThinking: document.getElementById("show-thinking"),
+      summaryCards: document.getElementById("summary-cards"),
+      summaryStamp: document.getElementById("summary-stamp"),
+      timeline: document.getElementById("timeline"),
+      timelineStamp: document.getElementById("timeline-stamp"),
+      timelineNotice: document.getElementById("timeline-notice"),
+      goBottom: document.getElementById("go-bottom"),
+      runList: document.getElementById("run-list"),
+      runsCount: document.getElementById("runs-count"),
+      logs: document.getElementById("logs"),
+      logsStamp: document.getElementById("logs-stamp"),
+      artifactToolbar: document.getElementById("artifact-toolbar"),
+      artifactPreview: document.getElementById("artifact-preview"),
+      statusStrip: document.getElementById("status-strip"),
+      artifactsStamp: document.getElementById("artifacts-stamp"),
+    };
+
+    function escapeHtml(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function stripAnsi(text) {
+      return text.replace(/\u001b(?:[@-Z\\-_]|\[[0-?]*[ -/]*[@-~])/g, "");
+    }
+
+    function markdownToHtml(text) {
+      const clean = String(text || "").replace(/^[\u200B\u200C\u200D\u200E\u200F\uFEFF]/, "");
+      if (window.marked?.parse) {
+        return window.marked.parse(clean, {
+          gfm: true,
+          breaks: false,
+          headerIds: false,
+          mangle: false,
+        });
+      }
+      return `<pre>${escapeHtml(clean)}</pre>`;
+    }
+
+    function renderMarkdownBlock(text) {
+      return `<div class="markdown-body">${markdownToHtml(text)}</div>`;
+    }
+
+    function formatTime(ts) {
+      if (!ts) return "n/a";
+      const date = ts instanceof Date ? ts : new Date(ts);
+      if (Number.isNaN(date.getTime())) return String(ts);
+      return date.toLocaleString();
+    }
+
+    function formatRelative(ts) {
+      if (!ts) return "n/a";
+      const date = ts instanceof Date ? ts : new Date(ts);
+      if (Number.isNaN(date.getTime())) return "n/a";
+      const diffMs = Date.now() - date.getTime();
+      const abs = Math.abs(diffMs);
+      const units = [
+        ["day", 86400000],
+        ["hour", 3600000],
+        ["minute", 60000],
+        ["second", 1000],
+      ];
+      for (const [name, size] of units) {
+        if (abs >= size || name === "second") {
+          const value = Math.round(diffMs / size);
+          return new Intl.RelativeTimeFormat(undefined, { numeric: "auto" }).format(-value, name);
+        }
+      }
+      return "just now";
+    }
+
+    function formatBytes(value) {
+      if (!Number.isFinite(value)) return "0 B";
+      if (value < 1024) return `${value} B`;
+      const units = ["KiB", "MiB", "GiB"];
+      let num = value;
+      let idx = -1;
+      while (num >= 1024 && idx < units.length - 1) {
+        num /= 1024;
+        idx += 1;
+      }
+      return `${num.toFixed(idx === 0 ? 1 : 2)} ${units[idx]}`;
+    }
+
+    function tailLines(text, maxLines) {
+      const lines = text.split(/\r?\n/);
+      return lines.length <= maxLines ? text : lines.slice(-maxLines).join("\n");
+    }
+
+    function canUseRelativeFetch() {
+      return location.protocol === "http:" || location.protocol === "https:";
+    }
+
+    function isNearBottom(node, threshold = 48) {
+      if (!node) return true;
+      const distance = node.scrollHeight - node.clientHeight - node.scrollTop;
+      return distance <= threshold;
+    }
+
+    function scrollTimelineToBottom() {
+      els.timeline.scrollTop = els.timeline.scrollHeight;
+      state.timelinePendingCount = 0;
+      state.timelineDetached = false;
+      updateTimelineNotice();
+    }
+
+    function updateTimelineNotice() {
+      const messages = [];
+      if (state.timelinePendingCount > 0) {
+        messages.push(`${state.timelinePendingCount} new turn${state.timelinePendingCount === 1 ? "" : "s"}`);
+      }
+      if (state.timelineDetached) {
+        messages.push("Reading older turns");
+      }
+      els.timelineNotice.textContent = messages.join(" · ");
+      const shouldShowButton = state.timelineDetached || state.timelinePendingCount > 0;
+      els.goBottom.classList.toggle("hidden", !shouldShowButton);
+      if (state.timelinePendingCount > 0) {
+        els.goBottom.textContent = `Go to Bottom (${state.timelinePendingCount} new)`;
+      } else {
+        els.goBottom.textContent = "Go to Bottom";
+      }
+    }
+
+    function parseCsv(text) {
+      const rows = [];
+      let row = [];
+      let cell = "";
+      let quoted = false;
+      for (let i = 0; i < text.length; i += 1) {
+        const ch = text[i];
+        if (quoted) {
+          if (ch === '"' && text[i + 1] === '"') {
+            cell += '"';
+            i += 1;
+          } else if (ch === '"') {
+            quoted = false;
+          } else {
+            cell += ch;
+          }
+        } else if (ch === '"') {
+          quoted = true;
+        } else if (ch === ",") {
+          row.push(cell);
+          cell = "";
+        } else if (ch === "\n") {
+          row.push(cell);
+          rows.push(row);
+          row = [];
+          cell = "";
+        } else if (ch !== "\r") {
+          cell += ch;
+        }
+      }
+      if (cell.length || row.length) {
+        row.push(cell);
+        rows.push(row);
+      }
+      if (!rows.length) return [];
+      const headers = rows[0];
+      return rows.slice(1).filter((r) => r.some((value) => value !== "")).map((r) => {
+        const item = {};
+        headers.forEach((header, idx) => {
+          item[header] = r[idx] ?? "";
+        });
+        return item;
+      });
+    }
+
+    function parseFrontmatter(text) {
+      if (!text.startsWith("---\n") && !text.startsWith("---\r\n")) {
+        return { meta: {}, body: text };
+      }
+      const end = text.indexOf("\n---", 4);
+      if (end === -1) {
+        return { meta: {}, body: text };
+      }
+      const raw = text.slice(4, end).split(/\r?\n/);
+      const meta = {};
+      for (const line of raw) {
+        if (!line.trim()) continue;
+        const idx = line.indexOf(":");
+        if (idx === -1) continue;
+        const key = line.slice(0, idx).trim();
+        let value = line.slice(idx + 1).trim();
+        if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) {
+          value = value.slice(1, -1);
+        } else if (value === "true") {
+          value = true;
+        } else if (value === "false") {
+          value = false;
+        } else if (value === "null") {
+          value = null;
+        } else if (/^-?\d+$/.test(value)) {
+          value = Number(value);
+        }
+        meta[key] = value;
+      }
+      const body = text.slice(text.indexOf("\n", end + 4) + 1);
+      return { meta, body };
+    }
+
+    function inferRunLabel(run) {
+      const model = run.registry?.defender_model || run.config?.["Defender model"] || "unknown";
+      return `${run.shortcode} · ${run.school || "unknown school"} · ${model}`;
+    }
+
+    async function fileFromHandle(fileHandle) {
+      const file = await fileHandle.getFile();
+      return {
+        name: file.name,
+        text: await file.text(),
+        lastModified: file.lastModified,
+        size: file.size,
+      };
+    }
+
+    async function tryGetFileHandle(dirHandle, name) {
+      try {
+        return await dirHandle.getFileHandle(name);
+      } catch {
+        return null;
+      }
+    }
+
+    async function tryGetDirHandle(dirHandle, name) {
+      try {
+        return await dirHandle.getDirectoryHandle(name);
+      } catch {
+        return null;
+      }
+    }
+
+    async function resolveRunsDir(baseHandle) {
+      const directRegistry = await tryGetFileHandle(baseHandle, "registry.csv");
+      const directSchema = await tryGetFileHandle(baseHandle, "turn.schema.json");
+      if (directRegistry && directSchema) {
+        return { handle: baseHandle, label: baseHandle.name || "runs" };
+      }
+
+      const papers = await tryGetDirHandle(baseHandle, "papers");
+      if (papers) {
+        const ep = await tryGetDirHandle(papers, "epistemology-game");
+        if (ep) {
+          const runs = await tryGetDirHandle(ep, "runs");
+          if (runs) {
+            return { handle: runs, label: `${baseHandle.name}/papers/epistemology-game/runs` };
+          }
+        }
+      }
+
+      const runs = await tryGetDirHandle(baseHandle, "runs");
+      if (runs) {
+        const registry = await tryGetFileHandle(runs, "registry.csv");
+        if (registry) {
+          return { handle: runs, label: `${baseHandle.name}/runs` };
+        }
+      }
+
+      throw new Error("Could not find papers/epistemology-game/runs in the selected directory.");
+    }
+
+    async function readTextFileByName(dirHandle, name) {
+      const handle = await tryGetFileHandle(dirHandle, name);
+      if (!handle) return null;
+      const data = await fileFromHandle(handle);
+      return { ...data, path: name };
+    }
+
+    async function fetchRelativeText(baseUrl, relativePath) {
+      const response = await fetch(new URL(relativePath, baseUrl));
+      if (!response.ok) {
+        return null;
+      }
+      return {
+        path: relativePath,
+        name: relativePath.split("/").pop(),
+        text: stripAnsi(await response.text()),
+        lastModified: Date.now(),
+        size: Number(response.headers.get("content-length")) || 0,
+      };
+    }
+
+    function openHandleDb() {
+      return new Promise((resolve, reject) => {
+        const request = indexedDB.open(HANDLE_DB_NAME, 1);
+        request.onupgradeneeded = () => {
+          request.result.createObjectStore(HANDLE_STORE_NAME);
+        };
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+    }
+
+    async function saveStoredRunsHandle(handle) {
+      if (!window.indexedDB) return;
+      const db = await openHandleDb();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(HANDLE_STORE_NAME, "readwrite");
+        tx.objectStore(HANDLE_STORE_NAME).put(handle, HANDLE_KEY);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+      db.close();
+    }
+
+    async function loadStoredRunsHandle() {
+      if (!window.indexedDB) return null;
+      const db = await openHandleDb();
+      const value = await new Promise((resolve, reject) => {
+        const tx = db.transaction(HANDLE_STORE_NAME, "readonly");
+        const request = tx.objectStore(HANDLE_STORE_NAME).get(HANDLE_KEY);
+        request.onsuccess = () => resolve(request.result || null);
+        request.onerror = () => reject(request.error);
+      });
+      db.close();
+      return value;
+    }
+
+    async function ensureReadPermission(handle) {
+      if (!handle?.queryPermission) return true;
+      let permission = await handle.queryPermission({ mode: "read" });
+      if (permission === "granted") return true;
+      if (permission === "prompt") {
+        permission = await handle.requestPermission({ mode: "read" });
+      }
+      return permission === "granted";
+    }
+
+    async function listDirectoryEntries(dirHandle) {
+      const entries = [];
+      for await (const [name, handle] of dirHandle.entries()) {
+        entries.push({ name, kind: handle.kind, handle });
+      }
+      entries.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+      return entries;
+    }
+
+    function parseRunConfigMarkdown(text) {
+      const out = {};
+      for (const line of text.split(/\r?\n/)) {
+        const match = line.match(/^- ([^:]+):\s*(.*)$/);
+        if (match) {
+          out[match[1]] = match[2];
+        }
+      }
+      return out;
+    }
+
+    async function loadLiveRuns() {
+      const registryText = await readTextFileByName(state.runsDirHandle, "registry.csv");
+      const registryRows = registryText ? parseCsv(registryText.text) : [];
+      const registryMap = new Map(registryRows.map((row) => [row.shortcode, row]));
+
+      const entries = await listDirectoryEntries(state.runsDirHandle);
+      const runDirs = entries.filter((entry) => entry.kind === "directory");
+      const runs = [];
+
+      for (const entry of runDirs) {
+        const configFile = await readTextFileByName(entry.handle, "RUN-CONFIG.md");
+        if (!configFile) continue;
+        const config = parseRunConfigMarkdown(configFile.text);
+        const resultFile = await readTextFileByName(entry.handle, "RESULT.json");
+        const logsDir = await tryGetDirHandle(entry.handle, "logs");
+        const rootEntries = await listDirectoryEntries(entry.handle);
+        const transcriptFiles = rootEntries
+          .filter((item) => item.kind === "file" && /^\d{3}-epistgame-.*\.md$/.test(item.name))
+          .map((item) => item.handle);
+        const turns = [];
+        for (const fileHandle of transcriptFiles) {
+          const file = await fileFromHandle(fileHandle);
+          const parsed = parseFrontmatter(file.text);
+          turns.push({
+            name: file.name,
+            text: file.text,
+            lastModified: file.lastModified,
+            size: file.size,
+            meta: parsed.meta,
+            body: parsed.body,
+            turnNumber: Number.parseInt(file.name.slice(0, 3), 10),
+          });
+        }
+        turns.sort((a, b) => a.turnNumber - b.turnNumber);
+
+        const logs = [];
+        if (logsDir) {
+          for (const item of await listDirectoryEntries(logsDir)) {
+            if (item.kind !== "file" || !item.name.endsWith(".log")) continue;
+            const file = await fileFromHandle(item.handle);
+            logs.push({
+              name: item.name,
+              path: `logs/${item.name}`,
+              text: stripAnsi(file.text),
+              lastModified: file.lastModified,
+              size: file.size,
+            });
+          }
+          logs.sort((a, b) => a.name.localeCompare(b.name));
+        }
+
+        const artifacts = [];
+        for (const item of rootEntries) {
+          if (item.kind !== "file") continue;
+          if (item.name === "RUN-CONFIG.env") continue;
+          const file = await fileFromHandle(item.handle);
+          artifacts.push({
+            path: item.name,
+            name: item.name,
+            text: stripAnsi(file.text),
+            lastModified: file.lastModified,
+            size: file.size,
+          });
+        }
+        if (logsDir) {
+          for (const item of await listDirectoryEntries(logsDir)) {
+            if (item.kind !== "file") continue;
+            const file = await fileFromHandle(item.handle);
+            artifacts.push({
+              path: `logs/${item.name}`,
+              name: `logs/${item.name}`,
+              text: stripAnsi(file.text),
+              lastModified: file.lastModified,
+              size: file.size,
+            });
+          }
+        }
+        artifacts.sort((a, b) => a.path.localeCompare(b.path, undefined, { numeric: true }));
+
+        let result = null;
+        if (resultFile) {
+          try {
+            result = JSON.parse(resultFile.text);
+          } catch {
+            result = { status: "invalid-json" };
+          }
+        }
+
+        const latestTurn = turns[turns.length - 1] || null;
+        const lastActivity = [
+          latestTurn?.lastModified || 0,
+          ...logs.map((log) => log.lastModified || 0),
+          resultFile?.lastModified || 0,
+          configFile.lastModified || 0,
+        ].reduce((a, b) => Math.max(a, b), 0);
+
+        runs.push({
+          shortcode: entry.name,
+          school: config["School"] || registryMap.get(entry.name)?.school || "",
+          registry: registryMap.get(entry.name) || null,
+          config,
+          configFile,
+          result,
+          logs,
+          artifacts,
+          turns,
+          latestTurn,
+          lastActivity,
+          live: Date.now() - lastActivity < 30000,
+          pathLabel: state.runsDirLabel ? `${state.runsDirLabel}/${entry.name}` : entry.name,
+        });
+      }
+
+      runs.sort((a, b) => {
+        const aTime = a.lastActivity || 0;
+        const bTime = b.lastActivity || 0;
+        if (aTime !== bTime) return bTime - aTime;
+        return a.shortcode.localeCompare(b.shortcode, undefined, { numeric: true });
+      });
+      return runs;
+    }
+
+    async function loadRelativeRuns() {
+      const registryFile = await fetchRelativeText(state.relativeBaseUrl, "registry.csv");
+      if (!registryFile) {
+        throw new Error("Could not fetch ../runs/registry.csv from the monitor location.");
+      }
+      const registryRows = parseCsv(registryFile.text);
+      const runs = [];
+
+      for (const row of registryRows) {
+        const shortcode = row.shortcode;
+        const configFile = await fetchRelativeText(state.relativeBaseUrl, `${shortcode}/RUN-CONFIG.md`);
+        if (!configFile) continue;
+        const resultFile = await fetchRelativeText(state.relativeBaseUrl, `${shortcode}/RESULT.json`);
+        const rulesFile = await fetchRelativeText(state.relativeBaseUrl, `${shortcode}/RULES-SNAPSHOT.md`);
+
+        const artifacts = [configFile];
+        if (resultFile) artifacts.push(resultFile);
+        if (rulesFile) artifacts.push(rulesFile);
+
+        const logs = [];
+        for (const name of ["defender.log", "challenger.log", "referee.log"]) {
+          const file = await fetchRelativeText(state.relativeBaseUrl, `${shortcode}/logs/${name}`);
+          if (file) {
+            file.path = `logs/${name}`;
+            file.name = `logs/${name}`;
+            logs.push(file);
+            artifacts.push(file);
+          }
+        }
+
+        const turns = [];
+        for (let idx = 1; idx <= 999; idx += 1) {
+          const ddd = String(idx).padStart(3, "0");
+          const file = await fetchRelativeText(state.relativeBaseUrl, `${shortcode}/${ddd}-epistgame-${row.school}.md`);
+          if (!file) {
+            break;
+          }
+          const parsed = parseFrontmatter(file.text);
+          turns.push({
+            name: file.name,
+            text: file.text,
+            lastModified: file.lastModified,
+            size: file.size,
+            meta: parsed.meta,
+            body: parsed.body,
+            turnNumber: idx,
+          });
+          artifacts.push(file);
+        }
+
+        let result = null;
+        if (resultFile) {
+          try {
+            result = JSON.parse(resultFile.text);
+          } catch {
+            result = { status: "invalid-json" };
+          }
+        }
+
+        const latestTurn = turns[turns.length - 1] || null;
+        const lastActivity = [
+          configFile.lastModified || 0,
+          resultFile?.lastModified || 0,
+          ...logs.map((log) => log.lastModified || 0),
+          latestTurn?.lastModified || 0,
+        ].reduce((a, b) => Math.max(a, b), 0);
+
+        runs.push({
+          shortcode,
+          school: row.school,
+          registry: row,
+          config: parseRunConfigMarkdown(configFile.text),
+          configFile,
+          result,
+          logs,
+          artifacts,
+          turns,
+          latestTurn,
+          lastActivity,
+          live: true,
+          pathLabel: `../runs/${shortcode}`,
+        });
+      }
+
+      runs.sort((a, b) => (b.lastActivity || 0) - (a.lastActivity || 0));
+      return runs;
+    }
+
+    function buildRunsFromSnapshot(files) {
+      const byRun = new Map();
+      const runsRootMarker = /papers\/epistemology-game\/runs\/([^/]+)\/(.+)$/;
+      for (const file of files) {
+        const rel = file.webkitRelativePath || file.name;
+        const match = rel.replaceAll("\\", "/").match(runsRootMarker);
+        if (!match) continue;
+        const shortcode = match[1];
+        const innerPath = match[2];
+        if (!byRun.has(shortcode)) {
+          byRun.set(shortcode, {
+            shortcode,
+            school: "",
+            registry: null,
+            config: {},
+            result: null,
+            logs: [],
+            artifacts: [],
+            turns: [],
+            latestTurn: null,
+            lastActivity: 0,
+            live: false,
+            pathLabel: shortcode,
+          });
+        }
+        const run = byRun.get(shortcode);
+        const text = file.type.startsWith("text") || /\.(md|json|log|env|csv|txt)$/i.test(file.name);
+        const readerPromise = text ? file.text() : Promise.resolve("");
+        run._pending = run._pending || [];
+        run._pending.push(readerPromise.then((content) => {
+          const clean = stripAnsi(content);
+          const item = {
+            path: innerPath,
+            name: innerPath,
+            text: clean,
+            lastModified: file.lastModified,
+            size: file.size,
+          };
+          run.artifacts.push(item);
+          if (innerPath === "RUN-CONFIG.md") {
+            run.config = parseRunConfigMarkdown(clean);
+            run.school = run.config["School"] || run.school;
+          } else if (innerPath === "RESULT.json") {
+            try {
+              run.result = JSON.parse(clean);
+            } catch {
+              run.result = { status: "invalid-json" };
+            }
+          } else if (/^logs\/.+\.log$/.test(innerPath)) {
+            run.logs.push(item);
+          } else if (/^\d{3}-epistgame-.*\.md$/.test(innerPath)) {
+            const parsed = parseFrontmatter(clean);
+            run.turns.push({
+              name: innerPath,
+              text: clean,
+              lastModified: file.lastModified,
+              size: file.size,
+              meta: parsed.meta,
+              body: parsed.body,
+              turnNumber: Number.parseInt(innerPath.slice(0, 3), 10),
+            });
+          }
+          run.lastActivity = Math.max(run.lastActivity, file.lastModified || 0);
+        }));
+      }
+
+      return Promise.all(Array.from(byRun.values()).flatMap((run) => run._pending || [])).then(() => {
+        const runs = Array.from(byRun.values()).map((run) => {
+          run.turns.sort((a, b) => a.turnNumber - b.turnNumber);
+          run.latestTurn = run.turns[run.turns.length - 1] || null;
+          run.logs.sort((a, b) => a.name.localeCompare(b.name));
+          run.artifacts.sort((a, b) => a.path.localeCompare(b.path, undefined, { numeric: true }));
+          delete run._pending;
+          return run;
+        });
+        runs.sort((a, b) => (b.lastActivity || 0) - (a.lastActivity || 0));
+        return runs;
+      });
+    }
+
+    function setStatusBadges(run) {
+      const badges = [];
+      if (state.sourceMode === "live") {
+        badges.push(`<span class="badge live">Live directory mode</span>`);
+      } else if (state.sourceMode === "relative") {
+        badges.push(`<span class="badge warn">Relative ../runs mode</span>`);
+      } else if (state.sourceMode === "snapshot") {
+        badges.push(`<span class="badge warn">Snapshot mode only</span>`);
+      } else {
+        badges.push(`<span class="badge off">No directory selected</span>`);
+      }
+
+      if (run) {
+        badges.push(`<span class="badge ${run.live ? "live" : "warn"}">${escapeHtml(run.shortcode)}</span>`);
+        badges.push(`<span class="badge">${escapeHtml(run.school || "unknown school")}</span>`);
+        badges.push(`<span class="badge">${escapeHtml(run.result?.status || run.config["Referee enabled"] || "running")}</span>`);
+      }
+
+      if (state.lastRefreshAt) {
+        badges.push(`<span class="badge">Refreshed ${escapeHtml(formatRelative(state.lastRefreshAt))}</span>`);
+      }
+
+      els.statusStrip.innerHTML = badges.join("");
+    }
+
+    function renderSummary(run) {
+      if (!run) {
+        els.summaryCards.innerHTML = `<div class="empty">No run selected.</div>`;
+        els.summaryStamp.textContent = "No refresh yet.";
+        return;
+      }
+
+      const resultStatus = run.result?.status || "running";
+      const latestTurn = run.latestTurn?.turnNumber || 0;
+      const models = [
+        run.config["Defender model"],
+        run.config["Challenger model"],
+        run.config["Referee model"],
+      ].filter(Boolean).join(" / ");
+
+      const cards = [
+        ["Shortcode", run.shortcode],
+        ["School", run.school || "unknown"],
+        ["Result Status", resultStatus],
+        ["Latest Turn", latestTurn ? `#${latestTurn}` : "none yet"],
+        ["Transcript Files", String(run.turns.length)],
+        ["Last Activity", formatTime(run.lastActivity)],
+        ["Activity Age", formatRelative(run.lastActivity)],
+        ["Models", models || "n/a"],
+        ["Notes", run.config["Notes"] || "n/a"],
+        ["Directory", run.pathLabel],
+      ];
+
+      els.summaryCards.innerHTML = cards.map(([label, value]) => `
+        <div class="card">
+          <div class="card-label">${escapeHtml(label)}</div>
+          <div class="card-value">${escapeHtml(value)}</div>
+        </div>
+      `).join("");
+      els.summaryStamp.textContent = `Last refreshed ${formatTime(state.lastRefreshAt)}.`;
+    }
+
+    function renderRunsList() {
+      els.runsCount.textContent = `${state.runs.length} run${state.runs.length === 1 ? "" : "s"}`;
+      if (!state.runs.length) {
+        els.runList.innerHTML = `<div class="empty">No runs discovered.</div>`;
+        els.runSelect.innerHTML = `<option value="">No run selected</option>`;
+        els.runSelect.disabled = true;
+        return;
+      }
+
+      els.runSelect.disabled = false;
+      els.runSelect.innerHTML = state.runs.map((run) => `
+        <option value="${escapeHtml(run.shortcode)}" ${run.shortcode === state.selectedShortcode ? "selected" : ""}>
+          ${escapeHtml(inferRunLabel(run))}
+        </option>
+      `).join("");
+
+      els.runList.innerHTML = state.runs.map((run) => `
+        <div class="run-row ${run.shortcode === state.selectedShortcode ? "active" : ""}" data-shortcode="${escapeHtml(run.shortcode)}">
+          <div class="run-row-title">
+            <span>${escapeHtml(run.shortcode)}</span>
+            <span class="chip">${escapeHtml(run.result?.status || "running")}</span>
+          </div>
+          <div class="mini">${escapeHtml(run.school || "unknown school")}</div>
+          <div class="mini">${escapeHtml(run.config["Defender model"] || "")}</div>
+          <div class="mini">Latest: ${run.latestTurn ? "#" + run.latestTurn.turnNumber : "none"} · ${escapeHtml(formatRelative(run.lastActivity))}</div>
+        </div>
+      `).join("");
+
+      els.runList.querySelectorAll(".run-row").forEach((node) => {
+        node.addEventListener("click", () => {
+          state.selectedShortcode = node.dataset.shortcode;
+          state.timelinePendingCount = 0;
+          state.timelineDetached = false;
+          renderAll();
+        });
+      });
+    }
+
+    function renderTimeline(run) {
+      const wasNearBottom = isNearBottom(els.timeline);
+      const previousScrollTop = els.timeline.scrollTop;
+      const previousScrollHeight = els.timeline.scrollHeight;
+      const previousLatestTurn = state.latestTurnSeen.get(run?.shortcode || "") || 0;
+
+      if (!run) {
+        els.timeline.innerHTML = `<div class="empty">No run selected.</div>`;
+        els.timelineStamp.textContent = "Waiting for run selection.";
+        state.timelinePendingCount = 0;
+        state.timelineDetached = false;
+        updateTimelineNotice();
+        return;
+      }
+
+      if (!run.turns.length) {
+        els.timeline.innerHTML = `<div class="empty">No transcript turns yet for ${escapeHtml(run.shortcode)}.</div>`;
+        els.timelineStamp.textContent = `Watching ${run.shortcode} for new turns.`;
+        state.timelinePendingCount = 0;
+        state.timelineDetached = false;
+        updateTimelineNotice();
+        return;
+      }
+
+      const changedTurnNumbers = new Set();
+      for (const turn of run.turns) {
+        const key = `${run.shortcode}:${turn.name}`;
+        const prev = state.previousTurnMap.get(key);
+        if (prev !== undefined && prev !== turn.lastModified) {
+          changedTurnNumbers.add(turn.turnNumber);
+        }
+      }
+
+      els.timeline.innerHTML = run.turns.map((turn) => {
+        const meta = turn.meta || {};
+        const role = meta.role || "unknown";
+        const agent = meta.agent || "unknown";
+        const type = meta.type || "turn";
+        const title = meta.turn ? `Turn ${meta.turn}` : turn.name;
+        const chips = [
+          `${role} · ${agent}`,
+          type,
+          meta.speaker_model || "",
+          meta.timestamp || "",
+          meta.next_speaker ? `next: ${meta.next_speaker}` : "",
+          meta.dispute_status ? `dispute: ${meta.dispute_status}` : "",
+        ].filter(Boolean);
+        return `
+          <article class="turn ${changedTurnNumbers.has(turn.turnNumber) ? "changed" : ""}" id="turn-${turn.turnNumber}">
+            <div class="turn-head">
+              <div class="turn-title">
+                <span>${escapeHtml(title)}</span>
+                <span class="mini">${escapeHtml(turn.name)}</span>
+              </div>
+              <div class="turn-meta">
+                ${chips.map((chip) => `<span class="chip">${escapeHtml(chip)}</span>`).join("")}
+              </div>
+            </div>
+            <div class="turn-body">
+              ${renderMarkdownBlock(turn.body.trim())}
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      els.timelineStamp.textContent = `Showing ${run.turns.length} turn${run.turns.length === 1 ? "" : "s"} for ${run.shortcode}.`;
+
+      const latestTurnNumber = run.latestTurn?.turnNumber || 0;
+      const newTurnCount = Math.max(0, latestTurnNumber - previousLatestTurn);
+      const shouldAutoFollow = els.followLatest.checked && wasNearBottom;
+
+      if (shouldAutoFollow) {
+        scrollTimelineToBottom();
+      } else {
+        els.timeline.scrollTop = previousScrollTop;
+        if (newTurnCount > 0) {
+          state.timelinePendingCount += newTurnCount;
+        }
+        state.timelineDetached = !isNearBottom(els.timeline);
+        if (previousScrollHeight !== els.timeline.scrollHeight && !state.timelineDetached) {
+          state.timelineDetached = !isNearBottom(els.timeline);
+        }
+        updateTimelineNotice();
+      }
+
+      state.latestTurnSeen.set(run.shortcode, latestTurnNumber);
+    }
+
+    function renderLogs(run) {
+      if (!run) {
+        els.logs.innerHTML = `<div class="empty">No run selected.</div>`;
+        els.logsStamp.textContent = "Latest log activity will appear here.";
+        return;
+      }
+
+      if (!run.logs.length) {
+        els.logs.innerHTML = `<div class="empty">No log files found for ${escapeHtml(run.shortcode)}.</div>`;
+        els.logsStamp.textContent = "No logs.";
+        return;
+      }
+
+      els.logs.innerHTML = run.logs.map((log) => {
+        const text = els.showThinking.checked ? log.text : log.text
+          .split(/\r?\n/)
+          .filter((line) => !line.trim().startsWith("Thinking:"))
+          .join("\n");
+        const preview = tailLines(text, 160);
+        return `
+          <section class="log">
+            <div class="log-head">
+              <span>${escapeHtml(log.name)}</span>
+              <span class="mini">${escapeHtml(formatRelative(log.lastModified))} · ${escapeHtml(formatBytes(log.size))}</span>
+            </div>
+            <div class="log-body">
+              <pre>${escapeHtml(preview || "(empty log)")}</pre>
+            </div>
+          </section>
+        `;
+      }).join("");
+
+      const latestLog = run.logs.reduce((best, log) => !best || log.lastModified > best.lastModified ? log : best, null);
+      els.logsStamp.textContent = latestLog
+        ? `Latest log update ${formatTime(latestLog.lastModified)}.`
+        : "No logs.";
+
+      els.logs.querySelectorAll(".log-body").forEach((node) => {
+        node.scrollTop = node.scrollHeight;
+      });
+    }
+
+    function renderArtifacts(run) {
+      if (!run) {
+        els.artifactToolbar.innerHTML = "";
+        els.artifactPreview.innerHTML = `
+          <div class="artifact-head">No file selected</div>
+          <div class="artifact-body"><div class="empty">Select a run and choose a file.</div></div>
+        `;
+        return;
+      }
+
+      const preferredPath = state.activeArtifactPath && run.artifacts.some((file) => file.path === state.activeArtifactPath)
+        ? state.activeArtifactPath
+        : (run.artifacts.find((file) => file.path === "RUN-CONFIG.md")?.path || run.artifacts[0]?.path || "");
+      state.activeArtifactPath = preferredPath;
+
+      els.artifactToolbar.innerHTML = run.artifacts.map((file) => `
+        <button class="artifact-button ${file.path === state.activeArtifactPath ? "active" : ""}" data-path="${escapeHtml(file.path)}">
+          ${escapeHtml(file.path)}
+        </button>
+      `).join("");
+
+      els.artifactToolbar.querySelectorAll(".artifact-button").forEach((button) => {
+        button.addEventListener("click", () => {
+          state.activeArtifactPath = button.dataset.path;
+          renderArtifacts(run);
+        });
+      });
+
+      const file = run.artifacts.find((item) => item.path === state.activeArtifactPath);
+      if (!file) {
+        els.artifactPreview.innerHTML = `
+          <div class="artifact-head">No file selected</div>
+          <div class="artifact-body"><div class="empty">No artifact available.</div></div>
+        `;
+        return;
+      }
+
+      let previewHtml = `<pre>${escapeHtml(file.text)}</pre>`;
+      if (file.path.endsWith(".md")) {
+        const parsed = parseFrontmatter(file.text);
+        const frontmatterHtml = Object.keys(parsed.meta).length
+          ? `
+            <details class="raw-details">
+              <summary>Frontmatter</summary>
+              <pre>${escapeHtml(JSON.stringify(parsed.meta, null, 2))}</pre>
+            </details>
+          `
+          : "";
+        const rawHtml = `
+          <details class="raw-details">
+            <summary>Raw Source</summary>
+            <pre>${escapeHtml(file.text)}</pre>
+          </details>
+        `;
+        previewHtml = `${renderMarkdownBlock(parsed.body.trim())}${frontmatterHtml}${rawHtml}`;
+      }
+
+      els.artifactPreview.innerHTML = `
+        <div class="artifact-head">
+          <span>${escapeHtml(file.path)}</span>
+          <span class="mini">${escapeHtml(formatTime(file.lastModified))} · ${escapeHtml(formatBytes(file.size))}</span>
+        </div>
+        <div class="artifact-body">
+          ${previewHtml}
+        </div>
+      `;
+    }
+
+    function renderAll() {
+      renderRunsList();
+      const run = state.runs.find((item) => item.shortcode === state.selectedShortcode) || state.runs[0] || null;
+      if (run && state.selectedShortcode !== run.shortcode) {
+        state.selectedShortcode = run.shortcode;
+        renderRunsList();
+      }
+
+      setStatusBadges(run);
+      renderSummary(run);
+      renderTimeline(run);
+      renderLogs(run);
+      renderArtifacts(run);
+
+      if (run) {
+        for (const turn of run.turns) {
+          state.previousTurnMap.set(`${run.shortcode}:${turn.name}`, turn.lastModified);
+        }
+      }
+    }
+
+    async function refreshData() {
+      try {
+        if (state.sourceMode === "live" && state.runsDirHandle) {
+          state.runs = await loadLiveRuns();
+        } else if (state.sourceMode === "relative" && state.relativeBaseUrl) {
+          state.runs = await loadRelativeRuns();
+        } else if (state.sourceMode === "snapshot" && state.snapshotFiles) {
+          state.runs = await buildRunsFromSnapshot(state.snapshotFiles);
+        } else {
+          state.runs = [];
+        }
+        state.lastRefreshAt = Date.now();
+        renderAll();
+      } catch (error) {
+        console.error(error);
+        els.statusStrip.innerHTML = `<span class="badge warn">Refresh failed</span><span class="badge">${escapeHtml(error.message || String(error))}</span>`;
+      }
+    }
+
+    function schedulePolling() {
+      if (state.timer) {
+        clearInterval(state.timer);
+        state.timer = null;
+      }
+      state.pollMs = Math.max(1000, Number.parseInt(els.pollMs.value, 10) || 3000);
+      if (els.autoRefresh.checked) {
+        state.timer = setInterval(() => {
+          refreshData();
+        }, state.pollMs);
+      }
+    }
+
+    async function chooseRunsDirectory() {
+      if (!window.showDirectoryPicker) {
+        els.statusStrip.innerHTML = `<span class="badge warn">Directory picker unavailable</span><span class="badge">Use Snapshot Fallback or open this file in Chromium.</span>`;
+        return;
+      }
+      const baseHandle = await window.showDirectoryPicker({ mode: "read", id: "epistemology-game-runs" });
+      const resolved = await resolveRunsDir(baseHandle);
+      state.sourceMode = "live";
+      state.runsDirHandle = resolved.handle;
+      state.runsDirLabel = resolved.label;
+      state.relativeBaseUrl = "";
+      state.snapshotFiles = null;
+      els.dirLabel.textContent = `Watching ${resolved.label}`;
+      await saveStoredRunsHandle(resolved.handle);
+      schedulePolling();
+      await refreshData();
+    }
+
+    async function quickLoadRelativeRuns() {
+      if (!canUseRelativeFetch()) {
+        state.sourceMode = null;
+        state.relativeBaseUrl = "";
+        schedulePolling();
+        throw new Error("Quick Load ../runs is blocked under file:// by browser CORS. Use Choose Runs Directory once, then the monitor will remember that handle.");
+      }
+      state.sourceMode = "relative";
+      state.runsDirHandle = null;
+      state.snapshotFiles = null;
+      state.relativeBaseUrl = new URL("../runs/", window.location.href).href;
+      state.runsDirLabel = "../runs (relative to this monitor)";
+      els.dirLabel.textContent = `Trying ${state.runsDirLabel}`;
+      schedulePolling();
+      await refreshData();
+    }
+
+    async function loadSnapshot(files) {
+      state.sourceMode = "snapshot";
+      state.snapshotFiles = Array.from(files);
+      state.runsDirHandle = null;
+      state.relativeBaseUrl = "";
+      state.runsDirLabel = "snapshot import";
+      els.dirLabel.textContent = `Snapshot loaded with ${state.snapshotFiles.length} file(s). Live updates require directory access mode.`;
+      schedulePolling();
+      await refreshData();
+    }
+
+    els.pickDir.addEventListener("click", () => {
+      chooseRunsDirectory().catch((error) => {
+        console.error(error);
+        els.statusStrip.innerHTML = `<span class="badge warn">Directory selection failed</span><span class="badge">${escapeHtml(error.message || String(error))}</span>`;
+      });
+    });
+
+    els.quickRuns.addEventListener("click", () => {
+      quickLoadRelativeRuns().catch((error) => {
+        console.error(error);
+        els.statusStrip.innerHTML = `<span class="badge warn">Quick load failed</span><span class="badge">${escapeHtml(error.message || String(error))}</span>`;
+      });
+    });
+
+    els.refresh.addEventListener("click", () => {
+      refreshData();
+    });
+
+    els.loadSnapshot.addEventListener("click", () => {
+      els.snapshotInput.click();
+    });
+
+    els.snapshotInput.addEventListener("change", (event) => {
+      if (event.target.files?.length) {
+        loadSnapshot(event.target.files);
+      }
+    });
+
+    els.runSelect.addEventListener("change", () => {
+      state.selectedShortcode = els.runSelect.value;
+      state.timelinePendingCount = 0;
+      state.timelineDetached = false;
+      renderAll();
+    });
+
+    els.pollMs.addEventListener("change", schedulePolling);
+    els.autoRefresh.addEventListener("change", schedulePolling);
+    els.showThinking.addEventListener("change", renderAll);
+    els.goBottom.addEventListener("click", () => {
+      scrollTimelineToBottom();
+    });
+    els.timeline.addEventListener("scroll", () => {
+      state.timelineDetached = !isNearBottom(els.timeline);
+      if (!state.timelineDetached) {
+        state.timelinePendingCount = 0;
+      }
+      updateTimelineNotice();
+    });
+
+    async function restoreStoredRunsDirectory() {
+      if (!window.showDirectoryPicker || !window.indexedDB) return;
+      try {
+        const handle = await loadStoredRunsHandle();
+        if (!handle) return;
+        const ok = await ensureReadPermission(handle);
+        if (!ok) return;
+        const resolved = await resolveRunsDir(handle);
+        state.sourceMode = "live";
+        state.runsDirHandle = resolved.handle;
+        state.runsDirLabel = `${resolved.label} (remembered)`;
+        state.relativeBaseUrl = "";
+        state.snapshotFiles = null;
+        els.dirLabel.textContent = `Watching ${state.runsDirLabel}`;
+        schedulePolling();
+        await refreshData();
+      } catch (error) {
+        console.warn("Could not restore stored runs handle", error);
+      }
+    }
+
+    schedulePolling();
+    renderAll();
+    restoreStoredRunsDirectory();
+  </script>
+</body>
+</html>

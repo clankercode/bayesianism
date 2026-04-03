@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Epistemology Game Run Result",
+  "type": "object",
+  "required": [
+    "shortcode",
+    "school",
+    "status",
+    "winner_role",
+    "winner_name",
+    "loser_role",
+    "loser_name",
+    "termination_reason",
+    "final_turn",
+    "referee_involved",
+    "referee_name",
+    "recorded_at"
+  ],
+  "properties": {
+    "shortcode": { "type": "string" },
+    "school": { "type": "string" },
+    "status": { "type": "string" },
+    "winner_role": { "type": ["string", "null"] },
+    "winner_name": { "type": ["string", "null"] },
+    "loser_role": { "type": ["string", "null"] },
+    "loser_name": { "type": ["string", "null"] },
+    "termination_reason": { "type": ["string", "null"] },
+    "final_turn": { "type": ["integer", "null"] },
+    "referee_involved": { "type": "boolean" },
+    "referee_name": { "type": ["string", "null"] },
+    "recorded_at": { "type": ["string", "null"] }
+  }
+}

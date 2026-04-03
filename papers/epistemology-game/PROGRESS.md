@@ -11,3 +11,16 @@
 - Tightened the rules toward immanent evaluation: each epistemology must be assessed by its own standards, not by a rival framework's standards.
 - Clarified that `justification` in this project is being used in the thin sense of basis or explanation for belief, not in the JTB sense.
 - Tightened Rule 5 into an operational test: same epistemic standard, same admissible move type, and no meta-only rescue clause, with allowed and disallowed differences noted explicitly.
+- Added a local skill for running file-mediated dialogue games: `.claude/skills/epistemology-game-dialogue-runner/`.
+- First live run (`because-i-said-so`, 2026-04-03-test-01) showed that `spawn_agent` is not suitable for direct shared-file participation, so the practical live protocol currently requires bash-dispatched agents sharing the same run directory.
+- The first live run also showed that YAML frontmatter is a natural transcript header format, so the protocol now explicitly allows either YAML frontmatter or the equivalent human-readable header form.
+- Tightened that further: for new runs, YAML frontmatter is now the canonical place for control metadata such as `control`, `next_speaker`, `referee_requested`, and `result_status`.
+- Added an explicit canonical turn schema in `papers/epistemology-game/runs/turn.schema.json`, including `shortcode`, `timestamp`, `speaker_launcher`, `speaker_model`, `next_role`, `next_speaker`, `referee_requested`, `dispute_status`, and `result_status`.
+- Added descriptive shortcode support to `create_run.sh`, with default patterns like `biss-zzz-001` rather than opaque ids.
+- Added `launch_glm_selfplay_batch.sh` for cheap parallel GLM-5.1 self-play runs, optionally with a GLM referee.
+- Tightened future run prompts so end-state transitions must be encoded in frontmatter with `type: propose-end` and `type: accept-end`, not only described in prose.
+- Added run-local `tmp/` directories and updated prompts so agents use them for atomic writes instead of `/tmp`.
+- Added a canonical epistemology index in `papers/epistemology-game/docs/epistemology-index.md` and `papers/epistemology-game/docs/epistemology-index.csv`, with stable school abbreviations for shortcode generation.
+- Updated `create_run.sh` to prefer indexed school abbreviations for default shortcodes and to record the school abbreviation in `RUN-CONFIG.md` and `RUN-CONFIG.env`.
+- Simplified `launch_glm_selfplay_batch.sh` so it relies on `create_run.sh` for school-abbreviation-based shortcode generation instead of duplicating tag logic.
+- Added a single-file local SPA viewer at `papers/epistemology-game/tools/run-monitor.html` for monitoring live runs, transcripts, logs, and artifacts from the `runs/` directory.

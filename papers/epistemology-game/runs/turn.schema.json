@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Epistemology Game Transcript Turn",
+  "type": "object",
+  "required": [
+    "shortcode",
+    "turn",
+    "timestamp",
+    "role",
+    "agent",
+    "speaker_launcher",
+    "speaker_model",
+    "school",
+    "type",
+    "replying_to",
+    "active_line",
+    "control",
+    "next_role",
+    "next_speaker",
+    "referee_requested",
+    "dispute_status",
+    "result_status"
+  ],
+  "properties": {
+    "shortcode": { "type": "string" },
+    "turn": { "type": "integer", "minimum": 1 },
+    "timestamp": { "type": "string" },
+    "role": {
+      "type": "string",
+      "enum": ["defender", "challenger", "referee"]
+    },
+    "agent": { "type": "string" },
+    "speaker_launcher": {
+      "type": "string",
+      "enum": ["claude", "codex", "opencode"]
+    },
+    "speaker_model": { "type": "string" },
+    "school": { "type": "string" },
+    "type": {
+      "type": "string",
+      "enum": [
+        "opening",
+        "challenge",
+        "reply",
+        "call-referee",
+        "referee-ruling",
+        "return-control",
+        "propose-rewind",
+        "accept-rewind",
+        "reject-rewind",
+        "propose-end",
+        "accept-end"
+      ]
+    },
+    "replying_to": {
+      "type": ["integer", "null"],
+      "minimum": 1
+    },
+    "active_line": { "type": "string" },
+    "control": {
+      "type": "string",
+      "enum": ["agents", "referee"]
+    },
+    "next_role": {
+      "type": "string",
+      "enum": ["defender", "challenger", "referee", "none"]
+    },
+    "next_speaker": { "type": ["string", "null"] },
+    "referee_requested": { "type": "boolean" },
+    "dispute_status": {
+      "type": "string",
+      "enum": ["none", "pending-referee", "under-referee-review", "resolved"]
+    },
+    "result_status": {
+      "type": "string",
+      "enum": ["running", "disputed", "ended", "recorded"]
+    }
+  }
+}

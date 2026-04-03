@@ -1,0 +1,24 @@
+# Run Config
+
+- Shortcode: inf-kkk-001
+- Short prefix: inf-kkk
+- School: infinitism
+- School abbreviation: inf
+- Started: 2026-04-04T01:24:23+11:00
+- First role: defender
+- Defender: Tamsin
+- Defender launcher: kimi
+- Defender model: kimi
+- Challenger: Ivo
+- Challenger launcher: kimi
+- Challenger model: kimi
+- Referee enabled: true
+- Referee: Mira
+- Referee launcher: kimi
+- Referee model: kimi
+- Transcript pattern: <DDD>-epistgame-infinitism.md
+- Transcript is append-only: yes
+- Rewind requires acceptance: yes
+- End requires mutual agreement: yes
+- Temp directory: /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/inf-kkk-001/tmp
+- Notes: infinitism kimi test

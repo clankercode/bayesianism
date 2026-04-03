@@ -1,0 +1,19 @@
+slug,abbrev,label,family,status,notes
+because-i-said-so,biss,Because I Said So,toy,test,Deliberately silly baseline school for protocol testing.
+bayesianism,bay,Bayesianism,probabilist,active,General probabilist school; can later branch into more specific Bayesian variants if needed.
+foundationalism,fnd,Foundationalism,classic-regress,active,Generic foundationalist label pending finer-grained variants.
+coherentism,coh,Coherentism,classic-regress,active,Generic coherentist label.
+infinitism,inf,Infinitism,classic-regress,active,Generic infinitist label.
+reliabilism,rel,Reliabilism,externalist,active,Generic reliabilist label.
+evidentialism,evd,Evidentialism,internalist,active,Generic evidentialist label.
+internalism,int,Internalism,broad-family,provisional,Broad family label rather than one fully specified school.
+externalism,ext,Externalism,broad-family,provisional,Broad family label rather than one fully specified school.
+hinge-epistemology,hng,Hinge Epistemology,hinge,active,Generic hinge label.
+contextualism,ctx,Contextualism,contextualist,active,Generic contextualist label.
+dogmatism,dog,Dogmatism,dogmatist,active,Useful for perceptual-justification dialogues.
+phenomenal-conservatism,pc,Phenomenal Conservatism,seeming-based,active,Short code kept at two letters because the full label is distinctive.
+pragmatism,prg,Pragmatism,pragmatist,active,Generic pragmatist label.
+virtue-epistemology,vrt,Virtue Epistemology,virtue,active,Generic virtue-epistemology label.
+critical-rationalism,cr,Critical Rationalism,critical,active,Must remain distinct from critical fallibilism.
+critical-fallibilism,cf,Critical Fallibilism,critical,active,Must remain distinct from critical rationalism.
+common-sense-realism,csr,Common-Sense Realism,realist,provisional,Possible dialogue target if we want a Moorean/common-sense run.
