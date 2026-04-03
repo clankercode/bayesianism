@@ -81,6 +81,11 @@
   - the draft should target the thin update-centered core while treating broader Bayesian packages as the retreat-to-modesty endpoint rather than as fatal objections,
   - the `House` examples need verified citations before publication.
 - Added `research-notes/17-source-map-and-verification-backlog.md` to track what still needs sourcing before the paper can move beyond exploratory draft status.
+- Added `research-notes/18-local-literature-leads.md` to consolidate the best source leads already present elsewhere in the repo:
+  - sufficiency-thesis material for the paper's target,
+  - awareness-growth / open-minded Bayesian leads,
+  - theory-ladenness / old-evidence / Norton / Mayo leads,
+  - and a clear warning that `D` remains the weakest locally grounded literature area.
 - Added `research-notes/16-prior-art-watchlist-b-d.md` as a provisional theorem-adjacent watchlist:
   - `B` currently looks safer on novelty, because the awareness-growth / Reverse Bayesianism literature is clearly adjacent but not obviously identical to the current locality lemma,
   - `D` looks more exposed to prior-art risk from local/global obstruction work and needs closer checking before any strong novelty claim.

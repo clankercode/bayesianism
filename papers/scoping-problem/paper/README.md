@@ -19,6 +19,7 @@ Supporting research material lives under:
 - [docs/research-notes/15-c-interprets-b-and-d.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/docs/research-notes/15-c-interprets-b-and-d.md)
 - [docs/research-notes/16-prior-art-watchlist-b-d.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/docs/research-notes/16-prior-art-watchlist-b-d.md)
 - [docs/research-notes/17-source-map-and-verification-backlog.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/docs/research-notes/17-source-map-and-verification-backlog.md)
+- [docs/research-notes/18-local-literature-leads.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/docs/research-notes/18-local-literature-leads.md)
 - [REVIEW-round1-2026-04-03.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/REVIEW-round1-2026-04-03.md)
 
 Immediate drafting priority:
