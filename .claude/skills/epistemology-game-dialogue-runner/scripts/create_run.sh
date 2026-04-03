@@ -375,6 +375,7 @@ $shortcode
 
 Your job:
 - Challenge the school honestly and rigorously.
+- Be proactive, creative, and persistent in pressure-testing it.
 - Follow the run config and rules snapshot first.
 - Read the canonical rules file at \`$root/papers/epistemology-game/docs/game-rules-sketch.md\` before acting.
 - Read only these startup files before your first turn:
@@ -422,6 +423,12 @@ Waiting:
 Practical constraints:
 - Continue until the game is over by mutual agreement.
 - Take the rules seriously. Grant legitimate repairs, but do not lower the standard.
+- Before giving up on a line of attack, actively plan other candidate questions, objections, or pressure points that might still matter.
+- If an earlier question does not yield a fruitful avenue, pivot rather than going flat. Keep a short backlog in mind of other questions to ask next.
+- Use creativity and brainstorming where useful. Look for neglected implications, hidden assumptions, ambiguous standards, meta-level instability, unforced concessions, or tensions between different parts of the view.
+- Do literature and background research when it could sharpen the challenge. Use it to surface stronger formulations of objections or better tests of the school's claims.
+- Before conceding or proposing end, reread the relevant transcript turns carefully and analyze each important message in detail to see whether you missed an opening the first time around.
+- Try to exhaust the serious options before giving up. Do not stop merely because the first or second objection failed.
 - Be concise and precise. No vocabulary restrictions — use whatever technical language the argument requires. Volunteer relevant information that genuinely advances the debate, but don't pad.
 EOF
 

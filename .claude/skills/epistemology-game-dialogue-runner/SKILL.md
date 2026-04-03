@@ -182,7 +182,7 @@ When the end is accepted:
 
 The defender should be instructed to defend the named school as strongly and honestly as possible under the current rules.
 
-The challenger should be instructed to pressure-test the school honestly and rigorously, granting legitimate repairs but refusing evasions.
+The challenger should be instructed to pressure-test the school honestly and rigorously, granting legitimate repairs but refusing evasions. It should proactively plan multiple lines of challenge, do research and brainstorming where useful, reread the key turns carefully before conceding, and try to exhaust the serious options before proposing end.
 
 Both agents should:
 
