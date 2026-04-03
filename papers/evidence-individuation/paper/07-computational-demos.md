@@ -36,7 +36,7 @@ The asymptotic structure is exactly what the Divergence Theorem (Section 3.2) pr
 
 **What it shows.** The second demonstration grounds the divergence result in a concrete clinical scenario: the lupus example from Section 1.2. A patient presents with three correlated symptoms --- fever, rash, and joint pain --- all driven by a shared latent inflammatory process. Dr. Alice models the correlation; Dr. Bob treats the symptoms as independent.
 
-**Setup.** Prior $P(\text{lupus}) = 0.05$ (a low base rate, as lupus is uncommon). Three symptoms, each a noisy indicator of a latent inflammatory marker. The signal strength is $P(\text{inflammation} \mid \text{lupus}) = 0.8$, the background rate is $P(\text{inflammation} \mid \text{no lupus}) = 0.2$ (implied by the model), and the noise parameter is $\delta = 0.10$. Alice computes the joint likelihood by marginalising over the inflammatory marker. Bob multiplies three marginal likelihoods.
+**Setup.** Prior $P(\text{lupus}) = 0.05$ (a low base rate, as lupus is uncommon). Three symptoms, each a noisy indicator of a latent inflammatory marker. The signal strength is $P(\text{inflammation} \mid \text{lupus}) = 0.8$, the background rate is $P(\text{inflammation} \mid \text{no lupus}) = 0.15$ (implied by the model), and the noise parameter is $\delta = 0.10$. Alice computes the joint likelihood by marginalising over the inflammatory marker. Bob multiplies three marginal likelihoods.
 
 **Results.** Running the demo produces:
 

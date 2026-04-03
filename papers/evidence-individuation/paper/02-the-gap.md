@@ -1,6 +1,6 @@
 ## 2. The Foundational Incompleteness
 
-The first argument is straightforward. Bayesian epistemology, construed as a self-sufficient account of rational belief revision, requires an input --- the individuation of evidence --- that it cannot supply from its own resources. This section develops that argument by examining the total evidence requirement, considering the standard responses, and showing why each fails.
+The first argument is straightforward. Bayesian epistemology, construed as a self-sufficient account of rational belief revision, requires an input --- the individuation of evidence --- that it cannot supply from its own resources. The question of what counts as evidence for Bayesian conditionalization has been raised before --- most directly by Pollock, who argues that Bayesian epistemology faces a fundamental problem about the level at which evidence should be described (Pollock, "Problems for Bayesian Epistemology"). This section develops that argument into a systematic structural objection by examining the total evidence requirement, considering the standard responses, and showing why each fails.
 
 ### 2.1 The Total Evidence Requirement
 
@@ -21,6 +21,8 @@ $$P(E_{\text{fever}}, E_{\text{rash}}, E_{\text{joint pain}} \mid H) = \sum_{z \
 All three approaches "condition on all available evidence" in the sense that none ignores any observation. They differ in how the evidence is *structured* --- in what counts as a single item and how items relate to each other. The total evidence requirement, as standardly formulated, does not discriminate among them. It says "use everything" but does not say how to parse the everything.
 
 This ambiguity is not innocuous. Approach (a) double-counts the information from the common cause and inflates the posterior, as we showed in Section 1. Approach (b) avoids the double-counting but loses the fine-grained structure of the evidence. Approach (c) gets the right answer but requires knowledge of the latent variable $Z$ and its relationship to the symptoms --- knowledge the agent may not have.
+
+Novack (2007) demonstrated a closely related point: Bayesian accounts of evidential variety track artefacts of how evidence is described rather than genuine features of the evidence itself. Whether a body of evidence counts as "varied" depends on how it is individuated, not on any intrinsic property of the evidence. Our argument extends this from variety assessments to posterior probabilities.
 
 The problem generalises. Whenever observations share common causes, the "total evidence" can be carved at different joints. Is the evidence from galaxy rotation curves, gravitational lensing, and cosmic microwave background observations three independent lines of evidence for dark matter, or three correlated consequences of a single underlying mass distribution? The answer depends on the causal structure of the universe --- specifically, on whether there exists a common cause (a dark matter distribution) that screens off the observations from each other. If such a common cause exists, treating the three observations as independent overstates the evidence. If it does not --- if, say, the observations are genuinely driven by three different physical mechanisms --- then treating them as independent may be correct.
 
@@ -76,6 +78,8 @@ Moreover, the hierarchical move presupposes that the correct structure is *in th
 The hierarchical response is a practical improvement. It is not a philosophical solution. It pushes the individuation problem up one level without eliminating it.
 
 ### 2.3 Asymmetry with Other Frameworks
+
+The individuation problem is not unique to Bayesianism. Jones (2018) demonstrates that Analysis of Competing Hypotheses (ACH), a structured analytic technique used in intelligence analysis, yields different outputs depending on how evidence is individuated. The question for this section is not whether other frameworks face the problem --- they do --- but whether Bayesianism handles it worse.
 
 One might object that every epistemological framework faces the individuation problem. If Bayesians need to know whether their evidence is independent, don't frequentists, likelihoodists, and critical rationalists face the same difficulty? What makes this a specifically *Bayesian* problem?
 
@@ -159,9 +163,13 @@ We have not yet shown that *getting the individuation wrong* is catastrophic. On
 - Carnap, Rudolf (1950). *Logical Foundations of Probability*. University of Chicago Press.
 - Earman, James (1992). *Bayes or Bust? A Critical Examination of Bayesian Confirmation Theory*. MIT Press.
 - Fitelson, Branden (2001). "A Bayesian Account of Independent Evidence with Applications." *Philosophy of Science* 68 (Proceedings): S123--S140. [PhilPapers](https://philpapers.org/rec/FITABA)
-- Garber, Daniel (1983). "Old Evidence and Logical Omniscience in Bayesian Confirmation Theory." In J. Earman (ed.), *Testing Scientific Theories*. Minnesota Studies in the Philosophy of Science, vol. 10. University of Minnesota Press, pp. 99--131.- Glymour, Clark (1980). *Theory and Evidence*. Princeton University Press.
+- Garber, Daniel (1983). "Old Evidence and Logical Omniscience in Bayesian Confirmation Theory." In J. Earman (ed.), *Testing Scientific Theories*. Minnesota Studies in the Philosophy of Science, vol. 10. University of Minnesota Press, pp. 99--131.
+- Glymour, Clark (1980). *Theory and Evidence*. Princeton University Press.
+- Jones, Nicholaos (2018). "Critical Epistemology for Analysis of Competing Hypotheses." *Intelligence and National Security* 33(2): 273--289. DOI: [10.1080/02684527.2017.1395948](https://doi.org/10.1080/02684527.2017.1395948)
 - Moretti, Luca, and Ken Akiba (2007). "Probabilistic Measures of Coherence and the Problem of Belief Individuation." *Synthese* 154(1): 73--95. DOI: [10.1007/s11229-005-0193-0](https://doi.org/10.1007/s11229-005-0193-0)
+- Novack, Greg (2007). "Does Evidential Variety Depend on How the Evidence Is Described?" *Philosophy of Science* 74(5): 691--701. [Cambridge](https://www.cambridge.org/core/journals/philosophy-of-science/article/abs/does-evidential-variety-depend-on-how-the-evidence-is-described/5EFD8FBAB2D62F44595EFFF96888CDA9)
 - Pearl, Judea (2009). *Causality: Models, Reasoning, and Inference* (2nd ed.). Cambridge University Press.
+- Pollock, John L. "Problems for Bayesian Epistemology." Unpublished manuscript / forthcoming in *Philosophical Studies*. [PDF](https://johnpollock.us/ftp/PAPERS/Problems%20for%20Bayesian%20Epistemology.pdf)
 - Royall, Richard (1997). *Statistical Evidence: A Likelihood Paradigm*. Chapman & Hall/CRC.
 - Spirtes, Peter, Clark Glymour, and Richard Scheines (2000). *Causation, Prediction, and Search* (2nd ed.). MIT Press.
 - Titelbaum, Michael G. (2022). *Fundamentals of Bayesian Epistemology*, Vols. 1--2. Oxford University Press.

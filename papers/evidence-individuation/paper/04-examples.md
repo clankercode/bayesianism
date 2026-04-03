@@ -20,6 +20,8 @@ The gap is 45 percentage points --- from three symptoms. Alice says "lupus is po
 
 ### 4.2 News Cascades
 
+The phenomenon of information cascades --- where rational agents ignore private information and follow predecessors --- was formalised by Bikhchandani, Hirshleifer, and Welch (1992). Our concern is related but distinct: we focus not on the rationality of following others but on the epistemic error of counting echoes as independent evidence.
+
 An Associated Press wire report states that a major policy change is imminent. Ten news outlets republish the story. Under the event being true, the AP report has a reliability of 0.85. Under the event being false, AP would still report with probability 0.20 (editorial error or premature sourcing). Each outlet independently republishes an AP story with probability 0.95 if AP published and 0.02 if AP did not.
 
 Alice knows the dependency structure: the ten outlets are echoes of a single AP report. She marginalises over whether the AP report was published and obtains a posterior of approximately 81%. She is fairly confident --- the AP report is genuine evidence --- but retains meaningful uncertainty (a 19% probability the event did not occur). Bob treats each of the ten outlets plus the AP original as independent confirmations. His posterior is approximately 100% --- virtual certainty.
@@ -103,6 +105,7 @@ The point of these examples is not that Bayesianism uniquely fails where other f
 ### References
 
 - Abbott, B.P. et al. (LIGO Scientific Collaboration and Virgo Collaboration) (2016). "Observation of Gravitational Waves from a Binary Black Hole Merger." *Physical Review Letters* 116(6): 061102. DOI: [10.1103/PhysRevLett.116.061102](https://doi.org/10.1103/PhysRevLett.116.061102)
+- Bikhchandani, S., Hirshleifer, D., and Welch, I. (1992). "A Theory of Fads, Fashion, Custom, and Cultural Change as Informational Cascades." *Journal of Political Economy* 100(5): 992--1026. DOI: [10.1086/261849](https://doi.org/10.1086/261849)
 - Abbott, B.P. et al. (2017). "GW170817: Observation of Gravitational Waves from a Binary Neutron Star Inspiral." *Physical Review Letters* 119(16): 161101. DOI: [10.1103/PhysRevLett.119.161101](https://doi.org/10.1103/PhysRevLett.119.161101)
 - Kaye, Max (2026). "Catch-All Collapse." Manuscript.
 - Milgrom, M. (1983). "A Modification of the Newtonian Dynamics as a Possible Alternative to the Hidden Mass Hypothesis." *The Astrophysical Journal* 270: 365--370. DOI: [10.1086/161130](https://doi.org/10.1086/161130)

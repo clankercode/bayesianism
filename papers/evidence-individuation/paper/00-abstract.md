@@ -2,7 +2,7 @@
 
 ## Abstract
 
-A cluster of concerns about evidential description, independence, and double-counting has appeared across several literatures --- from Pollock's critique of what counts as evidence, through Novack's demonstration that evidential variety tracks description artefacts, to the well-known pseudoreplication problem in statistics. This paper unifies and formalises these scattered observations into a single, named structural objection to orthodox Bayesian epistemology, and adds new formal fragility results.
+A cluster of concerns about evidential description, independence, and double-counting has appeared across several literatures --- from Pollock's critique of what counts as evidence, through Novack's demonstration that evidential variety tracks description artefacts, to the well-known pseudoreplication problem in statistics. This paper unifies and formalises these scattered observations into a single, named structural objection to the normative core of Bayesian epistemology, and adds new formal fragility results.
 
 We develop two independent arguments. First, a **foundational gap**: Bayes' theorem takes evidence $E$ as input, yet the framework provides no internal procedure for determining how to individuate observations into evidence items. The individuation chosen --- whether a patient's fever and rash constitute one observation or two, whether ten news reports sharing a common source represent ten data points or one --- determines the posterior. Since Bayesian updating presupposes that evidence arrives pre-individuated, the framework relies on an input it cannot produce.
 

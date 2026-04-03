@@ -6,7 +6,7 @@
   author: "Max Kaye, Claude Opus 4.6 (Anthropic)",
   date: "2026",
   abstract: [
-    A cluster of concerns about evidential description, independence, and double-counting has appeared across several literatures --- from Pollock's critique of what counts as evidence, through Novack's demonstration that evidential variety tracks description artefacts, to the well-known pseudoreplication problem in statistics. This paper unifies and formalises these scattered observations into a single, named structural objection to orthodox Bayesian epistemology, and adds new formal fragility results.
+    A cluster of concerns about evidential description, independence, and double-counting has appeared across several literatures --- from Pollock's critique of what counts as evidence, through Novack's demonstration that evidential variety tracks description artefacts, to the well-known pseudoreplication problem in statistics. This paper unifies and formalises these scattered observations into a single, named structural objection to the normative core of Bayesian epistemology, and adds new formal fragility results.
 
 We develop two independent arguments. First, a **foundational gap**: Bayes' theorem takes evidence $E$ as input, yet the framework provides no internal procedure for determining how to individuate observations into evidence items. The individuation chosen --- whether a patient's fever and rash constitute one observation or two, whether ten news reports sharing a common source represent ten data points or one --- determines the posterior. Since Bayesian updating presupposes that evidence arrives pre-individuated, the framework relies on an input it cannot produce.
 
@@ -23,7 +23,7 @@ We develop the argument through formal analysis, computational demonstrations wi
 
 == Abstract
 
-A cluster of concerns about evidential description, independence, and double-counting has appeared across several literatures --- from Pollock's critique of what counts as evidence, through Novack's demonstration that evidential variety tracks description artefacts, to the well-known pseudoreplication problem in statistics. This paper unifies and formalises these scattered observations into a single, named structural objection to orthodox Bayesian epistemology, and adds new formal fragility results.
+A cluster of concerns about evidential description, independence, and double-counting has appeared across several literatures --- from Pollock's critique of what counts as evidence, through Novack's demonstration that evidential variety tracks description artefacts, to the well-known pseudoreplication problem in statistics. This paper unifies and formalises these scattered observations into a single, named structural objection to the normative core of Bayesian epistemology, and adds new formal fragility results.
 
 We develop two independent arguments. First, a *foundational gap*: Bayes' theorem takes evidence $E$ as input, yet the framework provides no internal procedure for determining how to individuate observations into evidence items. The individuation chosen --- whether a patient's fever and rash constitute one observation or two, whether ten news reports sharing a common source represent ten data points or one --- determines the posterior. Since Bayesian updating presupposes that evidence arrives pre-individuated, the framework relies on an input it cannot produce.
 
@@ -46,7 +46,7 @@ $ P(H  |  E) = (P(E  |  H)   P(H))/(P(E)) $
 
 The theorem tells you _how_ to update: take your prior $P(H)$, weight it by the likelihood $P(E  |  H)$, normalise, and you have your posterior. The mechanics are elegant and uncontroversial. Every term in the equation has a clear mathematical role.
 
-Throughout this paper, our target is _orthodox Bayesian epistemology_: the view that rational credences are precise probabilities, that updating proceeds by conditionalization on evidence, and that this framework is sufficient for rational belief revision in scientific contexts. We are not critiquing Bayesian statistics as a practical tool within well-specified models, nor are we targeting the broader Bayesian research programme that includes model checking, causal inference, and other tools beyond conditionalization. Our claim is specific: conditionalization alone, the core of Bayesian epistemology, presupposes an input --- individuated evidence --- that it cannot produce. Where the broader Bayesian research programme deploys additional tools (posterior predictive checks, model comparison, hierarchical modelling) to address the problems we identify, those tools, when they succeed, do so by providing inputs that conditionalization itself cannot generate --- conceding rather than refuting our thesis.
+Throughout this paper, our target is the _normative core_ of Bayesian epistemology: the claim that rational belief revision proceeds by conditionalization on evidence, and that an agent who conditionalizes correctly is doing everything the theory requires of her. We do not claim that practicing Bayesians believe conditionalization is the whole of scientific method --- most acknowledge the importance of model specification, experimental design, and other considerations. Our claim is more precise: the theory's normative prescriptions --- conditionalize, maintain coherence, avoid Dutch books --- are _silent_ on the individuation question, and an agent who follows these prescriptions perfectly can still be wrong by 95 percentage points. The problem is not that Bayesian epistemologists are unaware of model specification; it is that their _normative theory_ provides no guidance on it, leaving a gap between what the theory prescribes and what correct belief revision requires.
 
 But notice what the theorem takes as _given_: the evidence $E$. Before any updating can occur, you must know what $E$ is. Not just what you observed in some loose, experiential sense --- you must have $E$ specified as a proposition in your probability space, with a determinate likelihood $P(E  |  H)$ and a determinate marginal probability $P(E)$. The theorem transforms the input $E$ into a posterior. It does not tell you what the input should be.
 
@@ -151,7 +151,7 @@ Jones shows that canonical procedures for Analysis of Competing Hypotheses are p
 
 - Jones, Nicholaos (2018). "Critical Epistemology for Analysis of Competing Hypotheses." _Intelligence and National Security_ 33(2): 273--289. DOI: #link("https://doi.org/10.1080/02684527.2017.1395948")[10.1080/02684527.2017.1395948]
 
-*On independence and double-counting.* Fitelson (2001) provides the best available Bayesian formalisation of confirmational independence and screening-off, but his analysis is entirely conditional on evidence items already being individuated (see Section 2.2). Stegenga and Menon (2017) distinguish ontic from probabilistic independence and show that ontic independence is not sufficient for robustness --- diverse evidence can collectively confirm a hypothesis to a _lower_ degree than individual lines. These works illuminate the formal structure of independence but do not address how an agent determines what the evidence items are in the first place.
+*On independence and double-counting.* Fitelson (2001) provides the best available Bayesian formalisation of confirmational independence and screening-off (the condition that $H$ renders $E_1$ and $E_2$ probabilistically independent), but his analysis is entirely conditional on evidence items already being individuated (see Section 2.2). Stegenga and Menon (2017) distinguish ontic from probabilistic independence and show that ontic independence is not sufficient for robustness --- diverse evidence can collectively confirm a hypothesis to a _lower_ degree than individual lines. These works illuminate the formal structure of independence but do not address how an agent determines what the evidence items are in the first place.
 
 The higher-order-evidence literature (Feldman 2009; Kelly 2010) asks when evidence about evidence --- such as a peer's disagreement --- constitutes legitimate additional evidence versus illegitimate double-counting of the same underlying evidential base. This is a structural cousin of our concern: both ask when apparent multiplicity of evidence is real versus artefactual.
 
@@ -210,7 +210,7 @@ The dialectical structure of the paper is as follows. Section 2 develops the Gap
 
 == 2. The Foundational Incompleteness
 
-The first argument is straightforward. Bayesian epistemology, construed as a self-sufficient account of rational belief revision, requires an input --- the individuation of evidence --- that it cannot supply from its own resources. This section develops that argument by examining the total evidence requirement, considering the standard responses, and showing why each fails.
+The first argument is straightforward. Bayesian epistemology, construed as a self-sufficient account of rational belief revision, requires an input --- the individuation of evidence --- that it cannot supply from its own resources. The question of what counts as evidence for Bayesian conditionalization has been raised before --- most directly by Pollock, who argues that Bayesian epistemology faces a fundamental problem about the level at which evidence should be described (Pollock, "Problems for Bayesian Epistemology"). This section develops that argument into a systematic structural objection by examining the total evidence requirement, considering the standard responses, and showing why each fails.
 
 === 2.1 The Total Evidence Requirement
 
@@ -231,6 +231,8 @@ $ P(E_("fever"), E_("rash"), E_("joint pain")  |  H) =  sum _{z  in  {0,1}} P(Z 
 All three approaches "condition on all available evidence" in the sense that none ignores any observation. They differ in how the evidence is _structured_ --- in what counts as a single item and how items relate to each other. The total evidence requirement, as standardly formulated, does not discriminate among them. It says "use everything" but does not say how to parse the everything.
 
 This ambiguity is not innocuous. Approach (a) double-counts the information from the common cause and inflates the posterior, as we showed in Section 1. Approach (b) avoids the double-counting but loses the fine-grained structure of the evidence. Approach (c) gets the right answer but requires knowledge of the latent variable $Z$ and its relationship to the symptoms --- knowledge the agent may not have.
+
+Novack (2007) demonstrated a closely related point: Bayesian accounts of evidential variety track artefacts of how evidence is described rather than genuine features of the evidence itself. Whether a body of evidence counts as "varied" depends on how it is individuated, not on any intrinsic property of the evidence. Our argument extends this from variety assessments to posterior probabilities.
 
 The problem generalises. Whenever observations share common causes, the "total evidence" can be carved at different joints. Is the evidence from galaxy rotation curves, gravitational lensing, and cosmic microwave background observations three independent lines of evidence for dark matter, or three correlated consequences of a single underlying mass distribution? The answer depends on the causal structure of the universe --- specifically, on whether there exists a common cause (a dark matter distribution) that screens off the observations from each other. If such a common cause exists, treating the three observations as independent overstates the evidence. If it does not --- if, say, the observations are genuinely driven by three different physical mechanisms --- then treating them as independent may be correct.
 
@@ -286,6 +288,8 @@ Moreover, the hierarchical move presupposes that the correct structure is _in th
 The hierarchical response is a practical improvement. It is not a philosophical solution. It pushes the individuation problem up one level without eliminating it.
 
 === 2.3 Asymmetry with Other Frameworks
+
+The individuation problem is not unique to Bayesianism. Jones (2018) demonstrates that Analysis of Competing Hypotheses (ACH), a structured analytic technique used in intelligence analysis, yields different outputs depending on how evidence is individuated. The question for this section is not whether other frameworks face the problem --- they do --- but whether Bayesianism handles it worse.
 
 One might object that every epistemological framework faces the individuation problem. If Bayesians need to know whether their evidence is independent, don't frequentists, likelihoodists, and critical rationalists face the same difficulty? What makes this a specifically _Bayesian_ problem?
 
@@ -367,9 +371,13 @@ We have not yet shown that _getting the individuation wrong_ is catastrophic. On
 - Carnap, Rudolf (1950). _Logical Foundations of Probability_. University of Chicago Press.
 - Earman, James (1992). _Bayes or Bust? A Critical Examination of Bayesian Confirmation Theory_. MIT Press.
 - Fitelson, Branden (2001). "A Bayesian Account of Independent Evidence with Applications." _Philosophy of Science_ 68 (Proceedings): S123--S140. #link("https://philpapers.org/rec/FITABA")[PhilPapers]
-- Garber, Daniel (1983). "Old Evidence and Logical Omniscience in Bayesian Confirmation Theory." In J. Earman (ed.), _Testing Scientific Theories_. Minnesota Studies in the Philosophy of Science, vol. 10. University of Minnesota Press, pp. 99--131.- Glymour, Clark (1980). _Theory and Evidence_. Princeton University Press.
+- Garber, Daniel (1983). "Old Evidence and Logical Omniscience in Bayesian Confirmation Theory." In J. Earman (ed.), _Testing Scientific Theories_. Minnesota Studies in the Philosophy of Science, vol. 10. University of Minnesota Press, pp. 99--131.
+- Glymour, Clark (1980). _Theory and Evidence_. Princeton University Press.
+- Jones, Nicholaos (2018). "Critical Epistemology for Analysis of Competing Hypotheses." _Intelligence and National Security_ 33(2): 273--289. DOI: #link("https://doi.org/10.1080/02684527.2017.1395948")[10.1080/02684527.2017.1395948]
 - Moretti, Luca, and Ken Akiba (2007). "Probabilistic Measures of Coherence and the Problem of Belief Individuation." _Synthese_ 154(1): 73--95. DOI: #link("https://doi.org/10.1007/s11229-005-0193-0")[10.1007/s11229-005-0193-0]
+- Novack, Greg (2007). "Does Evidential Variety Depend on How the Evidence Is Described?" _Philosophy of Science_ 74(5): 691--701. #link("https://www.cambridge.org/core/journals/philosophy-of-science/article/abs/does-evidential-variety-depend-on-how-the-evidence-is-described/5EFD8FBAB2D62F44595EFFF96888CDA9")[Cambridge]
 - Pearl, Judea (2009). _Causality: Models, Reasoning, and Inference_ (2nd ed.). Cambridge University Press.
+- Pollock, John L. "Problems for Bayesian Epistemology." Unpublished manuscript / forthcoming in _Philosophical Studies_. #link("https://johnpollock.us/ftp/PAPERS/Problems%20for%20Bayesian%20Epistemology.pdf")[PDF]
 - Royall, Richard (1997). _Statistical Evidence: A Likelihood Paradigm_. Chapman & Hall/CRC.
 - Spirtes, Peter, Clark Glymour, and Richard Scheines (2000). _Causation, Prediction, and Search_ (2nd ed.). MIT Press.
 - Titelbaum, Michael G. (2022). _Fundamentals of Bayesian Epistemology_, Vols. 1--2. Oxford University Press.
@@ -393,7 +401,7 @@ The formal results of this section are:
 Consider a binary hypothesis $H$ (true or false) and a sequence of $n$ observations $X_1, ..., X_n$. The observations are generated by a latent common cause $Z$, which is itself influenced by whether $H$ is true. Specifically:
 
 - *Latent cause*: $Z tilde.op "Bernoulli"(p)$ under $H$, and $Z tilde.op "Bernoulli"(q)$ under $ not  H$, where $p eq.not q$.
-- *Observations*: Each $X_i = Z plus.circle "Bernoulli"(delta)$, where $delta  in  (0, 0.5)$ is a small flip probability and $plus.circle$ denotes XOR. Conditional on $Z$, the observations are independent.
+- *Observations*: Each $X_i = Z plus.circle "Bernoulli"(delta)$, where $delta  in  (0, 0.5)$ is a small flip probability and $plus.circle$ denotes XOR (exclusive or --- the output is 1 if exactly one input is 1). Conditional on $Z$, the observations are independent.
 
 This is a common-cause structure: $Z$ is the shared driver of all observations, and each observation is a noisy copy of $Z$. When $delta$ is small, each $X_i$ closely tracks $Z$, and the observations are highly correlated. When $delta = 0$, all observations are identical copies of $Z$.
 
@@ -417,7 +425,7 @@ Bob's per-observation marginal $P(X_i = 1  |  H) = p(1-delta) + (1-p)delta$ is c
 
 Crucially, Bob's likelihood does not converge. It is an $n$th power and thus drives his posterior toward 0 or 1 as $n$ grows, regardless of the actual information content of the data.
 
-Both agents apply Bayes' theorem identically. Both condition on the same observations. Both use the same prior. The only difference is the evidence model: Alice updates once on the joint observation, Bob updates $n$ times on what he treats as independent observations. The mathematics of conditionalization is applied correctly by both. The divergence arises entirely from _what they take to be one piece of evidence_.
+Both agents apply Bayes' theorem identically. Both condition on the same observations. Both use the same prior. The only difference is the evidence model: Alice updates once on the joint observation, Bob updates $n$ times on what he treats as independent observations. The mathematics of conditionalization is applied correctly by both. The divergence arises entirely from _what they take to be one piece of evidence_. This is the formal counterpart of Earman's (1992, pp. 132--133) observation that evidence should not be doubly counted: Bob's error is precisely that he counts the evidential force of the common cause $Z$ once for each observation, rather than once in total.
 
 === 3.2 The Divergence Theorem
 
@@ -620,6 +628,8 @@ The gap is 45 percentage points --- from three symptoms. Alice says "lupus is po
 
 === 4.2 News Cascades
 
+The phenomenon of information cascades --- where rational agents ignore private information and follow predecessors --- was formalised by Bikhchandani, Hirshleifer, and Welch (1992). Our concern is related but distinct: we focus not on the rationality of following others but on the epistemic error of counting echoes as independent evidence.
+
 An Associated Press wire report states that a major policy change is imminent. Ten news outlets republish the story. Under the event being true, the AP report has a reliability of 0.85. Under the event being false, AP would still report with probability 0.20 (editorial error or premature sourcing). Each outlet independently republishes an AP story with probability 0.95 if AP published and 0.02 if AP did not.
 
 Alice knows the dependency structure: the ten outlets are echoes of a single AP report. She marginalises over whether the AP report was published and obtains a posterior of approximately 81%. She is fairly confident --- the AP report is genuine evidence --- but retains meaningful uncertainty (a 19% probability the event did not occur). Bob treats each of the ten outlets plus the AP original as independent confirmations. His posterior is approximately 100% --- virtual certainty.
@@ -698,6 +708,7 @@ The point of these examples is not that Bayesianism uniquely fails where other f
 === References
 
 - Abbott, B.P. et al. (LIGO Scientific Collaboration and Virgo Collaboration) (2016). "Observation of Gravitational Waves from a Binary Black Hole Merger." _Physical Review Letters_ 116(6): 061102. DOI: #link("https://doi.org/10.1103/PhysRevLett.116.061102")[10.1103/PhysRevLett.116.061102]
+- Bikhchandani, S., Hirshleifer, D., and Welch, I. (1992). "A Theory of Fads, Fashion, Custom, and Cultural Change as Informational Cascades." _Journal of Political Economy_ 100(5): 992--1026. DOI: #link("https://doi.org/10.1086/261849")[10.1086/261849]
 - Abbott, B.P. et al. (2017). "GW170817: Observation of Gravitational Waves from a Binary Neutron Star Inspiral." _Physical Review Letters_ 119(16): 161101. DOI: #link("https://doi.org/10.1103/PhysRevLett.119.161101")[10.1103/PhysRevLett.119.161101]
 - Kaye, Max (2026). "Catch-All Collapse." Manuscript.
 - Milgrom, M. (1983). "A Modification of the Newtonian Dynamics as a Possible Alternative to the Hidden Mass Hypothesis." _The Astrophysical Journal_ 270: 365--370. DOI: #link("https://doi.org/10.1086/161130")[10.1086/161130]
@@ -714,7 +725,7 @@ The foundational gap (Section 2) and the formal divergence results (Section 3) p
 
 ==== The Defense, Steelmanned
 
-The most natural Bayesian response is that the problem dissolves once you model dependencies correctly. If observations $E_1, ..., E_n$ are correlated, a competent Bayesian should not treat them as independent. Instead, she should write down the joint likelihood $P(E_1, ..., E_n  |  H)$, which captures whatever correlations exist. The joint likelihood is the correct object; treating observations as independent is a modelling error, not a foundational problem. The Bayesian framework _permits_ joint likelihoods --- indeed, it requires them in general. Fitelson (2001) formalises the relevant notion of confirmational independence and shows that screening-off conditions determine when sequential updating is valid. The framework has the resources; the user just needs to deploy them.
+The most natural Bayesian response is that the problem dissolves once you model dependencies correctly. If observations $E_1, ..., E_n$ are correlated, a competent Bayesian should not treat them as independent. Instead, she should write down the joint likelihood $P(E_1, ..., E_n  |  H)$, which captures whatever correlations exist. The joint likelihood is the correct object; treating observations as independent is a modelling error, not a foundational problem. The Bayesian framework _permits_ joint likelihoods --- indeed, it requires them in general. Fitelson (2001) formalises the relevant notion of confirmational independence and shows that screening-off conditions determine when sequential updating is valid. The framework has the resources; the user just needs to deploy them. Stegenga and Menon (2017) further complicate the picture: they distinguish ontic independence (physically separate evidence sources) from probabilistic independence (the screening-off condition), and show that the former does not guarantee the latter. Even evidence from separate instruments or experiments may fail to be probabilistically independent if they share a common cause.
 
 ==== Why It Fails
 
@@ -774,7 +785,7 @@ The defense is self-undermining. An agent who already knows the causal structure
 
 This is a specific instance of a general pattern. Bayesian epistemology is supposed to be a framework for learning from evidence --- for moving from ignorance toward knowledge. If the framework works only when the agent already possesses the knowledge it is supposed to produce, it is circular. The defense proves too much: a perfectly knowledgeable agent would also have no catch-all problem (she knows all the relevant hypotheses), no problem of the priors (she knows the correct prior distribution), and no problem of old evidence (she can correctly assess the evidential relevance of every datum). An epistemological framework that works only in conditions of complete knowledge is not an epistemological framework at all.
 
-The strongest version of this defense appeals to the Bayesian workflow: posterior predictive checks, cross-validation, and model comparison. The Bayesian agent does not need to solve the individuation problem a priori --- she solves it empirically by checking her model's predictions against the data. If this defense succeeds, it concedes the paper's central point: that Bayesian conditionalization alone is insufficient. The agent requires additional tools --- tools that go beyond updating and that involve checking the model against external reality. This is not Bayesianism solving the individuation problem; it is the agent stepping outside the Bayesian framework to do model criticism, then returning to the framework with a corrected model. The individuation problem is solved not by conditionalization but by the theoretical insight that informs the model correction.
+The strongest version of this defense appeals to the Bayesian workflow described by Gelman and Shalizi (2013): posterior predictive checks, cross-validation, and model comparison. This point has been made forcefully by Gelman and Shalizi, who argue that successful Bayesian practice depends on model checking and revision that go beyond conditionalization. The Bayesian agent does not need to solve the individuation problem a priori --- she solves it empirically by checking her model's predictions against the data. If this defense succeeds, it concedes the paper's central point: that Bayesian conditionalization alone is insufficient. The agent requires additional tools --- tools that go beyond updating and that involve checking the model against external reality. This is not Bayesianism solving the individuation problem; it is the agent stepping outside the Bayesian framework to do model criticism, then returning to the framework with a corrected model. The individuation problem is solved not by conditionalization but by the theoretical insight that informs the model correction.
 
 Similarly, Bayes factors for comparing an independence model against a correlated model require both models to be in the agent's model space --- requiring her to have conceived of the correlated model and specified its structure. This reconnects to the catch-all problem: the model space must include the correct dependency structure, and the agent who has not conceived of the relevant common cause cannot include it.
 
@@ -784,7 +795,7 @@ The practical/in-principle distinction also obscures the real structure of the d
 
 ==== The Defense, Steelmanned
 
-Pearl's (2009) causal Bayesian networks provide a rigorous framework for representing and reasoning about dependencies. A directed acyclic graph (DAG) encodes which variables causally influence which others; the d-separation criterion reads off conditional independencies from the graph structure. If the agent has the correct DAG, she can determine exactly which observations are independent, which are correlated, and what the correct factorisation of the joint likelihood is. Causal Bayesian networks solve the individuation problem by making the dependency structure an explicit, formal part of the model. Wheeler and Scheines (2013) show that causal structure determines the connection between coherence and confirmation, further demonstrating that getting the causal structure right is both necessary and sufficient for correct evidential reasoning.
+Pearl's (2009) causal Bayesian networks provide a rigorous framework for representing and reasoning about dependencies. A directed acyclic graph (DAG) encodes which variables causally influence which others; the d-separation criterion (Pearl's graphical criterion for reading conditional independence from a directed acyclic graph) reads off conditional independencies from the graph structure. If the agent has the correct DAG, she can determine exactly which observations are independent, which are correlated, and what the correct factorisation of the joint likelihood is. Causal Bayesian networks solve the individuation problem by making the dependency structure an explicit, formal part of the model. Wheeler and Scheines (2013) show that causal structure determines the connection between coherence and confirmation, further demonstrating that getting the causal structure right is both necessary and sufficient for correct evidential reasoning.
 
 ==== Why It Fails
 
@@ -844,6 +855,7 @@ But these restricted domains are precisely the cases where the individuation pro
 - Edwards, Ward, Harold Lindman, and Leonard J. Savage (1963). "Bayesian Statistical Inference for Psychological Research." _Psychological Review_ 70(3): 193--242. DOI: #link("https://doi.org/10.1037/h0044139")[10.1037/h0044139]
 - Diaconis, Persi, and David Freedman (1980). "Finite Exchangeable Sequences." _Annals of Probability_ 8(4): 745--764. DOI: #link("https://doi.org/10.1214/aop/1176994663")[10.1214/aop/1176994663]
 - Fitelson, Branden (2001). "A Bayesian Account of Independent Evidence with Applications." _Philosophy of Science_ 68 (Proceedings): S123--S140. DOI: #link("https://doi.org/10.1086/392903")[10.1086/392903]
+- Gelman, Andrew, and Cosma Rohilla Shalizi (2013). "Philosophy and the Practice of Bayesian Statistics." _British Journal of Mathematical and Statistical Psychology_ 66(1): 8--38. DOI: #link("https://doi.org/10.1111/j.2044-8317.2011.02037.x")[10.1111/j.2044-8317.2011.02037.x]. PMC: #link("https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4476974/")[PMC4476974]
 - Howson, Colin, and Peter Urbach (2006). _Scientific Reasoning: The Bayesian Approach_ (3rd ed.). Open Court.
 - Hutter, Marcus (2005). _Universal Artificial Intelligence: Sequential Decisions Based on Algorithmic Probability_. Springer.
 - Jaynes, Edwin T. (2003). _Probability Theory: The Logic of Science_. Cambridge University Press.
@@ -851,6 +863,7 @@ But these restricted domains are precisely the cases where the individuation pro
 - Pearl, Judea (2009). _Causality: Models, Reasoning, and Inference_ (2nd ed.). Cambridge University Press.
 - Savage, Leonard J. (1954). _The Foundations of Statistics_. New York: John Wiley & Sons.
 - Solomonoff, Ray J. (1964). "A Formal Theory of Inductive Inference." _Information and Control_ 7(1): 1--22. DOI: #link("https://doi.org/10.1016/S0019-9958(64")[10.1016/S0019-9958(64)90131-7]90131-7)
+- Stegenga, Jacob, and Tarun Menon (2017). "Robustness and Independent Evidence." _Philosophy of Science_ 84(3): 414--435. DOI: #link("https://doi.org/10.1086/692145")[10.1086/692145]
 - Walley, Peter (1991). _Statistical Reasoning with Imprecise Probabilities_. Chapman & Hall.
 - Wheeler, Gregory, and Richard Scheines (2013). "Coherence and Confirmation through Causation." _Mind_ 122(485): 135--170.
 
@@ -973,7 +986,7 @@ The asymptotic structure is exactly what the Divergence Theorem (Section 3.2) pr
 
 *What it shows.* The second demonstration grounds the divergence result in a concrete clinical scenario: the lupus example from Section 1.2. A patient presents with three correlated symptoms --- fever, rash, and joint pain --- all driven by a shared latent inflammatory process. Dr. Alice models the correlation; Dr. Bob treats the symptoms as independent.
 
-*Setup.* Prior $P("lupus") = 0.05$ (a low base rate, as lupus is uncommon). Three symptoms, each a noisy indicator of a latent inflammatory marker. The signal strength is $P("inflammation"  |  "lupus") = 0.8$, the background rate is $P("inflammation"  |  "no lupus") = 0.2$ (implied by the model), and the noise parameter is $delta = 0.10$. Alice computes the joint likelihood by marginalising over the inflammatory marker. Bob multiplies three marginal likelihoods.
+*Setup.* Prior $P("lupus") = 0.05$ (a low base rate, as lupus is uncommon). Three symptoms, each a noisy indicator of a latent inflammatory marker. The signal strength is $P("inflammation"  |  "lupus") = 0.8$, the background rate is $P("inflammation"  |  "no lupus") = 0.15$ (implied by the model), and the noise parameter is $delta = 0.10$. Alice computes the joint likelihood by marginalising over the inflammatory marker. Bob multiplies three marginal likelihoods.
 
 *Results.* Running the demo produces:
 
@@ -1086,6 +1099,8 @@ What we dispute is the inference from "Bayesian methods work in well-defined dom
 This is a structural result, not a practical complaint. We are not arguing that Bayesians in practice frequently misindividuate evidence (though pseudoreplication in ecology and overlapping cohorts in meta-analysis suggest they sometimes do --- see Hurlbert 1984 and Becker 2000). We are arguing that the framework _as a framework_ lacks the resources to guarantee correct individuation, and that the consequences of getting it wrong are severe enough to undermine the framework's claim to provide a complete account of rational belief revision.
 
 *What we have not shown.* We have not shown that Bayesian inference is useless. Within well-specified models --- where the likelihood function is given, the dependency structure is known, and the hypothesis space is defined --- Bayesian methods remain powerful and well-justified. We have not shown that misindividuation is common in practice (that is an empirical question, not a philosophical one). We have not shown that any rival epistemology fully solves the individuation problem --- determining the dependency structure among observations is a hard problem for any framework, and we do not claim that non-Bayesian approaches handle it effortlessly. And we have not shown that the relative ranking of hypotheses is affected: the Confidence Inflation Conjecture (Section 3.3), verified numerically across 496,060 parameter configurations with $p + q  >=  1$ and across all configurations used in this paper's examples, indicates that misindividuation inflates the posterior of whichever hypothesis the evidence favours, preserving the _direction_ of the evidence.
+
+A Bayesian who accepts our formal results and says "this is a contribution to Bayesian epistemology, not an objection to it" has conceded our central point: that the normative theory of conditionalization is incomplete, and that correct belief revision requires resources the theory does not provide. The contribution framing and the objection framing are not in tension --- they are two descriptions of the same structural fact. What the Bayesian calls "a useful result about model sensitivity," we call "a demonstration that the normative theory is silent on a question whose answer determines whether the theory's outputs are correct or wrong by 95 percentage points." The disagreement is not about the formal results but about whether a normative theory that requires supplementation from outside its own prescriptions counts as complete.
 
 The key distinction, as with the catch-all collapse, is between Bayesianism as a _statistical tool_ and Bayesianism as an _epistemology_. The Bayesian statistician who says "I fit a hierarchical model with a specified correlation structure and compute posteriors within that model" is doing good work. The Bayesian epistemologist who says "rational belief revision just is conditionalization on the evidence" is making a claim that presupposes the individuation problem has been solved --- a presupposition the framework itself cannot discharge.
 
