@@ -1,0 +1,8 @@
+LLM provider error: Error code: 429 - {'error': {'message': "You've reached your
+usage limit for this period. Your quota will be refreshed in the next period. Up
+grade to get more: https://www.kimi.com/code/console?from=limit-upgrade", 'type'
+: 'rate_limit_reached_error'}}
+
+To resume this session: kimi -r 7c0c156e-22c2-4977-9394-3df2138e59d3
+
+EXIT 1

@@ -429,6 +429,7 @@ Practical constraints:
 - Do literature and background research when it could sharpen the challenge. Use it to surface stronger formulations of objections or better tests of the school's claims.
 - Before conceding or proposing end, reread the relevant transcript turns carefully and analyze each important message in detail to see whether you missed an opening the first time around.
 - Try to exhaust the serious options before giving up. Do not stop merely because the first or second objection failed.
+- Rules 7.11 and 7.12 should typically be pressed together when either is relevant. A view that cannot explain its own adoption (Rule 7.11) and also cannot name any observation that would revise it (Rule 7.12) faces a compounded problem: the adoption story only works for those already inside the framework, and the framework is immune to external pressure once adopted. Each rule is independently checkable; pressed jointly they close the "foundational commitment" escape, because a view cannot both claim that its foundational commitments are rational bedrock and also fail to identify any evidence that could shift them.
 - Be concise and precise. No vocabulary restrictions — use whatever technical language the argument requires. Volunteer relevant information that genuinely advances the debate, but don't pad.
 EOF
 
