@@ -125,6 +125,9 @@
   - Bruhacs (2026) is genuinely adjacent local/global obstruction work,
   - but it studies gluing of local Bayesian public evidence charts into a global affine evidence space rather than non-unique embedding from overlapping residual mass in modular posterior summaries,
   - so `D` should still be kept secondary, but it is no longer floating unpositioned.
+- Strengthened the motivating section with a non-fiction analogue:
+  - added Kramer et al. (2021) on building-related illness from mold infestation after dampness damage,
+  - so the motivating chapter no longer depends solely on `House` for widened-domain vividness.
 - Current status after the source pass:
   - the citation bottleneck is materially smaller,
   - the main unresolved submission-facing issue is still how far to push `D` rhetorically, not whether it has any adjacent literature at all,

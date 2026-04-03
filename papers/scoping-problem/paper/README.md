@@ -32,8 +32,9 @@ Current state:
 
 1. the paper is argument-complete,
 2. the draft now has a dedicated source-verification pass on the main citation bottlenecks,
-3. the PDF rebuilds cleanly from the current markdown,
-4. and the remaining highest-risk issue is still literature-positioning for `D`, though that branch is now at least explicitly positioned against Bruhacs-style local/global obstruction work.
+3. the motivating section now includes a real documented building-related illness case in addition to the illustrative `House` cases,
+4. the PDF rebuilds cleanly from the current markdown,
+5. and the remaining highest-risk issue is still literature-positioning for `D`, though that branch is now at least explicitly positioned against Bruhacs-style local/global obstruction work.
 
 Immediate priority:
 

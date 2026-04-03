@@ -112,7 +112,7 @@ This section has not yet proved a theorem. It has done something prior to theore
 
 == 3. Motivating Cases
 
-The scoping problem is easy to state abstractly and easy to underestimate abstractly. This section uses a mundane anchor case and two diagnostic cases from `House, M.D.` to show why the issue is not a philosopher's invention. The point of the examples is not that television medicine is evidentially pristine, nor that the cough case already proves anything. The point is that in ordinary inquiry the main epistemic work is often deciding what domain has become live.
+The scoping problem is easy to state abstractly and easy to underestimate abstractly. This section uses a mundane anchor case, a documented building-related illness case, and two diagnostic cases from `House, M.D.` to show why the issue is not a philosopher's invention. The point of the examples is not that television medicine is evidentially pristine, nor that the cough case already proves anything. The point is that in ordinary inquiry the main epistemic work is often deciding what domain has become live.
 
 === 3.1 Persistent Cough
 
@@ -130,7 +130,13 @@ It might be said that the solution is simply to keep all possible domains live f
 
 This is why the scoping problem is not solved by invoking logical possibility. The question is not whether an explanatory bridge can be imagined. The question is which bridges are live enough, relevant enough, and well-motivated enough to deserve entry into the actual update problem. That is a scoping judgment, not a corollary of Bayes' theorem.
 
-=== 3.3 `House, M.D.` as Diagnostic Theatre
+=== 3.3 A Real Building Case
+
+The same pattern appears outside fiction. Kramer et al. report a family whose water-damaged home developed severe mold infestation after drainage and moisture problems. The children presented with nocturnal cough, sleep disturbance, and recurrent respiratory infections; the mother developed nocturnal irritable cough, chronic rhinitis, and dyspnea; the father, who was less exposed, had a milder pattern of nocturnal irritable cough, rhinitis, and fatigue (Kramer et al. 2021, Abstract; Results). The investigators trace the case through building moisture intrusion, mold growth, and the distribution of dampness-related contamination from the basement into sleeping areas on the upper floor (Kramer et al. 2021, Abstract; Results).
+
+This is exactly the kind of case the paper needs. The point is not that every chronic cough is environmental. It is that an apparently local respiratory problem can turn out to be partly a problem about drainage, insulation, crawl spaces, room-to-room transport, and exposure intensity across family members. A competent inquiry widens from symptom-to-disease reasoning into house-level causal structure.
+
+=== 3.4 `House, M.D.` as Diagnostic Theatre
 
 `House, M.D.` is useful here because it dramatizes the exact epistemic act the formalism leaves unarticulated. The show is less about calculating posteriors within a fixed model than about deciding that the current model is too narrow.
 
@@ -140,9 +146,9 @@ In `Airborne`, the eventual cause is methyl bromide poisoning. The recap traces 
 
 These examples should not be treated as evidence in their own right for the paper's philosophical claims. They serve a different purpose. They make visible what ordinary Bayesian presentation tends to hide: the hard epistemic work often lies in deciding that the case is no longer the case you first thought it was.
 
-=== 3.4 What The Cases Show
+=== 3.5 What The Cases Show
 
-The cough case and the `House` cases together illustrate three connected points.
+The cough case, the documented building case, and the `House` cases together illustrate three connected points.
 
 First, apparently local evidence often has neighboring-domain implications. A symptom, anomaly, or observation can begin inside one conceptual frame and later force inquiry into another.
 
@@ -150,7 +156,7 @@ Second, the widening judgment is itself epistemically substantial. It depends on
 
 Third, once the widening occurs, the earlier local posterior may turn out not to be robust. That is the bridge to the formal sections. The point is not merely that the agent had the wrong hypothesis in mind. It is that the agent may have been solving the wrong update problem.
 
-=== 3.5 Transition To The Formal Results
+=== 3.6 Transition To The Formal Results
 
 The next two sections make these pressures precise.
 
@@ -498,6 +504,7 @@ That is already a substantial philosophical result. It means that the most conse
 - Brössel, Peter (2023). "Learning from Experience and Conditionalization." _Philosophical Studies_ 180(9): 2797-2823. DOI: #link("https://doi.org/10.1007/s11098-022-01995-3")[10.1007/s11098-022-01995-3]
 - Bruhacs, Lorand (2026). _Local Bayes Charts: Descent, Obstruction and Global Non-Affine Order_. Preprint. DOI: #link("https://doi.org/10.5281/zenodo.19057746")[10.5281/zenodo.19057746]. PhilArchive version: #link("https://philarchive.org/archive/BRULBC")[https://philarchive.org/archive/BRULBC]
 - Gelman, Andrew, and Cosma Rohilla Shalizi (2013). "Philosophy and the Practice of Bayesian Statistics." _British Journal of Mathematical and Statistical Psychology_ 66(1): 8-38. DOI: #link("https://doi.org/10.1111/j.2044-8317.2011.02037.x")[10.1111/j.2044-8317.2011.02037.x]
+- Kramer, Axel, Thomas A. Wichelhaus, Volkhard Kempf, Michael Hogardt, and Kai Zacharowski (2021). "Building-related illness (BRI) in all family members caused by mold infestation after dampness damage of the building." _GMS Hygiene and Infection Control_ 16: Doc32. DOI: #link("https://doi.org/10.3205/dgkh000403")[10.3205/dgkh000403]. PMC: #link("https://pmc.ncbi.nlm.nih.gov/articles/PMC8662741/")[https://pmc.ncbi.nlm.nih.gov/articles/PMC8662741/]
 - Greaves, Hilary, and David Wallace (2006). "Justifying Conditionalization: Conditionalization Maximizes Expected Epistemic Utility." _Mind_ 115(459): 607-632. DOI: #link("https://doi.org/10.1093/mind/fzl607")[10.1093/mind/fzl607]
 - Hartmann, Stephan, and Jan Sprenger (2010). "Bayesian Epistemology." In _The Routledge Companion to Epistemology_, edited by Sven Bernecker and Duncan Pritchard, 609-620. London: Routledge. Author-hosted version: #link("https://www.laeuferpaar.de/Papers/BayesianEpistemology.pdf")[https://www.laeuferpaar.de/Papers/BayesianEpistemology.pdf]
 - Jones, Nicholaos (2018). "Critical Epistemology for Analysis of Competing Hypotheses." _Intelligence and National Security_ 33(2): 273-289. DOI: #link("https://doi.org/10.1080/02684527.2017.1395948")[10.1080/02684527.2017.1395948]

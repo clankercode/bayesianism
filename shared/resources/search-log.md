@@ -30,6 +30,18 @@
 
 **Result:** The source is genuinely adjacent to the paper's `D` branch, but the accessible preprint studies gluing of local Bayesian public evidence charts into a global affine evidence space, not non-unique embedding from overlapping residual mass in modular posterior summaries. This is enough to justify citing Bruhacs as nearby local/global obstruction work while still distinguishing the current toy `D` setup.
 
+## 2026-04-03 -- Motivating-case strengthening: real building-related illness case
+
+**Query:** Find a documented non-fiction analogue for the scoping paper's motivating section so the widened-domain pattern is not carried only by `House` examples.
+
+**Sources checked:**
+
+| Source | URL | Result |
+|--------|-----|--------|
+| PMC article | `https://pmc.ncbi.nlm.nih.gov/articles/PMC8662741/` | **SUCCESS** -- Open-access case report: Kramer et al. (2021), `Building-related illness (BRI) in all family members caused by mold infestation after dampness damage of the building`, *GMS Hygiene and Infection Control* 16: Doc32, DOI `10.3205/dgkh000403`. |
+
+**Result:** The paper now has a documented building-related illness case involving nocturnal cough, respiratory symptoms, building moisture intrusion, mold infestation, and symptom remission after moving out. This allows the motivating section to rely less heavily on web-sourced fictional examples.
+
 ## 2026-04-02 -- Searching for: de Finetti (1937) "Foresight: Its Logical Laws, Its Subjective Sources"
 
 **Query:** English translation of "La prevision: ses lois logiques, ses sources subjectives" by Bruno de Finetti (1937). Springer reprint DOI: 10.1007/978-1-4612-0919-5_10. Translator: Henry E. Kyburg Jr. Originally in Kyburg & Smokler (eds), *Studies in Subjective Probability*, Wiley 1964.

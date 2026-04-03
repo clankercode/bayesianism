@@ -11,6 +11,7 @@ Resolved in the current draft:
 - target-defining citations in [01-introduction.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/01-introduction.md) were tightened to exact locators for Strevens, Greaves and Wallace, and Hartmann and Sprenger,
 - the Section 2 bridge now cites Pollock, Novack, and Jones with passage-level support,
 - the Section 6 open-minded Bayesian discussion now uses exact, source-checked support from Wenmackers and Romeijn and Sterkenburg and de Heide,
+- the motivating section now includes a documented building-related illness case rather than relying only on fictional `House` examples,
 - the references section was normalized and the Wenmackers and Romeijn metadata bug was fixed,
 - the references were split into academic sources vs. illustrative web sources,
 - and the formal sections now point explicitly to the numerical check scripts.
@@ -39,6 +40,7 @@ Claims needing verification:
 Current status:
 
 - now cited in the paper as heuristic illustrations,
+- no longer the only vivid widened-domain cases in the motivating section,
 - web-verified rather than academically grounded,
 - acceptable for draft use but still candidates for replacement in a submission-facing version.
 
