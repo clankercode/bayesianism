@@ -8,6 +8,9 @@ Downloaded reference books for citation verification. PDFs are gitignored (too l
 | HowsonUrbach2006_ScientificReasoning3ed.pdf | fitelson.org (free, no login) | http://fitelson.org/probability/howson_and_urbach_3rd_ed.pdf | 17MB | PDF |
 | Savage1972_FoundationsOfStatistics.pdf | gwern.net (free, no login) | https://gwern.net/doc/statistics/decision/1972-savage-foundationsofstatistics.pdf | 28MB | PDF (1972 Dover reprint) |
 | VanFraassen1989_LawsAndSymmetry.pdf | joelvelasco.net (free, no login) | https://joelvelasco.net/teaching/120/vanfraassen__Laws_and_Symmetry.pdf | 3.8MB | Scanned PDF |
+| Kolmogorov1956_FoundationsProbability.pdf | University of Miskolc mirror (free, no login) | https://web.uni-miskolc.hu/~matgt/pdf/valseg/Kolmogorov.pdf | 1.2MB | PDF (English translation, searchable, 88pp). Kolmogorov, A. N. ([1933] 1956). *Foundations of the Theory of Probability*. Chelsea. |
+| HalpernPucella2011_DealingWithLogicalOmniscience.pdf | arXiv (free, no login) | https://arxiv.org/pdf/cs/0702011.pdf | 229KB | PDF (preprint, searchable, 24pp). Halpern, J. Y., and Pucella, R. "Dealing With Logical Omniscience: Expressiveness and Pragmatics." Published version in *Synthese* 179(1) (2011). |
+| ArtemovKuznets2009_LogicalOmniscienceComplexity.pdf | Author website (free, no login) | https://sartemov.ws.gc.cuny.edu/files/2012/10/p14-artemov.pdf | 575KB | PDF (searchable, 10pp). Artemov, S., and Kuznets, R. (2009). "Logical Omniscience as a Computational Complexity Problem." In *TARK 2009*, pp. 14-23. |
 
 | Jaynes2003_ProbabilityTheory.pdf | altexploit.wordpress.com (free, no login) | https://altexploit.wordpress.com/wp-content/uploads/2017/07/e-t-jaynes-probability-theory-the-logic-of-science.pdf | 6.2MB | Pre-publication manuscript PDF, searchable, 592pp (chapters 1-30 + appendices) |
 

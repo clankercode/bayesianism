@@ -218,6 +218,40 @@
 
 | # | Source | Status | File | Method |
 |---|--------|--------|------|--------|
+
+---
+
+## 2026-04-03 -- Searching for: Section 2 sources on logical omniscience and probabilism
+
+**Query:** Locate usable versions of the core sources for Section 2 of "Computational Incoherence": Kolmogorov on the probability axioms, de Finetti on Dutch-book coherence, Christensen on the dependence of probabilism on deductive logic, Halpern & Pucella on the standard logical-omniscience package, Artemov & Kuznets on logical omniscience as a complexity problem, and bibliographic confirmation for Hintikka (1975).
+
+**Search terms used:**
+- `Kolmogorov Foundations of the Theory of Probability pdf`
+- `Putting Logic in Its Place Christensen pdf`
+- `Dealing With Logical Omniscience Expressiveness and Pragmatics pdf`
+- `Logical Omniscience as a Computational Complexity Problem pdf`
+- `Impossible Possible Worlds Vindicated Hintikka 1975`
+- `de Finetti La prévision numdam`
+
+**Sources checked:**
+
+| Source | URL | Result |
+|--------|-----|--------|
+| University of Miskolc mirror | `https://web.uni-miskolc.hu/~matgt/pdf/valseg/Kolmogorov.pdf` | **SUCCESS** -- searchable English translation of Kolmogorov's *Foundations of the Theory of Probability*; used for axioms on pp. 2-3 of Chapter I. |
+| Numdam | `https://www.numdam.org/article/AIHP_1937__7_1_1_0.pdf` | **SUCCESS** -- OCR'd French original of de Finetti (1937), much more usable than the image-only English scan already in repo; used for coherence/sure-loss discussion around p. 14. |
+| nzdr mirror | `https://www.nzdr.ru/data/media/biblio/kolxoz/M/MA/MAml/Christensen%20D.%20Putting%20logic%20in%20its%20place..%20Formal%20constraints%20on%20rational%20belief%20%28OUP%2C%202004%29%28ISBN%200199263256%29%28O%29%28200s%29_MAml_.pdf` | **SUCCESS** -- searchable PDF of Christensen (2004); used for Chapter 2 discussion of the axioms' dependence on tautology, incompatibility, and background logic (pp. 15-17). |
+| arXiv | `https://arxiv.org/pdf/cs/0702011.pdf` | **SUCCESS** -- preprint of Halpern & Pucella; used for the standard statement that possible-worlds semantics yields knowledge of all tautologies and logical consequences. |
+| Author website (Artemov) | `https://sartemov.ws.gc.cuny.edu/files/2012/10/p14-artemov.pdf` | **SUCCESS** -- searchable TARK 2009 paper; used for the explicit characterization of logical omniscience as closure under logical consequence. |
+| Paperzz mirror of later secondary paper | `https://paperzz.com/doc/8976755/rethinking-epistemic-logic` | Partial bibliographic confirmation only -- useful for verifying that Hintikka (1975) is *Impossible Possible Worlds Vindicated* in *Journal of Philosophical Logic* 4:475-484, but not used as a substantive source. |
+
+**Saved as:**
+- `shared/resources/Kolmogorov1956_FoundationsProbability.pdf`
+- `shared/resources/HalpernPucella2011_DealingWithLogicalOmniscience.pdf`
+- `shared/resources/ArtemovKuznets2009_LogicalOmniscienceComplexity.pdf`
+
+**Notes:**
+- The repo already contained `shared/resources/deFinetti1937_Foresight.pdf`, but that file is image-only and not searchable; for page-level verification, the Numdam French original was more useful.
+- Christensen was available only from a mirror rather than an official OUP host. Used for internal drafting only; final references should be checked against the printed book if page-perfect verification is needed.
 | 1 | Fitelson (2001) "Independent Evidence" | **OK** | Fitelson2001_IndependentEvidence.pdf | fitelson.org/psa2.pdf (found via WebSearch) |
 | 2 | Garber (1983) "Old Evidence" | **OK** | Garber1983_OldEvidence.pdf | fitelson.org/probability/garber.pdf (direct URL) |
 | 3 | Diaconis & Freedman (1980) "Finite Exchangeable" | **OK** | DiaconisFreedman1980_FiniteExchangeable.pdf | Project Euclid download endpoint |
@@ -238,6 +272,33 @@
 ### Detailed search notes
 
 **Fitelson (2001):** DOI 10.1086/392903. Tried: fitelson.org (multiple URL patterns), Unpaywall API (422 error), PhilPapers (403), DOI resolution (Cambridge UP, paywalled), Google Scholar (403), Semantic Scholar (CLOSED access), Sci-Hub (captcha), CORE API (not found), multiple fitelson.org subdirectory patterns. WebSearch finally found the URL fitelson.org/psa2.pdf.
+
+---
+
+## 2026-04-03 -- Section 3 source verification: Bayesian inference complexity
+
+**Query:** Verify the core complexity claims for Section 3 of `papers/computational-incoherence/paper/03-intractability.md`: Cooper 1990 (exact inference NP-hard), Roth 1996 / Roth 1993 precursor (#P-complete exact network probabilities), Dagum & Luby 1993 (approximate inference NP-hard), Kwisthout et al. 2011 (approximation does not generally cure intractability), and Dagum & Luby 1997 (positive tractability result under Local Variance Bound).
+
+**Search terms used:**
+- `Cooper 1990 Bayesian belief networks pdf`
+- `Roth 1996 On the Hardness of Approximate Reasoning`
+- `Roth 1993 IJCAI On the Hardness of Approximate Reasoning pdf`
+- `Dagum Luby 1993 Approximating probabilistic inference in Bayesian belief networks is NP-hard`
+- `Kwisthout Wareham van Rooij 2011 Bayesian Intractability pdf`
+- `Dagum Luby 1997 optimal approximation algorithm Bayesian inference local variance bound`
+
+**Sources checked:**
+
+| Source | URL | Result |
+|--------|-----|--------|
+| Cooper (1990) scanned PDF mirror | `https://www2.stat.duke.edu/homeweb/sayan/npcomplete.pdf` | **SUCCESS** -- downloadable scan of the full article. Verified abstract claim that probabilistic inference in belief networks is NP-hard, plus pp. 395-396 on the restricted $P(Y=\mathrm{true})$ formulation and pp. 402-403 on strengthened restrictions. |
+| Roth (1996) Illinois Experts metadata page | `https://experts.illinois.edu/en/publications/on-the-hardness-of-approximate-reasoning/` | **SUCCESS** -- verified journal metadata for the 1996 AI article: title, author, journal, volume 82(1-2), pp. 273-302, DOI 10.1016/0004-3702(94)00092-1. |
+| Roth (1993) IJCAI conference PDF | `https://www.ijcai.org/Proceedings/93-1/Papers/086.pdf` | **SUCCESS** -- verified conference precursor. Relevant lines on PDF pp. 616-617: probability that a node in a Bayesian belief network is true is complete for `#P`, and approximating it is NP-hard. |
+| Kwisthout, Wareham, and van Rooij (2011) PDF | `https://www.socsci.ru.nl/irisvr/papers/BayesianIntractability.pdf` | **SUCCESS** -- downloadable 9-page PDF. Verified the paper's methodological claim that approximation by itself does not guarantee tractability for unconstrained Bayesian computations, and its emphasis on tractable proper subsets of inputs. |
+| Dagum & Luby (1993) DOI / Linking Hub metadata | `https://doi.org/10.1016/0004-3702(93)90036-B` | **PARTIAL** -- DOI resolves to Elsevier Linking Hub and confirms publication metadata (AI 60(1), 141-153), but full text was blocked by Elsevier anti-bot / access controls. Still useful for bibliographic verification. |
+| Dagum & Luby (1997) Crossref record | `https://api.crossref.org/works/10.1016/S0004-3702(97)00013-1` | **SUCCESS** -- verified journal metadata for the positive-result paper: AI 93(1-2), 1-27, DOI 10.1016/S0004-3702(97)00013-1. Used to confirm the exact publication record for the Local Variance Bound caveat. |
+
+**Result:** Sufficient source base assembled to draft Section 3 with direct verification of Cooper 1990, the Roth 1993/1996 exact-inference strengthening, and Kwisthout et al. 2011, plus bibliographic verification of Dagum & Luby 1993 and 1997. Remaining limitation: full text of Dagum & Luby (1993) was not recovered from a primary-host PDF during this search session because Elsevier blocked automated access.
 
 **Diaconis & Freedman (1980):** Direct Project Euclid URL returned Incapsula bot protection. Found correct download endpoint via WebFetch: `projecteuclid.org/journalArticle/Download?urlid=...`
 

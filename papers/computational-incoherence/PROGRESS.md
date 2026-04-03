@@ -78,6 +78,8 @@ Bayesian epistemology is computationally incoherent as a **universal, self-suffi
 - [2026-04-03] Phase 4 steelman: fragmentation and logical induction are most dangerous defenses; idealization/resource-rationality rebuttals need sharpening.
 - [2026-04-03] Added `STEELMAN-proves-too-much.md`. Main conclusion: the strongest objection generalizes our argument to all exact global-state epistemologies; response should concede that breadth but argue Bayesianism is especially vulnerable because it treats coherence as constitutive, advertises completeness, and requires a globally coherent credence function rather than local procedural norms.
 - [2026-04-03] Drafted Section 8, `paper/08-cascading-indeterminacy.md`, as the synthesis section unifying catch-all collapse, evidence individuation, winner reversal, and the verification corollary under logical-omniscience failure.
+- [2026-04-03] Drafted Section 3, `paper/03-intractability.md`, presenting Cooper 1990, Roth 1993/1996, Dagum & Luby 1993, Kwisthout et al. 2011, and the Dagum & Luby 1997 Local Variance Bound caveat in a philosophy-audience exposition. Logged source provenance in `shared/resources/search-log.md`.
+- [2026-04-03] Drafted Section 2, `paper/02-logical-omniscience.md`. The section now argues that Boolean-closed probabilism constitutively entails logical omniscience, includes numbered definitions/propositions, and logs new source work on Kolmogorov, Halpern & Pucella, and Artemov & Kuznets. Remaining cleanup: verify final published metadata/DOI for Halpern & Pucella and precise Hintikka page/DOI.
 
 ## Restructuring Count
 - Full restructurings: 0 / 2 max
