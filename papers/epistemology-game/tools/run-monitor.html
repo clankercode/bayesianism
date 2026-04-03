@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
   <style>
     :root {
       --bg: #0b0b0f;
@@ -359,11 +360,11 @@
       color: var(--text-sec);
       border: 1px solid var(--border);
     }
-    .turn-body { padding: 10px 12px; }
+    .turn-body { padding: 14px 16px; }
     .markdown-body {
       font-family: var(--serif);
-      line-height: 1.6;
-      font-size: 0.95rem;
+      line-height: 1.7;
+      font-size: 15px;
       color: var(--text);
     }
     .markdown-body > :first-child { margin-top: 0; }
@@ -417,6 +418,10 @@
       vertical-align: top;
     }
     .markdown-body th { background: var(--surface); font-weight: 500; }
+    /* KaTeX overrides for dark theme */
+    .katex { font-size: 1.05em; }
+    .katex-display { margin: 0.8em 0; overflow-x: auto; overflow-y: hidden; }
+    .katex-html { color: var(--text); }
     .turn-body pre, .log pre, .artifact-preview pre, .raw-box {
       margin: 0;
       font-family: var(--mono);
@@ -625,6 +630,8 @@
     </div>
   </div>
   <script src="https://cdn.jsdelivr.net/npm/marked@15.0.7/lib/marked.umd.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
   <script>
     const state = {
       sourceMode: null, runsDirHandle: null, runsDirLabel: "", relativeBaseUrl: "",
@@ -673,6 +680,21 @@
     }
     function stripAnsi(text) {
       return text.replace(/\u001b(?:[@-Z\\-_]|\[[0-?]*[ -/]*[@-~])/g, "");
+    }
+    function renderMath(el) {
+      if (!window.renderMathInElement || !el) return;
+      try {
+        window.renderMathInElement(el, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false },
+            { left: "\\[", right: "\\]", display: true },
+          ],
+          throwOnError: false,
+          trust: true,
+        });
+      } catch (e) { console.warn("KaTeX render error:", e); }
     }
     function markdownToHtml(text) {
       const clean = String(text || "").replace(/^[\u200B\u200C\u200D\u200E\u200F\uFEFF]/, "");
@@ -1203,6 +1225,7 @@
         updateTimelineNotice();
       }
       state.latestTurnSeen.set(run.shortcode, latestTurnNumber);
+      renderMath(els.timeline);
     }
     function renderLogs(run) {
       if (!run) { els.logs.innerHTML = '<div class="empty">No run selected.</div>'; els.logsStamp.textContent = "Latest log activity will appear here."; return; }
@@ -1261,6 +1284,7 @@
         previewHtml = renderMarkdownBlock(parsed.body.trim()) + fmHtml + rawHtml;
       }
       els.artifactPreview.innerHTML = '<div class="artifact-head"><span>' + escapeHtml(file.path) + '</span><span class="mini">' + escapeHtml(formatTime(file.lastModified)) + ' \u00b7 ' + escapeHtml(formatBytes(file.size)) + '</span></div><div class="artifact-body">' + previewHtml + '</div>';
+      renderMath(els.artifactPreview);
     }
     function renderAll() {
       renderRunsList();
