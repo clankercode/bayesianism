@@ -44,6 +44,26 @@ Once you have enough detail (typically 3-6 exchanges), write a structured markdo
 
 **Write the file** to `/home/xertrov/src/bayesian-inconsistencies/future-ideas/<filename>.md`.
 
+Before writing, check existing idea files and the paper inventory in `/home/xertrov/src/bayesian-inconsistencies/papers/INDEX.md` so you do not duplicate an already-live paper topic.
+
+Every generated idea file must include a short `## Status` block near the top:
+
+```markdown
+## Status
+
+- State: future idea only
+- Paper: none yet
+```
+
+If the idea already has a corresponding paper directory under `papers/`, or one is created later in the same task, update that block to point at the paper:
+
+```markdown
+## Status
+
+- State: linked to active paper
+- Paper: papers/<slug>/paper
+```
+
 ### 4. Confirm with User
 
 After writing, tell the user what you wrote and where. Ask if they want any revisions.
@@ -52,6 +72,10 @@ After writing, tell the user what you wrote and where. Ask if they want any revi
 
 ```markdown
 # [Title]
+
+## Status
+- State: future idea only
+- Paper: none yet
 
 ## Summary
 One paragraph capturing the core idea, what it argues, and why it matters.
@@ -95,4 +119,5 @@ Existing reviewer skills (bayesian-reviewer, math-proof-checker, argument-reason
 - **Asking all questions at once:** Ask one at a time. Let the conversation breathe.
 - **Being too formal too early:** Start conversational. The document is the formal output, not the dialogue.
 - **Ignoring project context:** Check what already exists in the project before writing. Avoid duplicating existing approaches.
+- **Omitting status tracking:** Every idea file should start with a `## Status` block, and that block should be updated once the idea becomes a live paper under `papers/`.
 - **Over-specifying:** If the user's idea is genuinely early-stage, it is fine for the document to have open questions. Do not fabricate false precision.

@@ -20,7 +20,7 @@ This defense is widely regarded as successful. It answers van Fraassen's (1989, 
 
 The defense asks us to accept that the prior encodes explanatory preferences. We grant this. The defense asks us to accept that Bayes' theorem then combines the prior with the evidence to produce a posterior that reflects both the explanatory preferences and the empirical data. This is where the argument breaks down.
 
-Section 2 established that when the prior encodes explanatory preferences about causal structure --- unification, common causes, structural simplicity --- those preferences can also constrain how the agent individuates her evidence. The explanatory framework that generates the prior simultaneously constrains the evidence model. The prior and the individuation are joint outputs of a single explanatory commitment.
+Section 2 argued that when the prior encodes explanatory preferences about causal structure --- unification, common causes, structural simplicity --- those preferences can also constrain how the agent individuates her evidence in the target cases. The explanatory framework that generates the prior can therefore also constrain the evidence model. The prior and the individuation are not fully independent relative to that underlying explanatory commitment.
 
 Consider the inferential pathway:
 
@@ -29,7 +29,7 @@ Consider the inferential pathway:
 3. The individuation determines the likelihood $P(D \mid H)$ --- because whether observations are treated as independent or correlated affects the joint probability.
 4. Bayes' theorem combines the prior and the likelihood to produce the posterior $P(H \mid D)$.
 
-Every input to step 4 was determined by $\mathcal{E}$. The prior came from $\mathcal{E}$ (step 1). The likelihood came from $\mathcal{E}$ via the individuation (steps 2--3). Bayes' theorem in step 4 is computing:
+In the target cases, the key probabilistic inputs to step 4 are significantly shaped by $\mathcal{E}$. The prior came from $\mathcal{E}$ (step 1). The likelihood came from $\mathcal{E}$ via the individuation (steps 2--3). Bayes' theorem in step 4 is computing:
 
 $$P(H \mid D) = \frac{P_{\mathcal{E}}(D \mid H) \cdot P_{\mathcal{E}}(H)}{P_{\mathcal{E}}(D)}$$
 
@@ -63,7 +63,7 @@ Section 3's construction illustrates this directly. Agent A, whose framework pos
 
 ### 5.4 Henderson's Emergent Compatibilism Under Scrutiny
 
-Henderson's (2014) emergent compatibilism is the most sophisticated version of the defense, and it deserves separate treatment. Henderson argues that IBE "emerges" from Bayesian inference with natural priors, rather than being explicitly encoded. The Bayesian need not deliberately encode explanatory preferences; the formalism, properly applied with natural priors, automatically produces results that track explanatory virtues. The emergence is from the formalism itself, not from the agent's imposition of external constraints.
+Henderson's (2014, p. 699) emergent compatibilism is the most sophisticated version of the defense, and it deserves separate treatment. On her view, IBE "emerges" from Bayesian inference with natural priors, rather than being explicitly encoded. The Bayesian need not deliberately encode explanatory preferences; the formalism, properly applied with natural priors, automatically produces results that track explanatory virtues. The emergence is from the formalism itself, not from the agent's imposition of external constraints.
 
 Henderson's key formal move is the marginal likelihood integral:
 

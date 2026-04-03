@@ -1,5 +1,10 @@
 # Future Idea: The Impossibility of Consistent Bayesian Hypothesis Birth
 
+## Status
+
+- State: future idea only
+- Paper: none yet
+
 ## Summary
 
 Model a Bayesian agent starting from the only logically unchallengeable starting point: a single catch-all hypothesis with probability 1. Then investigate what rules could govern the "birth" of new hypotheses out of that catch-all. Conjecture: no consistent set of rules exists — every possible rule for introducing hypotheses from the catch-all leads to at least one of: logical contradictions, sensitivity to arbitrary choices (ordering, description), or incompleteness (cases the rules can't handle).

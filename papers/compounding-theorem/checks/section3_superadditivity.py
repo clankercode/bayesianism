@@ -173,7 +173,7 @@ def main():
     print(f"\n  Super-additivity (Delta_total > additive):")
     print(f"    Violations: {violations_additive}")
     print(f"    Min ratio (actual/additive): {min_ratio_to_add:.4f}")
-    print(f"\n  Multiplicative bound (Delta_total >= multiplicative):")
+    print(f"\n  Multiplicative guide (compare Delta_total to multiplicative):")
     print(f"    Violations: {violations_mult}")
     print(f"    Min ratio (actual/multiplicative): {min_ratio_to_mult:.4f}")
 

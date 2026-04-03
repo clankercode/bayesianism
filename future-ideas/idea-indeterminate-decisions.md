@@ -1,5 +1,10 @@
 # Future Idea: From Indeterminate Beliefs to Paradoxical Decisions
 
+## Status
+
+- State: future idea only
+- Paper: none yet
+
 ## Summary
 
 Bayesianism is presented as a complete pipeline from evidence to beliefs to action. Our three existing papers (catch-all collapse, evidence individuation, winner reversal) show the evidence-to-beliefs pipeline is structurally broken. This paper would show that the breakage *propagates downstream*: indeterminate beliefs generate concrete decision-theoretic paradoxes where Bayesian agents are forced into irrational-seeming behavior. We identify four specific failure modes --- catch-all-driven decision reversal, individuation-driven treatment paradox, winner-reversal-driven diachronic inconsistency, and catch-all-driven information aversion --- and a meta-argument that the standard Dutch Book justification for Bayesian coherence fails precisely in the cases where our structural critiques apply. The paper connects our existing formal results to the decision-theory literature (Neth 2023, Gallow 2019, Elga 2010, Rinard 2015, Schoenfield 2017) and shows that imprecise probabilities --- the most common response to belief-level indeterminacy --- do not resolve but rather *compound* the decision-theoretic problems.

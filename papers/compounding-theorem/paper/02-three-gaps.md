@@ -8,11 +8,11 @@ The goal is to make the individual gap sizes concrete. The compounding argument 
 
 #### The Trilemma
 
-Bayesian inference in open-world settings --- where the true theory may not yet have been conceived --- requires a *catch-all hypothesis* $H_c$ representing "none of the above" (Shimony 1970; Earman 1992, Ch. 1). The catch-all carries a likelihood $\lambda = P(E \mid H_c)$: the probability of the evidence given that every named theory is wrong. Kaye (2026a) argues that the Bayesian faces a trilemma regarding this likelihood:
+Bayesian inference in open-world settings --- where the true theory may not yet have been conceived --- requires a *catch-all hypothesis* $H_c$ representing "none of the above." The catch-all carries a likelihood $\lambda = P(E \mid H_c)$: the probability of the evidence given that every named theory is wrong. Kaye (2026a) argues that the Bayesian faces a trilemma regarding this likelihood:
 
 1. **Assign $\lambda$ a definite value.** But $\lambda$ ranges over unconceived theories whose predictions are unknowable, making any definite assignment arbitrary.
 2. **Leave $\lambda$ unspecified.** But then posteriors are functions of a free parameter rather than definite degrees of belief, and Bayesian epistemology's central output --- a determinate posterior --- is unavailable.
-3. **Eliminate the catch-all by claiming exhaustiveness.** But this is equivalent to certainty that no unconceived alternative is true, a claim the history of science repeatedly falsifies (Stanford 2006).
+3. **Eliminate the catch-all by claiming exhaustiveness.** But this is equivalent to certainty that no unconceived alternative is true, a claim the history of science repeatedly puts under pressure.
 
 Each horn is independently incompatible with Bayesian epistemology's claim to provide definite, rational degrees of belief in open-world settings.
 
@@ -42,7 +42,7 @@ The indeterminacy does not wash out under sequential updating. Kaye (2026a, Sect
 
 <!-- Verified numerically: Agent 1 (lambda=0.1): H1=97.2%, Agent 2 (lambda=0.8): H1=19.6%, gap=77.5pp. Catch-all posterior for Agent 2: 79.8%. -->
 
-This divergence occurs because $\lambda$ enters every update. Unlike a prior, whose influence diminishes as evidence accumulates, the catch-all likelihood is a structural feature of each application of Bayes' theorem. Standard convergence results for agents who differ in priors but agree on likelihoods (for example, Blackwell and Dubins 1962) do not apply when agents differ in $\lambda$, because $\lambda$ is itself a likelihood parameter.
+This divergence occurs because $\lambda$ enters every update. Unlike a prior, whose influence diminishes as evidence accumulates, the catch-all likelihood is a structural feature of each application of Bayes' theorem. Standard convergence results for agents who differ in priors but agree on likelihoods (for example, Blackwell and Dubins 1962, pp. 882--885) do not apply when agents differ in $\lambda$, because $\lambda$ is itself a likelihood parameter.
 
 #### Structural Limitation: Ratio Invariance
 
@@ -66,7 +66,7 @@ Bayes' theorem takes evidence $E$ as input, but the framework provides no intern
 
 The problem arises because the total evidence requirement (Carnap 1950, p. 211) --- the standard constraint that a rational agent must condition on all available evidence --- is ambiguous about how evidence should be *structured*. Carnap's requirement says that the total available evidence must be used as the basis for confirmation, but it does not say how that total evidence should be parsed. Three symptoms can be treated as three independent observations (factoring the joint likelihood), one complex observation (a single joint likelihood), or three observations with a specified dependency structure (marginalising over a latent common cause). All three approaches condition on the same raw data; they differ in the dependency model, and the posteriors differ accordingly.
 
-The standard Bayesian responses --- "just condition on the conjunction," "use the correct joint likelihood," "determine independence empirically," "use hierarchical models" --- each either presuppose the knowledge in question or displace the problem to a higher level without resolving it (Kaye 2026b, Section 2.2). In particular, Fitelson's (2001) rigorous formalisation of confirmational independence addresses *what follows from independence* but not *how an agent determines that independence holds* --- the latter being the question the individuation problem raises.
+The standard Bayesian responses --- "just condition on the conjunction," "use the correct joint likelihood," "determine independence empirically," "use hierarchical models" --- each either presuppose the knowledge in question or displace the problem to a higher level without resolving it (Kaye 2026b, Section 2.2). More formal work on confirmational independence addresses *what follows from independence* but not *how an agent determines that independence holds* --- the latter being the question the individuation problem raises.
 
 #### The Fragility Result
 
@@ -141,7 +141,7 @@ In the pure redistribution case (Kaye 2026c, Section 6), two agents who agree on
 
 #### Ratio Preservation Is an Additional Axiom
 
-Only ratio preservation prevents winner reversal (Kaye 2026c, Theorem 1 and Converse, Section 9). But ratio preservation is an *additional axiom* --- it is not derivable from the probability axioms, conditionalization, or any standard Bayesian coherence constraint. The Dutch book argument (de Finetti 1937) establishes that priors must sum to 1 and be non-negative; it does not constrain how mass is distributed when the hypothesis space expands. Extensions of Dutch book arguments to dynamic settings (Skyrms 1990) address sequential updating within a fixed space, not the expansion of the space itself.
+Only ratio preservation prevents winner reversal (Kaye 2026c, Theorem 1 and Converse, Section 9). But ratio preservation is an *additional axiom* --- it is not derivable from the probability axioms, conditionalization, or any standard Bayesian coherence constraint. Standard Dutch-book and dynamic-coherence arguments establish normalization and consistency within a fixed space; they do not constrain how mass is distributed when the hypothesis space expands.
 
 Proportional redistribution --- taking the same fraction from each existing prior to fund $H_3$ --- preserves the ratio by construction. But proportional redistribution has no deeper justification within Bayesian epistemology, and it conflicts with natural subdivision (which is inherently non-proportional, since only the subdivided hypothesis loses mass). A Bayesian who adopts ratio preservation as an axiom is supplementing the framework with an external constraint; she is not deriving it from Bayesian principles.
 
@@ -175,10 +175,7 @@ Section 1 noted that the standard Bayesian defence treats each gap as "small in 
 - de Finetti, Bruno (1937). "La prévision: ses lois logiques, ses sources subjectives." *Annales de l'Institut Henri Poincaré* 7(1): 1--68.
 - Earman, John (1992). *Bayes or Bust? A Critical Examination of Bayesian Confirmation Theory*. MIT Press.
 - Blackwell, David, and Lester Dubins (1962). "Merging of Opinions with Increasing Information." *The Annals of Mathematical Statistics* 33(3): 882--886. DOI: [10.1214/aoms/1177704456](https://doi.org/10.1214/aoms/1177704456).
-- Fitelson, Branden (2001). "A Bayesian Account of Independent Evidence with Applications." *Philosophy of Science* 68 (Proceedings): S123--S140. [PhilPapers](https://philpapers.org/rec/FITABA).
 - Kaye, Max (2026a). "The Catch-All Collapse: Why Bayesian Epistemology Cannot Be the Logic of Science." Manuscript.
 - Kaye, Max (2026b). "The Evidence Individuation Problem: A Structural Objection to Bayesian Epistemology." Manuscript.
 - Kaye, Max (2026c). "Hypothesis-Space Winner Reversal: How Expanding the Hypothesis Space Can Reverse Bayesian Conclusions." Manuscript.
-- Shimony, Abner (1970). "Scientific Inference." In R. G. Colodny (ed.), *The Nature and Function of Scientific Theories*, 79--172. Pittsburgh: University of Pittsburgh Press.
 - Skyrms, Brian (1990). *The Dynamics of Rational Deliberation*. Harvard University Press.
-- Stanford, P. Kyle (2006). *Exceeding Our Grasp: Science, History, and the Problem of Unconceived Alternatives*. Oxford University Press.

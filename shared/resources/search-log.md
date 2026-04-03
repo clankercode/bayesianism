@@ -258,6 +258,28 @@
 
 ### Results Summary
 
+## 2026-04-03 -- Prior art search: epistemology game / self-application requirement
+
+**Query:** Find prior art for a paper built around an "epistemology game" in which a speaker must answer "on what basis?" with an appeal to their epistemology, and the same core style of answer must also justify belief in that epistemology itself.
+
+**Sources checked / likely relevant:**
+
+| Source | URL | Note |
+|--------|-----|------|
+| Cling (2008), *The Epistemic Regress Problem* | `https://philpapers.org/rec/CLITER` | Strong regress framing; directly relevant to the "same kind of answer at higher level" pressure. |
+| Cling (2014), *The Epistemic Regress Problem, the Problem of the Criterion, and the Value of Reasons* | `https://philpapers.org/rec/CLITER-2` | Explicitly links regress and criterion problems; useful for self-application framing. |
+| Cling (1997), *Epistemic Levels and the Problem of the Criterion* | `https://philpapers.org/rec/CLIELA` | Very close to the "what counts as a criterion for your criterion?" structure. |
+| Alston (1986), *Epistemic Circularity* | `https://philpapers.org/rec/ALSEC` | Classic source on whether a source can justify its own reliability; central for self-application/circularity. |
+| Alexander (2011), *In Defense of Epistemic Circularity* | `https://philpapers.org/rec/ALEIDO` | Direct defense of benign epistemic circularity and self-support. |
+| Jenkins (2011), *Reflective Knowledge and Epistemic Circularity* | `https://philpapers.org/rec/JENRKA` | Focuses on reflective endorsement of one’s own epistemic sources. |
+| Steup (2013), *Is Epistemic Circularity Bad?* | `https://philpapers.org/rec/STEIEC` | Clear statement of the bootstrapping / self-support issue. |
+| Bondy & Delaplante, *Against Epistemic Circularity* | `https://philpapers.org/rec/BONAEC-3` | Useful as a hard-nosed anti-circularity foil. |
+| Kappel (2012), *The Problem of Deep Disagreement* | `https://philpapers.org/rec/KAPTPO-3` | Relevant because it treats disagreements over how to acquire justified belief as structurally deep. |
+| Pritchard (2018), *Wittgensteinian Hinge Epistemology and Deep Disagreement* | `https://philpapers.org/rec/PRIWHE-2` | Adjacent source for fundamental commitments and rational response under disagreement. |
+| Smith & Lynch (2020), *Varieties of Deep Epistemic Disagreement* | `https://philpapers.org/rec/SMIVOD-2` | Strong source on disagreements over epistemic principles and framework-level disputes. |
+
+**Result:** The closest prior art is not a single paper with this exact "epistemology game," but a cluster: regress / criterion / epistemic circularity / self-trust / deep-disagreement literature. The proposed paper is likely novel if it packages these into an explicit dialogue test and treats the self-application demand as a general requirement on epistemology, not just as a problem for one theory.
+
 | # | Source | Status | File | Method |
 |---|--------|--------|------|--------|
 

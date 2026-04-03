@@ -2,8 +2,8 @@
 """
 Exploratory exact analysis of the Section 3 interaction structure.
 
-The correct theorem formulation: the compound ratio R_total
-factors EXACTLY as:
+An exact decomposition available in the scanned examples is that the compound ratio R_total
+factors as:
   R_total = (N_max/N_min) * (D_max/D_min)
 
 where the numerator ratio captures individuation + redistribution
@@ -16,7 +16,7 @@ because the individual R_c, R_e, R_r are computed at base values
 for the other parameters. At the extreme corners, the interactions
 change the effective ratios.
 
-The correct formulation uses the DIRECT decomposition:
+The useful exact decomposition uses:
   P_max = max over (lambda, E_j, rho) of P(H_i | E_j; lambda, rho)
   P_min = min over (lambda, E_j, rho) of P(H_i | E_j; lambda, rho)
   Delta_total = (P_max - P_min) / P_min
@@ -71,32 +71,17 @@ def posterior(p_i, l_i, S, p_c, lam):
 # This is a key subtlety for the individuation interaction!
 
 # ============================================================
-# THE CORRECT THEOREM STATEMENT
+# EXPLORATORY FORMULATION NOTES
 # ============================================================
 #
 # Let F be the set of feasible parameter triples (lambda, E_j, rho).
 # Let P_max = max_{(lambda,E_j,rho) in F} P(H_i | E_j; lambda, rho)
 # Let P_min = min_{(lambda,E_j,rho) in F} P(H_i | E_j; lambda, rho)
 #
-# Theorem (Compounding):
-# If the feasible set F is a product set F = Lambda x E x Rho,
-# where Lambda = [lambda_min, lambda_max], E = {E_1, ..., E_m},
-# and Rho corresponds to p_c in [p_c_min, p_c_max] with proportional rescaling,
-# then:
-#
-# (i) The extremes P_max and P_min are achieved at corners of the parameter space.
-#
-# (ii) The compound ratio satisfies:
-#     R_total = P_max / P_min >= R_lambda * R_pc
-#     where R_lambda = D(max lambda) / D(min lambda) at the settings achieving P_min
-#     and R_pc accounts for the redistribution effect at those settings.
-#
-# Actually, let me think about what's actually PROVABLE and USEFUL.
-#
-# The simplest true statement is:
-# P_max/P_min >= max(R_c, R_e, R_r)
-# i.e., the compound ratio is at least as large as any individual ratio.
-# But this is trivial.
+# The file below explores exact decompositions and finite-scan patterns.
+# The paper's actual proof claims are narrower than these exploratory notes:
+# monotonicity and corner attainment in Section 3, with super-additivity
+# reported computationally over the tested grid.
 #
 # A stronger statement:
 # The WIDTH of the compound range satisfies:
@@ -219,10 +204,10 @@ def exact_decomposition():
     print(f"  The catch-all's effective ratio changes depending on the redistribution setting.")
     print(f"  This IS the pairwise interaction.")
 
-    # The CORRECT theorem statement:
+    # Exploratory note:
     # R_total = R_1 * R_2 * R_3 where the R_i are PATH-DEPENDENT step ratios.
-    # The product is EXACT (it's a telescoping product).
-    # But the step ratios differ from the "individual gap ratios" computed at base values.
+    # That product identity is exact as a telescoping decomposition,
+    # but the step ratios differ from the "individual gap ratios" computed at base values.
     # The interaction is captured by the DIFFERENCE between the step ratios
     # and the base-value ratios.
 
@@ -287,10 +272,10 @@ def exact_decomposition():
     print(f"  This means the gaps {'reinforce' if interaction_total > 0 else 'partially overlap with'} each other in this scenario.")
 
     # ============================================================
-    # THE REAL THEOREM: super-additivity of the RATIO
+    # RATIO-FORM HEURISTIC DISCUSSION
     # ============================================================
     print("\n\n" + "=" * 70)
-    print("THE REAL THEOREM: RATIO-FORM COMPOUNDING")
+    print("RATIO-FORM HEURISTIC COMPOUNDING")
     print("=" * 70)
 
     # The ratio form is the right framing because:
@@ -305,10 +290,10 @@ def exact_decomposition():
     R_lam_at_worst_pc = (S_v + pc_worst * lam_max) / (S_v + pc_worst * lam_min)
     # But S_v depends on which individuation...
 
-    # Actually, the theorem should be:
-    # The posterior range [P_min, P_max] contains the range from ANY single gap.
-    # AND: the width is AT LEAST as large as any single gap width.
-    # AND: the interaction produces additional indeterminacy beyond any single gap.
+    # Conservative takeaway:
+    # The posterior range [P_min, P_max] contains the range from any single-gap scan.
+    # The width is at least as large as any single-gap width.
+    # The interaction produces additional indeterminacy beyond any single gap alone.
     # The multiplicative structure (1+Delta_c)(1+Delta_e)(1+Delta_r)-1 arises
     # as the NATURAL EXPANSION of the ratio decomposition, with the cross-terms
     # being the interaction contribution.

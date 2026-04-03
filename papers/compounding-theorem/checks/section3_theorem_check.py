@@ -298,12 +298,14 @@ def theorem_proof_structure():
     print(f"    This is the catch-all x redistribution interaction.")
 
     # Key insight for the paper's running example:
-    # Let's compute a scenario where each gap is ~15% and compound is >52%
+    # Let's compute a calibrated scenario where the relative gaps are moderate
+    # and the compound ratio is large.
     print("\n\n" + "=" * 70)
-    print("CALIBRATED SCENARIO: Each gap ~15%, compound ~52%+")
+    print("CALIBRATED SCENARIO: Moderate relative gaps, large compound ratio")
     print("=" * 70)
 
-    # Calibrate parameters so each gap gives ~15% relative width
+    # Calibrate parameters so the relative gaps stay moderate while the
+    # compound ratio remains large.
     # Use 3 named hypotheses for realism
     p_priors = [0.35, 0.30, 0.15]  # p_c = 0.20
     p_c_cal = 0.20

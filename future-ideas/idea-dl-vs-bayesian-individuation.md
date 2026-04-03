@@ -1,5 +1,10 @@
 # Future Idea: Evidence Individuation in Machine Learning — Does Deep Learning Solve What Bayesianism Can't?
 
+## Status
+
+- State: future idea only
+- Paper: none yet
+
 ## Summary
 
 Paper 2 of this project (the evidence individuation paper) establishes that Bayesian epistemology has no internal procedure for evidence individuation: the framework requires evidence to arrive pre-individuated into discrete items with known dependency structure, but provides no method for performing this individuation. Modern deep learning appears to bypass the problem entirely by processing raw data end-to-end --- the network learns its own features and evidence boundaries from the data itself, without requiring any pre-theoretical individuation decision.

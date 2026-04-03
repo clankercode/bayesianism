@@ -42,7 +42,7 @@ $$\Lambda_{\text{Alice}}(n) = \log \frac{P(X^+ \mid D)_{\text{Alice}}}{P(X^+ \mi
 
 As $n$ grows:
 
-- Alice's log-likelihood ratio converges to $\log(p_D / p_{\neg D})$, a finite constant. The standing assumption $0 < p_{\neg D} < p_D < 1$ ensures this quantity is well-defined. No matter how many correlated symptoms she observes, her evidence saturates --- the information content approaches a fixed limit. Her effective sample size converges to approximately $\log(p_D / p_{\neg D}) / \log(r_D / r_{\neg D}) \approx 1.3$ observations (in Bob's units).
+- Alice's log-likelihood ratio converges to $\log(p_D / p_{\neg D})$, a finite constant. The standing assumption $0 < p_{\neg D} < p_D < 1$ ensures this quantity is well-defined. No matter how many correlated symptoms she observes, her evidence saturates --- the information content approaches a fixed limit. Her effective sample size converges to $\log(p_D / p_{\neg D}) / \log(r_D / r_{\neg D})$ observations (in Bob's units); in the worked example below, this is approximately $1.3$.
 
 - Bob's log-likelihood ratio grows as $n \cdot \log(r_D / r_{\neg D})$, increasing linearly without bound. Each symptom adds the full per-observation information increment, as if it were an entirely new piece of evidence.
 

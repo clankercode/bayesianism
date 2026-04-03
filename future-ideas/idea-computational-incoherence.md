@@ -1,5 +1,10 @@
 # Future Idea: Computational Incoherence — Why No Tractable Agent Can Be Bayesian
 
+## Status
+
+- State: linked to active paper
+- Paper: papers/computational-incoherence/paper
+
 ## Summary
 
 Bayesian coherence requires logical omniscience: assigning probability 1 to every tautology, 0 to every contradiction, and respecting all logical entailments among propositions. No computationally bounded agent can be logically omniscient. Therefore, no bounded agent can be Bayesian. This paper argues that this is not merely a practical limitation but a structural impossibility — and that *any* polynomial-time approximation to Bayesian updating must sacrifice at least one core coherence property. We aim for a formal "no-escape theorem" showing that coherence, responsiveness to evidence, and computability are jointly unsatisfiable, and use this result to unify our three existing papers (catch-all collapse, evidence individuation, winner reversal) under a single computational umbrella. The catch-all likelihood is not merely unknown but *uncomputable* for bounded agents; evidence individuation is not merely underdetermined but requires *exactly the logical reasoning* bounded agents lack; and the verification of one's own coherence is itself intractable.

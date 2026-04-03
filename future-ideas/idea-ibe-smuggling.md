@@ -1,5 +1,10 @@
 # Future Idea: The Inference-to-the-Best-Explanation Smuggling Theorem
 
+## Status
+
+- State: linked to active paper
+- Paper: papers/ibe-smuggling/paper
+
 ## Summary
 
 Bayesian epistemology claims to subsume Inference to the Best Explanation (IBE): any explanatory preference can be encoded in the prior, so IBE is either reducible to Bayesianism or at best a useful heuristic for setting priors. This paper proves that the "encoding" is not innocent --- it requires the Bayesian to make precisely the explanatory judgments IBE makes, but to hide them in the prior rather than making them explicit. Moreover, when evidence individuation is hypothesis-dependent (our Paper 2 result), the smuggling becomes structurally worse: the Bayesian who tries to capture explanatory preferences in the prior must also capture individuation preferences in the likelihood, and the two interact in ways that the Bayesian framework cannot track. IBE, by contrast, can make these judgments explicitly because it does not pretend to be purely formal.

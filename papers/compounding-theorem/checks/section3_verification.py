@@ -210,19 +210,18 @@ def test_catchall_redistribution_interaction():
 
 
 # ============================================================
-# Test 5: The multiplicative compounding bound
+# Test 5: Absolute-width compound comparison
 # ============================================================
 
 def test_multiplicative_bound():
     print("=" * 70)
-    print("TEST 5: Multiplicative compounding bound")
+    print("TEST 5: Absolute-width compound comparison")
     print("=" * 70)
 
     # Setup: 2 named hypotheses + catch-all
     # We will compute the posterior range under each gap alone,
-    # then under all three simultaneously, and verify:
-    # width(compound) >= width(additive)
-    # and check how close it is to the multiplicative prediction.
+    # then under all three simultaneously, and compare the worked-case
+    # compound width with the additive sum of the individual widths.
 
     # Base parameters
     p1_base, p2_base, p_c_base = 0.40, 0.35, 0.25
@@ -327,51 +326,23 @@ def test_multiplicative_bound():
 
 
 # ============================================================
-# Test 6: Relative-indeterminacy interaction scan
+# Test 6: Absolute-width coupled interaction scan
 # ============================================================
 
 def test_compounding_theorem():
     print("=" * 70)
-    print("TEST 6: Relative-indeterminacy interaction scan")
+    print("TEST 6: Absolute-width coupled interaction scan")
     print("=" * 70)
 
-    # The theorem: the posterior is a function P(lambda, S, p_c) = N / (S + p_c * lambda)
-    # where N = p_i * l_i is the numerator.
-    #
-    # Under the three gaps:
-    # - lambda in [lambda_min, lambda_max]
-    # - S in [S_min, S_max] (via individuation)
-    # - p_c in [p_c_min, p_c_max] (via redistribution)
-    # - N changes with individuation: N in [N_min, N_max]
-    #
-    # P is maximized when N is max and denominator is min:
-    #   P_max = N_max / (S_min + p_c_min * lambda_min)
-    # P is minimized when N is min and denominator is max:
-    #   P_min = N_min / (S_max + p_c_max * lambda_max)
-    #
-    # The width is:
-    #   W = N_max / (S_min + p_c_min * lambda_min) - N_min / (S_max + p_c_max * lambda_max)
+    # The paper's point here is about the coupled parameter scan, not an
+    # uncoupled envelope. N and S move together with the individuation choice,
+    # so P_max and P_min must be taken from feasible corners or an exhaustive
+    # search over the actual parameterization.
 
     # Concrete scenario
-    # Two individuations:
-    # E_a: p1*l1 = 0.24, S = 0.345
-    # E_b: p1*l1 = 0.32, S = 0.495
-    N_min, N_max = 0.24, 0.32
-    S_min, S_max = 0.345, 0.495
     p_c_min, p_c_max = 0.15, 0.35
     lam_min, lam_max = 0.1, 0.8
-
-    P_max = N_max / (S_min + p_c_min * lam_min)
-    P_min = N_min / (S_max + p_c_max * lam_max)
-    W_total = P_max - P_min
-
-    print(f"  P_max = {N_max} / ({S_min} + {p_c_min} * {lam_min})")
-    print(f"        = {N_max} / {S_min + p_c_min * lam_min:.4f}")
-    print(f"        = {P_max:.6f}")
-    print(f"  P_min = {N_min} / ({S_max} + {p_c_max} * {lam_max})")
-    print(f"        = {N_min} / {S_max + p_c_max * lam_max:.4f}")
-    print(f"        = {P_min:.6f}")
-    print(f"  W_total = {W_total:.6f} ({W_total*100:.1f} pp)")
+    N_min, N_max = 0.24, 0.32
 
     # Now compute individual widths at base values
     # Base: N = 0.28, S = 0.42, p_c = 0.25, lambda = 0.40
@@ -385,8 +356,10 @@ def test_compounding_theorem():
     # Catch-all only (vary lambda, fix S, p_c, N):
     W_c = N_base / (S_base + p_c_base * lam_min) - N_base / (S_base + p_c_base * lam_max)
 
-    # Individuation only (vary N and S, fix lambda, p_c):
-    W_e = N_max / (S_min + p_c_base * lam_base) - N_min / (S_max + p_c_base * lam_base)
+    # Individuation only (vary coupled likelihood vectors, fix lambda and p_c):
+    P_e_a = 0.24 / (0.345 + p_c_base * lam_base)
+    P_e_b = 0.32 / (0.495 + p_c_base * lam_base)
+    W_e = abs(P_e_a - P_e_b)
 
     # Redistribution only (vary p_c, fix lambda, S, N — but S changes with p_c):
     # When p_c changes, named priors change too, so S changes.
@@ -416,23 +389,10 @@ def test_compounding_theorem():
 
     W_r = abs(P_at_pc(p_c_min) - P_at_pc(p_c_max))
 
-    print(f"\n  Individual widths (at base values for other parameters):")
-    print(f"    W_c = {W_c:.6f} ({W_c*100:.1f} pp)")
-    print(f"    W_e = {W_e:.6f} ({W_e*100:.1f} pp)")
-    print(f"    W_r = {W_r:.6f} ({W_r*100:.1f} pp)")
-    print(f"    Sum = {(W_c + W_e + W_r):.6f} ({(W_c + W_e + W_r)*100:.1f} pp)")
-    print(f"    Compound = {W_total:.6f} ({W_total*100:.1f} pp)")
-    print(f"    Excess over sum = {(W_total - W_c - W_e - W_r):.6f} ({(W_total - W_c - W_e - W_r)*100:.1f} pp)")
-    print(f"    Ratio (compound/sum) = {W_total / (W_c + W_e + W_r):.3f}")
-
     # Verify by exhaustive search
     posteriors = []
     for lam_val in np.linspace(lam_min, lam_max, 100):
         for ind_idx in range(2):
-            N_v = [N_min, N_max][ind_idx]
-            S_v = [S_max, S_min][ind_idx]  # Note: when N is max (ind_b), S is also max...
-            # Actually S_min goes with N_min if we set up the individuations that way.
-            # Let me be more careful.
             # E_a: N=0.24, S=0.345 (low likelihoods)
             # E_b: N=0.32, S=0.495 (high likelihoods)
             S_v = [0.345, 0.495][ind_idx]
@@ -465,6 +425,19 @@ def test_compounding_theorem():
     P_comp_min_verified = min(posteriors)
     P_comp_max_verified = max(posteriors)
     W_verified = P_comp_max_verified - P_comp_min_verified
+
+    print(f"\n  Coupled compound range from feasible scan:")
+    print(f"    P_min = {P_comp_min_verified:.6f}")
+    print(f"    P_max = {P_comp_max_verified:.6f}")
+    print(f"    W_total = {W_verified:.6f} ({W_verified*100:.1f} pp)")
+    print(f"\n  Individual widths (at base values for other parameters):")
+    print(f"    W_c = {W_c:.6f} ({W_c*100:.1f} pp)")
+    print(f"    W_e = {W_e:.6f} ({W_e*100:.1f} pp)")
+    print(f"    W_r = {W_r:.6f} ({W_r*100:.1f} pp)")
+    print(f"    Sum = {(W_c + W_e + W_r):.6f} ({(W_c + W_e + W_r)*100:.1f} pp)")
+    print(f"    Compound = {W_verified:.6f} ({W_verified*100:.1f} pp)")
+    print(f"    Excess over sum = {(W_verified - W_c - W_e - W_r):.6f} ({(W_verified - W_c - W_e - W_r)*100:.1f} pp)")
+    print(f"    Ratio (compound/sum) = {W_verified / (W_c + W_e + W_r):.3f}")
 
     print(f"\n  Exhaustive search verification:")
     print(f"    P_min = {P_comp_min_verified:.6f}")

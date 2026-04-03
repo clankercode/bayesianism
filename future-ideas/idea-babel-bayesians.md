@@ -1,5 +1,10 @@
 # Future Idea: Babel Bayesians — Why Heterogeneous Hypothesis Spaces Make Bayesian Agreement Impossible
 
+## Status
+
+- State: future idea only
+- Paper: none yet
+
 ## Summary
 
 When Bayesian agents have *different* hypothesis spaces --- the realistic case in science, where researchers work within distinct theoretical frameworks --- the single-agent failures documented in our existing papers (catch-all collapse, evidence individuation, winner reversal) are amplified into social-epistemic impossibilities. Agents with different catch-alls cannot meaningfully share posteriors. Agents who individuate evidence differently cannot agree on what they have observed. Agents with different hypothesis spaces see winner reversals relative to each other. These are not mere disagreements amenable to compromise; they are *structural incommensurabilities* that no aggregation rule can resolve. The paper formalises this claim with three amplification theorems, connects them to the existing impossibility literature (Russell et al. 2015; Dietrich 2019; Nielsen and Stewart 2021), and argues that heterogeneous hypothesis spaces constitute a Bayesian analogue of Kuhnian incommensurability --- except that incommensurability here is not a vague sociological observation but a precise mathematical impossibility.

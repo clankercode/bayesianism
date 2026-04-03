@@ -2,7 +2,7 @@
 
 ### Thesis
 
-The compounding result is not a theoretical curiosity confined to adversarial parameter choices. In a realistic scientific scenario with individually moderate gap sizes, the compound indeterminacy renders the posterior useless for the practical decision-making Bayesian epistemology is supposed to guide.
+The compounding result is not a theoretical curiosity confined to adversarial parameter choices. In a realistic scientific scenario with individually moderate gap sizes, the compound indeterminacy is large enough to underdetermine the practical approval verdict under the paper's chosen decision rule.
 
 ### 4.1 Scenario: Drug Efficacy Assessment
 
@@ -62,7 +62,7 @@ The compound spread is **48.2 percentage points**. The posterior ranges from a c
 
 **A note on metrics.** Section 3 proves monotonicity for the ratio-metric setup and then reports a computationally verified super-additive pattern for *relative* indeterminacy --- the ratio of the posterior range's width to its minimum value. The computational demo reports *absolute* spread in percentage points. Absolute spread is sub-additive (48.2 pp < 53.3 pp sum) because the posterior is bounded in $[0, 1]$: when individual ranges push against the boundaries, they overlap and compress, preventing the absolute spread from exceeding 1. The cross-terms in the ratio formulation explain why a multiplicative guide is the natural analytical comparison, while the tested Section 3 scenarios show the empirical super-additive pattern for relative indeterminacy. In short: the sub-additivity of absolute spread is a ceiling artefact of bounded probability; the tested super-additivity of relative indeterminacy reflects the interaction pattern Section 3 studies. Both metrics tell the same qualitative story --- the compound is worse than the defender expects --- but the distinction matters for quantitative claims.
 
-The compound absolute spread (48.2 pp) is slightly less than the additive prediction (53.3 pp). This sub-additivity reflects the $[0,1]$ boundedness, not independence. It is actually *worse* for the Bayesian defender, not better, because it means the gaps cannot be addressed independently. Fixing the catch-all problem (by some hypothetical method) would not reduce the compound indeterminacy by the full 14.3 pp, because the catch-all interacts with the other gaps. The gaps are structurally entangled.
+The compound absolute spread (48.2 pp) is slightly less than the additive prediction (53.3 pp). This sub-additivity reflects the $[0,1]$ boundedness, not independence. On the absolute-spread metric that lower number is better than the additive baseline, but it still leaves the one-gap-at-a-time repair picture in trouble because the gaps cannot be addressed independently. Fixing the catch-all problem (by some hypothetical method) would not reduce the compound indeterminacy by the full 14.3 pp, because the catch-all interacts with the other gaps. The gaps are structurally entangled.
 
 More precisely, the compound range $[0.339, 0.821]$ has several notable properties:
 
@@ -70,7 +70,7 @@ More precisely, the compound range $[0.339, 0.821]$ has several notable properti
 
 2. **It is wider than any individual gap.** The compound spread (48.2 pp) exceeds the largest individual gap (24.7 pp, individuation) by a factor of nearly 2. The interactions contribute meaningfully.
 
-3. **It includes both extremes.** At the low end ($P(H_D \mid E) = 0.339$), the drug is clearly rejected under the 0.50 rule. At the high end ($P(H_D \mid E) = 0.821$), the drug is confidently approved. A Bayesian agent therefore cannot determine the approval verdict under that threshold without resolving all three structural gaps.
+3. **It includes both extremes.** At the low end ($P(H_D \mid E) = 0.339$), the drug is clearly rejected under the 0.50 rule. At the high end ($P(H_D \mid E) = 0.821$), the drug is confidently approved. A Bayesian agent therefore cannot determine the approval verdict under that threshold from the baseline specification alone; enough additional constraint on the three structural gaps would be needed to keep the posterior on one side of the threshold.
 
 ### 4.5 Sensitivity Analysis
 
@@ -94,4 +94,4 @@ The computational demonstration is implemented in `demos/demo_compounding.py`. A
 
 ### Section Conclusion
 
-The computational demonstration confirms the compounding result in a realistic scenario. Each individual structural gap produces moderate indeterminacy (14–25 pp) that a Bayesian defender might characterize as manageable. The compound indeterminacy (48 pp) spans the full decision space, rendering the posterior useless for the drug approval decision it was supposed to inform. The sub-additivity of the compound (compound < sum of individuals) reveals structural entanglement between the gaps: they cannot be fixed independently. The sensitivity analysis shows the result is robust across a range of individual gap sizes. The "each problem is small in practice" defense fails not because individual problems are large, but because they interact.
+The computational demonstration confirms the compounding result in a realistic scenario. Each individual structural gap produces moderate indeterminacy (14–25 pp) that a Bayesian defender might characterize as manageable. The compound indeterminacy (48 pp) spans the paper's approval threshold, underdetermining the drug approval decision in the worked case. The sub-additivity of the compound (compound < sum of individuals) reveals structural entanglement between the gaps: constraining one gap does not buy the full standalone reduction because of interaction terms. The sensitivity analysis shows the result is robust across a range of individual gap sizes. The "each problem is small in practice" defense fails not because individual problems are large, but because they interact.

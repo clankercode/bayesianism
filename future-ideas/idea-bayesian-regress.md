@@ -1,5 +1,10 @@
 # Future Idea: The Bayesian Regress --- Why "Just Go Up a Level" Never Terminates
 
+## Status
+
+- State: future idea only
+- Paper: none yet
+
 ## Summary
 
 The most common Bayesian response to structural critiques is hierarchical: "put a prior over models," "put a prior over individuation schemes," "put a prior over hypothesis spaces." This paper proves that hierarchical Bayes does not resolve but *relocates* each structural problem, generating an infinite regress where each level requires exactly the same kind of unjustified input the previous level was supposed to handle.

@@ -1,5 +1,10 @@
 # Future Idea: Hypothesis Space for What? Bayesianism and the Scoping Problem
 
+## Status
+
+- State: linked to active paper
+- Paper: papers/scoping-problem/paper
+
 ## Summary
 
 Bayesian epistemology tells us how to update once we have a hypothesis space, priors, likelihoods, and evidence. But in ordinary reasoning, an earlier question is often doing the real epistemic work: *what is this evidence evidence for?* This project investigates whether Bayesianism has an internal account of evidential scoping: how an agent determines which hypotheses are live, which observations are relevant to them, and how far the hypothesis space must extend before updating begins. The core suspicion is that Bayesianism presupposes, but does not itself supply, a relevance-scoping relation. If that is right, then Bayes' theorem operates only after explanatory, causal, and domain-selection judgments have already been made outside the formalism.

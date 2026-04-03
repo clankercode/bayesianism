@@ -31,15 +31,15 @@ These hypotheses differ in their explanatory structure. $H_{\text{unify}}$ expla
 
 Both the constraint-based compatibilist and the emergent compatibilist will tend to assign $H_{\text{unify}}$ a higher probability --- the constraint-based compatibilist because unification is an explanatory virtue that should constrain the prior (Weisberg 2009, p. 139), the emergent compatibilist because $H_{\text{unify}}$ has fewer free parameters and thus receives a higher average likelihood under natural priors (Henderson 2014, pp. 708--10; see also Myrvold 2003).
 
-Here is the key observation: in the target compatibilist cases, *the same judgment that favours $H_{\text{unify}}$ also pushes toward a correlated individuation of the evidence.* If the agent takes $H_{\text{unify}}$ to be the better explanatory framework --- that the phenomena share a common cause --- then she is committed to an evidence model in which the observations are correlated. She should compute the joint likelihood by marginalising over the latent common cause:
+Here is the key observation: in the target compatibilist cases, *the same judgment that favours $H_{\text{unify}}$ also pushes toward a correlated individuation of the evidence.* If the agent takes $H_{\text{unify}}$ to be the better explanatory framework --- that the phenomena share a common cause --- then, absent a separate reason to keep structural uncertainty open, that judgment supports an evidence model in which the observations are correlated. In that case she should compute the joint likelihood by marginalising over the latent common cause:
 
 $$P(X_1, \ldots, X_n \mid H) = \sum_{z} P(Z = z \mid H) \prod_{i} P(X_i \mid Z = z)$$
 
-If instead she believes $H_{\text{separate}}$ is more likely --- that the phenomena are independent --- she is committed to a factored likelihood:
+If instead she believes $H_{\text{separate}}$ is more likely --- that the phenomena are independent --- then, in the same target cases, that judgment supports a factored likelihood:
 
 $$P(X_1, \ldots, X_n \mid H) = \prod_{i} P(X_i \mid H)$$
 
-The explanatory judgment does not enter the inference once, through the prior. In these cases it enters twice: once through the prior (which hypothesis gets higher initial probability) and once through the individuation (which likelihood function is used to process the evidence). The prior and the individuation are not independent inputs determined by separate considerations. They are joint consequences of a single explanatory commitment about the causal structure of the domain.
+The explanatory judgment does not enter the inference once, through the prior. In these cases it can enter twice: once through the prior (which hypothesis gets higher initial probability) and once through the individuation (which likelihood function is used to process the evidence). The prior and the individuation need not be fully independent inputs determined by separate considerations. In the target cases, they are jointly constrained by a single explanatory commitment about the causal structure of the domain.
 
 ### 2.3 The Mechanism Illustrated: Copernicus and Ptolemy
 
@@ -57,9 +57,9 @@ Now consider what the Copernican and Ptolemaic explanatory frameworks imply abou
 
 Under the Ptolemaic theory, by contrast, each planet's motion is explained by its own deferent and epicycle, with independently adjustable parameters. The synodic period of Mars is determined by Mars's epicyclic parameters; the synodic period of Jupiter is determined by Jupiter's epicyclic parameters. There is no shared mechanism linking them. Observations of different planets are, to a greater degree, evidentially independent.
 
-A Bayesian who favours the Copernican theory --- whether through a constraint-based prior or through emergent likelihood weighting --- is thereby committed to a dependency structure in which cross-planet observations are correlated via the heliocentric mechanism. A Bayesian who favours the Ptolemaic theory is committed to a dependency structure in which cross-planet observations are more independent. These are different evidence individuations, and they produce different likelihoods for the same raw data.
+A Bayesian who favours the Copernican theory --- whether through a constraint-based prior or through emergent likelihood weighting --- thereby has reason to treat cross-planet observations as correlated via the heliocentric mechanism. A Bayesian who favours the Ptolemaic theory has corresponding reason to treat cross-planet observations as more independent. These are different evidence individuations, and they produce different likelihoods for the same raw data.
 
-This is not a separate judgment from the prior assignment. It is the *same* judgment. The Copernican explanatory framework that generates the higher prior for the heliocentric theory simultaneously generates the correlated evidence model. The Ptolemaic explanatory framework that generates the higher prior for the geocentric theory simultaneously generates the more independent evidence model. The prior and the individuation are both outputs of the explanatory commitment; they cannot be varied independently while holding the explanatory commitment fixed.
+This is not wholly separate from the prior assignment. In the target cases, it is the same underlying explanatory commitment doing double duty. The Copernican explanatory framework that generates the higher prior for the heliocentric theory also supports the correlated evidence model; the Ptolemaic explanatory framework that generates the higher prior for the geocentric theory also supports the more independent evidence model. The prior and the individuation are therefore not freely variable relative to the explanatory commitment, even if a Bayesian can still represent residual structural uncertainty at a higher level.
 
 ### 2.4 The Double Circularity
 

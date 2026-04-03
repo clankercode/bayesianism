@@ -12,9 +12,9 @@ We develop a unified posterior formula parameterised by three free variables ---
 
 In a drug efficacy scenario calibrated so that each gap individually produces moderate indeterminacy (14--25 percentage points), the compound posterior ranges from 0.339 to 0.821 --- a 48-percentage-point spread that spans the decision threshold for drug approval. The same drug, with the same trial data, is anywhere from clearly rejected to confidently approved depending on three jointly arbitrary parameters. The compound range is slightly sub-additive (compound < sum of individuals), but this reflects structural entanglement: the gaps cannot be fixed independently, and resolving one gap does not reduce the compound indeterminacy by the full amount of that gap's individual contribution.
 
-The compounding result transforms the structural critique of Bayesian epistemology from \"there are some problems\" to \"the problems are collectively devastating, even when individually manageable.\" Eight Bayesian defenses are steelmanned and rebutted, including the claims that the gaps are correlated (which makes compounding worse, not better), that domain expertise constrains all gaps simultaneously (which concedes the incompleteness), and that imprecise probabilities handle the problem (which restates rather than resolves it).
+The compounding result transforms the structural critique of Bayesian epistemology from \"there are some problems\" to \"the problems interact severely, even when individually manageable.\" Eight Bayesian defenses are steelmanned and rebutted, including the claims that the gaps are correlated (which introduces another unconstrained structural parameter rather than removing underdetermination), that domain expertise constrains all gaps simultaneously (which concedes the incompleteness), and that imprecise probabilities handle the problem (which restates rather than resolves it).
 
-The conclusion is not that Bayesian inference is useless --- it remains a powerful consistency constraint within well-specified domains. But the external epistemic resources needed to fill the structural gaps are multiplicatively larger than any individual gap would suggest.
+The conclusion is not that Bayesian inference is useless --- it remains a powerful consistency constraint within well-specified domains. But the external epistemic resources needed to fill the structural gaps are more tightly coupled, and must be supplied more jointly, than any one-gap analysis would suggest.
   ],
   show-toc: true,
 )
@@ -39,9 +39,9 @@ Each result is troubling on its own. But each has also been received, by sympath
 
 === 1.2 The "Each Problem Is Small" Defense
 
-The strongest version of this defense runs as follows. A sophisticated Bayesian --- one who has read and understood the three gap results --- might put it roughly this way: the catch-all likelihood is arbitrary, but often bounded tightly enough that the induced spread is modest; evidence individuation matters, but domain experts usually handle it well enough that only moderate divergences remain in ordinary cases; and redistribution is unconstrained in general, but proportional redistribution is an obvious practical default that avoids winner reversal in the basic setting. On this line, each problem creates some indeterminacy without individually rendering Bayesian reasoning useless.
+The strongest version of this defense runs as follows. A sophisticated Bayesian --- one who has read and understood the three gap results --- might argue that the catch-all likelihood is arbitrary, but often bounded tightly enough that the induced spread is modest; evidence individuation matters, but domain experts usually handle it well enough that only moderate divergences remain in ordinary cases; and redistribution is unconstrained in general, but proportional redistribution is an obvious practical default that avoids winner reversal in the basic setting. On this line, each problem creates some indeterminacy without individually rendering Bayesian reasoning useless.
 
-This defense is not a strawman. It reflects the considered positions of several important Bayesian thinkers, though they arrive at it from different directions. Earman (1992, Ch. 8, pp. 195--198) acknowledges the catch-all as a genuine problem but treats it as one of several difficulties that are part of the broader challenge of theory change --- his stance is that Bayesianism is the best available framework despite these acknowledged limitations. Jaynes (2003, p. xii) takes a different line: he treats apparent difficulties as arising from incomplete specification of the problem rather than from deficiencies in the formalism --- his "exploratory phase" concession is narrower, applying only to problems that have not yet been properly formalised. Howson and Urbach (2006) are even more explicit in defending Bayesianism while embracing the subjectivity of prior specification as a feature rather than a bug. These three positions differ in important ways --- Earman concedes more than Jaynes, and Howson and Urbach reframe what Jaynes would treat as a problem. But they converge on the claim that each identified gap, while real, is manageable in practice. It is this shared conclusion, not the divergent reasoning behind it, that the compounding result challenges.
+This defense is not a strawman. It reflects the considered positions of several important Bayesian thinkers, though they arrive at it from different directions. Earman (1992, Ch. 8, pp. 195--198) acknowledges the catch-all as a genuine problem but treats it as one of several difficulties that are part of the broader challenge of theory change --- his stance is that Bayesianism is the best available framework despite these acknowledged limitations. Jaynes (2003, p. xii) takes a different line: he treats apparent difficulties as arising from incomplete specification of the problem rather than from deficiencies in the formalism --- his "exploratory phase" concession is narrower, applying only to problems that have not yet been properly formalised. More subjectivist Bayesians go further and treat the freedom of prior specification as a feature rather than a bug. These positions differ in important ways --- Earman concedes more than Jaynes, and more subjectivist Bayesians reframe what Jaynes would treat as a problem. But they converge on the claim that each identified gap, while real, is manageable in practice. It is this shared conclusion, not the divergent reasoning behind it, that the compounding result challenges.
 
 The defense has genuine force. If each gap produces only modest indeterminacy --- say, 15% each --- and if the gaps are independent, then the total indeterminacy should be roughly 45%. That is not negligible, but a Bayesian might live with it: a posterior that could be anywhere in a 45-percentage-point band is imprecise but not vacuous. The defense concedes the existence of each gap while arguing that, in the aggregate, the gaps leave Bayesian reasoning functional.
 
@@ -57,21 +57,17 @@ $ P(H_i  |  E_j, lambda, rho) = (P(E_j  |  H_i)   P_rho(H_i))/( sum _k P(E_j  | 
 
 where $E_j$ is the evidence under individuation $j$, $lambda$ parameterises the catch-all likelihood $P(E_j  |  H_c)$, and $rho$ parameterises the redistribution rule that determines the prior vector $P_rho$. The posterior is a function of three free parameters, and these parameters enter the formula in ways that create cross-terms.
 
-*The total indeterminacy exceeds the additive prediction.* When each gap produces a range of possible posteriors, the compound range is wider than the sum of the individual ranges because the gaps interact through shared inputs. If the catch-all indeterminacy produces a posterior range of width $Delta_c$, evidence individuation a range of width $Delta_e$, and redistribution a range of width $Delta_r$, the compound width satisfies:
+*The total indeterminacy exceeds the additive prediction in the tested ratio-metric configurations.* Section 3 proves monotonicity and corner attainment for the ratio setup and then reports a computationally verified super-additive pattern over the tested parameter grid. In those tested ratio-metric configurations, the compound indeterminacy is well-approximated by the multiplicative expansion $(1 + Delta_c)(1 + Delta_e)(1 + Delta_r) - 1$, which serves as a tight empirical guide there (the ratio of actual to multiplicative falls in $[0.93, 1.00]$ across the tested parameter configurations). The cross-terms $Delta_c Delta_e$, $Delta_c Delta_r$, $Delta_e Delta_r$, and $Delta_c Delta_e Delta_r$ are all non-negative and contribute meaningfully to the total in those scans.
 
-$ Delta_c + Delta_e + Delta_r < Delta_("total")  <=  (1 + Delta_c)(1 + Delta_e)(1 + Delta_r) - 1 $
+At 15% individual indeterminacy per gap --- the generous-to-the-Bayesian assumption --- the additive prediction is $3  times  15\% = 45\%$. The multiplicative reality is $(1.15)^3 - 1  approx  52\%$. The gap between additive and multiplicative predictions widens as individual indeterminacies increase: at 25% each, additive predicts 75% while multiplicative gives 95%. The cross-terms are not negligible; in threshold-governed worked cases like ours, they can mark the difference between a posterior that looks merely imprecise and one that no longer settles the decision rule being studied.
 
-In the ratio metric used later, the compound indeterminacy is super-additive across the tested configurations and is well-approximated by the multiplicative expansion $(1 + Delta_c)(1 + Delta_e)(1 + Delta_r) - 1$, which serves as a tight empirical upper guide in those tests (the ratio of actual to multiplicative falls in $[0.93, 1.00]$ across the tested parameter configurations). The cross-terms $Delta_c Delta_e$, $Delta_c Delta_r$, $Delta_e Delta_r$, and $Delta_c Delta_e Delta_r$ are all non-negative and contribute meaningfully to the total.
-
-At 15% individual indeterminacy per gap --- the generous-to-the-Bayesian assumption --- the additive prediction is $3  times  15\% = 45\%$. The multiplicative reality is $(1.15)^3 - 1  approx  52\%$. The gap between additive and multiplicative predictions widens as individual indeterminacies increase: at 25% each, additive predicts 75% while multiplicative gives 95%. The cross-terms are not negligible; they are the difference between "imprecise but functional" and "so indeterminate as to be uninformative."
-
-Moreover, the cross-terms arising from the actual interaction structure (catch-all sensitivity depending on individuation; redistribution modulating catch-all impact) can make the compounding strictly _worse_ than what independent combination predicts. Sections 3 and 4 establish this formally and demonstrate it computationally.
+Moreover, the cross-terms arising from the actual interaction structure (catch-all sensitivity depending on individuation; redistribution modulating catch-all impact) can make the compounding worse than what independent combination predicts in the modeled cases. Sections 3 and 4 analyze this interaction formally and demonstrate it computationally.
 
 === 1.4 The Structure of This Paper
 
 The argument proceeds as follows. Section 2 reviews the three gap results with enough formal detail to set up the compounding analysis, without re-deriving them. Section 3 --- the core contribution --- analyses the interaction structure: the three pairwise interactions (catch-all $ times $ individuation, catch-all $ times $ redistribution, individuation $ times $ redistribution), the three-way cross-term, a proved monotonicity result, and a computationally verified super-additive pattern in the ratio metric. Section 4 presents a computational demonstration in which each gap alone produces roughly 14--25 percentage points of indeterminacy and the compound gap spans 48.2 percentage points in the worked case, including sensitivity analysis across parameter ranges. Section 5 steelmans and rebuts the strongest Bayesian defenses against the compounding result. Section 6 discusses the implications.
 
-The paper's conclusion is diagnostic, not constructive. We do not propose an alternative to Bayesian epistemology. We show that the standard defense of the framework --- "each structural problem is small enough to tolerate" --- fails on its own terms once the interaction between the problems is taken into account. The indeterminacy is worse than the sum of its parts.
+The paper's conclusion is diagnostic, not constructive. We do not propose an alternative to Bayesian epistemology. We show that, in the modeled cases studied here, the standard defense of the framework --- "each structural problem is small enough to tolerate" --- fails once the interaction between the problems is taken into account. The joint burden is worse than one-gap analysis suggests.
 
 ==== Objection: The Paper Double-Counts --- the Three Gaps Are Really One Gap
 
@@ -93,11 +89,11 @@ The goal is to make the individual gap sizes concrete. The compounding argument 
 
 ==== The Trilemma
 
-Bayesian inference in open-world settings --- where the true theory may not yet have been conceived --- requires a _catch-all hypothesis_ $H_c$ representing "none of the above" (Shimony 1970; Earman 1992, Ch. 1). The catch-all carries a likelihood $lambda = P(E  |  H_c)$: the probability of the evidence given that every named theory is wrong. Kaye (2026a) argues that the Bayesian faces a trilemma regarding this likelihood:
+Bayesian inference in open-world settings --- where the true theory may not yet have been conceived --- requires a _catch-all hypothesis_ $H_c$ representing "none of the above." The catch-all carries a likelihood $lambda = P(E  |  H_c)$: the probability of the evidence given that every named theory is wrong. Kaye (2026a) argues that the Bayesian faces a trilemma regarding this likelihood:
 
 + *Assign $lambda$ a definite value.* But $lambda$ ranges over unconceived theories whose predictions are unknowable, making any definite assignment arbitrary.
 + *Leave $lambda$ unspecified.* But then posteriors are functions of a free parameter rather than definite degrees of belief, and Bayesian epistemology's central output --- a determinate posterior --- is unavailable.
-+ *Eliminate the catch-all by claiming exhaustiveness.* But this is equivalent to certainty that no unconceived alternative is true, a claim the history of science repeatedly falsifies (Stanford 2006).
++ *Eliminate the catch-all by claiming exhaustiveness.* But this is equivalent to certainty that no unconceived alternative is true, a claim the history of science repeatedly puts under pressure.
 
 Each horn is independently incompatible with Bayesian epistemology's claim to provide definite, rational degrees of belief in open-world settings.
 
@@ -127,7 +123,7 @@ The indeterminacy does not wash out under sequential updating. Kaye (2026a, Sect
 
 // Verified numerically: Agent 1 (lambda=0.1): H1=97.2%, Agent 2 (lambda=0.8): H1=19.6%, gap=77.5pp. Catch-all posterior for Agent 2: 79.8%.
 
-This divergence occurs because $lambda$ enters every update. Unlike a prior, whose influence diminishes as evidence accumulates, the catch-all likelihood is a structural feature of each application of Bayes' theorem. Standard convergence results for agents who differ in priors but agree on likelihoods (for example, Blackwell and Dubins 1962) do not apply when agents differ in $lambda$, because $lambda$ is itself a likelihood parameter.
+This divergence occurs because $lambda$ enters every update. Unlike a prior, whose influence diminishes as evidence accumulates, the catch-all likelihood is a structural feature of each application of Bayes' theorem. Standard convergence results for agents who differ in priors but agree on likelihoods (for example, Blackwell and Dubins 1962, pp. 882--885) do not apply when agents differ in $lambda$, because $lambda$ is itself a likelihood parameter.
 
 ==== Structural Limitation: Ratio Invariance
 
@@ -151,7 +147,7 @@ Bayes' theorem takes evidence $E$ as input, but the framework provides no intern
 
 The problem arises because the total evidence requirement (Carnap 1950, p. 211) --- the standard constraint that a rational agent must condition on all available evidence --- is ambiguous about how evidence should be _structured_. Carnap's requirement says that the total available evidence must be used as the basis for confirmation, but it does not say how that total evidence should be parsed. Three symptoms can be treated as three independent observations (factoring the joint likelihood), one complex observation (a single joint likelihood), or three observations with a specified dependency structure (marginalising over a latent common cause). All three approaches condition on the same raw data; they differ in the dependency model, and the posteriors differ accordingly.
 
-The standard Bayesian responses --- "just condition on the conjunction," "use the correct joint likelihood," "determine independence empirically," "use hierarchical models" --- each either presuppose the knowledge in question or displace the problem to a higher level without resolving it (Kaye 2026b, Section 2.2). In particular, Fitelson's (2001) rigorous formalisation of confirmational independence addresses _what follows from independence_ but not _how an agent determines that independence holds_ --- the latter being the question the individuation problem raises.
+The standard Bayesian responses --- "just condition on the conjunction," "use the correct joint likelihood," "determine independence empirically," "use hierarchical models" --- each either presuppose the knowledge in question or displace the problem to a higher level without resolving it (Kaye 2026b, Section 2.2). More formal work on confirmational independence addresses _what follows from independence_ but not _how an agent determines that independence holds_ --- the latter being the question the individuation problem raises.
 
 ==== The Fragility Result
 
@@ -226,7 +222,7 @@ In the pure redistribution case (Kaye 2026c, Section 6), two agents who agree on
 
 ==== Ratio Preservation Is an Additional Axiom
 
-Only ratio preservation prevents winner reversal (Kaye 2026c, Theorem 1 and Converse, Section 9). But ratio preservation is an _additional axiom_ --- it is not derivable from the probability axioms, conditionalization, or any standard Bayesian coherence constraint. The Dutch book argument (de Finetti 1937) establishes that priors must sum to 1 and be non-negative; it does not constrain how mass is distributed when the hypothesis space expands. Extensions of Dutch book arguments to dynamic settings (Skyrms 1990) address sequential updating within a fixed space, not the expansion of the space itself.
+Only ratio preservation prevents winner reversal (Kaye 2026c, Theorem 1 and Converse, Section 9). But ratio preservation is an _additional axiom_ --- it is not derivable from the probability axioms, conditionalization, or any standard Bayesian coherence constraint. Standard Dutch-book and dynamic-coherence arguments establish normalization and consistency within a fixed space; they do not constrain how mass is distributed when the hypothesis space expands.
 
 Proportional redistribution --- taking the same fraction from each existing prior to fund $H_3$ --- preserves the ratio by construction. But proportional redistribution has no deeper justification within Bayesian epistemology, and it conflicts with natural subdivision (which is inherently non-proportional, since only the subdivided hypothesis loses mass). A Bayesian who adopts ratio preservation as an axiom is supplementing the framework with an external constraint; she is not deriving it from Bayesian principles.
 
@@ -356,9 +352,9 @@ The interaction between individuation and redistribution is less mechanical than
 
 When an agent expands the hypothesis space --- say, by decomposing a composite hypothesis into sub-mechanisms --- the appropriate redistribution depends on the likelihoods of the sub-hypotheses. And the likelihoods depend on the individuation. Under individuation $E_a$, the sub-hypotheses may have sharply different likelihoods, suggesting that the original hypothesis was a heterogeneous composite and the decomposition is informative. Under individuation $E_b$, the same sub-hypotheses may have similar likelihoods, suggesting the decomposition is irrelevant.
 
-More precisely: redistribution involves choosing new priors $p_i(rho)$ for the original hypotheses after a space expansion. What counts as a "proportional" redistribution --- one that preserves relative plausibility --- depends on what the relative plausibility _is_, which depends on the likelihoods, which depend on the individuation. Two agents with different individuations may agree that redistribution should be "proportional" and yet disagree on what the proportional split is, because their likelihood assessments differ.
+More precisely: redistribution involves choosing new priors $p_i(rho)$ for the original hypotheses after a space expansion. Even if two agents agree on a formally proportional rule in the narrow sense used elsewhere in the paper --- preserving prior ratios or taking the same fraction from each existing prior --- they can still disagree about whether that rule is the appropriate one to apply after the expansion. That judgment depends on whether the decomposition looks substantively informative, which depends on the likelihoods, which in turn depend on the individuation.
 
-The upshot is that individuation and redistribution are not independent dimensions of freedom. A redistribution that is conservative under one individuation may be radical under another. This coupling does not reduce the total indeterminacy --- it makes the two sources of indeterminacy _correlated_, which (as we will see in Section 3.3) amplifies their joint effect. The formal compounding result below relies primarily on the two derivative-based interactions above together with the full-system scan over parameter configurations; Section 3.2.3 explains why the remaining pair is philosophically coupled even when not cast in the same differential form.
+The upshot is that individuation and redistribution are not independent dimensions of freedom. A redistribution that is conservative under one individuation may be radical under another. This coupling does not reduce the total indeterminacy --- it makes the two sources of indeterminacy _correlated_, which changes their joint effect and adds another dependence structure to track. The formal compounding result below relies primarily on the two derivative-based interactions above together with the full-system scan over parameter configurations; Section 3.2.3 explains why the remaining pair is philosophically coupled even when not cast in the same differential form.
 
 === 3.3 The Three-Way Interaction
 
@@ -374,7 +370,7 @@ The third-order mixed partial derivative, written $P_(,lambda S p_c)$, is:
 
 $ P_(,lambda S p_c)  =  (2 N_i)/(D^3) - (6 N_i  dot  p_c  dot  lambda)/(D^4) $
 
-This expression simplifies to $2 N_i (D - 3 p_c lambda) / D^4$, which is non-zero whenever $D  !=  3 p_c lambda$, confirming the existence of a genuine three-way interaction. The sign depends on whether $S > 2 p_c lambda$ (equivalently, whether the named hypotheses' evidence contribution exceeds twice the catch-all term): when it does, the three-way interaction is positive (the gaps reinforce each other); when $S < 2 p_c lambda$, the sign reverses. In realistic scenarios where the named hypotheses collectively account for a substantial portion of the evidence, the positive case predominates.
+This expression simplifies to $2 N_i (D - 3 p_c lambda) / D^4$, which is non-zero whenever $D  !=  3 p_c lambda$, confirming the existence of a genuine three-way interaction. The sign depends on whether $S > 2 p_c lambda$ (equivalently, whether the named hypotheses' evidence contribution exceeds twice the catch-all term): when it does, the three-way interaction is positive (the gaps reinforce each other); when $S < 2 p_c lambda$, the sign reverses. In many modeled scenarios where the named hypotheses collectively account for a substantial portion of the evidence, the positive case arises, but the sign is not uniform across the full parameter space.
 
 // Verified numerically: see checks/section3_thirdorder.py — formula confirmed, sign depends on S vs 2_p_c_lambda
 
@@ -509,7 +505,7 @@ Section 4 will demonstrate this compounding computationally in a realistic scien
 
 === Thesis
 
-The compounding result is not a theoretical curiosity confined to adversarial parameter choices. In a realistic scientific scenario with individually moderate gap sizes, the compound indeterminacy renders the posterior useless for the practical decision-making Bayesian epistemology is supposed to guide.
+The compounding result is not a theoretical curiosity confined to adversarial parameter choices. In a realistic scientific scenario with individually moderate gap sizes, the compound indeterminacy is large enough to underdetermine the practical approval verdict under the paper's chosen decision rule.
 
 === 4.1 Scenario: Drug Efficacy Assessment
 
@@ -568,7 +564,7 @@ The compound spread is *48.2 percentage points*. The posterior ranges from a cle
 
 *A note on metrics.* Section 3 proves monotonicity for the ratio-metric setup and then reports a computationally verified super-additive pattern for _relative_ indeterminacy --- the ratio of the posterior range's width to its minimum value. The computational demo reports _absolute_ spread in percentage points. Absolute spread is sub-additive (48.2 pp < 53.3 pp sum) because the posterior is bounded in $[0, 1]$: when individual ranges push against the boundaries, they overlap and compress, preventing the absolute spread from exceeding 1. The cross-terms in the ratio formulation explain why a multiplicative guide is the natural analytical comparison, while the tested Section 3 scenarios show the empirical super-additive pattern for relative indeterminacy. In short: the sub-additivity of absolute spread is a ceiling artefact of bounded probability; the tested super-additivity of relative indeterminacy reflects the interaction pattern Section 3 studies. Both metrics tell the same qualitative story --- the compound is worse than the defender expects --- but the distinction matters for quantitative claims.
 
-The compound absolute spread (48.2 pp) is slightly less than the additive prediction (53.3 pp). This sub-additivity reflects the $[0,1]$ boundedness, not independence. It is actually _worse_ for the Bayesian defender, not better, because it means the gaps cannot be addressed independently. Fixing the catch-all problem (by some hypothetical method) would not reduce the compound indeterminacy by the full 14.3 pp, because the catch-all interacts with the other gaps. The gaps are structurally entangled.
+The compound absolute spread (48.2 pp) is slightly less than the additive prediction (53.3 pp). This sub-additivity reflects the $[0,1]$ boundedness, not independence. On the absolute-spread metric that lower number is better than the additive baseline, but it still leaves the one-gap-at-a-time repair picture in trouble because the gaps cannot be addressed independently. Fixing the catch-all problem (by some hypothetical method) would not reduce the compound indeterminacy by the full 14.3 pp, because the catch-all interacts with the other gaps. The gaps are structurally entangled.
 
 More precisely, the compound range $[0.339, 0.821]$ has several notable properties:
 
@@ -576,7 +572,7 @@ More precisely, the compound range $[0.339, 0.821]$ has several notable properti
 
 + *It is wider than any individual gap.* The compound spread (48.2 pp) exceeds the largest individual gap (24.7 pp, individuation) by a factor of nearly 2. The interactions contribute meaningfully.
 
-+ *It includes both extremes.* At the low end ($P(H_D  |  E) = 0.339$), the drug is clearly rejected under the 0.50 rule. At the high end ($P(H_D  |  E) = 0.821$), the drug is confidently approved. A Bayesian agent therefore cannot determine the approval verdict under that threshold without resolving all three structural gaps.
++ *It includes both extremes.* At the low end ($P(H_D  |  E) = 0.339$), the drug is clearly rejected under the 0.50 rule. At the high end ($P(H_D  |  E) = 0.821$), the drug is confidently approved. A Bayesian agent therefore cannot determine the approval verdict under that threshold from the baseline specification alone; enough additional constraint on the three structural gaps would be needed to keep the posterior on one side of the threshold.
 
 === 4.5 Sensitivity Analysis
 
@@ -598,13 +594,13 @@ The computational demonstration is implemented in `demos/demo_compounding.py`. A
 
 === Section Conclusion
 
-The computational demonstration confirms the compounding result in a realistic scenario. Each individual structural gap produces moderate indeterminacy (14–25 pp) that a Bayesian defender might characterize as manageable. The compound indeterminacy (48 pp) spans the full decision space, rendering the posterior useless for the drug approval decision it was supposed to inform. The sub-additivity of the compound (compound < sum of individuals) reveals structural entanglement between the gaps: they cannot be fixed independently. The sensitivity analysis shows the result is robust across a range of individual gap sizes. The "each problem is small in practice" defense fails not because individual problems are large, but because they interact.
+The computational demonstration confirms the compounding result in a realistic scenario. Each individual structural gap produces moderate indeterminacy (14–25 pp) that a Bayesian defender might characterize as manageable. The compound indeterminacy (48 pp) spans the paper's approval threshold, underdetermining the drug approval decision in the worked case. The sub-additivity of the compound (compound < sum of individuals) reveals structural entanglement between the gaps: constraining one gap does not buy the full standalone reduction because of interaction terms. The sensitivity analysis shows the result is robust across a range of individual gap sizes. The "each problem is small in practice" defense fails not because individual problems are large, but because they interact.
 
 == 5. Steelmanning and Rebutting the Bayesian Response
 
 This section addresses the eight strongest Bayesian defenses against the compounding result. Each defense is stated in its strongest form before being assessed. None neutralizes the compounding; some concede the structural point while reframing it, some introduce additional sources of indeterminacy, and two --- hierarchical modelling and Solomonoff induction --- attempt technical resolutions that relocate the problem to a meta-level.
 
-=== 5.1 Defense 1: "The Gaps Are Correlated, So They Don't Compound Independently"
+=== 5.1 Defense 1: Correlated Gaps Compress the Compound Range
 
 ==== The Defense
 
@@ -626,31 +622,31 @@ The deeper problem is structural: asserting that the gaps are correlated is asse
 
 Correlation between gaps is possible, and under some structures the compounding is reduced. But the correlation structure is itself undetermined, transforming one problem (compounding across three gaps) into a different but equally severe one (indeterminacy in the joint structure). The defense relocates the compounding rather than eliminating it.
 
-=== 5.2 Defense 2: "Reasonable Agents Would Constrain All Three Gaps Simultaneously Via Domain Expertise"
+=== 5.2 Defense 2: Domain Expertise Constrains All Three Gaps Simultaneously
 
 ==== The Defense
 
 Paraphrased defense. In practice, scientists do not face the full range of each gap parameter. A physicist studying dark matter knows enough about galaxy rotation curves to individuate the evidence competently, enough about the theoretical landscape to bound the catch-all likelihood, and enough about the relationships between dark matter models to redistribute priors sensibly. On this view, the compound indeterminacy of 48 pp exists only for an agent simultaneously ignorant about all three inputs.
 
-This is the strongest of the eight defenses. It is the position of Jaynes (2003, esp. Ch. 15, pp. 451--488), who throughout argues that apparent difficulties arise from incomplete specification of the problem rather than from deficiencies in the formalism, and is implicit in Howson and Urbach's (2006, pp. 237--238) treatment of scientific reasoning.
+This is the strongest of the eight defenses. It is the kind of position suggested by Jaynes (2003, esp. Ch. 15, pp. 451--488), who repeatedly argues that apparent difficulties arise from incomplete specification of the problem rather than from deficiencies in the formalism.
 
 ==== Rebuttal
 
-The defense concedes the structural point. If domain expertise constrains the three gap parameters, then the Bayesian framework is not doing the constraining --- external, non-Bayesian knowledge is. The compound gap tells us precisely how much work this external input must do.
+The defense concedes the structural point. If domain expertise constrains the three gap parameters, then the Bayesian framework is not doing the constraining --- external, non-Bayesian knowledge is. The compound gap shows that substantial joint external constraint is needed in the modeled cases.
 
 In the drug trial scenario, the compound posterior range is $[0.339, 0.821]$ before domain expertise is applied. A pharmacologist might narrow each parameter range substantially --- but _every bit_ of this narrowing comes from non-Bayesian domain knowledge. This undermines Bayesianism's claim to be a _complete_ framework for rational belief revision: the framework produces a 48-pp posterior range, and external knowledge does the load-bearing epistemic work of narrowing it.
 
-The amount of domain expertise required scales with the compound gap, not with any individual gap. An agent who needs to simultaneously constrain the catch-all, the evidence structure, and the redistribution rule needs expertise covering three interacting dimensions. The compound gap reveals that demands on external input are multiplicatively greater than any single gap suggests.
+The amount of domain expertise required scales with the compound gap, not with any individual gap. An agent who needs to simultaneously constrain the catch-all, the evidence structure, and the redistribution rule needs expertise covering three interacting dimensions. The compound gap therefore shows that the burden on external input is joint rather than one-dimensional.
 
-The defense is correct that scientists handle these problems in practice. The question is whether they handle them _qua Bayesians_ or _qua domain experts_. The compounding result shows that domain expertise is not a minor supplement to Bayesian reasoning but the dominant factor determining the posterior. This is consistent with Norton's (2010) argument that formal inductive frameworks are incomplete without material content drawn from the domain of application. // Citation verified: Norton 2010 confirmed correct
+The defense is correct that scientists handle these problems in practice. The question is whether they handle them _qua Bayesians_ or _qua domain experts_. The compounding result shows that domain expertise is not a minor supplement to Bayesian reasoning but the dominant factor determining the posterior. This is consistent with Norton's (2003, pp. 647--650) argument that formal inductive frameworks are incomplete without material content drawn from the domain of application.
 
-=== 5.3 Defense 3: "Imprecise Probabilities Handle This"
+=== 5.3 Defense 3: Imprecise Probabilities Handle This
 
 ==== The Defense
 
-Paraphrased defense. Imprecise probability theory (Walley 1991; Augustin et al. 2014) handles this directly: the agent maintains a _credal set_ --- a set of probability distributions compatible with the available constraints. The compound indeterminacy is then represented as the width of the credal set. On this view, the result is not a failure but a feature: the framework honestly reports the limits of what the evidence determines.
+Paraphrased defense. Imprecise probability theory (Walley 1991, pp. 1--36) handles this directly: the agent maintains a _credal set_ --- a set of probability distributions compatible with the available constraints. The compound indeterminacy is then represented as the width of the credal set. On this view, the result is not a failure but a feature: the framework honestly reports the limits of what the evidence determines.
 
-This defense is well-developed. Walley (1991, Ch. 1) argues that imprecise probabilities are the appropriate representation when evidence does not determine a unique prior. On this line, the phenomenon we have identified should be treated as imprecision, and there is already a formal theory for it.
+This defense is well-developed. Walley (1991, pp. 1--36) argues that imprecise probabilities are the appropriate representation when evidence does not determine a unique prior. On this line, the phenomenon we have identified should be treated as imprecision, and there is already a formal theory for it.
 
 // Citation verified: Walley 1991, Ch. 1, pp. 1-36
 // Citation verified: Augustin et al. 2014, Wiley, ISBN 978-0-470-97381-3
@@ -663,17 +659,17 @@ When each gap defines a credal set and both are present simultaneously, the comp
 
 // Verified numerically: individual credal widths 0.114 and 0.177; product credal width 0.318; sum 0.291.
 
-The question is what the agent _does_ with a credal set of width 48 pp spanning the decision threshold. The decision-theoretic extensions of imprecise probability --- maximality, $Gamma$-maximin, E-admissibility (Troffaes 2007) --- produce action guidance only when the credal set does not span the decision boundary. When it does, as in our compound case, these rules either refuse to recommend an action or reduce to non-Bayesian procedures such as minimax.
+The question is what the agent _does_ with a credal set of width 48 pp spanning the decision threshold. Common decision-theoretic extensions of imprecise probability --- maximality, $Gamma$-maximin, E-admissibility --- can preserve indecision when the credal set straddles the relevant boundary rather than resolving it into a unique recommendation (Troffaes 2007, pp. 17--29).
 
 // Citation verified: Troffaes 2007, IJAR 45(1):17-29
 
 Moreover, the shift from precise to imprecise probabilities abandons a central Bayesian claim: that rational agents have _definite_ degrees of belief updated by evidence. Imprecise probabilities replace this with _sets_ of degrees of belief, some unaffected by evidence. The compounding result shows that in open-world settings, this retreat is forced --- the alternative is a pretense of precision not earned by the framework's normative resources. Imprecise probabilities are the right response for honest representation; they are not a solution for what Bayesian epistemology has traditionally promised.
 
-=== 5.4 Defense 4: "Convergence Theorems Guarantee the Gaps Wash Out With Enough Evidence"
+=== 5.4 Defense 4: Convergence Theorems Guarantee the Gaps Wash Out With Enough Evidence
 
 ==== The Defense
 
-Paraphrased defense. Bayesian convergence theorems (Blackwell and Dubins 1962) show that agents with different priors converge to the same posterior as evidence accumulates, provided they agree on the likelihood model and the truth is in the hypothesis space. On this line, the structural gaps may matter for small samples, but with enough evidence they become negligible.
+Paraphrased defense. Bayesian convergence theorems (Blackwell and Dubins 1962, pp. 882--885) show that agents with different priors converge to the same posterior as evidence accumulates, provided they agree on the likelihood model and the truth is in the hypothesis space. On this line, the structural gaps may matter for small samples, but with enough evidence they become negligible.
 
 This is a powerful Bayesian response. The Blackwell--Dubins merging-of-opinions theorem guarantees that posteriors of agents whose priors are mutually absolutely continuous converge almost surely (Blackwell and Dubins 1962, pp. 882--885).
 
@@ -687,7 +683,7 @@ The convergence theorems require three conditions that the structural gaps direc
 
 // Verified numerically: Agent A crosses 0.95 at round 2 (6 obs), Agent B at round 3 (9 obs).
 
-*Condition 3: The truth is in the hypothesis space.* Convergence requires the catch-all to have probability zero. In open-world reasoning, this is historically falsified (Stanford 2006, Ch. 1). When the truth is in the catch-all, agents with different $lambda$ values _diverge_: with $lambda = 0.3$ and $lambda = 0.8$, the gap in $P(H_1  |  E)$ reaches 90 pp after just 10 updates --- one agent becoming 98.5% confident in a wrong hypothesis, the other correctly assigning 91.6% to the catch-all.
+*Condition 3: The truth is in the hypothesis space.* Convergence requires the catch-all to have probability zero. In open-world reasoning, that assumption is exactly what is at issue. When the truth is in the catch-all, agents with different $lambda$ values _diverge_: with $lambda = 0.3$ and $lambda = 0.8$, the gap in $P(H_1  |  E)$ reaches 90 pp after just 10 updates --- one agent becoming 98.5% confident in a wrong hypothesis, the other correctly assigning 91.6% to the catch-all.
 
 // Verified numerically: After 10 rounds, Agent A (lambda=0.3): P(H1|E)=0.985; Agent B (lambda=0.8): P(H1|E)=0.083.
 
@@ -701,7 +697,7 @@ A defender might respond: "Even if the catch-all is initially large, evidence ev
 
 This response requires that the true theory be _eventually_ conceived and added to the hypothesis space. Whether and when this happens is not determined by the Bayesian formalism but by the creative process of scientific theorizing. Moreover, when the true theory is conceived and added, the agent faces the redistribution problem: how should she redistribute priors to accommodate the new hypothesis? The convergence guarantee kicks in only after the hypothesis space has been correctly specified --- but the compound gap is operative during the entire period of open-world reasoning that precedes correct specification. For scientific problems at the frontier --- which are the cases where Bayesian epistemology is most needed as an account of rational inference --- this period can last decades or centuries.
 
-=== 5.5 Defense 5: "Each Gap Is Much Smaller Than 15% in Realistic Applications"
+=== 5.5 Defense 5: Each Gap Is Much Smaller Than 15% in Realistic Applications
 
 ==== The Defense
 
@@ -719,7 +715,7 @@ Second, the claim that each gap is "only 5%" is empirical and requires support f
 
 Third, the defense implicitly assumes the gap sizes are _known_. An agent claiming "the catch-all indeterminacy here is only 5%" must have a basis for this claim. If the basis is domain expertise, the defense reduces to D2. If it is a formal Bayesian analysis, the agent has committed to a specific catch-all likelihood --- the arbitrary assignment that gap 1 identifies. The small-gap defense, pushed to its foundations, either concedes the structural point or denies the gap exists.
 
-=== 5.6 Defense 6: "The Paper Double-Counts --- the Three Gaps Are Really One Gap"
+=== 5.6 Defense 6: The Three Gaps Are Really One Gap
 
 ==== The Defense
 
@@ -745,13 +741,13 @@ The room analogy actually supports our argument. Volume is $L  times  W  times  
 
 The double-counting charge would stick if the gaps were _redundant_ --- if varying the catch-all already implicitly varied individuation and redistribution. But an agent can fix $lambda = 0.5$ and still face the full range of individuation and redistribution indeterminacy. Each gap can be independently resolved without affecting the others, which is precisely why each contributes independently to the compound.
 
-=== 5.7 Defense 7: "Hierarchical Bayesian Modelling Absorbs All Three Gaps"
+=== 5.7 Defense 7: Hierarchical Bayesian Modelling Absorbs All Three Gaps
 
 ==== The Defense
 
 Paraphrased defense. The three gaps can be modelled as hierarchical uncertainty. Place hyperpriors over the catch-all likelihood $lambda$, over the individuation scheme, and over the redistribution rule. Marginalize over these hyperpriors to get a posterior that accounts for all three uncertainties simultaneously. On this line, standard Bayesian practice already contains the needed resources.
 
-This is a natural and technically sophisticated response. Hierarchical Bayesian modelling is well-established (Gelman et al. 2013, Ch. 5) and successfully handles many forms of structural uncertainty. The defense says: the three gaps are just three more levels of uncertainty, and the Bayesian framework has a standard tool for uncertainty about uncertainty.
+This is a natural and technically sophisticated response. Hierarchical Bayesian modelling is well-established (Gelman et al. 2013, pp. 101--131) and successfully handles many forms of structural uncertainty. The defense says that the three gaps are just three more levels of uncertainty, and the Bayesian framework has a standard tool for uncertainty about uncertainty.
 
 // Citation verified: Gelman, Andrew, John B. Carlin, Hal S. Stern, David B. Dunson, Aki Vehtari, and Donald B. Rubin (2013). Bayesian Data Analysis (3rd ed.). Boca Raton: CRC Press. Ch. 5, pp. 101-131.
 
@@ -763,11 +759,11 @@ The defense relocates the compounding rather than resolving it. The hierarchical
 
 *(b) The joint distribution problem.* The hierarchical model requires specifying the joint distribution over $(lambda, j, rho)$ --- or at minimum, the marginal hyperpriors and their dependence structure. This reintroduces the correlation problem from Defense 1 at the meta-level, and the meta-level correlation structure is no more determined by the Bayesian framework than the object-level one.
 
-*(c) Meta-level compounding.* The same interaction structure appears at the meta-level too. The meta-posterior --- obtained by marginalizing over hyperpriors --- is a function of the meta-free-parameters (hyperprior shapes, hyperprior ranges, meta-correlation structure). These meta-parameters interact by the same mechanism as the object-level parameters. The hierarchical move adds a level of abstraction but does not break the multiplicative pattern seen in the tested scenarios.
+*(c) Meta-level compounding.* The hierarchical move reintroduces interaction at the meta-level too. The meta-posterior --- obtained by marginalizing over hyperpriors --- is a function of meta-free-parameters (hyperprior shapes, hyperprior ranges, meta-correlation structure). The paper does not prove a separate meta-level compounding theorem, but it does show that the hierarchical move adds another layer of underdetermined interacting inputs rather than removing the regress.
 
-The general pattern is a Bayesian regress: each level of hierarchical modelling introduced to absorb uncertainty at the previous level introduces its own underdetermined inputs, which compound by the same mechanism. The regress terminates only when the agent supplies inputs from outside the Bayesian framework --- at which point the defense reduces to Defense 2 (domain expertise doing the constraining work).
+The general pattern is a Bayesian regress: each level of hierarchical modelling introduced to absorb uncertainty at the previous level introduces its own underdetermined inputs and dependence assumptions. The regress terminates only when the agent supplies inputs from outside the Bayesian framework --- at which point the defense reduces to Defense 2 (domain expertise doing the constraining work).
 
-=== 5.8 Defense 8: "Solomonoff Induction Resolves All Three Gaps"
+=== 5.8 Defense 8: Solomonoff Induction Resolves All Three Gaps
 
 ==== The Defense
 
@@ -798,15 +794,15 @@ The eight defenses fall into four categories.
 
 *Defenses that introduce additional indeterminacy (D1, D4).* The correlation defense (D1) introduces the correlation structure between gaps as a new free parameter. The convergence defense (D4) applies only in the regime where the three conditions (fixed hypothesis space, correct individuation, truth in the space) are met --- precisely the regime where the gaps are absent. Both defenses, when pressed, reveal that the full picture is at least as indeterminate as the compounding result suggests.
 
-*Defenses that relocate the problem to a meta-level (D7, D8).* The hierarchical Bayesian defense (D7) absorbs the three gaps into hyperpriors, but the hyperpriors themselves face the same three problems --- catch-all incompleteness, individuation of the meta-space, and joint distribution specification --- generating a regress that terminates only when non-Bayesian inputs are supplied. The Solomonoff defense (D8) appeals to the most powerful formal prior available, but founders on uncomputability, UTM dependence, and the reappearance of the individuation gap as an encoding gap. Both defenses attempt to solve the compounding within the Bayesian framework's own resources and demonstrate that these resources are insufficient: the multiplicative structure reappears at whatever level of abstraction the defense operates.
+*Defenses that relocate the problem to a meta-level (D7, D8).* The hierarchical Bayesian defense (D7) absorbs the three gaps into hyperpriors, but the hyperpriors themselves face the same three problems --- catch-all incompleteness, individuation of the meta-space, and joint distribution specification --- generating a regress that terminates only when non-Bayesian inputs are supplied. The Solomonoff defense (D8) appeals to the most powerful formal prior available, but founders on uncomputability, UTM dependence, and the reappearance of the individuation gap as an encoding gap. Both defenses attempt to solve the compounding within the Bayesian framework's own resources and demonstrate that these resources are insufficient: they relocate the underdetermination rather than removing it.
 
 *The defense that fails on its own terms (D6).* The double-counting defense (D6) incorrectly identifies shared structural root with redundancy. The three gaps operate on different inputs and can be varied independently, which is the formal criterion for independent contributions to compound indeterminacy.
 
-None of the eight defenses shows that the compound gap is smaller than our analysis indicates when all three gaps are genuinely present. This is not because the defenses are weak --- several are sophisticated --- but because the compounding is a mathematical consequence of Bayes' theorem when its inputs are underdetermined along three dimensions. The defenses can constrain the _size_ of individual gaps but cannot eliminate the _multiplicative structure_. Smaller gaps still compound multiplicatively; the cross-terms shrink but do not vanish.
+None of the eight defenses shows that the compound gap is smaller than our analysis indicates when all three gaps are genuinely present. This is not because the defenses are weak --- several are sophisticated --- but because Bayes' theorem still combines three independently underdetermined inputs. The defenses can constrain the _size_ of individual gaps but cannot eliminate the interaction structure. Smaller gaps still generate cross-terms; those terms shrink, but they do not vanish.
 
 == 6. Discussion and Conclusion
 
-The compounding result transforms the structural critique of Bayesian epistemology from a collection of individually troublesome problems into a single, quantitatively severe one. This section draws out the implications --- for Bayesian practice, for the claim that Bayesianism is "the logic of science," and for the broader project of understanding the framework's structural limitations.
+In the open-world cases modeled here, the compounding result transforms the structural critique of Bayesian epistemology from a collection of individually troublesome problems into a single, quantitatively severe one. This section draws out the implications --- for Bayesian practice, for the claim that Bayesianism is "the logic of science," and for the broader project of understanding the framework's structural limitations.
 
 === 6.1 What the Compounding Result Means
 
@@ -816,9 +812,9 @@ The compounding result shows this defense fails on its own terms.
 
 When all three gaps operate simultaneously --- as they do in the open-world cases modelled here --- individually moderate indeterminacy becomes collectively severe. In the drug trial scenario of Section 4, each gap alone produces a posterior range of 14 to 25 percentage points. The compound range is 48.2 percentage points, spanning from $P(H_D  |  E) = 0.339$ to $P(H_D  |  E) = 0.821$. This range crosses the decision threshold from clear rejection to confident acceptance. The same agent, applying the same Bayesian framework to the same evidence, arrives at conclusions ranging from "the drug probably does not work" to "the drug almost certainly works" --- depending entirely on three structural inputs the framework cannot determine.
 
-The significance is not merely quantitative. The compound indeterminacy spans the paper's 0.50 decision threshold, which means the posterior cannot perform the function that Bayesian epistemology assigns to it in this worked case: guiding the approval decision under uncertainty. A posterior of $P(H_D  |  E) = 0.544$ says the drug is slightly more likely than not to work. A posterior range of $[0.339, 0.821]$ says the approval verdict is not robust to the structural choices the framework leaves open. The Bayesian framework produces a function of three free parameters where it promised a number.
+The significance is not merely quantitative. The compound indeterminacy spans the paper's 0.50 decision threshold, which means the posterior cannot perform the function assigned to it in this worked case: settling the approval decision under the paper's chosen rule. A posterior of $P(H_D  |  E) = 0.544$ says the drug is slightly more likely than not to work. A posterior range of $[0.339, 0.821]$ says the approval verdict is not robust to the structural choices the framework leaves open. The Bayesian framework produces a function of three free parameters where this modeled setting would need a decision-stable number.
 
-The sub-additivity of the compound result (the compound spread of 48.2 pp is less than the sum of individual spreads at 53.3 pp) might seem like partial good news for the Bayesian. It is not. As Section 4.4 established, the sub-additivity arises because the gaps are structurally entangled: they share common terms in the posterior formula, so their effects overlap rather than adding independently. This entanglement means that resolving one gap does not reduce the total indeterminacy by the full amount of that gap's individual contribution. A hypothetical solution to the catch-all problem would not buy the Bayesian a full 14.3 pp of reduced indeterminacy, because part of the catch-all's effect is mediated through its interaction with individuation and redistribution. The three problems must be solved simultaneously, or not at all.
+The sub-additivity of the compound result (the compound spread of 48.2 pp is less than the sum of individual spreads at 53.3 pp) might seem like partial good news for the Bayesian. It is not. As Section 4.4 established, the sub-additivity arises because the gaps are structurally entangled: they share common terms in the posterior formula, so their effects overlap rather than adding independently. This entanglement means that resolving one gap does not reduce the total indeterminacy by the full amount of that gap's individual contribution. A hypothetical solution to the catch-all problem would not buy the Bayesian a full 14.3 pp of reduced indeterminacy, because part of the catch-all's effect is mediated through its interaction with individuation and redistribution. Partial constraint still helps, but less than one-gap-at-a-time reasoning would suggest.
 
 === 6.2 Implications for Bayesian Practice
 
@@ -826,23 +822,23 @@ Working Bayesians already know that model specification matters. Gelman and Shal
 
 The compounding result quantifies how much model specification matters. It is not just "some" --- it is enough to underdetermine the worked example's practical decision. When three structural choices that Bayesian epistemology cannot constrain --- the catch-all likelihood, the evidence individuation scheme, and the redistribution rule --- are allowed to vary over individually moderate ranges, the resulting posterior spans the approval threshold. The practitioner's warning that "priors and model choices matter" understates the situation: priors, likelihoods, evidence structure, and hypothesis-space dynamics all matter, they matter simultaneously, and their effects on the posterior interact.
 
-This has a concrete methodological implication. Sensitivity analysis --- varying model inputs to assess the robustness of conclusions --- is already recommended practice in applied Bayesian statistics. The compounding result makes it mandatory and expands its required scope. Standard sensitivity analyses typically vary one dimension at a time: What happens if we change the prior? What happens under a different likelihood specification? The compounding result shows that one-dimensional sensitivity analysis is insufficient. The interaction terms between the three gaps mean that the posterior can be robust to each input _separately_ while being fragile to their _joint_ variation. A drug trial posterior that is stable under varying priors, stable under varying evidence models, and stable under varying hypothesis spaces can still span the full $[0, 1]$ interval when all three vary simultaneously. Sensitivity analysis must cover all three dimensions at once, and the computational burden of this joint exploration grows combinatorially with the number of structural gaps.
+This has a concrete methodological implication. Sensitivity analysis --- varying model inputs to assess the robustness of conclusions --- is already recommended practice in applied Bayesian statistics. The compounding result strengthens the case for joint sensitivity analysis and expands its required scope. Standard sensitivity analyses typically vary one dimension at a time: What happens if we change the prior? What happens under a different likelihood specification? The compounding result shows that one-dimensional sensitivity analysis can be insufficient. The interaction terms between the three gaps mean that the posterior can be robust to each input _separately_ while being fragile to their _joint_ variation. A drug trial posterior that is stable under varying priors, stable under varying evidence models, and stable under varying hypothesis spaces can still exhibit a large joint range when all three vary simultaneously. Joint sensitivity analysis is therefore an important diagnostic, and the computational burden of this exploration grows combinatorially with the number of structural gaps.
 
 === 6.3 Implications for the "Bayesianism as the Logic of Science" Claim
 
-Jaynes (2003) famously subtitled his treatise "The Logic of Science," presenting probability theory as the uniquely rational calculus for reasoning under uncertainty. This claim --- that Bayesian inference is not merely _a_ useful tool but _the_ correct method for scientific reasoning --- is the philosophical thesis that the structural gaps undermine most directly.
+One influential statement of the stronger ambition appears in Jaynes's book title, _Probability Theory: The Logic of Science_. The claim at issue is that Bayesian inference is not merely _a_ useful tool but _the_ correct method for scientific reasoning, and it is this stronger philosophical thesis that the structural gaps undermine most directly.
 
-A complete logic of science must, at minimum, take well-specified inputs and produce determinate outputs. The compounding result shows that Bayesian inference fails this requirement in open-world settings, not because of one problematic input but because of three, and not because their effects are merely additive but because they interact. Even under the most charitable assumptions --- each gap producing only modest indeterminacy of around 15% --- the compound gap is sufficient to span decision thresholds. The framework does not output a posterior; it outputs a _function_ of three undetermined parameters, and the range of that function covers too much of the probability space to discriminate between hypotheses.
+Any version of Bayesianism that aspires to provide determinate posterior guidance for scientific decisions must, at minimum, take well-specified inputs and produce outputs stable enough for that role. The compounding result shows that, in the open-world cases modeled here, Bayesian inference struggles to meet that stronger requirement, not because of one problematic input but because of three, and not because their effects are merely additive but because they interact. Even under the most charitable assumptions --- each gap producing only modest indeterminacy of around 15% --- the compound gap is sufficient to span decision thresholds in the worked case. The framework does not output a decision-stable posterior there; it outputs a _function_ of three underdetermined parameters, and the range of that function covers too much of the probability space to discriminate between hypotheses in that modeled setting.
 
 This does not mean that Bayesian inference is useless. The point bears emphasis because the critique is sometimes caricatured as wholesale rejection of the Bayesian framework. Within well-specified domains --- where the hypothesis space is closed, the evidence is pre-individuated, and the priors are fixed by the problem structure --- Bayesian updating is a powerful and provably correct consistency constraint. The catch-all is absent from coin flips and clinical trials with pre-specified models. Evidence individuation is straightforward when the experimental protocol determines what counts as a data point. Redistribution does not arise when the hypothesis space is fixed by design. In these domains, Bayesianism's formal virtues are real and uncontested.
 
-The compounding result targets the _extension_ of Bayesian inference beyond these well-specified domains to open-world scientific reasoning --- evaluating competing theories of dark matter, assessing whether a novel drug mechanism operates, adjudicating between cosmological models. These are the cases where all three gaps are present, where they interact, and where the compound indeterminacy can render the posterior uninformative. Bayesianism cannot plausibly be "the" logic of science if, in the cases modelled here, its outputs are functions of three unknowable parameters rather than determinate degrees of belief.
+The compounding result targets the _extension_ of Bayesian inference beyond these well-specified domains to open-world scientific reasoning --- evaluating competing theories of dark matter, assessing whether a novel drug mechanism operates, adjudicating between cosmological models. These are the cases where all three gaps are present, where they interact, and where the compound indeterminacy can leave the posterior decision-unstable. Bayesianism cannot plausibly be "the" logic of science if, in the cases modelled here, its outputs are functions of three underdetermined parameters rather than determinate degrees of belief.
 
 The compounding makes the situation worse than any individual gap would suggest. A Bayesian who found a way to approximately determine the catch-all likelihood --- reducing catch-all indeterminacy to, say, 5% --- would still face the compound of that residual with individuation and redistribution indeterminacy. At 5% catch-all, 15% individuation, and 15% redistribution, the multiplicative guide is $(1.05)(1.15)(1.15) - 1  approx  38.8\%$. Resolving one gap does not bring the compound indeterminacy down to the level of the remaining two; the cross-terms persist. The framework needs all three inputs simultaneously, and approximately determining any one of them provides diminishing returns.
 
 // Verified: (1.05)(1.15)(1.15) - 1 = 0.3886 ≈ 38.8%.
 
-Norton (2003, pp. 647--650) argues more broadly that there is no universal logic of induction --- that inductive inferences are grounded in domain-specific facts rather than a universal schema. The compounding result is consistent with Norton's thesis: the three structural gaps are exactly the points where domain-specific material content must enter the Bayesian framework, and the compounding shows that the required material content is multiplicatively larger than any single gap suggests. Bayesian inference is a _schema_ that becomes a logic only when supplemented by external epistemic resources --- judgments about the catch-all, individuation decisions, redistribution norms --- and the resources needed are greater than their sum.
+Norton (2003, pp. 647--650) argues more broadly that there is no universal logic of induction --- that inductive inferences are grounded in domain-specific facts rather than a universal schema. The compounding result is consistent with Norton's thesis: the three structural gaps are exactly the points where domain-specific material content must enter the Bayesian framework, and the compounding shows that this material content must be coordinated across multiple dimensions rather than supplied one gap at a time. Bayesian inference is a _schema_ that becomes a logic only when supplemented by external epistemic resources --- judgments about the catch-all, individuation decisions, redistribution norms --- and those resources must be supplied jointly in the modeled cases.
 
 === 6.4 Connection to the Broader Project
 
@@ -852,7 +848,7 @@ Paper 1 (Kaye 2026a) identified the catch-all collapse: the likelihood of unconc
 
 This paper --- Paper 4 --- shows that the three critiques also work together. The gaps are not three independent problems that a Bayesian might address one at a time; they are three dimensions of a single compound indeterminacy that interacts through the shared structure of the posterior formula. Resolving the catch-all does not resolve individuation; resolving individuation does not resolve redistribution; and resolving any two does not reduce the compound indeterminacy by the amount their individual contributions would suggest, because the cross-terms remain.
 
-The four papers together establish a systematic critique: Bayesian epistemology, in open-world settings of the kind examined here, requires three structural inputs it cannot supply, and these inputs interact strongly enough to render posteriors uninformative for scientific decision-making in the worked cases.
+The four papers together establish a systematic critique: Bayesian epistemology, in open-world settings of the kind examined here, requires three structural inputs it cannot supply, and these inputs interact strongly enough to leave the worked cases' scientific decisions underdetermined unless further structural constraints are supplied from outside the formalism.
 
 Several directions for future work remain open.
 
@@ -860,7 +856,7 @@ Several directions for future work remain open.
 
 *Computational intractability.* The sensitivity analysis of Section 4.5 explored the three-dimensional parameter space by grid sampling, which is feasible for three dimensions. But if additional structural gaps are identified --- and the framework plausibly has more than three --- the compound parameter space grows combinatorially. Exploring whether the compound indeterminacy is not merely large but _computationally intractable_ to characterise is a natural extension.
 
-*Constructive alternatives.* This paper, like its companions, is purely diagnostic. It identifies structural gaps and quantifies their compound effect but does not propose an alternative epistemological framework. Whether critical rationalism (Popper 1963), likelihoodism (Royall 1997), Norton's material theory of induction (Norton 2021), or some other framework avoids the compounding problem --- or has its own structural gaps that compound differently --- is a question this project has deliberately deferred. The diagnostic work must be completed before constructive proposals can be properly evaluated, because the target a constructive proposal must hit depends on the precise nature and magnitude of the problem.
+*Constructive alternatives.* This paper, like its companions, is purely diagnostic. It identifies structural gaps and quantifies their compound effect but does not propose an alternative epistemological framework. Whether critical rationalism (Popper 1963), likelihoodism (Royall 1997), Norton's material theory of induction (Norton 2003), or some other framework avoids the compounding problem --- or has its own structural gaps that compound differently --- is a question this project has deliberately deferred. The diagnostic work must be completed before constructive proposals can be properly evaluated, because the target a constructive proposal must hit depends on the precise nature and magnitude of the problem.
 
 === 6.5 Conclusion
 

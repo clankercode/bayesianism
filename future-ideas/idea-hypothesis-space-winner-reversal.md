@@ -1,5 +1,10 @@
 # Hypothesis-Space Winner Reversal
 
+## Status
+
+- State: linked to active paper
+- Paper: papers/winner-reversal/paper
+
 ## Summary
 
 When a Bayesian agent with hypotheses {H1, H2} updates on evidence E and concludes H1 is most probable, can expanding the hypothesis space to {H1, H2, H3} cause H2 to win instead — not H3, but the original loser? We prove this is **impossible if the prior ratio P(H1)/P(H2) is preserved**, but **trivially achievable under any redistribution that changes the ratio**. Since Bayesianism provides no principled rule for redistributing priors when new hypotheses enter the space, this exposes a structural fragility: the identity of the winning hypothesis among the *original* candidates is sensitive to hypothesis-space decisions that are external to the evidence. We demonstrate this with both genuinely new hypotheses and hypothesis subdivision, accompanied by a computational demo.

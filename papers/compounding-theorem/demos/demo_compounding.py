@@ -190,7 +190,8 @@ def main():
     lik_d = 0.75    # P(positive trial | drug works)
     lik_n = 0.30    # P(positive trial | drug doesn't work)
 
-    # Gap ranges (each calibrated to ~15-20% individual indeterminacy)
+    # Gap ranges calibrated to produce moderate individual indeterminacy
+    # in the paper's worked example (about 14-25 pp).
     catchall_lik_range = (0.15, 0.65)     # P(E|H_C) unknown
     individuation_range = (1.0, 2.5)       # 1 to 2.5 effective independent observations
     redistribution_range = (0.0, 0.8)      # fraction of H_M's prior from H_D
@@ -244,7 +245,7 @@ def main():
     # Print results
     # ============================================================
     print("=" * 70)
-    print("THE COMPOUNDING THEOREM: Bayesian Structural Gaps Multiply")
+    print("COMPOUNDING DEMONSTRATION: Bayesian Structural Gaps Interact")
     print("=" * 70)
     print()
     print(f"Scenario: Drug trial with moderately positive evidence")
@@ -253,7 +254,7 @@ def main():
     print(f"  Baseline posterior P(H_D|E) = {baseline_d:.3f}")
     print()
     print("-" * 70)
-    print("INDIVIDUAL GAPS (each ~15-20% indeterminacy):")
+    print("INDIVIDUAL GAPS (moderate 14-25 pp indeterminacy):")
     print("-" * 70)
     print(f"  Gap 1 (Catch-all):       P(H_D|E) ∈ [{ca_min:.3f}, {ca_max:.3f}]  "
           f"range = {ca_range:.3f} ({ca_range*100:.1f} pp)")
@@ -395,11 +396,11 @@ def main():
 
     print()
     print("=" * 70)
-    print("Key finding: When individual gaps are each 'manageable' (~15 pp),")
+    print("Key finding: When individual gaps are each 'manageable' (roughly 14-25 pp),")
     print("the compound range (~48 pp) still spans the paper's decision threshold,")
     print("so the approval verdict is underdetermined. The compound is sub-additive")
-    print("(gaps overlap), but this is WORSE for the Bayesian: it means the gaps")
-    print("cannot be fixed independently — they are structurally entangled.")
+    print("(gaps overlap), but the gaps are still structurally entangled, so")
+    print("one-gap-at-a-time repair understates how much joint constraint is needed.")
     print("=" * 70)
 
 

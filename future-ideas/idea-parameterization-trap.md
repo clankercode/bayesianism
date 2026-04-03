@@ -1,5 +1,10 @@
 # Future Idea: The Parameterization Trap
 
+## Status
+
+- State: future idea only
+- Paper: none yet
+
 ## Summary
 
 When the hypothesis space is continuous, the posterior depends on an arbitrary choice of parameterization --- how the parameter space is coordinatized. This is not a mere statistical technicality but a genuine epistemological defect of the same kind as catch-all collapse (Paper 1), evidence individuation (Paper 2), and winner reversal (Paper 3). Parameterization is a *fourth underdetermined input* to Bayes' theorem: the framework specifies an update rule but leaves entirely open the representational choice that determines what the rule produces.

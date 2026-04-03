@@ -1,5 +1,10 @@
 # Approach D: The Evidence Individuation Problem
 
+## Status
+
+- State: linked to active paper
+- Paper: papers/evidence-individuation/paper
+
 ## Summary
 
 Bayesianism specifies *how* to update on evidence but is silent on a logically prior question: *what counts as one piece of evidence?* This silence creates two independent problems. First, it is a foundational incompleteness — the framework lacks the resources to answer a question it presupposes has been answered. Second, it introduces a fragility: agents who misidentify the boundaries of evidence (e.g., double-counting correlated observations) can arrive at arbitrarily wrong posteriors, and nothing *within* the framework alerts them to the error. Both problems are argued independently, making this a two-pronged critique.

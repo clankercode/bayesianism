@@ -1,5 +1,10 @@
 # Approach C: "Bayesianism as Self-Undermining"
 
+## Status
+
+- State: future idea only
+- Paper: none yet
+
 Start from what Bayesians claim (coherence, convergence, optimality) and show that Bayesianism, by its own standards, cannot justify its own axioms. Show that attempts to be a "rational agent" by Bayesian lights lead to contradictions when the agent tries to reason about its own hypothesis space, prior selection, or the adequacy of its model. A self-referential / Gödelian strategy.
 
 ## Strengths

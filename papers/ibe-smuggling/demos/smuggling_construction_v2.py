@@ -227,8 +227,10 @@ def main():
         # The key point: with the SAME prior they already reach opposite
         # conclusions. Adding different priors makes it worse.
 
-        pi_A_full = b['pi'] - 0.05  # unifier is more cautious about disease
-        pi_B_full = b['pi'] + 0.05  # splitter is more willing to diagnose
+        # Keep this exploratory extension away from boundary-case priors so the
+        # printed gap is not driven by a degenerate 0 or 1 prior.
+        pi_A_full = max(0.05, b['pi'] - 0.05)  # unifier is more cautious about disease
+        pi_B_full = min(0.95, b['pi'] + 0.05)  # splitter is more willing to diagnose
 
         pA_full = posterior(b['L_A_d'], b['L_A_nd'], pi_A_full)
         pB_full = posterior(b['L_B_d'], b['L_B_nd'], pi_B_full)

@@ -1,5 +1,10 @@
 # Future Idea: The Self-Repair Problem — Why Bayesianism Cannot Revise Its Own Foundations
 
+## Status
+
+- State: future idea only
+- Paper: none yet
+
 ## Summary
 
 Bayesian conditionalization is defined within a fixed mathematical structure: a sample space, a sigma-algebra, a hypothesis partition, and an evidence partition. Scientific inference routinely requires *operations on that structure itself* — criticizing and replacing the model, re-individuating the evidence, revising the hypothesis space. We call these **structural operations** and argue that none of them can be performed by a Bayesian agent using only conditionalization and coherence. Our three existing papers (catch-all collapse, evidence individuation, winner reversal) are each instances of this single deeper problem: Bayesian updating has no resources for operations on its own structure. This paper unifies those results into a **No-Self-Repair Theorem** and formalizes the model-criticism gap identified (but not proved) by Gelman & Shalizi (2013).

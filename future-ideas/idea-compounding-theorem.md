@@ -1,5 +1,10 @@
 # Future Idea: The Compounding Theorem — How Multiple Structural Gaps Interact
 
+## Status
+
+- State: linked to active paper
+- Paper: papers/compounding-theorem/paper
+
 ## Summary
 
 Papers 1--3 of this project each identify a single structural gap in Bayesian epistemology: the catch-all likelihood is arbitrary (Paper 1), evidence individuation is underdetermined (Paper 2), and prior redistribution under hypothesis-space expansion is unconstrained (Paper 3). Each paper quantifies the resulting indeterminacy in isolation. This paper proves that the gaps *compound*: an agent simultaneously facing all three indeterminacies confronts a total posterior indeterminacy that is worse than the sum of the individual indeterminacies. The compounding is multiplicative, not additive.
