@@ -86,6 +86,14 @@ The immediate Bayesian reply is that uniqueness can be restored by adding more s
 
 But this reply concedes the central point. The local modular posteriors themselves do not determine the unique global state. Uniqueness, if it is restored, comes from added ontological structure, completion principles, or new empirical constraints. In other words, the apparent sufficiency of modular local reasoning depends on hidden upstream decisions about how domains overlap.
 
+#### Objection: There was always a single global model in the background
+
+A natural Bayesian reply is that the section attacks an artifact of modular exposition. Strictly speaking, there is always one richer global model in the background; local models are only summaries, marginals, or practical approximations. If so, the failure of local summaries to determine a unique embedding is not a defect in Bayesianism. It is just a reminder not to confuse fragments with the whole.
+
+#### Response
+
+That reply is coherent, but it yields exactly the conclusion this section needs. If a unique global state exists only because a richer background model was already supplied, then modular local posteriors were never epistemically sufficient on their own. The section therefore does not show that Bayesian global modeling is impossible. It shows that modular sufficiency depends on prior coupling and overlap decisions not encoded in the local posteriors themselves.
+
 ### 5.5 Connection Back To Scoping
 
 This is where the result joins the paper's main line. The reasoner must decide whether the medical and housing models are genuinely separate modules or whether they share hidden structure. That is a scoping/coupling judgment. Bayesianism does not by itself determine when that judgment should be made. Once the overlap is admitted, modular sufficiency disappears.

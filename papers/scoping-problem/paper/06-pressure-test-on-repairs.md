@@ -18,7 +18,7 @@ This reply is formally clean, but philosophically limited. It preserves locality
 
 ### 6.2 Open-Minded Bayesianism and Awareness Growth
 
-The next reply is more serious. Instead of pretending the initial space is exhaustive, the Bayesian can introduce a catch-all, allow later refinement, and use awareness-growth or Reverse Bayesianism style machinery to preserve some continuity across expansions.
+The next reply is more serious. Instead of pretending the initial space is exhaustive, the Bayesian can introduce a catch-all, allow later refinement, and use awareness-growth or Reverse Bayesianism style machinery to preserve some continuity across expansions. This is the spirit of open-minded Bayesianism and related attempts to accommodate newly entertained hypotheses within a probabilistic framework (Wenmackers and Romeijn 2016; Sterkenburg and de Heide 2022).
 
 This reply is strongest against the crude objection that space change is impossible within Bayesian thought. It shows that refinement and expansion can be handled more carefully than a naive fixed-space picture allows. But the toy results from this paper still create pressure.
 
@@ -37,6 +37,14 @@ This is the strongest family of replies in the paper. It avoids the weakest vers
 But the structured reply succeeds only by conceding our central point in a more sophisticated form. Once the admissible model class, graph vocabulary, bridge schema, or completion principle is fixed, the distinctively Bayesian part is doing its work inside a structure already carrying major explanatory commitments. That is not a trivial cost. It means the real epistemic labor is being distributed across a broader package rather than delivered by conditionalization alone. That broader package may still deserve the label "Bayesian" in a loose methodological sense. The paper's claim is simply that, once we reach that point, the update-centered core is no longer the whole epistemology.
 
 The pressure from `A` can now be stated cleanly. The more the repair succeeds at principled scoping, the more it seems to rely on extra structure. The more it keeps reasoning tractable, the more it appears to hard-code relevance restrictions. The more it stays open, the harder principled scoping becomes.
+
+#### Objection: Once causal structure is allowed, this is just ordinary scientific modeling
+
+The strongest response in the vicinity says that the paper has merely rediscovered a banal point. Inquiry needs causal structure, model criticism, and theory revision; Bayes then updates within that structure. Nothing especially threatening to Bayesianism follows from that.
+
+#### Response
+
+That response is powerful against any attempt to sell the paper as a refutation of all Bayesian practice. But it does not neutralize the argument actually made here. The paper's central claim is precisely that once causal structure, model criticism, and expansion rules do the decisive work, the update-centered Bayesian core no longer constitutes a complete epistemology of inquiry. The objection therefore marks the retreat-to-modesty endpoint rather than defeating it.
 
 ### 6.4 Global Models As The Final Retreat
 

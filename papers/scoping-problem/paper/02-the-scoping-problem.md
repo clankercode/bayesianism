@@ -4,7 +4,7 @@ Bayes' theorem is not under attack here as a piece of mathematics. The theorem t
 
 This scoping problem is related to, but distinct from, several nearby issues.
 
-First, it is not identical to evidence individuation. The evidence-individuation problem asks how raw observations are carved into discrete evidence items and how their dependency structure is determined. The present problem sits one level outward. Even if the observations are already individuated, an inquirer still has to decide which of them belong in the current update problem at all, which domains they bear on, and when apparently separate domains should be treated as part of a single inferential task.
+First, it is not identical to evidence individuation. The evidence-individuation problem asks how raw observations are carved into discrete evidence items and how their dependency structure is determined. Pollock raised the prior question of what even counts as evidence for Bayesian conditionalization, while Novack showed that evidential variety judgments can depend on how evidence is described, and Jones showed that inferential procedures can be sensitive to evidence individuation itself (Pollock unpublished manuscript; Novack 2007; Jones 2018). The present problem sits one level outward. Even if the observations are already individuated, an inquirer still has to decide which of them belong in the current update problem at all, which domains they bear on, and when apparently separate domains should be treated as part of a single inferential task.
 
 Second, it is not identical to ordinary hypothesis-space refinement. Refinement concerns what happens once an agent already knows that a new possibility belongs in the space. The scoping problem asks how the agent knows that a neighboring domain or explanatory family is live in the first place. Before the environmental hypothesis is named explicitly, the persistent cough may be treated as a medical problem. After enough structure is noticed, the same case may become partly about housing, toxicology, or public health. The question is what justifies that widening.
 
@@ -18,9 +18,17 @@ This suggests a layered diagnosis.
 
 The base claim is incompleteness. Bare Bayesianism does not itself generate the scoping/relevance structure it needs in open-world inquiry. It presupposes a space of live hypotheses, a relevance relation between evidence and domains, and a judgment about when local reasoning must widen. None of these follows from conditionalization alone.
 
-A sophisticated Bayesian may object that this is unfairly narrow. On that broader view, Bayesian inquiry already includes causal modeling, feature selection, model search, and other forms of structural guidance. That reply matters, but it does not dissolve the present argument. It confirms that the thin update-centered core is not self-applying and pushes the debate onto whether the broader package should still count as a complete Bayesian epistemology or as a larger inquiry framework within which Bayesian updating plays one disciplined role.
+A sophisticated Bayesian may object that this is unfairly narrow. On that broader view, Bayesian inquiry already includes causal modeling, feature selection, model search, and other forms of structural guidance. That reply matters, but it does not dissolve the present argument. Gelman and Shalizi, for example, explicitly argue that successful Bayesian practice depends on model checking and revision that go beyond confirmation-by-conditionalization alone (Gelman and Shalizi 2013, pp. 8-10). That strengthens rather than weakens the present diagnosis: it confirms that the thin update-centered core is not self-applying and pushes the debate onto whether the broader package should still count as a complete Bayesian epistemology or as a larger inquiry framework within which Bayesian updating plays one disciplined role.
 
 This incompleteness claim is the scoping-side analogue of the evidence-individuation critique. In the individuation case, the framework needed prior structural knowledge to avoid double-counting. Here, it needs prior structural knowledge to know what update problem it is even solving. The two problems are distinct, but their underlying shape is similar: correct application requires structural input that the thin Bayesian core does not itself produce.
+
+#### Objection: Every epistemology needs framing
+
+A natural reply is that this proves too much. No epistemology determines its own application conditions from nowhere. Scientific inquiry always needs problem formulation, background theory, and domain knowledge. If Bayesianism needs scoping judgments, that may simply reflect the general human epistemic condition rather than a special weakness of Bayesian thought.
+
+#### Response
+
+That objection is partly right, and the paper should concede as much. The claim is not that only Bayesianism needs framing. The claim is narrower: Bayesianism is often presented as if probabilistic representation plus conditionalization substantially directs inquiry once evidence arrives, whereas in open-world settings the load-bearing work is still being done by prior scoping decisions. The point is therefore comparative and architectural, not metaphysical. Bayesianism can survive the objection, but only by retreating to the more modest claim that it is a disciplined update engine inside a larger epistemic practice.
 
 ### 2.2 Retreat To Modesty
 

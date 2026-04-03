@@ -1,5 +1,3 @@
-# Hypothesis Space for What? Bayesianism and the Scoping Problem
-
 ## Abstract
 
 Bayesian epistemology is usually presented as a theory of how to update on evidence once a hypothesis space, prior, and likelihood structure are in place. This paper targets an earlier question that open-world inquiry cannot avoid: what is the evidence evidence for? A persistent cough is obviously evidence about disease, but it may also be evidence about housing, medication, workplace exposure, or public-health conditions. Bayesian updating begins only after a live problem-space has already been selected. We argue that this scoping step is not supplied by the thin Bayesian core of priors, likelihoods, and conditionalization itself. The framework can be supplemented with causal, model-selection, or awareness-growth machinery, but then the distinctively Bayesian part functions inside a broader epistemic package rather than constituting a complete epistemology of inquiry on its own.
@@ -12,7 +10,7 @@ The resulting picture is neither that Bayesian reasoning is useless nor that eve
 
 Suppose a person has had a persistent cough for six weeks. What should a rational inquirer update about? The obvious answer is: respiratory disease. The live hypotheses might include infection, asthma, reflux, or lung cancer. But the same observation may also bear on mold in the house, a recently changed medication, workplace irritants, wildfire smoke exposure, or a building-wide environmental problem. And once those wider possibilities become live, they can feed back into the earlier, narrower medical assessment. The question is not merely which hypothesis gets the highest posterior within a fixed space. It is why that space was the right space in the first place.
 
-This paper studies that upstream problem. Bayesian epistemology is often presented as a theory of rational belief revision: specify a hypothesis space, assign priors and likelihoods, and conditionalize on the evidence. Our claim is that open-world inquiry requires an earlier epistemic act that the thin Bayesian formalism does not itself supply. An inquirer must determine what the evidence is evidence for, which neighboring domains are live, and when apparently local reasoning must widen or couple with other domains. Bayesianism can operate only after those scoping decisions have already been made.
+This paper studies that upstream problem. Bayesian epistemology is often presented as a theory of rational belief revision: specify a hypothesis space, assign priors and likelihoods, and conditionalize on the evidence. In one strong self-presentation of the view, Bayesian conditionalization "offers itself as the complete story as to how to take evidence into account" (Strevens 2006, p. 3). Our claim is that open-world inquiry requires an earlier epistemic act that the thin Bayesian formalism does not itself supply. An inquirer must determine what the evidence is evidence for, which neighboring domains are live, and when apparently local reasoning must widen or couple with other domains. Bayesianism can operate only after those scoping decisions have already been made.
 
 The point is easy to miss because, in textbook applications, the scoping work is already done. A clinical test is interpreted inside a medical model. A coin flip is interpreted inside a small hypothesis space. A model comparison exercise is interpreted inside a fixed family of candidate models. In those settings the inputs to Bayes' theorem look clean. But open-world inquiry is precisely what matters philosophically, and there the live problem-space is rarely given for free. A scientist encountering an anomaly must decide whether to remain inside the current theory, expand the local model, or treat the anomaly as evidence that a different domain or causal structure has become relevant. A doctor deciding how to reason from a persistent cough must decide whether the case stays inside a narrow disease frame or widens into housing, toxicology, or epidemiology. These are not peripheral implementation details. They are load-bearing epistemic decisions.
 
@@ -22,7 +20,7 @@ The paper's core claim is therefore modest in formulation but ambitious in conse
 
 This claim should be read in layers. The base claim is one of incompleteness: bare Bayesianism does not itself generate the scoping structure it needs. The main philosophical payoff is a retreat-to-modesty result: once that is conceded, Bayesianism looks less like a complete epistemology of inquiry and more like a coherence-preserving update engine inside a larger system. A stronger self-undermining reading is available, but only conditionally, against ambitious Bayesian self-presentations that treat probabilistic discipline plus conditionalization as sufficient to guide inquiry in general.
 
-Throughout, the target is the stronger inquiry-guiding conception of Bayesianism: the idea that probabilistic representation plus Bayesian updating can substantially direct rational inquiry in open-world settings. The paper does not deny that one can build broader Bayesian packages containing causal graphs, structured model search, feature selection, awareness-growth machinery, or completion principles. It argues instead that once those additions do the load-bearing work, the distinctively Bayesian core no longer constitutes a complete epistemology on its own.
+Throughout, the target is the stronger inquiry-guiding conception of Bayesianism: the idea that probabilistic representation plus Bayesian updating can substantially direct rational inquiry in open-world settings. That target is not fictional. Canonical presentations of Bayesian orthodoxy model the ideal epistemic agent in terms of probabilism plus conditionalization (Greaves and Wallace 2006, p. 607), and other survey treatments describe the probability calculus as containing "everything that an agent's rational degrees of belief have to satisfy" (Hartmann and Sprenger 2010, p. 3). The paper does not deny that one can build broader Bayesian packages containing causal graphs, structured model search, feature selection, awareness-growth machinery, or completion principles. It argues instead that once those additions do the load-bearing work, the distinctively Bayesian core no longer constitutes a complete epistemology on its own.
 
 The paper develops two concrete payoffs from this general scoping point. The first concerns locality. When a neighboring-domain hypothesis is made explicit by refining a local catch-all, later evidence about that new domain can destroy any nontrivial strong locality guarantee for the old local hypotheses. The cleanest surviving Bayesian escape preserves only ratios among the old hypotheses, not robust local confidence. The second concerns modularity. Local posteriors over different partitions can be perfectly reasonable taken one at a time, yet fail to determine a unique globally coherent epistemic state once overlapping hidden residual structure is admitted. Uniqueness can be restored only by adding richer global structure, completion principles, or new coupling evidence.
 
@@ -36,7 +34,7 @@ Bayes' theorem is not under attack here as a piece of mathematics. The theorem t
 
 This scoping problem is related to, but distinct from, several nearby issues.
 
-First, it is not identical to evidence individuation. The evidence-individuation problem asks how raw observations are carved into discrete evidence items and how their dependency structure is determined. The present problem sits one level outward. Even if the observations are already individuated, an inquirer still has to decide which of them belong in the current update problem at all, which domains they bear on, and when apparently separate domains should be treated as part of a single inferential task.
+First, it is not identical to evidence individuation. The evidence-individuation problem asks how raw observations are carved into discrete evidence items and how their dependency structure is determined. Pollock raised the prior question of what even counts as evidence for Bayesian conditionalization, while Novack showed that evidential variety judgments can depend on how evidence is described, and Jones showed that inferential procedures can be sensitive to evidence individuation itself (Pollock unpublished manuscript; Novack 2007; Jones 2018). The present problem sits one level outward. Even if the observations are already individuated, an inquirer still has to decide which of them belong in the current update problem at all, which domains they bear on, and when apparently separate domains should be treated as part of a single inferential task.
 
 Second, it is not identical to ordinary hypothesis-space refinement. Refinement concerns what happens once an agent already knows that a new possibility belongs in the space. The scoping problem asks how the agent knows that a neighboring domain or explanatory family is live in the first place. Before the environmental hypothesis is named explicitly, the persistent cough may be treated as a medical problem. After enough structure is noticed, the same case may become partly about housing, toxicology, or public health. The question is what justifies that widening.
 
@@ -50,9 +48,17 @@ This suggests a layered diagnosis.
 
 The base claim is incompleteness. Bare Bayesianism does not itself generate the scoping/relevance structure it needs in open-world inquiry. It presupposes a space of live hypotheses, a relevance relation between evidence and domains, and a judgment about when local reasoning must widen. None of these follows from conditionalization alone.
 
-A sophisticated Bayesian may object that this is unfairly narrow. On that broader view, Bayesian inquiry already includes causal modeling, feature selection, model search, and other forms of structural guidance. That reply matters, but it does not dissolve the present argument. It confirms that the thin update-centered core is not self-applying and pushes the debate onto whether the broader package should still count as a complete Bayesian epistemology or as a larger inquiry framework within which Bayesian updating plays one disciplined role.
+A sophisticated Bayesian may object that this is unfairly narrow. On that broader view, Bayesian inquiry already includes causal modeling, feature selection, model search, and other forms of structural guidance. That reply matters, but it does not dissolve the present argument. Gelman and Shalizi, for example, explicitly argue that successful Bayesian practice depends on model checking and revision that go beyond confirmation-by-conditionalization alone (Gelman and Shalizi 2013, pp. 8-10). That strengthens rather than weakens the present diagnosis: it confirms that the thin update-centered core is not self-applying and pushes the debate onto whether the broader package should still count as a complete Bayesian epistemology or as a larger inquiry framework within which Bayesian updating plays one disciplined role.
 
 This incompleteness claim is the scoping-side analogue of the evidence-individuation critique. In the individuation case, the framework needed prior structural knowledge to avoid double-counting. Here, it needs prior structural knowledge to know what update problem it is even solving. The two problems are distinct, but their underlying shape is similar: correct application requires structural input that the thin Bayesian core does not itself produce.
+
+#### Objection: Every epistemology needs framing
+
+A natural reply is that this proves too much. No epistemology determines its own application conditions from nowhere. Scientific inquiry always needs problem formulation, background theory, and domain knowledge. If Bayesianism needs scoping judgments, that may simply reflect the general human epistemic condition rather than a special weakness of Bayesian thought.
+
+#### Response
+
+That objection is partly right, and the paper should concede as much. The claim is not that only Bayesianism needs framing. The claim is narrower: Bayesianism is often presented as if probabilistic representation plus conditionalization substantially directs inquiry once evidence arrives, whereas in open-world settings the load-bearing work is still being done by prior scoping decisions. The point is therefore comparative and architectural, not metaphysical. Bayesianism can survive the objection, but only by retreating to the more modest claim that it is a disciplined update engine inside a larger epistemic practice.
 
 ### 2.2 Retreat To Modesty
 
@@ -117,11 +123,9 @@ This is why the scoping problem is not solved by invoking logical possibility. T
 
 `House, M.D.` is useful here because it dramatizes the exact epistemic act the formalism leaves unarticulated. The show is less about calculating posteriors within a fixed model than about deciding that the current model is too narrow.
 
-<!-- TODO: verify and cite the episode-specific details for `Detox` and `Airborne` before publication. -->
+In `Detox`, coughing blood initially invites an ordinary differential, and the episode explicitly frames the patient as seeming to worsen even in the hospital. The eventual diagnosis is naphthalene poisoning; the recap ties the diagnosis to a dead cat, termite activity in the walls, and toxin release from the patient's fat stores as he loses weight in hospital (House Wiki, `Detox`, lines 240-243).
 
-In `Detox`, coughing blood initially invites an ordinary differential: infection, cancer, blood disorder. The eventual diagnosis is naphthalene poisoning linked to termites in the walls and toxin release after weight loss. The case widens from disease classification to environment, metabolism, and hidden exposure history. The interesting epistemic step is not merely that the final diagnosis has a different posterior. It is that the live space had to widen into a different problem-family altogether.
-
-In `Airborne`, the eventual cause is methyl bromide poisoning due to a neighboring house being fumigated and an old shared service connection. Again, the relevant update problem is not exhausted by disease taxonomy. The inquiry must widen into building structure, environmental contamination, and hidden coupling across locations. The key move is recognizing that the case is no longer solely about what disease the patient has.
+In `Airborne`, the eventual cause is methyl bromide poisoning. The recap traces it to a neighboring house being fumigated and to an old electrical service linking the houses, which "was once joined as a single estate" (House Wiki, `Airborne`, lines 254-257). Again, the relevant update problem is not exhausted by disease taxonomy. The inquiry must widen into building structure, environmental contamination, and hidden coupling across locations. The key move is recognizing that the case is no longer solely about what disease the patient has.
 
 These examples should not be treated as evidence in their own right for the paper's philosophical claims. They serve a different purpose. They make visible what ordinary Bayesian presentation tends to hide: the hard epistemic work often lies in deciding that the case is no longer the case you first thought it was.
 
@@ -209,7 +213,7 @@ Under this setup:
 $$
 P(M_i \mid c,h)
 =
-\frac{p_i\delta}{\alpha p_c + \delta(1-\alpha p_c)}
+\frac{p_i \, \delta}{\alpha p_c + \delta(1-\alpha p_c)}
 $$
 
 for each old local hypothesis `M_i`. Hence, as $\delta \to 0$,
@@ -252,6 +256,14 @@ $$
 $$
 
 This is a real survival result, and it matters because it marks the strongest sophisticated retreat currently visible in the model. But it is also much weaker than the locality intuition that motivated the problem. Ratio-locality preserves only comparative internal structure among the old local hypotheses. It does not preserve robust local confidence, substantial retained old-block mass, or anything like the idea that neighboring-domain evidence should leave the earlier local posterior largely intact.
+
+#### Objection: Ratio-locality is the only locality Bayesians need
+
+A defender may reply that the section targets the wrong notion of locality. What matters, on this reply, is preserving comparative judgment among the old local hypotheses. If $M_1$ remains twice as plausible as $M_2$ after the new-domain evidence, then the local structure has been preserved in the only sense Bayesian rationality requires.
+
+#### Response
+
+That reply identifies a genuine escape, but it changes the subject. The motivating locality thought was not merely that old hypotheses preserve their internal ranking. It was that evidence primarily about a newly explicit neighboring domain should not automatically drain almost all confidence from the old local block. Ratio-locality is therefore a real but weaker notion of locality. It saves comparative order inside the old block while conceding the failure of robust local confidence.
 
 ### 4.6 Philosophical Significance
 
@@ -347,6 +359,14 @@ The immediate Bayesian reply is that uniqueness can be restored by adding more s
 
 But this reply concedes the central point. The local modular posteriors themselves do not determine the unique global state. Uniqueness, if it is restored, comes from added ontological structure, completion principles, or new empirical constraints. In other words, the apparent sufficiency of modular local reasoning depends on hidden upstream decisions about how domains overlap.
 
+#### Objection: There was always a single global model in the background
+
+A natural Bayesian reply is that the section attacks an artifact of modular exposition. Strictly speaking, there is always one richer global model in the background; local models are only summaries, marginals, or practical approximations. If so, the failure of local summaries to determine a unique embedding is not a defect in Bayesianism. It is just a reminder not to confuse fragments with the whole.
+
+#### Response
+
+That reply is coherent, but it yields exactly the conclusion this section needs. If a unique global state exists only because a richer background model was already supplied, then modular local posteriors were never epistemically sufficient on their own. The section therefore does not show that Bayesian global modeling is impossible. It shows that modular sufficiency depends on prior coupling and overlap decisions not encoded in the local posteriors themselves.
+
 ### 5.5 Connection Back To Scoping
 
 This is where the result joins the paper's main line. The reasoner must decide whether the medical and housing models are genuinely separate modules or whether they share hidden structure. That is a scoping/coupling judgment. Bayesianism does not by itself determine when that judgment should be made. Once the overlap is admitted, modular sufficiency disappears.
@@ -373,7 +393,7 @@ This reply is formally clean, but philosophically limited. It preserves locality
 
 ### 6.2 Open-Minded Bayesianism and Awareness Growth
 
-The next reply is more serious. Instead of pretending the initial space is exhaustive, the Bayesian can introduce a catch-all, allow later refinement, and use awareness-growth or Reverse Bayesianism style machinery to preserve some continuity across expansions.
+The next reply is more serious. Instead of pretending the initial space is exhaustive, the Bayesian can introduce a catch-all, allow later refinement, and use awareness-growth or Reverse Bayesianism style machinery to preserve some continuity across expansions. This is the spirit of open-minded Bayesianism and related attempts to accommodate newly entertained hypotheses within a probabilistic framework (Wenmackers and Romeijn 2016; Sterkenburg and de Heide 2022).
 
 This reply is strongest against the crude objection that space change is impossible within Bayesian thought. It shows that refinement and expansion can be handled more carefully than a naive fixed-space picture allows. But the toy results from this paper still create pressure.
 
@@ -392,6 +412,14 @@ This is the strongest family of replies in the paper. It avoids the weakest vers
 But the structured reply succeeds only by conceding our central point in a more sophisticated form. Once the admissible model class, graph vocabulary, bridge schema, or completion principle is fixed, the distinctively Bayesian part is doing its work inside a structure already carrying major explanatory commitments. That is not a trivial cost. It means the real epistemic labor is being distributed across a broader package rather than delivered by conditionalization alone. That broader package may still deserve the label "Bayesian" in a loose methodological sense. The paper's claim is simply that, once we reach that point, the update-centered core is no longer the whole epistemology.
 
 The pressure from `A` can now be stated cleanly. The more the repair succeeds at principled scoping, the more it seems to rely on extra structure. The more it keeps reasoning tractable, the more it appears to hard-code relevance restrictions. The more it stays open, the harder principled scoping becomes.
+
+#### Objection: Once causal structure is allowed, this is just ordinary scientific modeling
+
+The strongest response in the vicinity says that the paper has merely rediscovered a banal point. Inquiry needs causal structure, model criticism, and theory revision; Bayes then updates within that structure. Nothing especially threatening to Bayesianism follows from that.
+
+#### Response
+
+That response is powerful against any attempt to sell the paper as a refutation of all Bayesian practice. But it does not neutralize the argument actually made here. The paper's central claim is precisely that once causal structure, model criticism, and expansion rules do the decisive work, the update-centered Bayesian core no longer constitutes a complete epistemology of inquiry. The objection therefore marks the retreat-to-modesty endpoint rather than defeating it.
 
 ### 6.4 Global Models As The Final Retreat
 
@@ -440,15 +468,9 @@ Branch `B` shows that the consequences of honest expansion are not mild. Once a 
 
 Branch `D` shows that modular underdetermination is not just a sociological worry. Two perfectly coherent local summaries can fail to determine a unique global state once overlapping hidden residual structure is admitted. Uniqueness can be restored, but only by adding more global structure, completion rules, or empirical coupling information. Again, the load-bearing work has shifted upstream.
 
-### 7.4 Novelty And Caution
+### 7.4 Relation To Existing Work
 
-The present project should also be explicit about the state of its novelty claims.
-
-The current watchlist suggests that the `B` result is closer to the awareness-growth and Reverse Bayesianism literature than to mainstream confirmation theory. That makes `B` adjacent to existing work, but not obviously preempted in its present form. The sharp distinction between strong locality failure and the surviving ratio-locality escape may still be a genuine contribution.
-
-The `D` result is more exposed. There appears to be nearby local/global obstruction work whose exact relation to our non-unique embedding result still needs careful verification. For that reason `D` should currently be presented as a useful and promising result, but not yet marketed as confidently novel in the same way as the paper may be able to market `B`.
-
-This caution does not weaken the overall project. The paper's architecture does not require every formal branch to be equally novel. `C` and `A` already give the argument independent philosophical shape, and `D` remains useful even if some of its formal profile proves closer to existing work than currently expected.
+The argumentative architecture of the paper does not require every component to be equally novel. The scoping diagnosis in branch `C` is primarily a synthesis and reframing of pressures already visible in work on evidence description, evidential variety, model dependence, and open-minded Bayesian repair (Pollock unpublished manuscript; Novack 2007; Gelman and Shalizi 2013; Wenmackers and Romeijn 2016). The `B` result is the closest thing in the paper to a new formal payoff: it isolates a sharp distinction between strong locality failure and the surviving ratio-locality escape. The `D` result is presented more cautiously. Its role is to make vivid the dependence of modular sufficiency on prior coupling structure, not to carry the full burden of novelty by itself.
 
 ### 7.5 Where This Leaves Bayesianism
 
@@ -472,3 +494,19 @@ The paper has argued that this problem is not an incidental practical nuisance. 
 The conclusion is not that Bayesian reasoning is useless. The conclusion is that in open-world inquiry it is not self-sufficient. The framework presupposes a scoping structure that tells the inquirer what counts as a live domain, what the evidence bears on, and when apparently local questions must be widened. Once that structure is admitted, Bayesianism looks less like a complete epistemology of inquiry and more like one disciplined component within a larger epistemic system.
 
 That is already a substantial philosophical result. It means that the most consequential epistemic work in open-world reasoning cannot simply be identified with conditionalization itself. The decisive work often lies in the prior act of deciding what the problem is a problem about.
+
+## References
+
+- Brössel, Peter (2023). "Learning from Experience and Conditionalization." *Philosophical Studies* 180(9): 2797-2823. DOI: [10.1007/s11098-022-01995-3](https://doi.org/10.1007/s11098-022-01995-3)
+- Gelman, Andrew, and Cosma Rohilla Shalizi (2013). "Philosophy and the Practice of Bayesian Statistics." *British Journal of Mathematical and Statistical Psychology* 66(1): 8-38. DOI: [10.1111/j.2044-8317.2011.02037.x](https://doi.org/10.1111/j.2044-8317.2011.02037.x)
+- Greaves, Hilary, and David Wallace (2006). "Justifying Conditionalization: Conditionalization Maximizes Expected Epistemic Utility." *Mind* 115(459): 607-632. DOI: [10.1093/mind/fzl607](https://doi.org/10.1093/mind/fzl607)
+- Hartmann, Stephan, and Jan Sprenger (2010). "Bayesian Epistemology." In *The Routledge Companion to Epistemology*, edited by Sven Bernecker and Duncan Pritchard, 609-620. London: Routledge. Available at [University of Turin](https://iris.unito.it/bitstream/2318/1662562/2/Hartmann%20Sprenger%202010%20Bayesian%20Epistemology.pdf)
+- House Wiki (2005). "`Detox`." *House Wiki | Fandom*. Episode page first aired February 15, 2005. [https://house.fandom.com/wiki/Detox](https://house.fandom.com/wiki/Detox)
+- House Wiki (2007). "`Airborne`." *House Wiki | Fandom*. Episode page first aired April 10, 2007. [https://house.fandom.com/wiki/Airborne](https://house.fandom.com/wiki/Airborne)
+- Jones, Nicholaos (2018). "Critical Epistemology for Analysis of Competing Hypotheses." *Intelligence and National Security* 33(2): 273-289. DOI: [10.1080/02684527.2017.1395948](https://doi.org/10.1080/02684527.2017.1395948)
+- Moretti, Luca, and Ken Akiba (2007). "Probabilistic Measures of Coherence and the Problem of Belief Individuation." *Synthese* 154(1): 73-95. DOI: [10.1007/s11229-005-0193-0](https://doi.org/10.1007/s11229-005-0193-0)
+- Novack, Greg (2007). "Does Evidential Variety Depend on How the Evidence Is Described?" *Philosophy of Science* 74(5): 691-701. [Cambridge Core](https://www.cambridge.org/core/journals/philosophy-of-science/article/abs/does-evidential-variety-depend-on-how-the-evidence-is-described/5EFD8FBAB2D62F44595EFFF96888CDA9)
+- Pollock, John L. "Problems for Bayesian Epistemology." Unpublished manuscript. [PDF](https://johnpollock.us/ftp/PAPERS/Problems%20for%20Bayesian%20Epistemology.pdf)
+- Sterkenburg, Tom F., and Rianne de Heide (2022). "On the Truth-Conduciveness of Open-Minded Bayesianism." *Review of Symbolic Logic* 15(4): 1144-1172. DOI: [10.1017/S1755020321000022](https://doi.org/10.1017/S1755020321000022)
+- Strevens, Michael (2006). "Bayes's Theorem." In *The Philosophy of Science: An Encyclopedia*, edited by Sahotra Sarkar and Jessica Pfeifer, 42-47. New York: Routledge. Draft available at [strevens.org](https://strevens.org/research/simplexuality/Bayes.pdf)
+- Wenmackers, Silvia, and Jan-Willem Romeijn (2016). "New Theory About Old Evidence." *Erkenntnis* 81(6): 1225-1248. DOI: [10.1007/s10670-015-9783-3](https://doi.org/10.1007/s10670-015-9783-3)

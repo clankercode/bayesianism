@@ -22,11 +22,9 @@ This is why the scoping problem is not solved by invoking logical possibility. T
 
 `House, M.D.` is useful here because it dramatizes the exact epistemic act the formalism leaves unarticulated. The show is less about calculating posteriors within a fixed model than about deciding that the current model is too narrow.
 
-<!-- TODO: verify and cite the episode-specific details for `Detox` and `Airborne` before publication. -->
+In `Detox`, coughing blood initially invites an ordinary differential, and the episode explicitly frames the patient as seeming to worsen even in the hospital. The eventual diagnosis is naphthalene poisoning; the recap ties the diagnosis to a dead cat, termite activity in the walls, and toxin release from the patient's fat stores as he loses weight in hospital (House Wiki, `Detox`, lines 240-243).
 
-In `Detox`, coughing blood initially invites an ordinary differential: infection, cancer, blood disorder. The eventual diagnosis is naphthalene poisoning linked to termites in the walls and toxin release after weight loss. The case widens from disease classification to environment, metabolism, and hidden exposure history. The interesting epistemic step is not merely that the final diagnosis has a different posterior. It is that the live space had to widen into a different problem-family altogether.
-
-In `Airborne`, the eventual cause is methyl bromide poisoning due to a neighboring house being fumigated and an old shared service connection. Again, the relevant update problem is not exhausted by disease taxonomy. The inquiry must widen into building structure, environmental contamination, and hidden coupling across locations. The key move is recognizing that the case is no longer solely about what disease the patient has.
+In `Airborne`, the eventual cause is methyl bromide poisoning. The recap traces it to a neighboring house being fumigated and to an old electrical service linking the houses, which "was once joined as a single estate" (House Wiki, `Airborne`, lines 254-257). Again, the relevant update problem is not exhausted by disease taxonomy. The inquiry must widen into building structure, environmental contamination, and hidden coupling across locations. The key move is recognizing that the case is no longer solely about what disease the patient has.
 
 These examples should not be treated as evidence in their own right for the paper's philosophical claims. They serve a different purpose. They make visible what ordinary Bayesian presentation tends to hide: the hard epistemic work often lies in deciding that the case is no longer the case you first thought it was.
 

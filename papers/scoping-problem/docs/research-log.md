@@ -86,6 +86,19 @@
   - awareness-growth / open-minded Bayesian leads,
   - theory-ladenness / old-evidence / Norton / Mayo leads,
   - and a clear warning that `D` remains the weakest locally grounded literature area.
+- Completed a substantial drafting pass on the scoping paper:
+  - added stronger target-defining citations in the introduction,
+  - sharpened the scoping/evidence-individuation distinction in Section 2,
+  - verified and cited the `House` examples as web illustrations,
+  - added explicit objection/response structure to the `B`, `D`, and repair sections,
+  - added a unified references section,
+  - regenerated the assembled draft and Typst/PDF build.
+- Added a second-round structured paper review:
+  - `paper/REVIEW-round2-2026-04-03.md`
+- Current review-state:
+  - the paper is now argument-complete and build-clean,
+  - the next bottleneck is citation precision rather than architecture,
+  - and `D` remains the weakest literature-secure branch.
 - Added `research-notes/16-prior-art-watchlist-b-d.md` as a provisional theorem-adjacent watchlist:
   - `B` currently looks safer on novelty, because the awareness-growth / Reverse Bayesianism literature is clearly adjacent but not obviously identical to the current locality lemma,
   - `D` looks more exposed to prior-art risk from local/global obstruction work and needs closer checking before any strong novelty claim.

@@ -62,7 +62,7 @@ Under this setup:
 $$
 P(M_i \mid c,h)
 =
-\frac{p_i\delta}{\alpha p_c + \delta(1-\alpha p_c)}
+\frac{p_i \, \delta}{\alpha p_c + \delta(1-\alpha p_c)}
 $$
 
 for each old local hypothesis `M_i`. Hence, as $\delta \to 0$,
@@ -105,6 +105,14 @@ $$
 $$
 
 This is a real survival result, and it matters because it marks the strongest sophisticated retreat currently visible in the model. But it is also much weaker than the locality intuition that motivated the problem. Ratio-locality preserves only comparative internal structure among the old local hypotheses. It does not preserve robust local confidence, substantial retained old-block mass, or anything like the idea that neighboring-domain evidence should leave the earlier local posterior largely intact.
+
+#### Objection: Ratio-locality is the only locality Bayesians need
+
+A defender may reply that the section targets the wrong notion of locality. What matters, on this reply, is preserving comparative judgment among the old local hypotheses. If $M_1$ remains twice as plausible as $M_2$ after the new-domain evidence, then the local structure has been preserved in the only sense Bayesian rationality requires.
+
+#### Response
+
+That reply identifies a genuine escape, but it changes the subject. The motivating locality thought was not merely that old hypotheses preserve their internal ranking. It was that evidence primarily about a newly explicit neighboring domain should not automatically drain almost all confidence from the old local block. Ratio-locality is therefore a real but weaker notion of locality. It saves comparative order inside the old block while conceding the failure of robust local confidence.
 
 ### 4.6 Philosophical Significance
 

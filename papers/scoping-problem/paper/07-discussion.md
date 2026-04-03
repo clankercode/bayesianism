@@ -26,15 +26,9 @@ Branch `B` shows that the consequences of honest expansion are not mild. Once a 
 
 Branch `D` shows that modular underdetermination is not just a sociological worry. Two perfectly coherent local summaries can fail to determine a unique global state once overlapping hidden residual structure is admitted. Uniqueness can be restored, but only by adding more global structure, completion rules, or empirical coupling information. Again, the load-bearing work has shifted upstream.
 
-### 7.4 Novelty And Caution
+### 7.4 Relation To Existing Work
 
-The present project should also be explicit about the state of its novelty claims.
-
-The current watchlist suggests that the `B` result is closer to the awareness-growth and Reverse Bayesianism literature than to mainstream confirmation theory. That makes `B` adjacent to existing work, but not obviously preempted in its present form. The sharp distinction between strong locality failure and the surviving ratio-locality escape may still be a genuine contribution.
-
-The `D` result is more exposed. There appears to be nearby local/global obstruction work whose exact relation to our non-unique embedding result still needs careful verification. For that reason `D` should currently be presented as a useful and promising result, but not yet marketed as confidently novel in the same way as the paper may be able to market `B`.
-
-This caution does not weaken the overall project. The paper's architecture does not require every formal branch to be equally novel. `C` and `A` already give the argument independent philosophical shape, and `D` remains useful even if some of its formal profile proves closer to existing work than currently expected.
+The argumentative architecture of the paper does not require every component to be equally novel. The scoping diagnosis in branch `C` is primarily a synthesis and reframing of pressures already visible in work on evidence description, evidential variety, model dependence, and open-minded Bayesian repair (Pollock unpublished manuscript; Novack 2007; Gelman and Shalizi 2013; Wenmackers and Romeijn 2016). The `B` result is the closest thing in the paper to a new formal payoff: it isolates a sharp distinction between strong locality failure and the surviving ratio-locality escape. The `D` result is presented more cautiously. Its role is to make vivid the dependence of modular sufficiency on prior coupling structure, not to carry the full burden of novelty by itself.
 
 ### 7.5 Where This Leaves Bayesianism
 

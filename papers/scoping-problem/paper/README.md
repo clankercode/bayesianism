@@ -5,6 +5,7 @@ The project now has a full first-pass markdown draft as well as section files.
 Start here:
 
 - [09-full-draft.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/09-full-draft.md)
+- [scoping-problem.pdf](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/scoping-problem.pdf)
 
 Draft architecture:
 
@@ -21,6 +22,7 @@ Supporting research material lives under:
 - [docs/research-notes/17-source-map-and-verification-backlog.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/docs/research-notes/17-source-map-and-verification-backlog.md)
 - [docs/research-notes/18-local-literature-leads.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/docs/research-notes/18-local-literature-leads.md)
 - [REVIEW-round1-2026-04-03.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/REVIEW-round1-2026-04-03.md)
+- [REVIEW-round2-2026-04-03.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/REVIEW-round2-2026-04-03.md)
 
 Immediate drafting priority:
 
@@ -41,3 +43,5 @@ Current draft files:
 - [07-discussion.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/07-discussion.md)
 - [08-conclusion.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/08-conclusion.md)
 - [09-full-draft.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/09-full-draft.md)
+- [scoping-problem.typ](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/scoping-problem.typ)
+- [scoping-problem.pdf](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/scoping-problem.pdf)
