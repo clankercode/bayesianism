@@ -11,16 +11,16 @@ Consider a hypothesis space $\mathcal{H} = \{H_1, \ldots, H_n, H_c\}$, where the
 The three free parameters are:
 
 - **$\lambda \in [0, 1]$**: the catch-all likelihood $P(E \mid H_c)$, the probability of the evidence given that all named hypotheses are wrong. This is the free parameter identified in Kaye (2026a).
-- **$E_j$**: the evidence individuation, which determines the likelihood vector $\mathbf{l}(E_j) = (l_1(E_j), \ldots, l_n(E_j))$ where $l_i(E_j) = P(E_j \mid H_i)$. Different individuations produce different likelihood vectors. This is the underdetermined input identified in Kaye (2026b).
-- **$\rho$**: the redistribution parameter, which determines the prior vector $\mathbf{p}(\rho) = (p_1(\rho), \ldots, p_n(\rho), p_c(\rho))$ with $\sum_i p_i(\rho) + p_c(\rho) = 1$. This is the unconstrained choice identified in Kaye (2026c).
+- **$E_j$**: the evidence individuation, which determines the likelihood profile $l(E_j) = (l_1(E_j), \ldots, l_n(E_j))$ where $l_i(E_j) = P(E_j \mid H_i)$. Different individuations produce different likelihood profiles. This is the underdetermined input identified in Kaye (2026b).
+- **$\rho$**: the redistribution parameter, which determines the prior profile $p(\rho) = (p_1(\rho), \ldots, p_n(\rho), p_c(\rho))$ with $\sum_i p_i(\rho) + p_c(\rho) = 1$. This is the unconstrained choice identified in Kaye (2026c).
 
 The **unified posterior** for named hypothesis $H_i$ is:
 
-$$P(H_i \mid E_j;\, \lambda, \rho) \;=\; \frac{p_i(\rho) \cdot l_i(E_j)}{S(E_j, \rho) \;+\; p_c(\rho) \cdot \lambda} \tag{1}$$
+$$P(H_i \mid E_j;\, \lambda, \rho) \;=\; \frac{p_i(\rho) \cdot l_i(E_j)}{S(E_j, \rho) \;+\; p_c(\rho) \cdot \lambda}$$
 
 where
 
-$$S(E_j, \rho) \;=\; \sum_{k=1}^{n} p_k(\rho) \cdot l_k(E_j) \tag{2}$$
+$$S(E_j, \rho) \;=\; \sum_{k=1}^{n} p_k(\rho) \cdot l_k(E_j)$$
 
 is the total evidence contributed by named hypotheses --- itself a function of both the individuation choice $E_j$ (which determines the likelihoods $l_k$) and the redistribution $\rho$ (which determines the priors $p_k$).
 
@@ -38,25 +38,25 @@ The natural Bayesian hope is that the three gaps are independent: each introduce
 
 The catch-all sensitivity --- how rapidly the posterior changes with $\lambda$ --- depends on the evidence individuation through $S(E_j)$.
 
-**Proposition 1.** *The partial derivative of the posterior with respect to $\lambda$ is:*
+**Proposition 1.** *Write $P_{,\lambda}$ for the partial derivative of the posterior with respect to $\lambda$, and $P_{,\lambda S}$ for the mixed partial derivative with respect to $\lambda$ and $S$. Then:*
 
-$$\frac{\partial P}{\partial \lambda} \;=\; \frac{-\,N_i \cdot p_c}{D^2} \tag{3}$$
+$$P_{,\lambda} \;=\; \frac{-\,N_i \cdot p_c}{D^2}$$
 
-*and the cross-derivative with respect to $\lambda$ and $S$ is:*
+*and:*
 
-$$\frac{\partial^2 P}{\partial \lambda \;\partial S} \;=\; \frac{2\,N_i \cdot p_c}{D^3} \;>\; 0 \tag{4}$$
+$$P_{,\lambda S} \;=\; \frac{2\,N_i \cdot p_c}{D^3} \;>\; 0$$
 
-*Proof.* From Equation (1), $P = N_i / D$ where $D = S + p_c \lambda$. Differentiating with respect to $\lambda$: $\partial P / \partial \lambda = -N_i \cdot p_c / D^2$. This is negative (the posterior decreases as the catch-all likelihood increases), and its magnitude $|{\partial P}/{\partial \lambda}| = N_i \cdot p_c / D^2$ depends on $S$ through the denominator. Differentiating again with respect to $S$: $\partial^2 P / (\partial \lambda \, \partial S) = -(-2) \cdot N_i \cdot p_c / D^3 = 2 N_i p_c / D^3 > 0$. $\square$
+*Proof.* From Equation (1), $P = N_i / D$ where $D = S + p_c \lambda$. Differentiating with respect to $\lambda$ gives $P_{,\lambda} = -N_i \cdot p_c / D^2$. This is negative (the posterior decreases as the catch-all likelihood increases), and its magnitude $|P_{,\lambda}| = N_i \cdot p_c / D^2$ depends on $S$ through the denominator. Differentiating again with respect to $S$ gives $P_{,\lambda S} = -(-2) \cdot N_i \cdot p_c / D^3 = 2 N_i p_c / D^3 > 0$. $\square$
 
 <!-- Verified numerically: see checks/section3_verification.py, test_catchall_sensitivity() and test_catchall_individuation_interaction() -->
 
-The positive sign of the cross-derivative (4) has a direct interpretation. When $S$ increases --- as happens under an individuation that makes the named hypotheses collectively better at explaining the evidence --- the magnitude of the catch-all sensitivity $|\partial P / \partial \lambda|$ *decreases*. The denominator $D = S + p_c \lambda$ becomes larger, and the catch-all term $p_c \lambda$ becomes a smaller fraction of it. Conversely, when $S$ decreases under a different individuation, the catch-all sensitivity *increases*: the catch-all term becomes relatively more important, and the posterior becomes more responsive to $\lambda$.
+The positive sign of the cross-derivative (4) has a direct interpretation. When $S$ increases --- as happens under an individuation that makes the named hypotheses collectively better at explaining the evidence --- the magnitude of the catch-all sensitivity $|P_{,\lambda}|$ *decreases*. The denominator $D = S + p_c \lambda$ becomes larger, and the catch-all term $p_c \lambda$ becomes a smaller fraction of it. Conversely, when $S$ decreases under a different individuation, the catch-all sensitivity *increases*: the catch-all term becomes relatively more important, and the posterior becomes more responsive to $\lambda$.
 
 **The interaction.** Consider two individuations, $E_a$ and $E_b$, with $S(E_a) < S(E_b)$. Under individuation $E_a$, the named hypotheses collectively explain the evidence less well, so the catch-all is more influential: the posterior swings more as $\lambda$ varies. Under $E_b$, the named hypotheses explain the evidence better, so the catch-all is less influential. The catch-all indeterminacy range is *wider under one individuation than the other*.
 
 To make this concrete, consider a scenario with two named hypotheses, priors $p_1 = 0.40$, $p_2 = 0.35$, and catch-all prior $p_c = 0.25$. Suppose hypothesis $H_1$ has the same likelihood under both individuations ($l_1 = 0.70$, so $N_1 = 0.28$ is fixed), but individuation changes how well $H_2$ explains the evidence:
 
-| | $l_2$ | $S$ | $\left\lvert\frac{\partial P}{\partial \lambda}\right\rvert$ at $\lambda = 0.5$ |
+| | $l_2$ | $S$ | $|P_{,\lambda}|$ at $\lambda = 0.5$ |
 |---|---|---|---|
 | $E_a$: $H_2$ fits poorly | 0.20 | 0.350 | 0.310 |
 | $E_b$: $H_2$ fits well | 0.60 | 0.490 | 0.185 |
@@ -73,7 +73,7 @@ The catch-all indeterminacy is mediated by the term $p_c \cdot \lambda$ in the d
 
 **Proposition 2.** *Under proportional redistribution (where named priors maintain their ratios as $p_c$ changes), the width of the catch-all indeterminacy range for hypothesis $H_i$ is:*
 
-$$W_c(H_i) \;=\; P(H_i \mid E;\, \lambda = 0) - P(H_i \mid E;\, \lambda = 1) \;=\; \frac{N_i \cdot p_c}{S \cdot (S + p_c)} \tag{5}$$
+$$W_c(H_i) \;=\; P(H_i \mid E;\, \lambda = 0) - P(H_i \mid E;\, \lambda = 1) \;=\; \frac{N_i \cdot p_c}{S \cdot (S + p_c)}$$
 
 *This width is strictly increasing in $p_c$.*
 
@@ -96,13 +96,13 @@ This creates the interaction. A redistribution that moves mass *toward* the catc
 
 #### 3.2.3 Individuation $\times$ Redistribution
 
-The interaction between individuation and redistribution is less mechanical than the previous two but no less consequential. It operates at the level of *what redistribution is reasonable*, given a particular individuation.
+The interaction between individuation and redistribution is less mechanical than the previous two and should be understood as a *qualitative coupling* rather than a third proposition of the same formal kind. It operates at the level of *what redistribution is reasonable*, given a particular individuation.
 
 When an agent expands the hypothesis space --- say, by decomposing a composite hypothesis into sub-mechanisms --- the appropriate redistribution depends on the likelihoods of the sub-hypotheses. And the likelihoods depend on the individuation. Under individuation $E_a$, the sub-hypotheses may have sharply different likelihoods, suggesting that the original hypothesis was a heterogeneous composite and the decomposition is informative. Under individuation $E_b$, the same sub-hypotheses may have similar likelihoods, suggesting the decomposition is irrelevant.
 
 More precisely: redistribution involves choosing new priors $p_i(\rho)$ for the original hypotheses after a space expansion. What counts as a "proportional" redistribution --- one that preserves relative plausibility --- depends on what the relative plausibility *is*, which depends on the likelihoods, which depend on the individuation. Two agents with different individuations may agree that redistribution should be "proportional" and yet disagree on what the proportional split is, because their likelihood assessments differ.
 
-The upshot is that individuation and redistribution are not independent dimensions of freedom. A redistribution that is conservative under one individuation may be radical under another. This coupling does not reduce the total indeterminacy --- it makes the two sources of indeterminacy *correlated*, which (as we will see in Section 3.3) amplifies their joint effect.
+The upshot is that individuation and redistribution are not independent dimensions of freedom. A redistribution that is conservative under one individuation may be radical under another. This coupling does not reduce the total indeterminacy --- it makes the two sources of indeterminacy *correlated*, which (as we will see in Section 3.3) amplifies their joint effect. The formal compounding result below relies primarily on the two derivative-based interactions above together with the full-system scan over parameter configurations; Section 3.2.3 explains why the remaining pair is philosophically coupled even when not cast in the same differential form.
 
 ### 3.3 The Three-Way Interaction
 
@@ -114,9 +114,9 @@ To see this formally, observe that the denominator $D$ is a function of all thre
 
 $$D(E_j, \rho, \lambda) \;=\; S(E_j, \rho) + p_c(\rho) \cdot \lambda$$
 
-The third-order mixed partial derivative is:
+The third-order mixed partial derivative, written $P_{,\lambda S p_c}$, is:
 
-$$\frac{\partial^3 P}{\partial \lambda \;\partial S \;\partial p_c} \;=\; \frac{\partial}{\partial p_c}\!\left[\frac{2 N_i \cdot p_c}{D^3}\right] \;=\; \frac{2 N_i}{D^3} - \frac{6 N_i \cdot p_c \cdot \lambda}{D^4}$$
+$$P_{,\lambda S p_c} \;=\; \frac{\partial}{\partial p_c}\left[\frac{2 N_i \cdot p_c}{D^3}\right] \;=\; \frac{2 N_i}{D^3} - \frac{6 N_i \cdot p_c \cdot \lambda}{D^4}$$
 
 This expression simplifies to $2 N_i (D - 3 p_c \lambda) / D^4$, which is non-zero whenever $D \neq 3 p_c \lambda$, confirming the existence of a genuine three-way interaction. The sign depends on whether $S > 2 p_c \lambda$ (equivalently, whether the named hypotheses' evidence contribution exceeds twice the catch-all term): when it does, the three-way interaction is positive (the gaps reinforce each other); when $S < 2 p_c \lambda$, the sign reverses. In realistic scenarios where the named hypotheses collectively account for a substantial portion of the evidence, the positive case predominates.
 
@@ -151,11 +151,13 @@ Define:
 
 *(ii) (Super-Additivity.) The compound relative indeterminacy strictly exceeds the sum of the individual indeterminacies:*
 
-$$\Delta_{\text{total}} \;>\; \Delta_c + \Delta_e + \Delta_r \tag{6}$$
+$$\Delta_{\text{total}} \;>\; \Delta_c + \Delta_e + \Delta_r$$
 
 *(iii) (Multiplicative Approximation.) The compound relative indeterminacy is closely approximated by the multiplicative expansion:*
 
-$$\Delta_{\text{total}} \;\approx\; (1 + \Delta_c)(1 + \Delta_e)(1 + \Delta_r) - 1 \;=\; \underbrace{\Delta_c + \Delta_e + \Delta_r}_{\text{individual}} \;+\; \underbrace{\Delta_c \Delta_e + \Delta_c \Delta_r + \Delta_e \Delta_r}_{\text{pairwise}} \;+\; \underbrace{\Delta_c \Delta_e \Delta_r}_{\text{three-way}} \tag{7}$$
+$$\Delta_{\text{total}} \;\approx\; (1 + \Delta_c)(1 + \Delta_e)(1 + \Delta_r) - 1$$
+
+That expansion consists of the three individual terms $\Delta_c + \Delta_e + \Delta_r$, the three pairwise cross-terms $\Delta_c \Delta_e + \Delta_c \Delta_r + \Delta_e \Delta_r$, and the three-way term $\Delta_c \Delta_e \Delta_r$.
 
 *Specifically, $\Delta_{\text{total}} / [(1 + \Delta_c)(1 + \Delta_e)(1 + \Delta_r) - 1] \in [0.93, 1.00]$ across a wide range of realistic parameter settings.*
 
@@ -163,7 +165,7 @@ $$\Delta_{\text{total}} \;\approx\; (1 + \Delta_c)(1 + \Delta_e)(1 + \Delta_r) -
 
 *Part (i): Monotonicity.* We prove the two monotonicity claims separately.
 
-*Monotonicity in $\lambda$:* From Equation (3), $\partial P / \partial \lambda = -N_i \cdot p_c / D^2 < 0$ whenever $N_i > 0$ and $p_c > 0$ (i.e., whenever hypothesis $H_i$ has nonzero prior and likelihood, and the catch-all has nonzero prior). So $P$ is strictly decreasing in $\lambda$.
+*Monotonicity in $\lambda$:* From Equation (3), $P_{,\lambda} = -N_i \cdot p_c / D^2 < 0$ whenever $N_i > 0$ and $p_c > 0$ (i.e., whenever hypothesis $H_i$ has nonzero prior and likelihood, and the catch-all has nonzero prior). So $P$ is strictly decreasing in $\lambda$.
 
 *Monotonicity in $p_c$ under proportional redistribution:* Under proportional redistribution, when $p_c$ changes, the named priors scale proportionally. Let $\alpha = (1 - p_c') / (1 - p_c)$ be the scaling factor, where $p_c$ is the reference catch-all prior and $p_c'$ is the new one. Then $N_i' = \alpha N_i$, $S' = \alpha S$, and $p_c' = 1 - \alpha(1 - p_c)$. The posterior becomes:
 
@@ -171,7 +173,7 @@ $$P' = \frac{\alpha \, N_i}{\alpha \, S + p_c' \lambda}$$
 
 Rearranging the denominator: $\alpha S + p_c' \lambda = \alpha S + [1 - \alpha(1 - p_c)] \lambda = \alpha [S - (1-p_c)\lambda] + \lambda$. So $P' = \alpha N_i / \{\alpha [S - (1-p_c)\lambda] + \lambda\}$. Differentiating with respect to $\alpha$:
 
-$$\frac{dP'}{d\alpha} = \frac{N_i \cdot \lambda}{\{\alpha [S - (1-p_c)\lambda] + \lambda\}^2} = \frac{N_i \cdot \lambda}{D^2} > 0$$
+$$\frac{d}{d\alpha} P' = (N_i \cdot \lambda) / (\alpha [S - (1-p_c)\lambda] + \lambda)^2 = (N_i \cdot \lambda) / D^2 > 0$$
 
 Since $N_i > 0$ and $\lambda > 0$, the derivative is strictly positive: $P$ is increasing in $\alpha$. Since $\alpha$ decreases as $p_c'$ increases, $P$ is strictly *decreasing* in $p_c'$.
 
@@ -183,7 +185,7 @@ Given monotonicity in both continuous parameters ($\lambda$ and $p_c$), the maxi
 
 By Part (i), the compound extremes are:
 
-$$P_{\max} = \max_{j} \frac{N_i(E_j, \rho_{\min})}{S(E_j, \rho_{\min}) + p_{c,\min} \cdot \lambda_{\min}}, \qquad P_{\min} = \min_{j} \frac{N_i(E_j, \rho_{\max})}{S(E_j, \rho_{\max}) + p_{c,\max} \cdot \lambda_{\max}} \tag{8}$$
+$$P_{\max} = \max_{j} \frac{N_i(E_j, \rho_{\min})}{S(E_j, \rho_{\min}) + p_{c,\min} \cdot \lambda_{\min}}, \qquad P_{\min} = \min_{j} \frac{N_i(E_j, \rho_{\max})}{S(E_j, \rho_{\max}) + p_{c,\max} \cdot \lambda_{\max}}$$
 
 where $\rho_{\min}$ and $\rho_{\max}$ denote the redistribution settings corresponding to $p_{c,\min}$ and $p_{c,\max}$.
 
@@ -195,7 +197,7 @@ The compound ratio $R_{\text{total}} = P_{\max}/P_{\min}$ admits an exact telesc
 
 The product telescopes:
 
-$$R_{\text{total}} = R_\lambda^{\text{step}} \cdot R_e^{\text{step}} \cdot R_r^{\text{step}} \tag{9}$$
+$$R_{\text{total}} = R_\lambda^{\text{step}} \cdot R_e^{\text{step}} \cdot R_r^{\text{step}}$$
 
 Now, the *individual* gap ratios $R_c$, $R_e$, $R_r$ are computed at *reference* parameter settings --- typically the midpoints of the other parameters' ranges. The *step* ratios are computed at *extreme* settings. By the pairwise interactions (Section 3.2), the step ratios generally differ from the reference ratios. In particular:
 
@@ -208,9 +210,9 @@ However, the relationship between step ratios and reference ratios is not always
 
 From the telescoping decomposition (9), $R_{\text{total}} = R_\lambda^{\text{step}} \cdot R_e^{\text{step}} \cdot R_r^{\text{step}}$, where each step ratio is $\geq 1$ (since each step moves toward the optimum). For three factors each $\geq 1$:
 
-$$R_\lambda^{\text{step}} \cdot R_e^{\text{step}} \cdot R_r^{\text{step}} \;\geq\; R_\lambda^{\text{step}} + R_e^{\text{step}} + R_r^{\text{step}} - 2 \tag{10}$$
+$$R_\lambda^{\text{step}} \cdot R_e^{\text{step}} \cdot R_r^{\text{step}} \;\geq\; R_\lambda^{\text{step}} + R_e^{\text{step}} + R_r^{\text{step}} - 2$$
 
-This is the AM-GM-type inequality $abc \geq a + b + c - 2$ for $a, b, c \geq 1$, which holds because $(a-1)(b-1) + (a-1)(c-1) + (b-1)(c-1) + (a-1)(b-1)(c-1) \geq 0$ for non-negative factors.
+This is the AM-GM-type inequality $a b c \geq a + b + c - 2$ for $a, b, c \geq 1$, which holds because $(a-1)(b-1) + (a-1)(c-1) + (b-1)(c-1) + (a-1)(b-1)(c-1) \geq 0$ for non-negative factors.
 
 It remains to show that the sum of step ratios is at least the sum of reference ratios. This is where the interaction analysis of Section 3.2 enters. The step ratios are evaluated at parameter settings that amplify (or occasionally attenuate) the gap effects relative to the reference. The key structural fact is that the worst-case combination --- the path from $P_{\min}$ to $P_{\max}$ --- traverses a region of the parameter space where at least two of the three step ratios exceed their corresponding reference ratios. This follows from the pairwise interaction structure:
 
@@ -225,7 +227,9 @@ $\square$
 
 *Part (iii): Multiplicative Approximation.* The multiplicative expansion $(1 + \Delta_c)(1 + \Delta_e)(1 + \Delta_r) - 1$ is the relative indeterminacy that would result if the three gap ratios were *exactly independent* --- that is, if each step ratio equaled its reference ratio. The expansion decomposes as:
 
-$$\underbrace{\Delta_c + \Delta_e + \Delta_r}_{\text{individual terms}} \;+\; \underbrace{\Delta_c \Delta_e + \Delta_c \Delta_r + \Delta_e \Delta_r}_{\text{pairwise cross-terms}} \;+\; \underbrace{\Delta_c \Delta_e \Delta_r}_{\text{three-way cross-term}}$$
+$$\Delta_c + \Delta_e + \Delta_r \;+\; \Delta_c \Delta_e + \Delta_c \Delta_r + \Delta_e \Delta_r \;+\; \Delta_c \Delta_e \Delta_r$$
+
+The first three terms are the individual contributions, the next three are pairwise cross-terms, and the final term is the three-way interaction.
 
 The pairwise terms are the formal expression of the interactions analyzed in Section 3.2: $\Delta_c \Delta_e$ captures the catch-all $\times$ individuation interaction, $\Delta_c \Delta_r$ captures catch-all $\times$ redistribution, and $\Delta_e \Delta_r$ captures individuation $\times$ redistribution. The three-way term $\Delta_c \Delta_e \Delta_r$ captures the interaction from Section 3.3.
 
@@ -235,7 +239,7 @@ In practice, the actual $\Delta_{\text{total}}$ is close to but slightly below t
 
 The multiplicative expansion thus serves as a tight *approximation* of the compound indeterminacy, with the true value lying between the additive lower bound and the multiplicative upper bound:
 
-$$\Delta_c + \Delta_e + \Delta_r \;<\; \Delta_{\text{total}} \;\lesssim\; (1 + \Delta_c)(1 + \Delta_e)(1 + \Delta_r) - 1 \tag{11}$$
+$$\Delta_c + \Delta_e + \Delta_r \;<\; \Delta_{\text{total}} \;\leq\; (1 + \Delta_c)(1 + \Delta_e)(1 + \Delta_r) - 1$$
 
 $\square$
 
@@ -310,5 +314,5 @@ Section 4 will demonstrate this compounding computationally in a realistic scien
 ### References
 
 - Kaye, Max (2026a). "The Catch-All Collapse: Why Bayesian Epistemology Cannot Be the Logic of Science." Manuscript.
-- Kaye, Max (2026b). "Evidence Individuation and Bayesian Fragility." Manuscript.
+- Kaye, Max (2026b). "The Evidence Individuation Problem: A Structural Objection to Bayesian Epistemology." Manuscript.
 - Kaye, Max (2026c). "Hypothesis-Space Winner Reversal: How Expanding the Hypothesis Space Can Reverse Bayesian Conclusions." Manuscript.

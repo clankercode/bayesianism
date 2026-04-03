@@ -73,10 +73,10 @@ Bayesian inference remains a powerful tool for reasoning under uncertainty withi
 - Earman, John (1992). *Bayes or Bust? A Critical Examination of Bayesian Confirmation Theory*. Cambridge, MA: MIT Press.
 - Gelman, Andrew, and Cosma Rohilla Shalizi (2013). "Philosophy and the practice of Bayesian statistics." *British Journal of Mathematical and Statistical Psychology*, 66(1), pp. 8--38. https://doi.org/10.1111/j.2044-8317.2011.02037.x
 - Jaynes, E. T. (2003). *Probability Theory: The Logic of Science*. Cambridge: Cambridge University Press.
-- Kaye, Max (2026a). "The Catch-All Collapse: How the Likelihood of Unconceived Alternatives Undermines Bayesian Epistemology." Manuscript.
+- Kaye, Max (2026a). "The Catch-All Collapse: Why Bayesian Epistemology Cannot Be the Logic of Science." Manuscript.
 - Kaye, Max (2026b). "The Evidence Individuation Problem: A Structural Objection to Bayesian Epistemology." Manuscript.
 - Kaye, Max (2026c). "Hypothesis-Space Winner Reversal: How Expanding the Hypothesis Space Can Reverse Bayesian Conclusions." Manuscript.
 - McElreath, Richard (2020). *Statistical Rethinking: A Bayesian Course with Examples in R and Stan*. 2nd ed. Boca Raton: CRC Press.
-- Norton, John D. (2021). *The Material Theory of Induction*. Calgary: University of Calgary Press. https://doi.org/10.55016/osu/25861709
+- Norton, John D. (2021). *The Material Theory of Induction*. Calgary: University of Calgary Press. https://doi.org/10.11575/PRISM/39394
 - Popper, Karl R. (1963). *Conjectures and Refutations: The Growth of Scientific Knowledge*. London: Routledge and Kegan Paul.
 - Royall, Richard (1997). *Statistical Evidence: A Likelihood Paradigm*. London: Chapman & Hall.

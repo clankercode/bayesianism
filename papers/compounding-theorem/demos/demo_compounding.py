@@ -359,10 +359,16 @@ def main():
     print(f"{'Scale':>8} {'CA range':>10} {'Ind range':>10} {'Red range':>10} "
           f"{'Additive':>10} {'Compound':>10} {'Ratio':>8}")
 
+    baseline_catchall = 0.40
+    catchall_half_width = 0.25
+
     for scale in scales:
-        ca_r_s = (0.15 + (0.4-0.15)*(1-scale), 0.15 + (0.4-0.15)*(1+scale*0.5))  # scale catch-all range
-        # Clip to valid ranges
-        ca_r_s = (max(0.01, ca_r_s[0]), min(0.99, ca_r_s[1]))
+        # Anchor the sensitivity scan to the main worked case: s = 1.00 should
+        # reproduce the Section 4 catch-all interval [0.15, 0.65].
+        ca_r_s = (
+            max(0.01, baseline_catchall - catchall_half_width * scale),
+            min(0.99, baseline_catchall + catchall_half_width * scale),
+        )
         ind_r_s = (1.0, 1.0 + 1.5*scale)  # scale individuation range
         red_r_s = (0.0, min(0.95, 0.8*scale))  # scale redistribution range
 

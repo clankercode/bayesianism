@@ -22,7 +22,7 @@ The quantitative impact of the trilemma is captured by the Posterior Indetermina
 
 $$P(H_i \mid E) = \frac{p_i \, l_i}{S + p_c \, \lambda}$$
 
-As $\lambda$ varies over $[0, 1]$, the posterior of each named hypothesis ranges over the interval $\bigl[\frac{p_i l_i}{S + p_c},\; \frac{p_i l_i}{S}\bigr]$, with width:
+As $\lambda$ varies over $[0, 1]$, the posterior of each named hypothesis ranges over the interval $[\frac{p_i l_i}{S + p_c},\; \frac{p_i l_i}{S}]$, with width:
 
 $$W(H_i) = \frac{p_i \, l_i \, p_c}{S \,(S + p_c)}$$
 
@@ -173,10 +173,10 @@ Section 1 noted that the standard Bayesian defence treats each gap as "small in 
 
 - Carnap, Rudolf (1950). *Logical Foundations of Probability*. University of Chicago Press.
 - de Finetti, Bruno (1937). "La prévision: ses lois logiques, ses sources subjectives." *Annales de l'Institut Henri Poincaré* 7(1): 1--68.
-- Earman, James (1992). *Bayes or Bust? A Critical Examination of Bayesian Confirmation Theory*. MIT Press.
+- Earman, John (1992). *Bayes or Bust? A Critical Examination of Bayesian Confirmation Theory*. MIT Press.
 - Edwards, Ward, Harold Lindman, and Leonard J. Savage (1963). "Bayesian Statistical Inference for Psychological Research." *Psychological Review* 70(3): 193--242. DOI: [10.1037/h0044139](https://doi.org/10.1037/h0044139).
 - Fitelson, Branden (2001). "A Bayesian Account of Independent Evidence with Applications." *Philosophy of Science* 68 (Proceedings): S123--S140. [PhilPapers](https://philpapers.org/rec/FITABA).
-- Kaye, Max (2026a). "Catch-All Collapse: The Catch-All Likelihood Problem for Bayesian Epistemology." Manuscript.
+- Kaye, Max (2026a). "The Catch-All Collapse: Why Bayesian Epistemology Cannot Be the Logic of Science." Manuscript.
 - Kaye, Max (2026b). "The Evidence Individuation Problem: A Structural Objection to Bayesian Epistemology." Manuscript.
 - Kaye, Max (2026c). "Hypothesis-Space Winner Reversal: How Expanding the Hypothesis Space Can Reverse Bayesian Conclusions." Manuscript.
 - Savage, Leonard J. (1954). *The Foundations of Statistics*. John Wiley & Sons.

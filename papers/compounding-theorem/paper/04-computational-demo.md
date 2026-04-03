@@ -21,6 +21,8 @@ We construct a scenario designed to be generous to the Bayesian. A pharmaceutica
 
 **Baseline.** With the catch-all likelihood fixed at $P(E \mid H_C) = 0.40$ (a moderate value), the standard Bayesian update gives $P(H_D \mid E) = 0.544$. This is above the 0.50 decision threshold for drug approval — the drug would be approved.
 
+The baseline is intentionally near the decision threshold. The practical question here is not whether compounding can overturn cases where the evidence is already overwhelming; it is whether individually moderate structural gaps become action-relevant precisely in the regime where Bayesian posteriors are supposed to guide borderline scientific and policy decisions. A scenario with a baseline near 0.50 is therefore the right stress test for decision relevance, not a hidden concession.
+
 We now introduce each structural gap, calibrated to produce individually moderate indeterminacy.
 
 ### 4.2 Individual Gap Analysis
@@ -40,7 +42,7 @@ We now introduce each structural gap, calibrated to produce individually moderat
 | Redistribution only | [0.383, 0.526] | 14.2 | Yes (at extremes) |
 | **Sum (additive)** | — | **53.3** | — |
 
-Each gap individually produces moderate indeterminacy. A defender might reasonably argue that 14–25 percentage points, while not negligible, is the kind of uncertainty that domain expertise and sensitivity analysis can manage.
+Each gap individually produces moderate indeterminacy. A defender might reasonably argue that 14–25 percentage points, while not negligible, is the kind of uncertainty that domain expertise and sensitivity analysis can manage. The point of the example is that once the baseline sits in the practically important near-threshold regime, these individually manageable gaps can jointly become action-reversing.
 
 ### 4.3 Compound Analysis
 
@@ -58,7 +60,9 @@ The compound spread is **48.2 percentage points**. The posterior ranges from a c
 
 ### 4.4 Analysis of the Compound Result
 
-The compound spread (48.2 pp) is slightly less than the additive prediction (53.3 pp). This is not because the gaps are independent — it is because the posterior is bounded in $[0, 1]$, which creates overlap between the individual ranges. The sub-additivity is actually *worse* for the Bayesian defender, not better, because it means the gaps cannot be addressed independently. Fixing the catch-all problem (by some hypothetical method) would not reduce the compound indeterminacy by the full 14.3 pp, because the catch-all interacts with the other gaps. The gaps are structurally entangled.
+**A note on metrics.** The Compounding Theorem (Section 3.4) proves super-additivity for *relative* indeterminacy --- the ratio of the posterior range's width to its minimum value. The computational demo reports *absolute* spread in percentage points. Absolute spread is sub-additive (48.2 pp < 53.3 pp sum) because the posterior is bounded in $[0, 1]$: when individual ranges push against the boundaries, they overlap and compress, preventing the absolute spread from exceeding 1. Relative indeterminacy is super-additive (as proved) because the multiplicative cross-terms $\Delta_c \Delta_e$, $\Delta_c \Delta_r$, $\Delta_e \Delta_r$, and $\Delta_c \Delta_e \Delta_r$ are all strictly positive and unconstrained by the $[0,1]$ bound. In short: the sub-additivity of absolute spread is a ceiling artefact of bounded probability; the super-additivity of relative indeterminacy is the structural result that the Compounding Theorem establishes. Both metrics tell the same qualitative story --- the compound is worse than the defender expects --- but the distinction matters for quantitative claims.
+
+The compound absolute spread (48.2 pp) is slightly less than the additive prediction (53.3 pp). This sub-additivity reflects the $[0,1]$ boundedness, not independence. It is actually *worse* for the Bayesian defender, not better, because it means the gaps cannot be addressed independently. Fixing the catch-all problem (by some hypothetical method) would not reduce the compound indeterminacy by the full 14.3 pp, because the catch-all interacts with the other gaps. The gaps are structurally entangled.
 
 More precisely, the compound range $[0.339, 0.821]$ has several notable properties:
 
