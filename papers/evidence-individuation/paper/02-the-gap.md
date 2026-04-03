@@ -8,6 +8,8 @@ Carnap (1950, p. 211) formulated what is now called the *requirement of total ev
 
 The requirement is widely accepted. It is, in one form or another, a standard constraint in every serious Bayesian epistemology. Titelbaum (2022, Ch. 4) discusses it in the context of Bayesian updating and certainty. Earman (1992, Ch. 5) connects it to the problem of old evidence. No Bayesian denies it.
 
+Even Titelbaum's comprehensive treatment of Bayesian epistemology --- the most thorough recent account --- does not address the individuation question. His discussion of conditionalization (Ch. 4) assumes evidence arrives as a well-defined proposition in the agent's probability space. This is not a criticism of Titelbaum; it reflects the standard practice of the field. But it confirms that the individuation problem falls outside the scope of what the normative theory addresses.
+
 But "total evidence" is ambiguous in a way that is rarely acknowledged. Consider a patient who presents with fever, rash, and joint pain. The total evidence requirement says: condition on everything. But what is "everything"? At least three answers are available:
 
 **(a)** Three independent observations: $E = E_{\text{fever}} \wedge E_{\text{rash}} \wedge E_{\text{joint pain}}$, with the joint likelihood factored as $P(E_{\text{fever}} \mid H) \cdot P(E_{\text{rash}} \mid H) \cdot P(E_{\text{joint pain}} \mid H)$.
