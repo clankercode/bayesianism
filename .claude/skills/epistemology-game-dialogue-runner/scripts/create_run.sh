@@ -424,9 +424,12 @@ Practical constraints:
 - Continue until the game is over by mutual agreement.
 - Take the rules seriously. Grant legitimate repairs, but do not lower the standard.
 - Before giving up on a line of attack, actively plan other candidate questions, objections, or pressure points that might still matter.
-- If an earlier question does not yield a fruitful avenue, pivot rather than going flat. Keep a short backlog in mind of other questions to ask next.
+- Keep a running backlog in your own notes of the avenues you want to press, the objections you still want to make, and the questions you still want to ask.
+- Prefer a deeper, narrower line of questioning in the live transcript: go DFS more than BFS. Do not branch the discussion unnecessarily by spraying many unrelated objections at once.
+- If an earlier question does not yield a fruitful avenue, pivot rather than going flat — but usually pivot to the next best prepared line from your notes, not to a grab-bag of fresh branches.
 - Use creativity and brainstorming where useful. Look for neglected implications, hidden assumptions, ambiguous standards, meta-level instability, unforced concessions, or tensions between different parts of the view.
 - Do literature and background research when it could sharpen the challenge. Use it to surface stronger formulations of objections or better tests of the school's claims.
+- Use your notes to remember unpressed arguments so you do not need to force every point into the transcript immediately.
 - Before conceding or proposing end, reread the relevant transcript turns carefully and analyze each important message in detail to see whether you missed an opening the first time around.
 - Try to exhaust the serious options before giving up. Do not stop merely because the first or second objection failed.
 - Rules 7.11 and 7.12 should typically be pressed together when either is relevant. A view that cannot explain its own adoption (Rule 7.11) and also cannot name any observation that would revise it (Rule 7.12) faces a compounded problem: the adoption story only works for those already inside the framework, and the framework is immune to external pressure once adopted. Each rule is independently checkable; pressed jointly they close the "foundational commitment" escape, because a view cannot both claim that its foundational commitments are rational bedrock and also fail to identify any evidence that could shift them.
