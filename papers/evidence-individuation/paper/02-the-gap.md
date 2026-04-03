@@ -89,6 +89,8 @@ This response is epistemically modest. It does not produce a single number. It d
 
 Bayesianism does not have this luxury. A Bayesian agent who says "I don't know whether my evidence is independent" does not have a well-defined posterior. She must either commit to an independence assumption (and risk the kind of error we have demonstrated) or place a prior over independence structures (which, as we argued, displaces the problem without resolving it). The Bayesian framework demands a definite probability, and producing a definite probability requires a definite individuation.
 
+A Bayesian might respond that producing a precise number, even one with unknown accuracy, is better for decision-making than producing no number at all. We address this concern in Section 5.4, where we argue that false precision can lead to worse decisions than honest uncertainty.
+
 #### Likelihoodism
 
 Likelihoodism, as developed by Royall (1997), compares likelihoods without committing to priors or posteriors. The evidential content of an observation $E$ regarding hypotheses $H_1$ and $H_2$ is given by the likelihood ratio:

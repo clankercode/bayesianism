@@ -26,7 +26,7 @@ This equation requires two inputs: the hypothesis $H$ (drawn from a hypothesis s
 
 These are not the same problem. The catch-all concerns the *denominator* --- the exhaustive partition of hypotheses over which the total evidence is computed. Evidence individuation concerns the *conditioned-on event* --- the identity of $E$ itself. But they share a common structural root: Bayesian conditionalization presupposes that its inputs are fully specified, and in open-world scientific reasoning, neither input can be fully specified from within the framework.
 
-The two underdeterminations compound each other. In the standard posterior formula with a catch-all:
+The two underdeterminations can compound each other. In the standard posterior formula with a catch-all:
 
 $$P(H_i \mid E) = \frac{P(E \mid H_i) \, P(H_i)}{\sum_j P(E \mid H_j) P(H_j) + P(E \mid H_c) P(H_c)}$$
 
