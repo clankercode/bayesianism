@@ -40,7 +40,7 @@ markdown-ei:
         --output {{ei_dir}}/evidence-individuation.md \
         --title "The Evidence Individuation Problem" \
         --subtitle "A Structural Objection to Self-Sufficient Bayesian Epistemology" \
-        --author "Max Kaye, Claude Opus 4.6 (Anthropic)" \
+        --author "Max Kaye, Claude Opus 4.6 (Anthropic), GPT-5.4 (OpenAI)" \
         --date "2026"
 
 # Winner Reversal → markdown (converted from handwritten typst)
@@ -73,7 +73,7 @@ typst-ei:
         --template {{paper_template}} \
         --title "The Evidence Individuation Problem" \
         --subtitle "A Structural Objection to Self-Sufficient Bayesian Epistemology" \
-        --author "Max Kaye, Claude Opus 4.6 (Anthropic)" \
+        --author "Max Kaye, Claude Opus 4.6 (Anthropic), GPT-5.4 (OpenAI)" \
         --date "2026"
 
 # --- PDF (via typst compile) ---

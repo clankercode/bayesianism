@@ -68,13 +68,7 @@ DEFAULT_CONFIG = Config(
     subtitle="Why Bayesian Epistemology Cannot Be the Logic of Science",
     author="Max Kaye, Claude Opus 4.6 (Anthropic), GPT-5.4 (OpenAI)",
     date="2026",
-    abstract=(
-        "Bayesian epistemology, applied to open-world scientific reasoning, "
-        "requires a catch-all hypothesis representing \"none of the above.\" "
-        "We argue that the likelihood of this catch-all is irreducibly "
-        "arbitrary, and that the resulting indeterminacy undermines "
-        "Bayesianism's claim to be the \"logic of science.\""
-    ),
+    abstract="",
     show_toc=True,
     numbered_sections=True,
 )
@@ -142,8 +136,20 @@ def _latex_math_to_typst(expr: str) -> str:
     # \mathcal{X} → cal(X)
     s = re.sub(r"\\mathcal\{([^}]+)\}", r"cal(\1)", s)
 
+    # \mathbb{R} → bb(R)
+    s = re.sub(r"\\mathbb\{([^}]+)\}", r"bb(\1)", s)
+
     # \mathbf{X} → X (drop display-only bolding inside math)
     s = re.sub(r"\\mathbf\{([^}]+)\}", r"\1", s)
+
+    # \boldsymbol{\theta} → theta
+    s = re.sub(r"\\boldsymbol\{([^}]+)\}", r"\1", s)
+
+    # \mathrm{d} / \mathit{x} / \mathsf{X} → bare content
+    s = re.sub(r"\\(?:mathrm|mathit|mathsf)\{([^}]+)\}", r"\1", s)
+
+    # \operatorname{foo} → "foo"
+    s = re.sub(r"\\operatorname\*?\{([^}]+)\}", r'"\1"', s)
 
     # \bar{x} → bar(x)
     s = re.sub(r"\\bar\{([^}]+)\}", r"bar(\1)", s)
@@ -309,14 +315,33 @@ def _latex_math_to_typst(expr: str) -> str:
             safe_cmd = latex_cmd
         s = re.sub(safe_cmd, typst_sym, s)
 
-    # Post-processing: ensure space between 'd' differential and Greek letter names.
-    # e.g. "dlambda" → "d lambda", "dmu" → "d mu" after substitutions.
-    # This arises from LaTeX "d\lambda" → "dlambda" without intervening space.
+    # Post-processing: ensure space between the differential `d` and the
+    # variable that follows. This arises from inputs like `d\lambda` or `dx`.
     greek_names = (
         "alpha|beta|gamma|delta|epsilon|zeta|eta|theta|iota|kappa|lambda|mu|nu|"
         "xi|pi|rho|sigma|tau|upsilon|phi|chi|psi|omega"
     )
     s = re.sub(rf"\bd({greek_names})\b", r"d \1", s)
+    s = re.sub(r"\bd([A-Za-z])\b", r"d \1", s)
+
+    # Some LaTeX-heavy drafts omit explicit multiplication between adjacent
+    # one-letter variables (e.g. `pt`, `pq`, `nu`). Typst treats these as a
+    # single identifier, so split only the ambiguous two-letter latin cases.
+    protected_two_letter_names = {
+        "mu", "nu", "xi", "pi", "ln",
+    }
+
+    def _split_ambiguous_two_letter_identifier(m: re.Match) -> str:
+        token = m.group(1)
+        if token in protected_two_letter_names:
+            return token
+        return f"{token[0]} dot {token[1]}"
+
+    s = re.sub(
+        r"(?<![A-Za-z\"])\b([a-z]{2})\b(?![A-Za-z\"])",
+        _split_ambiguous_two_letter_identifier,
+        s,
+    )
 
     return s
 
@@ -709,6 +734,17 @@ def read_and_join_files(paths: list[str]) -> str:
     return "\n\n".join(chunks)
 
 
+def extract_abstract_from_markdown(text: str) -> str:
+    """Extract the markdown body of the first 'Abstract' section, if present."""
+    match = re.search(
+        r"(?ms)^##\s+Abstract\s*\n+(.*?)(?=^##\s+|\Z)",
+        text,
+    )
+    if not match:
+        return ""
+    return match.group(1).strip()
+
+
 def wrap_in_template(body: str, cfg: Config) -> str:
     """Wrap converted body in a typst document using the template."""
     template_path = cfg.template_path
@@ -861,6 +897,9 @@ def main(argv: list[str] | None = None) -> int:
         print(f"  {f}")
 
     raw = read_and_join_files(cfg.input_files)
+
+    if not cfg.abstract:
+        cfg.abstract = convert_markdown(extract_abstract_from_markdown(raw)).strip()
 
     print("Converting markdown to typst...")
     converted = convert_markdown(raw)

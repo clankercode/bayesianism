@@ -1,8 +1,12 @@
 # Paper Draft Workspace
 
-Drafting has begun at the outline level.
+The project now has a full first-pass markdown draft as well as section files.
 
 Start here:
+
+- [09-full-draft.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/09-full-draft.md)
+
+Draft architecture:
 
 - [00-argument-skeleton.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/00-argument-skeleton.md)
 
@@ -14,10 +18,25 @@ Supporting research material lives under:
 - [docs/research-notes/14-c-core-thesis-wording.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/docs/research-notes/14-c-core-thesis-wording.md)
 - [docs/research-notes/15-c-interprets-b-and-d.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/docs/research-notes/15-c-interprets-b-and-d.md)
 - [docs/research-notes/16-prior-art-watchlist-b-d.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/docs/research-notes/16-prior-art-watchlist-b-d.md)
+- [docs/research-notes/17-source-map-and-verification-backlog.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/docs/research-notes/17-source-map-and-verification-backlog.md)
+- [REVIEW-round1-2026-04-03.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/REVIEW-round1-2026-04-03.md)
 
 Immediate drafting priority:
 
-1. write the introduction,
-2. write the scoping-problem backbone section,
-3. write the motivating cough / `House` cases,
-4. then slot in the formal `B` and `D` sections.
+1. run a criticism-resistant review pass,
+2. tighten overclaim and novelty language,
+3. decide what citation support the motivating sections require,
+4. then prepare a stitched manuscript for Typst conversion.
+
+Current draft files:
+
+- [00-abstract.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/00-abstract.md)
+- [01-introduction.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/01-introduction.md)
+- [02-the-scoping-problem.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/02-the-scoping-problem.md)
+- [03-motivating-cases.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/03-motivating-cases.md)
+- [04-locality-failure-under-expansion.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/04-locality-failure-under-expansion.md)
+- [05-modularity-and-global-embedding.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/05-modularity-and-global-embedding.md)
+- [06-pressure-test-on-repairs.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/06-pressure-test-on-repairs.md)
+- [07-discussion.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/07-discussion.md)
+- [08-conclusion.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/08-conclusion.md)
+- [09-full-draft.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/09-full-draft.md)

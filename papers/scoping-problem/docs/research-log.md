@@ -60,6 +60,27 @@
 - Added `research-notes/14-c-core-thesis-wording.md` to capture the current best sentence-level formulations for the paper's thesis and conclusion.
 - Renumbered the prior-art watchlist to `research-notes/16-prior-art-watchlist-b-d.md` so the numbered path remains canonical.
 - Added `paper/00-argument-skeleton.md` as the first draft-facing outline built from the current research stack.
+- Drafting began in `paper/` with:
+  - `00-abstract.md`
+  - `01-introduction.md`
+  - `02-the-scoping-problem.md`
+  - `03-motivating-cases.md`
+  - `04-locality-failure-under-expansion.md`
+  - `05-modularity-and-global-embedding.md`
+- Completed the first full-pass draft spine with:
+  - `06-pressure-test-on-repairs.md`
+  - `07-discussion.md`
+  - `08-conclusion.md`
+- Assembled the section files into a single manuscript:
+  - `paper/09-full-draft.md`
+- Updated `paper/README.md` so the combined manuscript is now the primary paper entry point.
+- Added a first adversarial review pass:
+  - `paper/REVIEW-round1-2026-04-03.md`
+- Main review conclusions:
+  - the biggest remaining vulnerability is target ambiguity about what version of Bayesianism is being criticized,
+  - the draft should target the thin update-centered core while treating broader Bayesian packages as the retreat-to-modesty endpoint rather than as fatal objections,
+  - the `House` examples need verified citations before publication.
+- Added `research-notes/17-source-map-and-verification-backlog.md` to track what still needs sourcing before the paper can move beyond exploratory draft status.
 - Added `research-notes/16-prior-art-watchlist-b-d.md` as a provisional theorem-adjacent watchlist:
   - `B` currently looks safer on novelty, because the awareness-growth / Reverse Bayesianism literature is clearly adjacent but not obviously identical to the current locality lemma,
   - `D` looks more exposed to prior-art risk from local/global obstruction work and needs closer checking before any strong novelty claim.

@@ -1,7 +1,7 @@
 # The Evidence Individuation Problem
 ### A Structural Objection to Self-Sufficient Bayesian Epistemology
 
-Max Kaye, Claude Opus 4.6 (Anthropic) | 2026
+Max Kaye, Claude Opus 4.6 (Anthropic), GPT-5.4 (OpenAI) | 2026
 
 ---
 
