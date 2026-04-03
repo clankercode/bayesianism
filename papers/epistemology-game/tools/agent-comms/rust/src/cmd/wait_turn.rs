@@ -1,5 +1,6 @@
-use std::env;
+
 use std::fs;
+use std::io::Write;
 use std::path::Path;
 use std::time::{Duration, Instant};
 
@@ -52,28 +53,32 @@ pub fn run(args: &[String]) -> Result<()> {
         use lexopt::Arg::*;
         match arg {
             Short('a') | Long("after") => {
-                let val: String = parser.value().map_err(|e| util::AppError(e.to_string()))?.into();
-                after = val.parse().map_err(|_| util::AppError(format!("Invalid --after: {}", val)))?;
+                let val = parser.value().map_err(|e| util::AppError(e.to_string()))?;
+                let val_str = val.to_string_lossy();
+                after = val_str.parse().map_err(|_| util::AppError(format!("Invalid --after: {}", val_str)))?;
             }
             Short('s') | Long("school") => {
-                school_override = Some(parser.value().map_err(|e| util::AppError(e.to_string()))?.into());
+                school_override = Some(parser.value().map_err(|e| util::AppError(e.to_string()))?.to_string_lossy().to_string());
             }
             Short('t') | Long("timeout") => {
-                let val: String = parser.value().map_err(|e| util::AppError(e.to_string()))?.into();
-                timeout_sec = val.parse().map_err(|_| util::AppError(format!("Invalid --timeout: {}", val)))?;
+                let val = parser.value().map_err(|e| util::AppError(e.to_string()))?;
+                let val_str = val.to_string_lossy();
+                timeout_sec = val_str.parse().map_err(|_| util::AppError(format!("Invalid --timeout: {}", val_str)))?;
             }
             Long("poll-interval") => {
-                let val: String = parser.value().map_err(|e| util::AppError(e.to_string()))?.into();
-                poll_interval_ms = val.parse().map_err(|_| util::AppError(format!("Invalid --poll-interval: {}", val)))?;
+                let val = parser.value().map_err(|e| util::AppError(e.to_string()))?;
+                let val_str = val.to_string_lossy();
+                poll_interval_ms = val_str.parse().map_err(|_| util::AppError(format!("Invalid --poll-interval: {}", val_str)))?;
             }
             Short('o') | Long("output") => {
-                let val: String = parser.value().map_err(|e| util::AppError(e.to_string()))?.into();
-                output_mode = match val.as_str() {
+                let val = parser.value().map_err(|e| util::AppError(e.to_string()))?;
+                let val_str = val.to_string_lossy();
+                output_mode = match val_str.as_ref() {
                     "seq" => OutputMode::Seq,
                     "basename" => OutputMode::Basename,
                     "json" => OutputMode::Json,
                     "path" => OutputMode::Path,
-                    _ => return util::err(format!("Unknown output mode: {}", val)),
+                    _ => return util::err(format!("Unknown output mode: {}", val_str)),
                 };
             }
             Short('h') | Long("help") => {
@@ -82,7 +87,7 @@ pub fn run(args: &[String]) -> Result<()> {
             }
             Value(val) => {
                 if dir_path.is_none() {
-                    dir_path = Some(val.into());
+                    dir_path = Some(val.to_string_lossy().to_string());
                 }
             }
             _ => {}
@@ -112,7 +117,7 @@ pub fn run(args: &[String]) -> Result<()> {
     };
 
     let start = Instant::now();
-    let mut last_after = after;
+    let last_after = after;
 
     // Create watcher
     let mut watcher = FileWatcher::new(Path::new(&dir_path), poll_interval_ms)?;
@@ -124,21 +129,32 @@ pub fn run(args: &[String]) -> Result<()> {
             &school,
             last_after,
         )? {
+            let elapsed = start.elapsed();
+            let secs = elapsed.as_secs_f64();
+            
+            // Print status to stderr
+            eprintln!("# agent-comms: found turn {} after {:.2}s", result.seq, secs);
+            
             match output_mode {
                 OutputMode::Seq => println!("{}", result.seq),
                 OutputMode::Basename => println!("{}", result.basename),
                 OutputMode::Json => {
-                    println!(r#"{{"path":"{}","seq":{},"basename":"{}"}}"#, 
-                        result.path, result.seq, result.basename);
+                    println!(r#"{{"path":"{}","seq":{},"basename":"{}","wait_duration_ms":{}}}"#, 
+                        result.path, result.seq, result.basename, elapsed.as_millis());
                 }
                 OutputMode::Path => println!("{}", result.path),
             }
             return Ok(());
         }
+        
+
 
         // Check timeout
         let elapsed = start.elapsed();
         if elapsed >= timeout {
+            let secs = elapsed.as_secs_f64();
+            eprintln!("# agent-comms: timeout after {:.2}s (limit: {}s)", secs, timeout_sec);
+            std::io::stderr().flush().ok();
             std::process::exit(124);
         }
 

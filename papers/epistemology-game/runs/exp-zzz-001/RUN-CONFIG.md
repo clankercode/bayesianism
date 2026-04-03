@@ -1,0 +1,24 @@
+# Run Config
+
+- Shortcode: exp-zzz-001
+- Short prefix: exp-zzz
+- School: explanationism
+- School abbreviation: exp
+- Started: 2026-04-04T04:40:24+11:00
+- First role: defender
+- Defender: Isolde
+- Defender launcher: opencode
+- Defender model: zai-coding-plan/glm-5.1
+- Challenger: Jonah
+- Challenger launcher: opencode
+- Challenger model: zai-coding-plan/glm-5.1
+- Referee enabled: true
+- Referee: Kerensa
+- Referee launcher: opencode
+- Referee model: zai-coding-plan/glm-5.1
+- Transcript pattern: <DDD>-epistgame-explanationism.md
+- Transcript is append-only: yes
+- Rewind requires acceptance: yes
+- End requires mutual agreement: yes
+- Temp directory: /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/exp-zzz-001/tmp
+- Notes: 

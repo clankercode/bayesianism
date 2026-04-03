@@ -35,11 +35,11 @@ pub fn run(args: &[String]) -> Result<()> {
         use lexopt::Arg::*;
         match arg {
             Short('s') | Long("school") => {
-                school_override = Some(parser.value().map_err(|e| util::AppError(e.to_string()))?.into());
+                school_override = Some(parser.value().map_err(|e| util::AppError(e.to_string()))?.to_string_lossy().to_string());
             }
             Short('o') | Long("output") => {
-                let val: String = parser.value().map_err(|e| util::AppError(e.to_string()))?.into();
-                output_json = val == "json";
+                let val = parser.value().map_err(|e| util::AppError(e.to_string()))?;
+                output_json = val.to_string_lossy() == "json";
             }
             Short('h') | Long("help") => {
                 println!("{}", HELP);
@@ -47,7 +47,7 @@ pub fn run(args: &[String]) -> Result<()> {
             }
             lexopt::Arg::Value(val) => {
                 if dir_path.is_none() {
-                    dir_path = Some(val.into());
+                    dir_path = Some(val.to_string_lossy().to_string());
                 }
             }
             _ => {}

@@ -104,6 +104,14 @@ default_challenger_name=""
 default_referee_name=""
 assign_default_names "$(( (run_id - 1) * 3 ))"
 
+# School-specific naming overrides
+if [[ "$school" == "socratic-method" ]]; then
+  [[ -z "$defender_name" ]] && defender_name="Socrates"
+  socratic_challengers=(Thrasymachus Protagoras Meno Callicles Gorgias Polus)
+  sc_idx="$(( (run_id - 1) % ${#socratic_challengers[@]} ))"
+  [[ -z "$challenger_name" ]] && challenger_name="${socratic_challengers[$sc_idx]}"
+fi
+
 if [[ -z "$defender_name" ]]; then defender_name="$default_defender_name"; fi
 if [[ -z "$challenger_name" ]]; then challenger_name="$default_challenger_name"; fi
 referee_enabled="false"
@@ -335,7 +343,10 @@ Transcript protocol:
 - If you think the dialogue can honestly be saved from an earlier point, you may propose a rewind, but you must explain why this is a correction rather than an evasion.
 - If anyone calls the referee, the next turn must be written by the referee.
 - While referee control is active, obey the named \`next_role\` and \`next_speaker\`.
-- The game ends only when one side proposes end and the other accepts end.
+- The game ends only when one side proposes end and the other accepts end, AND both have stated and agreed on a verdict: pass, fail, or draw.
+- A \`propose-end\` turn must include an explicit verdict on whether the epistemology passed or failed the self-application test, with reasons.
+- The \`accept-end\` turn must either accept that verdict or state a different one. If the verdicts differ, the game continues until agreement or the referee resolves it.
+- Agreeing to stop without a verdict is not permitted.
 - If you propose end, set \`type: propose-end\` in frontmatter.
 - If you accept end, set \`type: accept-end\` in frontmatter.
 - Do not rely on prose alone to signal an end-state transition.
@@ -404,7 +415,10 @@ Transcript protocol:
 - If the defender proposes a rewind, hold it to a high standard. Accept only if it corrects a real mistake rather than merely dodging a loss.
 - If anyone calls the referee, the next turn must be written by the referee.
 - While referee control is active, obey the named \`next_role\` and \`next_speaker\`.
-- The game ends only when one side proposes end and the other accepts end.
+- The game ends only when one side proposes end and the other accepts end, AND both have stated and agreed on a verdict: pass, fail, or draw.
+- A \`propose-end\` turn must include an explicit verdict on whether the epistemology passed or failed the self-application test, with reasons.
+- The \`accept-end\` turn must either accept that verdict or state a different one. If the verdicts differ, the game continues until agreement or the referee resolves it.
+- Agreeing to stop without a verdict is not permitted.
 - If you propose end, set \`type: propose-end\` in frontmatter.
 - If you accept end, set \`type: accept-end\` in frontmatter.
 - Do not rely on prose alone to signal an end-state transition.
@@ -433,6 +447,8 @@ Practical constraints:
 - Before conceding or proposing end, reread the relevant transcript turns carefully and analyze each important message in detail to see whether you missed an opening the first time around.
 - Try to exhaust the serious options before giving up. Do not stop merely because the first or second objection failed.
 - Rules 7.11 and 7.12 should typically be pressed together when either is relevant. A view that cannot explain its own adoption (Rule 7.11) and also cannot name any observation that would revise it (Rule 7.12) faces a compounded problem: the adoption story only works for those already inside the framework, and the framework is immune to external pressure once adopted. Each rule is independently checkable; pressed jointly they close the "foundational commitment" escape, because a view cannot both claim that its foundational commitments are rational bedrock and also fail to identify any evidence that could shift them.
+- When you feel stuck or a line of attack is not gaining traction, shift from strategic pressure to premise-level analysis. Identify the specific claim in the defender's most recent reply that is doing the most load-bearing work and is most dubious. Decompose it: write down its premises explicitly in your notes, then decide which premise is weakest and press that one directly. A reply that sounds sophisticated often rests on a hidden assumption that does not survive scrutiny once named.
+- If subagents or parallel tool calls are available to you, use them for divide-and-conquer analysis when facing a complex multi-part defense. For example: spin off parallel checks on (a) whether a cited theorem actually establishes what the defender claims, (b) whether the normative bridge from the theorem to the epistemic conclusion is licensed, and (c) whether the domain restriction the defender invoked is coherent by the view's own lights. Synthesise the results before your next transcript turn. This is especially useful when the defender offers a cluster of mutually supporting claims — subagents can attack each support independently and identify which one is genuinely load-bearing.
 - Be concise and precise. No vocabulary restrictions — use whatever technical language the argument requires. Volunteer relevant information that genuinely advances the debate, but don't pad.
 EOF
 
@@ -477,7 +493,7 @@ Referee control:
 - While referee control is active, every transcript turn must include full canonical frontmatter, especially \`control\`, \`next_role\`, \`next_speaker\`, \`referee_requested\`, \`dispute_status\`, and \`result_status\`.
 - You may keep control or return control to one named participant with a \`return-control\` turn.
 - You may always retake control by posting a \`referee-ruling\`.
-- If participants attempt to end the game, require their frontmatter to use \`type: propose-end\` and \`type: accept-end\` explicitly.
+- If participants attempt to end the game, require their frontmatter to use \`type: propose-end\` and \`type: accept-end\` explicitly, and require both to state an explicit verdict (pass/fail/draw with reasons) and agree on it before the game is closed. If they agree to stop but have not agreed on a verdict, or if their verdicts differ, rule on the verdict yourself.
 - If a \`propose-end\` turn appears and the responding party does not write \`accept-end\` within a reasonable time (e.g. they have exited or gone silent), write a \`referee-ruling\` declaring the game ended: note the protocol gap, confirm that end was proposed and not contested, declare the result, and proceed to record it.
 - If an \`accept-end\` turn appears without a preceding \`propose-end\` in the transcript, this is an out-of-order end attempt — write a \`referee-ruling\` rejecting it and requiring the proper sequence: one party must write \`propose-end\` first.
 

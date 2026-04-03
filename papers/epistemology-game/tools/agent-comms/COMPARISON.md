@@ -8,18 +8,17 @@ Build a fast, small CLI tool for inter-agent file-based communication. Compare R
 
 ### Binary Size
 
-| Build | Rust | Zig |
-|-------|------|-----|
-| Unstripped | ~1.9MB | N/A (not completed) |
-| Stripped | ~1.1MB | N/A |
-| Target | <500KB | <200KB |
+| Build | Before | After Optimization |
+|-------|--------|-------------------|
+| Stripped | ~1.1MB | **441KB** |
 
-The Rust binary is larger than target due to:
-- `regex` crate (for full regex support)
-- `notify` crate (for cross-platform file watching)
-- `clap` crate (for CLI parsing)
+Optimizations applied:
+- Replaced `regex` with simple glob matching
+- Replaced `clap` with `lexopt` (lightweight CLI parser)
+- Removed `anyhow` (custom error type)
+- Optimized `notify` features
 
-A minimal implementation without regex (using only glob patterns) could be ~300-500KB.
+Achieved the <500KB target!
 
 ### Startup Time
 
@@ -94,9 +93,9 @@ Zig would be a good choice if:
 
 ## Recommendations
 
-1. **Use the Rust implementation** as the primary tool
+1. **Use the Rust implementation** as the primary tool - it's now 441KB
 2. **Keep the Zig code** as a learning exercise / future optimization
-3. **Consider trimming Rust dependencies** if binary size becomes an issue:
-   - Replace `regex` with simple glob matching for the specialized commands
-   - Use lighter-weight CLI parsing (e.g., `lexopt` instead of `clap`)
-   - This could get the binary down to ~300-500KB
+3. Further optimizations possible:
+   - Use `no_std` for some modules
+   - Replace `notify` with direct inotify calls
+   - This could potentially get to ~200-300KB

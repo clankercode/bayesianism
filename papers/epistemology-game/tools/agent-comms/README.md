@@ -10,17 +10,19 @@ Fast CLI for inter-agent file-based communication. Designed for the epistemology
   
 - **Fast startup**: ~2-5ms (vs ~50-100ms for bash scripts)
 - **Event-driven watching**: Uses inotify on Linux (with polling fallback)
-- **Small binary**: ~1MB Rust build (could be smaller with dependency trimming)
+- **Small binary**: ~440KB stripped (was ~1MB before optimization)
 - **Compatible exit codes**: 0=success, 124=timeout (matches bash timeout)
+- **Status output**: Prints to stderr why it stopped (found file/timeout) and duration waited
 
 ## Installation
 
 ```bash
-# Build from source
+# Build optimized release
 cd rust
 cargo build --release
+strip target/release/agent-comms
 
-# Binary location
+# Binary: ~440KB
 ./target/release/agent-comms
 ```
 
@@ -41,6 +43,21 @@ agent-comms wait-turn ./runs/my-run --school foundationalism --after 10
 next_seq=$(agent-comms wait-turn ./runs/biss-zzz-001 --after 5 --output seq)
 last_seen=$((10#$next_seq))
 ```
+
+**Status output:** The tool prints status messages to stderr showing why it stopped and how long it waited:
+```bash
+# On success
+$ agent-comms wait-turn ./runs/biss-zzz-001 --after 5
+# agent-comms: found turn 6 after 2.34s
+./runs/biss-zzz-001/006-epistgame-biss.md
+
+# On timeout
+$ agent-comms wait-turn ./runs/biss-zzz-001 --after 99 --timeout 5
+# agent-comms: timeout after 5.00s (limit: 5s)
+# Exit code: 124
+```
+
+Status messages go to stderr so they don't interfere with stdout parsing in scripts.
 
 ### check-turn (specialized)
 
@@ -71,11 +88,12 @@ agent-comms wait-file ./watched \
 ```bash
 last_seen=0
 while true; do
+  # Status messages go to stderr, captured file path goes to stdout
   new_turn=$(agent-comms wait-turn "$run_dir" --after "$last_seen" --timeout 240)
   exit_code=$?
   
   if [[ $exit_code -eq 124 ]]; then
-    echo "Timeout - launching referee"
+    # stderr already shows: "# agent-comms: timeout after 240.00s (limit: 240s)"
     launch_referee
     continue
   elif [[ $exit_code -ne 0 ]]; then
@@ -83,6 +101,7 @@ while true; do
     exit 1
   fi
   
+  # stderr shows: "# agent-comms: found turn N after X.XXs"
   # Extract sequence number
   seq=$(basename "$new_turn" | cut -d'-' -f1)
   last_seen=$((10#$seq))

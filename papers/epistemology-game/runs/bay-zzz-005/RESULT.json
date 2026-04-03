@@ -1,0 +1,14 @@
+{
+  "shortcode": "bay-zzz-005",
+  "school": "bayesianism",
+  "status": "ended",
+  "winner_role": "challenger",
+  "winner_name": "Jessamine",
+  "loser_role": "defender",
+  "loser_name": "Hadrian",
+  "termination_reason": "mutual-agreement-cumulative-incompleteness",
+  "final_turn": 23,
+  "referee_involved": true,
+  "referee_name": "Lucian",
+  "recorded_at": "2026-04-04T05:28:15+11:00"
+}

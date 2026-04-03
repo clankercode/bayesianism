@@ -558,3 +558,21 @@ Sci-Hub now returns an HTML landing page (with CAPTCHA/altcha challenge) when ac
 | Klein & Turri IEP entry | (multiple URLs attempted, 404) | Could not locate. |
 
 **Result:** Research summary written to `papers/epistemology-game/runs/inf-zzz-003/research-infinitism.md`. Key findings: (1) Klein's infinitism derives from PAC + PAA; (2) Klein uses availability (objective + subjective) rather than current entertainment; (3) Klein doesn't directly address self-application in published work — the reconstruction is inferential; (4) the Atkinson & Peijnenburg probabilistic approach is the most promising non-standard version for surviving Rule 7.2; (5) Zhao 2021 shows Klein's finite-mind and distinction defenses may be incompatible. Major limitation: most primary sources are behind paywalls and could not be directly verified.
+
+## 2026-04-04 -- Research: ranking theory for bay-xxx-001
+
+**Query:** Spohn-style ranking theory as a live rival to Bayesianism in the epistemology game, especially on conditionalization, cumulative evidence, and accuracy-style benchmarking.
+
+**Search terms used:**
+- `Wolfgang Spohn ranking theory conditionalization PDF`
+- `Spohn ranking functions conditionalization ordinal conditional functions PDF`
+- `site:philpapers.org Hubbard "An Accuracy Argument in Favor of Ranking Theory"`
+
+**Sources checked:**
+
+| Source | URL | Result |
+|--------|-----|--------|
+| Wolfgang Spohn, *The Laws of Belief: Ranking Theory and Its Philosophical Applications* (Konstanz page) | https://www.philosophie.uni-konstanz.de/ag-spohn/personen/prof-dr-wolfgang-spohn/books-lecture-notes/ | Useful official overview of ranking theory from Spohn's group. Confirms ranking theory is presented as a full dynamic theory of belief and explicitly compared with probability theory. |
+| Eric Raidl & Wolfgang Spohn, "An Accuracy Argument in Favor of Ranking Theory" (PhilPapers record) | https://philpapers.org/rec/RAIAAA | Relevant because it argues that accuracy considerations can also support ranking theory, so accuracy-style benchmarks do not automatically discriminate for Bayesianism. DOI listed: `10.1007/s10992-019-09518-8`. |
+
+**Result:** Used to pressure-test the defender's claim that ordinary cumulative-evidence and accuracy-style considerations uniquely or specially favor Bayesianism over Spohn-style ranking theory.

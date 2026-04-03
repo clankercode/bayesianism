@@ -5,3 +5,11 @@ __pycache__/
 ;shared/resources/*.pdf
 ;shared/resources/extracts/
 *swp
+
+# Rust build artifacts
+papers/epistemology-game/tools/agent-comms/rust/target/
+
+# Run logs and transient agent files
+papers/epistemology-game/runs/*/logs/*.log
+papers/epistemology-game/runs/*/logs/*.pid
+papers/epistemology-game/runs/*/logs/*.session

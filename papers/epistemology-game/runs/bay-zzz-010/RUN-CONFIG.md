@@ -1,0 +1,24 @@
+# Run Config
+
+- Shortcode: bay-zzz-010
+- Short prefix: bay-zzz
+- School: bayesianism
+- School abbreviation: bay
+- Started: 2026-04-04T05:26:19+11:00
+- First role: defender
+- Defender: Theron
+- Defender launcher: opencode
+- Defender model: zai-coding-plan/glm-5-turbo
+- Challenger: Ulyssa
+- Challenger launcher: opencode
+- Challenger model: zai-coding-plan/glm-5-turbo
+- Referee enabled: true
+- Referee: Valerian
+- Referee launcher: opencode
+- Referee model: zai-coding-plan/glm-5-turbo
+- Transcript pattern: <DDD>-epistgame-bayesianism.md
+- Transcript is append-only: yes
+- Rewind requires acceptance: yes
+- End requires mutual agreement: yes
+- Temp directory: /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/bay-zzz-010/tmp
+- Notes: 

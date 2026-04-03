@@ -1,0 +1,24 @@
+# Run Config
+
+- Shortcode: bay-xxx-001
+- Short prefix: bay-xxx
+- School: bayesianism
+- School abbreviation: bay
+- Started: 2026-04-04T04:39:59+11:00
+- First role: defender
+- Defender: Caelan
+- Defender launcher: codex
+- Defender model: gpt-5.4
+- Challenger: Delia
+- Challenger launcher: codex
+- Challenger model: gpt-5.4
+- Referee enabled: true
+- Referee: Elian
+- Referee launcher: codex
+- Referee model: gpt-5.4
+- Transcript pattern: <DDD>-epistgame-bayesianism.md
+- Transcript is append-only: yes
+- Rewind requires acceptance: yes
+- End requires mutual agreement: yes
+- Temp directory: /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/bay-xxx-001/tmp
+- Notes: 
