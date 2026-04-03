@@ -209,6 +209,8 @@ def _latex_math_to_typst(expr: str) -> str:
         (r"\\equiv",    r" equiv "),
         (r"\\leq",      r" <= "),
         (r"\\geq",      r" >= "),
+        (r"\\le(?![a-zA-Z])", r" <= "),
+        (r"\\ge(?![a-zA-Z])", r" >= "),
         (r"\\ll",       r" << "),
         (r"\\gg",       r" >> "),
         (r"\\in",       r" in "),
@@ -221,6 +223,7 @@ def _latex_math_to_typst(expr: str) -> str:
         # Logic
         (r"\\wedge",    r" and "),
         (r"\\lor",      r" or "),
+        (r"\\vee",      r" or "),
         (r"\\land",     r" and "),
         (r"\\lnot",     r" not "),
         (r"\\neg",      r" not "),
@@ -745,6 +748,34 @@ def extract_abstract_from_markdown(text: str) -> str:
     return match.group(1).strip()
 
 
+def strip_abstract_section_from_markdown(text: str) -> str:
+    """Remove the first markdown '## Abstract' section from the document body."""
+    return re.sub(
+        r"(?ms)^##\s+Abstract\s*\n+.*?(?=^##\s+|\Z)",
+        "",
+        text,
+        count=1,
+    ).strip()
+
+
+def strip_leading_title_block_from_markdown(text: str) -> str:
+    """Remove a leading markdown title block when using the Typst template.
+
+    This handles both:
+    - a simple leading `# Title`
+    - a combined markdown title block of the form produced by md_combine.py
+      (`# Title`, optional `### Subtitle`, optional metadata line, optional `---`)
+    """
+    text = re.sub(r"(?ms)\A#\s+.+?\n+(?=##\s+)", "", text, count=1)
+    text = re.sub(
+        r"(?ms)\A#\s+.+\n(?:###\s+.+\n)?(?:\n[^\n#][^\n]*\n)?(?:\n---\n+)?",
+        "",
+        text,
+        count=1,
+    )
+    return text.lstrip()
+
+
 def wrap_in_template(body: str, cfg: Config) -> str:
     """Wrap converted body in a typst document using the template."""
     template_path = cfg.template_path
@@ -901,8 +932,11 @@ def main(argv: list[str] | None = None) -> int:
     if not cfg.abstract:
         cfg.abstract = convert_markdown(extract_abstract_from_markdown(raw)).strip()
 
+    body_markdown = strip_leading_title_block_from_markdown(raw)
+    body_markdown = strip_abstract_section_from_markdown(body_markdown)
+
     print("Converting markdown to typst...")
-    converted = convert_markdown(raw)
+    converted = convert_markdown(body_markdown)
 
     print("Wrapping in template...")
     output = wrap_in_template(converted, cfg)
