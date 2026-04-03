@@ -6,11 +6,11 @@ The formal arguments in the preceding sections establish that Bayesian posterior
 
 ### 6.1 Demo 1: The Posterior Sensitivity Surface
 
-**What it shows.** The first demonstration computes P(H1|E) across a grid of catch-all parameter values and plots the result as a surface. The surface is the shape of the indeterminacy: how different could the posterior be, depending solely on what you assume about the catch-all?
+**What it shows.** The first demonstration computes $P(H_1 \mid E)$ across a grid of catch-all parameter values and plots the result as a surface. The surface is the shape of the indeterminacy: how different could the posterior be, depending solely on what you assume about the catch-all?
 
-**Setup.** The scenario has three named hypotheses about a phenomenon: H1 (the established theory, prior 0.45, likelihood 0.60), H2 (a newer rival, prior 0.20, likelihood 0.85), and H3 (an older theory, prior 0.10, likelihood 0.15). The catch-all prior P(H_c) varies from 0.01 to 0.50, representing everything from "I'm nearly sure one of my three theories is right" to "I'd give even odds that the truth is something I haven't thought of." The catch-all likelihood P(E|H_c) varies freely from 0 to 1. These are not absurd extremes: they span the range a thoughtful reasoner might consider defensible.
+**Setup.** The scenario has three named hypotheses about a phenomenon: $H_1$ (the established theory, prior 0.45, likelihood 0.60), $H_2$ (a newer rival, prior 0.20, likelihood 0.85), and $H_3$ (an older theory, prior 0.10, likelihood 0.15). The catch-all prior $P(H_c)$ varies from 0.01 to 0.50, representing everything from "I'm nearly sure one of my three theories is right" to "I'd give even odds that the truth is something I haven't thought of." The catch-all likelihood $P(E \mid H_c)$ varies freely from 0 to 1. These are not absurd extremes: they span the range a thoughtful reasoner might consider defensible.
 
-The named priors are rescaled proportionally at each grid point to sum to 1 - P(H_c), so the total probability remains 1 throughout.
+The named priors are rescaled proportionally at each grid point to sum to $1 - P(H_c)$, so the total probability remains 1 throughout.
 
 **Results.** Running `demos/demo1_sensitivity_surface.py` produces:
 
@@ -22,11 +22,11 @@ Key findings:
   confidence in the established theory ranges from 22.4% to 59.3%.
 ```
 
-A 37-percentage-point range. The difference between 22% and 59% confidence is not a rounding error; it is the difference between "this theory probably isn't right" and "this theory probably is right." The only thing that moves you from one end to the other is P(E|H_c) --- the parameter Section 2 argued cannot be assigned on any principled basis.
+A 37-percentage-point range. The difference between 22% and 59% confidence is not a rounding error; it is the difference between "this theory probably isn't right" and "this theory probably is right." The only thing that moves you from one end to the other is $P(E \mid H_c)$ --- the parameter Section 2 argued cannot be assigned on any principled basis.
 
 The saved surface plot (`demos/output/demo1_surface_H1.png`) makes this visual: the posterior is not a hill with a sharp peak but a sloped plateau, tilting in different directions depending on which catch-all parameters you happen to choose. There is no basin of attraction toward a unique answer.
 
-**The slice plots** (`demos/output/demo1_slices.png`) show three cross-sections at fixed P(H_c) values of 0.05, 0.15, and 0.35. At P(H_c) = 0.05, the spread is modest but still present. At P(H_c) = 0.35, the posteriors of all three theories fan dramatically as P(E|H_c) varies. The natural Bayesian response --- "just assign a small catch-all prior" --- reduces but does not eliminate the indeterminacy, and it purchases the reduction only by making a substantive commitment (that unconceived alternatives are very improbable) that has no Bayesian justification.
+**The slice plots** (`demos/output/demo1_slices.png`) show three cross-sections at fixed $P(H_c)$ values of 0.05, 0.15, and 0.35. At $P(H_c) = 0.05$, the spread is modest but still present. At $P(H_c) = 0.35$, the posteriors of all three theories fan dramatically as $P(E \mid H_c)$ varies. The natural Bayesian response --- "just assign a small catch-all prior" --- reduces but does not eliminate the indeterminacy, and it purchases the reduction only by making a substantive commitment (that unconceived alternatives are very improbable) that has no Bayesian justification.
 
 **Takeaway.** The first demonstration establishes the quantitative scale of the problem. A 37-percentage-point indeterminacy range, arising from a single unassignable parameter, across a scenario constructed to be representative rather than adversarial.
 
@@ -38,7 +38,7 @@ The saved surface plot (`demos/output/demo1_surface_H1.png`) makes this visual: 
 
 **What it shows.** Section 4.1 discussed the Bayesian convergence defense: given enough evidence, agents with different priors converge on the same posteriors. The second demonstration tests a version of this claim when the catch-all is present. Two agents, identical in every Bayesian-relevant way except for their catch-all likelihood, are fed the same sequence of evidence. Do they converge?
 
-**Setup.** Both agents share the same named-hypothesis priors and the same likelihoods for those hypotheses. They differ in exactly one number: Agent 1 assigns P(E|H_c) = 0.1 (the catch-all predicts the observed evidence poorly), while Agent 2 assigns P(E|H_c) = 0.8 (the catch-all predicts the evidence well). Both values are defensible. The difference is not irrationality on either agent's part --- it reflects genuinely different assessments of what unconceived theories might predict. They then receive a sequence of eight evidence items, all consistent with H1.
+**Setup.** Both agents share the same named-hypothesis priors and the same likelihoods for those hypotheses. They differ in exactly one number: Agent 1 assigns $P(E \mid H_c) = 0.1$ (the catch-all predicts the observed evidence poorly), while Agent 2 assigns $P(E \mid H_c) = 0.8$ (the catch-all predicts the evidence well). Both values are defensible. The difference is not irrationality on either agent's part --- it reflects genuinely different assessments of what unconceived theories might predict. They then receive a sequence of eight evidence items, all consistent with $H_1$.
 
 **Results.** Running `demos/demo2_divergent_agents.py` produces:
 
@@ -54,9 +54,9 @@ Final posteriors after all evidence:
   Trend: INCREASING
 ```
 
-After eight rounds of evidence, Agent 1 is 96% confident in H1. Agent 2 is only 21% confident in H1, with 78% of her probability on the catch-all. The divergence in their assessments of H1 grew from 0.18 after the first evidence item to 0.75 after the eighth --- more than four times larger. The trend is INCREASING, not decreasing.
+After eight rounds of evidence, Agent 1 is 96% confident in $H_1$. Agent 2 is only 21% confident in $H_1$, with 78% of her probability on the catch-all. The divergence in their assessments of $H_1$ grew from 0.18 after the first evidence item to 0.75 after the eighth --- more than four times larger. The trend is INCREASING, not decreasing.
 
-This is the opposite of convergence. Evidence that increases P(H1) for Agent 1 simultaneously increases P(H_c) for Agent 2, because each piece of evidence that confirms H1 (by Agent 1's lights) is also evidence that could have been predicted by the catch-all (by Agent 2's lights). The catch-all likelihood parameter is not washed out by evidence --- it is amplified by it.
+This is the opposite of convergence. Evidence that increases $P(H_1)$ for Agent 1 simultaneously increases $P(H_c)$ for Agent 2, because each piece of evidence that confirms $H_1$ (by Agent 1's lights) is also evidence that could have been predicted by the catch-all (by Agent 2's lights). The catch-all likelihood parameter is not washed out by evidence --- it is amplified by it.
 
 **Takeaway.** Two agents who are equally rational by every Bayesian standard, who see identical evidence and start with identical priors for named hypotheses, end with a 75-percentage-point gap in their confidence. The gap grows with each additional piece of evidence. No amount of evidence, in this setup, brings them together. This is what Section 4.1 must answer and does not.
 
@@ -98,25 +98,25 @@ The Bayesian machinery, applied in good faith with reasonable parameters, delive
 
 ### 6.4 Demo 4: Hypothesis Space Refinement
 
-**What it shows.** Section 5.2 argued that hypothesis space reformulation --- adding a newly conceived theory --- is the catch-all problem in disguise. When a scientist conceives a new hypothesis H3, she is in effect pulling H3 out of the catch-all and giving it an explicit prior and likelihood. But how much prior probability should H3 inherit? And how does this change the posteriors for H1 and H2, which were already established?
+**What it shows.** Section 5.2 argued that hypothesis space reformulation --- adding a newly conceived theory --- is the catch-all problem in disguise. When a scientist conceives a new hypothesis $H_3$, she is in effect pulling $H_3$ out of the catch-all and giving it an explicit prior and likelihood. But how much prior probability should $H_3$ inherit? And how does this change the posteriors for $H_1$ and $H_2$, which were already established?
 
 The fourth demonstration shows that these questions have no principled answer and that the choice of answer has substantial quantitative consequences.
 
-**Setup.** Before refinement: two named hypotheses H1 (prior 0.40, likelihood 0.70) and H2 (prior 0.25, likelihood 0.30), plus a catch-all (prior 0.35). A single evidence item E has been observed.
+**Setup.** Before refinement: two named hypotheses $H_1$ (prior 0.40, likelihood 0.70) and $H_2$ (prior 0.25, likelihood 0.30), plus a catch-all (prior 0.35). A single evidence item $E$ has been observed.
 
-After refinement: a researcher conceives H3 and pulls it out of the catch-all. Three redistribution strategies are considered, representing different assumptions about how much of the catch-all H3 was "worth":
+After refinement: a researcher conceives $H_3$ and pulls it out of the catch-all. Three redistribution strategies are considered, representing different assumptions about how much of the catch-all $H_3$ was "worth":
 
-- Conservative: H3 inherits 5% of the catch-all's prior (P(H3) = 0.0175)
-- Moderate: H3 inherits 30% of the catch-all's prior (P(H3) = 0.105)
-- Aggressive: H3 inherits 60% of the catch-all's prior (P(H3) = 0.21)
+- Conservative: $H_3$ inherits 5% of the catch-all's prior ($P(H_3) = 0.0175$)
+- Moderate: $H_3$ inherits 30% of the catch-all's prior ($P(H_3) = 0.105$)
+- Aggressive: $H_3$ inherits 60% of the catch-all's prior ($P(H_3) = 0.21$)
 
-For each strategy, H3's likelihood P(E|H3) also varies across 0.1, 0.5, and 0.9. The baseline catch-all likelihood is held at P(E|H_c) = 0.5 for the summary table.
+For each strategy, $H_3$'s likelihood $P(E \mid H_3)$ also varies across 0.1, 0.5, and 0.9. The baseline catch-all likelihood is held at $P(E \mid H_c) = 0.5$ for the summary table.
 
 **Results.** Running `demos/demo4_space_refinement.py` produces:
 
 ```
-Impact of refinement on P(H1|E) at P(E|Hc)=0.5:
-Strategy                                 P(E|H3)    Before     After      Shift
+Impact of refinement on $P(H_1 \mid E)$ at $P(E \mid H_c)=0.5$:
+Strategy                                 $P(E \mid H_3)$    Before     After      Shift
 --------------------------------------------------------------------------------
 Conservative (H3 gets 5% of Hc)          0.1        0.5283     0.5354     +0.0071
 Conservative (H3 gets 5% of Hc)          0.5        0.5283     0.5283     +0.0000
@@ -129,11 +129,11 @@ Aggressive (H3 gets 60% of Hc)           0.5        0.5283     0.5283     +0.000
 Aggressive (H3 gets 60% of Hc)           0.9        0.5283     0.4560     -0.0723
 ```
 
-The shift in P(H1|E) ranges from +10 percentage points (aggressive redistribution, H3 predicts E poorly) to -7 percentage points (aggressive redistribution, H3 predicts E well) --- a swing of up to 17 percentage points in confidence in an existing hypothesis, driven entirely by arbitrary choices about a newly conceived one.
+The shift in $P(H_1 \mid E)$ ranges from +10 percentage points (aggressive redistribution, $H_3$ predicts $E$ poorly) to -7 percentage points (aggressive redistribution, $H_3$ predicts $E$ well) --- a swing of up to 17 percentage points in confidence in an existing hypothesis, driven entirely by arbitrary choices about a newly conceived one.
 
-Notice the middle row of each strategy block: when P(E|H3) = P(E|H_c) = 0.5, the shift is exactly zero. This is not a coincidence. The "natural" choice of giving H3 the same likelihood as the residual catch-all produces no change, but only because it is tautologically consistent with what the catch-all already implied. Any deviation in either direction moves P(H1|E), with magnitude determined by how aggressively probability mass was redistributed --- a choice with no principled basis.
+Notice the middle row of each strategy block: when $P(E \mid H_3) = P(E \mid H_c) = 0.5$, the shift is exactly zero. This is not a coincidence. The "natural" choice of giving $H_3$ the same likelihood as the residual catch-all produces no change, but only because it is tautologically consistent with what the catch-all already implied. Any deviation in either direction moves $P(H_1 \mid E)$, with magnitude determined by how aggressively probability mass was redistributed --- a choice with no principled basis.
 
-**Takeaway.** Bayesian reasoning is not stable under hypothesis space refinement. Conceiving a new theory should, intuitively, increase the total quality of your epistemic situation without randomly reshuffling confidence in well-established theories. But the mathematics does not deliver this stability: up to a 10-percentage-point shift in confidence in H1 can result from what is, ontologically, just an act of naming something that was already possible. The instability is an artifact of the arbitrary redistribution required whenever catch-all probability mass is converted into named hypothesis probability.
+**Takeaway.** Bayesian reasoning is not stable under hypothesis space refinement. Conceiving a new theory should, intuitively, increase the total quality of your epistemic situation without randomly reshuffling confidence in well-established theories. But the mathematics does not deliver this stability: up to a 10-percentage-point shift in confidence in $H_1$ can result from what is, ontologically, just an act of naming something that was already possible. The instability is an artifact of the arbitrary redistribution required whenever catch-all probability mass is converted into named hypothesis probability.
 
 **Reproduce:** `demos/demo4_space_refinement.py`
 

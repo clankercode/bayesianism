@@ -6,21 +6,16 @@
   author: "Max Kaye, Claude Opus 4.6 (Anthropic), GPT-5.4 (OpenAI)",
   date: "2026",
   abstract: [
-    Bayesian epistemology, applied to open-world scientific reasoning, requires a catch-all hypothesis representing \"none of the above.\" We argue that the likelihood of this catch-all is irreducibly arbitrary, and that the resulting indeterminacy undermines Bayesianism's claim to be the \"logic of science.\"
-  ],
-  show-toc: true,
-)
-
-== Abstract
-
-Bayesian epistemology, applied to open-world scientific reasoning --- where the true theory may not yet have been conceived --- requires a catch-all hypothesis representing "none of the above." The catch-all carries a likelihood, $P(E  |  H_c)$: the probability of the evidence given that every considered theory is wrong. We argue that this likelihood is irreducibly arbitrary, and that the resulting indeterminacy undermines Bayesianism's claim to be the "logic of science."
+    Bayesian epistemology, applied to open-world scientific reasoning --- where the true theory may not yet have been conceived --- requires a catch-all hypothesis representing \"none of the above.\" The catch-all carries a likelihood, $P(E  |  H_c)$: the probability of the evidence given that every considered theory is wrong. We argue that this likelihood is irreducibly arbitrary, and that the resulting indeterminacy undermines Bayesianism's claim to be the \"logic of science.\"
 
 The Bayesian faces a trilemma. She can assign $P(E  |  H_c)$ a definite value (arbitrary, since the catch-all ranges over unconceived theories whose predictions are unknowable), leave it unspecified (reducing posteriors to functions of a free parameter rather than definite degrees of belief), or eliminate the catch-all by claiming exhaustiveness (historically falsified and equivalent to certainty that no unconceived alternative is true). Each horn is independently incompatible with Bayesian epistemology's strongest claims about open-world reasoning.
 
 We prove a Posterior Indeterminacy Theorem: in a representative scenario, the posterior of the leading hypothesis ranges from 22% to 59% (22.4% to 59.3% precisely) --- a 37-percentage-point spread --- depending solely on the catch-all likelihood. The relative ranking of named hypotheses is invariant (a limitation we state honestly), but absolute confidence and catch-all dominance are not. Under sequential updating, agents differing only in their catch-all assignment diverge to a 75-percentage-point gap. We steelman and rebut fourteen Bayesian defenses --- convergence, subjective coherence, maximum entropy, Solomonoff induction, model conditioning, calibration, imprecise probabilities, hierarchical Bayes, Bayesian nonparametrics, iterative model expansion, the Bayesian brain, PAC-Bayes learning theory, the pragmatic/decision-theoretic defense, and falsificationist Bayesianism --- showing each succeeds only where the catch-all is absent, and demonstrate that the catch-all problem, the problem of the priors, and hypothesis-space language dependence are one structural problem.
 
 The conclusion is not that Bayesian inference is useless --- it is a powerful consistency constraint and statistical tool. But it is not a general epistemology of science: it demands numerical precision about unconceived alternatives that the epistemic situation cannot supply.
-
+  ],
+  show-toc: true,
+)
 
 == 1. Setup: The Exhaustiveness Requirement
 
@@ -28,7 +23,7 @@ Any application of Bayes' theorem to scientific reasoning --- the kind that adju
 
 === 1.1 Bayes' Theorem and Its Preconditions
 
-Let $\{H_1, H_2, ..., H_n\}$ be a set of hypotheses and $E$ an observation. Bayes' theorem gives the posterior probability of any hypothesis $H_i$ conditional on $E$:
+Let ${H_1, H_2, ..., H_n}$ be a set of hypotheses and $E$ an observation. Bayes' theorem gives the posterior probability of any hypothesis $H_i$ conditional on $E$:
 
 $ P(H_i  |  E) = (P(E  |  H_i)   P(H_i))/(P(E)) $
 
@@ -36,7 +31,7 @@ where the total evidence is computed via the law of total probability:
 
 $ P(E) =  sum _(j=1)^(n) P(E  |  H_j)   P(H_j) $
 
-This second equation is the one that carries the hidden weight. The sum equals $P(E)$ _only if_ the hypotheses $\{H_1, ..., H_n\}$ form a *partition* of the possibility space: they must be mutually exclusive and jointly exhaustive. If the hypotheses do not exhaust the space --- if there is some possible state of the world not captured by any $H_j$ --- then the sum underestimates $P(E)$, the denominator is wrong, and the posteriors do not reflect the actual evidential situation.
+This second equation is the one that carries the hidden weight. The sum equals $P(E)$ _only if_ the hypotheses ${H_1, ..., H_n}$ form a *partition* of the possibility space: they must be mutually exclusive and jointly exhaustive. If the hypotheses do not exhaust the space --- if there is some possible state of the world not captured by any $H_j$ --- then the sum underestimates $P(E)$, the denominator is wrong, and the posteriors do not reflect the actual evidential situation.
 
 This is not a controversial claim. It is a precondition stated in every rigorous textbook treatment. Earman illustrates the difficulty vividly: when Einstein first proposed general relativity, physicists "had only the dimmest idea of what was contained in the portion of possibility space denoted by ¬GTR, and thus their assessments of the probability of GTR were ill informed in the worst way" (Earman 1992, Ch. 2, §9, p. 57). The negation ¬GTR is precisely our catch-all — the disjunction of every alternative to the theory under evaluation.
 
@@ -62,7 +57,7 @@ Now consider the setting Bayesians care about most: evaluating competing scienti
 
 The hypothesis space is not closed. There exist physical theories she has not conceived --- general relativity will not be published for another fifteen years. Her set of hypotheses does not partition the space of possible physical theories, because that space includes theories no one has yet imagined.
 
-This is the open-world setting. The hypotheses $\{H_1, ..., H_n\}$ are the currently conceived theories, and the exhaustiveness requirement fails. To apply Bayes' theorem, she must introduce a catch-all: some hypothesis $H_c$ that stands for "none of my current theories is correct."
+This is the open-world setting. The hypotheses ${H_1, ..., H_n}$ are the currently conceived theories, and the exhaustiveness requirement fails. To apply Bayes' theorem, she must introduce a catch-all: some hypothesis $H_c$ that stands for "none of my current theories is correct."
 
 The need for $H_c$ is not optional. Without it, the sum $ sum  P(E  |  H_j) P(H_j)$ does not equal $P(E)$, and the posterior calculation is simply invalid. The agent who omits the catch-all is not making a simplifying assumption --- she is making a mathematical error.
 
@@ -70,9 +65,9 @@ The need for $H_c$ is not optional. Without it, the sum $ sum  P(E  |  H_j) P(H_
 
 A natural response is to define the catch-all as the negation of the named hypotheses:
 
-$ H_c  equiv   not (H_1  or  H_2  or  dots.c  or  H_n) $
+$ H_c  equiv   not (H_1  o dot r  H_2  o dot r  dots.c  o dot r  H_n) $
 
-This makes $\{H_1, ..., H_n, H_c\}$ a partition by logical construction, and the sum becomes:
+This makes ${H_1, ..., H_n, H_c}$ a partition by logical construction, and the sum becomes:
 
 $ P(E) =  sum _(j=1)^(n) P(E  |  H_j)   P(H_j) + P(E  |  H_c)   P(H_c) $
 
@@ -110,7 +105,7 @@ The open-world nature of scientific reasoning is not an abstract philosophical w
 
 *Heat.* In the eighteenth century, the dominant theory of heat was the caloric theory, which treated heat as a subtle material fluid. The kinetic theory of heat --- which treats heat as molecular motion, something categorically different from a substance --- was not among the seriously conceived alternatives. A Bayesian agent in 1780 who partitioned the space into caloric and a catch-all would have needed to assign $P(E  |  H_c)$ for the unconceived kinetic theory. Whatever value she chose would have been a guess about a theory she could not describe. (Note: phlogiston was a distinct theory of _combustion_, not of heat per se; the caloric vs. kinetic contrast is the correct example for heat as a substance vs. process.)
 
-*Gravity.* A Newtonian physicist in 1900 had one theory of gravity and no conceived alternative. The hypothesis space was effectively $\{$Newtonian gravity, something else$\}$. The "something else" --- general relativity --- would require a fundamentally new geometry of spacetime that was not merely a correction to Newton but a reconceptualization of what gravity _is_. No assignment of $P(E  |  H_c)$ could have reflected the content of a theory that required concepts (Riemannian geometry, the equivalence principle, dynamical spacetime) that did not yet exist as physical ideas.
+*Gravity.* A Newtonian physicist in 1900 had one theory of gravity and no conceived alternative. The hypothesis space was effectively ${$Newtonian gravity, something else$}$. The "something else" --- general relativity --- would require a fundamentally new geometry of spacetime that was not merely a correction to Newton but a reconceptualization of what gravity _is_. No assignment of $P(E  |  H_c)$ could have reflected the content of a theory that required concepts (Riemannian geometry, the equivalence principle, dynamical spacetime) that did not yet exist as physical ideas.
 
 *Classical vs. quantum mechanics.* The transition from classical to quantum mechanics was not a case of choosing between well-specified alternatives. Quantum mechanics introduced a new mathematical framework (Hilbert spaces, operator algebras, the Born rule) that was not obtainable by modifying classical mechanics in any obvious way. A classical physicist's catch-all was supposed to cover _this_ --- a theory with a categorically different structure from anything in the existing space.
 
@@ -138,7 +133,7 @@ We have argued for three claims:
 
 + *Bayes' theorem requires a partition.* The sum $ sum  P(E  |  H_j) P(H_j) = P(E)$ holds only when the hypotheses are jointly exhaustive. This is a mathematical fact, not a philosophical position.
 
-+ *Scientific reasoning is open-world.* The historically interesting cases of theory choice involve hypothesis spaces that are not exhaustive, because the true theory may not yet have been conceived. The logical partition maneuver (defining $H_c =  not (H_1  or  dots.c  or  H_n)$) does not escape this --- it shifts the problem to assigning $P(E  |  H_c)$.
++ *Scientific reasoning is open-world.* The historically interesting cases of theory choice involve hypothesis spaces that are not exhaustive, because the true theory may not yet have been conceived. The logical partition maneuver (defining $H_c =  not (H_1  o dot r  dots.c  o dot r  H_n)$) does not escape this --- it shifts the problem to assigning $P(E  |  H_c)$.
 
 + *The mismatch is specific to Bayesianism.* Every epistemic framework faces unconceived alternatives, but only frameworks that require quantitative likelihoods for the catch-all are forced to supply a number where no number exists.
 
@@ -168,7 +163,7 @@ Shimony's "tempering condition" represents the most sophisticated version of thi
 
 The problem is not that the estimate might be wrong. All probability assignments might be wrong. The problem is that $P(E  |  H_c)$ may have a well-defined value in principle --- it is, after all, a weighted average over the true distribution within $H_c$ --- but this value is structurally inaccessible to anyone who doesn't already know which unconceived hypotheses exist.
 
-Consider what $H_c$ actually is. It is the disjunction of every hypothesis not in $\{H_1, ..., H_n\}$ -- every unconceived theory, every variant of conceived theories that no one has articulated, every possible explanation for the evidence that has not yet entered anyone's imagination. $P(E  |  H_c)$ is not a single likelihood. It is a weighted average:
+Consider what $H_c$ actually is. It is the disjunction of every hypothesis not in ${H_1, ..., H_n}$ -- every unconceived theory, every variant of conceived theories that no one has articulated, every possible explanation for the evidence that has not yet entered anyone's imagination. $P(E  |  H_c)$ is not a single likelihood. It is a weighted average:
 
 $ P(E  |  H_c) =  sum _(j) P(E  |  H_j^*)  dot  P(H_j^*  |  H_c) $
 
@@ -231,7 +226,7 @@ There are three versions of this move, and each deserves separate consideration.
 
 ==== C1: The Logical Partition
 
-Define $H_c =  not (H_1  or  dots.c  or  H_n)$. Now $\{H_1, ..., H_n, H_c\}$ is logically exhaustive by construction. Problem solved?
+Define $H_c =  not (H_1  o dot r  dots.c  o dot r  H_n)$. Now ${H_1, ..., H_n, H_c}$ is logically exhaustive by construction. Problem solved?
 
 No. As Section 1 established, this move is purely syntactic. It guarantees exhaustiveness but does nothing to eliminate the need for $P(E  |  H_c)$. The catch-all hypothesis is still present; it has merely been given a logical definition rather than a substantive one. We still need a likelihood for it, and all the problems of Horn A apply with full force. The logical partition does not dissolve the trilemma -- it restates it using a negation sign.
 
@@ -317,7 +312,7 @@ We also prove, and state honestly, a structural limitation of this result: the c
 
 === 3.1 Setup and Notation
 
-We work with a hypothesis space $cal(H) = \{H_1, ..., H_n, H_c\}$, where the $H_i$ are named (conceived) hypotheses and $H_c$ is the catch-all. Denote:
+We work with a hypothesis space $cal(H) = {H_1, ..., H_n, H_c}$, where the $H_i$ are named (conceived) hypotheses and $H_c$ is the catch-all. Denote:
 
 - $p_i = P(H_i)$ for the named priors, $p_c = P(H_c)$ for the catch-all prior, with $ sum _(i=1)^(n) p_i + p_c = 1$.
 - $l_i = P(E  |  H_i)$ for the named likelihoods.
@@ -336,7 +331,7 @@ _and for the catch-all:_
 
 $ P(H_c  |  E) = (p_c   lambda)/(S + p_c   lambda) $
 
-_Proof._ By Bayes' theorem, $P(H_i  |  E) = P(E  |  H_i)   P(H_i) / P(E)$. The total evidence, by the law of total probability applied to the partition $\{H_1, ..., H_n, H_c\}$, is:
+_Proof._ By Bayes' theorem, $P(H_i  |  E) = P(E  |  H_i)   P(H_i) / P(E)$. The total evidence, by the law of total probability applied to the partition ${H_1, ..., H_n, H_c}$, is:
 
 $ P(E) =  sum _(j=1)^(n) P(E  |  H_j)   P(H_j) + P(E  |  H_c)   P(H_c) = S + p_c   lambda $
 
@@ -464,7 +459,7 @@ Moreover, the divergence _increases_ over time. After the first evidence item, t
 
 This directly challenges the most common Bayesian defense of prior sensitivity: that differences in priors are swamped by sufficient evidence (Savage 1954; Edwards, Lindman, and Savage 1963, pp. 193--242). The convergence theorems apply to agents who differ in their priors but agree on the likelihood function. When agents differ in $lambda$ --- a likelihood, not a prior --- the convergence theorems do not apply. There is no theorem guaranteeing that agents with different catch-all likelihoods converge, and the demonstration shows they do not. The "priors wash out" defense is a defense against a different problem.
 
-Unlike a coin whose bias can be estimated from data, $lambda$ is not an empirical parameter. No sequence of observations constrains it, because any observation is consistent with any $lambda  in  [0,1]$. The catch-all says "the true theory is something I haven't thought of," and no amount of evidence tells you what that unconceived theory would predict about the next observation. The divergence between agents with different $lambda$ values is therefore permanent and principled, not a temporary disagreement that evidence could resolve.
+Unlike a coin whose bias can be estimated from data, $lambda$ is not an empirical parameter. No sequence of observations constrains it, because any observation is consistent with any $lambda  i dot n  [0,1]$. The catch-all says "the true theory is something I haven't thought of," and no amount of evidence tells you what that unconceived theory would predict about the next observation. The divergence between agents with different $lambda$ values is therefore permanent and principled, not a temporary disagreement that evidence could resolve.
 
 === 3.9 Honest Assessment
 
@@ -597,7 +592,7 @@ The MaxEnt defense encounters three problems specific to the catch-all, each ind
 
 *First, MaxEnt requires a well-defined outcome space.* The entropy $H = - sum  p_i  log  p_i$ is defined over a set of mutually exclusive outcomes. For MaxEnt to yield a distribution over what the catch-all predicts, we need to specify the space of possible predictions. But the catch-all is the disjunction of all unconceived hypotheses. We do not know what these hypotheses are, so we cannot enumerate their predictions. The outcome space is undefined, and entropy cannot be maximized over an undefined space.
 
-One might try defining the outcome space as $\{E,  not  E\}$, yielding $P(E  |  H_c) = 0.5$ from MaxEnt. But this assumes a binary partition of outcomes, which is itself an arbitrary choice. The evidence might be a continuous measurement or a complex dataset. The choice of partition determines the MaxEnt solution, and this choice is unconstrained by the principle.
+One might try defining the outcome space as ${E,  not  E}$, yielding $P(E  |  H_c) = 0.5$ from MaxEnt. But this assumes a binary partition of outcomes, which is itself an arbitrary choice. The evidence might be a continuous measurement or a complex dataset. The choice of partition determines the MaxEnt solution, and this choice is unconstrained by the principle.
 
 *Second, MaxEnt is language-dependent.* This is the lesson of Bertrand's paradox and van Fraassen's cube factory (van Fraassen 1989, Ch. 12). In Bertrand's paradox, asking "what is the probability that a random chord of a circle exceeds the side of the inscribed equilateral triangle?" yields different answers depending on whether randomness is defined over the chord's midpoint, its endpoints, or its distance from the center. Each parameterization satisfies MaxEnt but gives a different answer.
 
@@ -743,7 +738,7 @@ The hierarchical Bayes defense is a more sophisticated version of Horn A (assign
 
 *Second, the strategy invites an infinite regress.* If the hyperprior $pi(lambda)$ is itself unjustified, the natural Bayesian response is to put a hyper-hyperprior on its parameters --- a prior on $alpha$ and $beta$ --- and marginalize again. But this hyper-hyperprior faces the same challenge. The regress must terminate somewhere in an unjustified distributional choice. At whatever level it terminates, the arbitrariness that the hierarchy was meant to absorb reappears. The regress does not resolve the problem; it postpones it.
 
-*Third, marginalizing over $lambda$ with a given hyperprior produces a weighted average of posteriors --- weighted by the hyperprior.* If the hyperprior is uniform, the marginalized posterior is simply the average of $P(H_i  |  E, lambda)$ over $lambda  in  [0, 1]$. This average is a definite number, but it inherits its definiteness from the hyperprior, not from the evidence or the structure of the problem. Change the hyperprior, and the average changes. The marginalization has converted the _visible_ arbitrariness of choosing $lambda$ into the _hidden_ arbitrariness of choosing $pi(lambda)$. This is a loss of transparency, not a gain of justification.
+*Third, marginalizing over $lambda$ with a given hyperprior produces a weighted average of posteriors --- weighted by the hyperprior.* If the hyperprior is uniform, the marginalized posterior is simply the average of $P(H_i  |  E, lambda)$ over $lambda  i dot n  [0, 1]$. This average is a definite number, but it inherits its definiteness from the hyperprior, not from the evidence or the structure of the problem. Change the hyperprior, and the average changes. The marginalization has converted the _visible_ arbitrariness of choosing $lambda$ into the _hidden_ arbitrariness of choosing $pi(lambda)$. This is a loss of transparency, not a gain of justification.
 
 *Fourth, this is essentially Horn A in distributional clothing.* Horn A's core problem is that assigning a definite value to $P(E  |  H_c)$ is arbitrary because the quantity is structurally inaccessible. The hierarchical move replaces the definite value with a definite distribution --- but a definite distribution over an inaccessible quantity is no more justified than a definite value. The arbitrariness has been spread across a distribution rather than concentrated in a point. This may produce more "reasonable-looking" posteriors (by averaging over the extremes), but the reasonableness is an artifact of the averaging, not a reflection of epistemic access to what unconceived theories predict.
 
@@ -789,7 +784,7 @@ The strongest version: "You are attacking a straw Bayesian who picks a hypothesi
 
 The iterative defense has genuine force as a description of Bayesian _practice_, but it does not resolve the catch-all problem for Bayesian _epistemology_. Four issues:
 
-*First, at every snapshot, the catch-all problem is fully present.* The agent at time $t$ has a model $\{H_1, ..., H_n, H_c\}$ and needs posteriors. Those posteriors depend on $P(E  |  H_c)$. The fact that the agent will later expand the model does not help her _now_. At every time step, the formalism demands a number it cannot supply. The iterative defense defers the problem rather than solving it; it trades one instance of the catch-all problem for a sequence of instances.
+*First, at every snapshot, the catch-all problem is fully present.* The agent at time $t$ has a model ${H_1, ..., H_n, H_c}$ and needs posteriors. Those posteriors depend on $P(E  |  H_c)$. The fact that the agent will later expand the model does not help her _now_. At every time step, the formalism demands a number it cannot supply. The iterative defense defers the problem rather than solving it; it trades one instance of the catch-all problem for a sequence of instances.
 
 *Second, the anomaly detection step is extra-Bayesian.* What triggers model expansion? Not Bayes' theorem --- Bayes' theorem has no "model failure" output. The decision to expand the model is driven by posterior predictive checks, residual analysis, or domain expertise --- all of which are judgments that sit outside the Bayesian calculus. If the justification for Bayesian epistemology is "Bayes plus extra-Bayesian anomaly detection," then the epistemological work is partly non-Bayesian, and the claim that Bayesianism is "the logic of science" is weakened.
 
@@ -995,7 +990,7 @@ The catch-all problem, the problem of the priors, and the language-dependence of
 
 The "problem of the priors" is among the oldest objections to Bayesianism: how should an agent choose their initial probability distribution? Subjectivists answer that any coherent prior is permissible; objectivists seek constraints from symmetry, entropy, or other formal principles. The debate has generated an enormous literature and remains unresolved (see, e.g., Howson and Urbach 2006, 3rd ed., for a comprehensive treatment from the subjectivist perspective; Earman 1992, Chs. 3--6, for a critical survey). We argue that, in open-world settings, this debate reduces to the catch-all problem.
 
-Consider an agent choosing a prior over the extended hypothesis space $\{H_1, ..., H_n, H_c\}$, where $H_c$ is the catch-all. She must distribute unit probability mass across these hypotheses. Whatever she assigns to the named hypotheses, the remainder goes to $H_c$: $P(H_c) = 1 -  sum _(i=1)^n P(H_i)$. The question "what prior should I assign to $H_1$?" is therefore inseparable from "how much prior mass should $H_c$ get?" -- and the latter is the catch-all problem applied to priors rather than likelihoods.
+Consider an agent choosing a prior over the extended hypothesis space ${H_1, ..., H_n, H_c}$, where $H_c$ is the catch-all. She must distribute unit probability mass across these hypotheses. Whatever she assigns to the named hypotheses, the remainder goes to $H_c$: $P(H_c) = 1 -  sum _(i=1)^n P(H_i)$. The question "what prior should I assign to $H_1$?" is therefore inseparable from "how much prior mass should $H_c$ get?" -- and the latter is the catch-all problem applied to priors rather than likelihoods.
 
 This is already well understood, if not always framed this way. But the deeper point is that the prior problem and the likelihood problem interact multiplicatively. Recall from Section 1 that the posterior for any named hypothesis $H_i$ is:
 
@@ -1021,7 +1016,7 @@ The standard framing of the priors debate obscures this coupling. Discussions of
 
 === 5.2 Hypothesis-Space Reformulation Is the Catch-All Problem
 
-A second classical difficulty for Bayesianism is language dependence: different ways of carving up the hypothesis space yield different posteriors. If I partition the space into $\{H_1, H_2, H_c\}$ and you partition it into $\{H_1, H_2, H_3, H_c'\}$ -- where $H_3$ is a hypothesis you have extracted from my catch-all, so $H_c' = H_c  without  H_3$ -- we will generally reach different conclusions from the same evidence, even if we agree on everything else. This is the problem of hypothesis-space reformulation, and it is standardly presented as a problem about _partitioning_: the Bayesian formalism treats partitions as given, but different partitions produce different answers (see van Fraassen 1989, esp. Chs. 12--13, on symmetry, indifference, and language dependence in probabilistic reasoning).
+A second classical difficulty for Bayesianism is language dependence: different ways of carving up the hypothesis space yield different posteriors. If I partition the space into ${H_1, H_2, H_c}$ and you partition it into ${H_1, H_2, H_3, H_c'}$ -- where $H_3$ is a hypothesis you have extracted from my catch-all, so $H_c' = H_c  without  H_3$ -- we will generally reach different conclusions from the same evidence, even if we agree on everything else. This is the problem of hypothesis-space reformulation, and it is standardly presented as a problem about _partitioning_: the Bayesian formalism treats partitions as given, but different partitions produce different answers (see van Fraassen 1989, esp. Chs. 12--13, on symmetry, indifference, and language dependence in probabilistic reasoning).
 
 We argue that the root cause is not partitioning per se but the catch-all. Different partitions create different catch-alls, and catch-all likelihoods are arbitrary. The reformulation problem _reduces to_ the catch-all problem.
 
@@ -1029,11 +1024,11 @@ We argue that the root cause is not partitioning per se but the catch-all. Diffe
 
 Take the scenario from our verification computations. Before refinement, an agent has:
 
-- Hypotheses: $\{H_1, H_2, H_c\}$
+- Hypotheses: ${H_1, H_2, H_c}$
 - Priors: $P(H_1) = 0.40$, $P(H_2) = 0.25$, $P(H_c) = 0.35$
 - Likelihoods: $P(E  |  H_1) = 0.7$, $P(E  |  H_2) = 0.3$, $P(E  |  H_c) = lambda$
 
-She then "discovers" a new hypothesis $H_3$ -- that is, she conceives of a theory that was previously part of the undifferentiated catch-all. She refines her space to $\{H_1, H_2, H_3, H_c'\}$, allocating some of $H_c$'s prior to $H_3$: say $P(H_3) = 0.15$, $P(H_c') = 0.20$ (the remaining catch-all). Everything about $H_1$ and $H_2$ stays the same. The only thing that has changed is that a piece of the catch-all has been given a name, a prior, and -- crucially -- its own likelihood $P(E  |  H_3)$.
+She then "discovers" a new hypothesis $H_3$ -- that is, she conceives of a theory that was previously part of the undifferentiated catch-all. She refines her space to ${H_1, H_2, H_3, H_c'}$, allocating some of $H_c$'s prior to $H_3$: say $P(H_3) = 0.15$, $P(H_c') = 0.20$ (the remaining catch-all). Everything about $H_1$ and $H_2$ stays the same. The only thing that has changed is that a piece of the catch-all has been given a name, a prior, and -- crucially -- its own likelihood $P(E  |  H_3)$.
 
 The question is: how does this refinement affect the posterior of $H_1$?
 
@@ -1117,11 +1112,11 @@ The formal arguments in the preceding sections establish that Bayesian posterior
 #line(length: 100%)
 === 6.1 Demo 1: The Posterior Sensitivity Surface
 
-*What it shows.* The first demonstration computes P(H1|E) across a grid of catch-all parameter values and plots the result as a surface. The surface is the shape of the indeterminacy: how different could the posterior be, depending solely on what you assume about the catch-all?
+*What it shows.* The first demonstration computes $P(H_1  |  E)$ across a grid of catch-all parameter values and plots the result as a surface. The surface is the shape of the indeterminacy: how different could the posterior be, depending solely on what you assume about the catch-all?
 
-*Setup.* The scenario has three named hypotheses about a phenomenon: H1 (the established theory, prior 0.45, likelihood 0.60), H2 (a newer rival, prior 0.20, likelihood 0.85), and H3 (an older theory, prior 0.10, likelihood 0.15). The catch-all prior P(H_c) varies from 0.01 to 0.50, representing everything from "I'm nearly sure one of my three theories is right" to "I'd give even odds that the truth is something I haven't thought of." The catch-all likelihood P(E|H_c) varies freely from 0 to 1. These are not absurd extremes: they span the range a thoughtful reasoner might consider defensible.
+*Setup.* The scenario has three named hypotheses about a phenomenon: $H_1$ (the established theory, prior 0.45, likelihood 0.60), $H_2$ (a newer rival, prior 0.20, likelihood 0.85), and $H_3$ (an older theory, prior 0.10, likelihood 0.15). The catch-all prior $P(H_c)$ varies from 0.01 to 0.50, representing everything from "I'm nearly sure one of my three theories is right" to "I'd give even odds that the truth is something I haven't thought of." The catch-all likelihood $P(E  |  H_c)$ varies freely from 0 to 1. These are not absurd extremes: they span the range a thoughtful reasoner might consider defensible.
 
-The named priors are rescaled proportionally at each grid point to sum to 1 - P(H_c), so the total probability remains 1 throughout.
+The named priors are rescaled proportionally at each grid point to sum to $1 - P(H_c)$, so the total probability remains 1 throughout.
 
 *Results.* Running `demos/demo1_sensitivity_surface.py` produces:
 
@@ -1135,11 +1130,11 @@ Key findings:
 ```
 
 
-A 37-percentage-point range. The difference between 22% and 59% confidence is not a rounding error; it is the difference between "this theory probably isn't right" and "this theory probably is right." The only thing that moves you from one end to the other is P(E|H_c) --- the parameter Section 2 argued cannot be assigned on any principled basis.
+A 37-percentage-point range. The difference between 22% and 59% confidence is not a rounding error; it is the difference between "this theory probably isn't right" and "this theory probably is right." The only thing that moves you from one end to the other is $P(E  |  H_c)$ --- the parameter Section 2 argued cannot be assigned on any principled basis.
 
 The saved surface plot (`demos/output/demo1_surface_H1.png`) makes this visual: the posterior is not a hill with a sharp peak but a sloped plateau, tilting in different directions depending on which catch-all parameters you happen to choose. There is no basin of attraction toward a unique answer.
 
-*The slice plots* (`demos/output/demo1_slices.png`) show three cross-sections at fixed P(H_c) values of 0.05, 0.15, and 0.35. At P(H_c) = 0.05, the spread is modest but still present. At P(H_c) = 0.35, the posteriors of all three theories fan dramatically as P(E|H_c) varies. The natural Bayesian response --- "just assign a small catch-all prior" --- reduces but does not eliminate the indeterminacy, and it purchases the reduction only by making a substantive commitment (that unconceived alternatives are very improbable) that has no Bayesian justification.
+*The slice plots* (`demos/output/demo1_slices.png`) show three cross-sections at fixed $P(H_c)$ values of 0.05, 0.15, and 0.35. At $P(H_c) = 0.05$, the spread is modest but still present. At $P(H_c) = 0.35$, the posteriors of all three theories fan dramatically as $P(E  |  H_c)$ varies. The natural Bayesian response --- "just assign a small catch-all prior" --- reduces but does not eliminate the indeterminacy, and it purchases the reduction only by making a substantive commitment (that unconceived alternatives are very improbable) that has no Bayesian justification.
 
 *Takeaway.* The first demonstration establishes the quantitative scale of the problem. A 37-percentage-point indeterminacy range, arising from a single unassignable parameter, across a scenario constructed to be representative rather than adversarial.
 
@@ -1150,7 +1145,7 @@ The saved surface plot (`demos/output/demo1_surface_H1.png`) makes this visual: 
 
 *What it shows.* Section 4.1 discussed the Bayesian convergence defense: given enough evidence, agents with different priors converge on the same posteriors. The second demonstration tests a version of this claim when the catch-all is present. Two agents, identical in every Bayesian-relevant way except for their catch-all likelihood, are fed the same sequence of evidence. Do they converge?
 
-*Setup.* Both agents share the same named-hypothesis priors and the same likelihoods for those hypotheses. They differ in exactly one number: Agent 1 assigns P(E|H_c) = 0.1 (the catch-all predicts the observed evidence poorly), while Agent 2 assigns P(E|H_c) = 0.8 (the catch-all predicts the evidence well). Both values are defensible. The difference is not irrationality on either agent's part --- it reflects genuinely different assessments of what unconceived theories might predict. They then receive a sequence of eight evidence items, all consistent with H1.
+*Setup.* Both agents share the same named-hypothesis priors and the same likelihoods for those hypotheses. They differ in exactly one number: Agent 1 assigns $P(E  |  H_c) = 0.1$ (the catch-all predicts the observed evidence poorly), while Agent 2 assigns $P(E  |  H_c) = 0.8$ (the catch-all predicts the evidence well). Both values are defensible. The difference is not irrationality on either agent's part --- it reflects genuinely different assessments of what unconceived theories might predict. They then receive a sequence of eight evidence items, all consistent with $H_1$.
 
 *Results.* Running `demos/demo2_divergent_agents.py` produces:
 
@@ -1168,9 +1163,9 @@ Final posteriors after all evidence:
 ```
 
 
-After eight rounds of evidence, Agent 1 is 96% confident in H1. Agent 2 is only 21% confident in H1, with 78% of her probability on the catch-all. The divergence in their assessments of H1 grew from 0.18 after the first evidence item to 0.75 after the eighth --- more than four times larger. The trend is INCREASING, not decreasing.
+After eight rounds of evidence, Agent 1 is 96% confident in $H_1$. Agent 2 is only 21% confident in $H_1$, with 78% of her probability on the catch-all. The divergence in their assessments of $H_1$ grew from 0.18 after the first evidence item to 0.75 after the eighth --- more than four times larger. The trend is INCREASING, not decreasing.
 
-This is the opposite of convergence. Evidence that increases P(H1) for Agent 1 simultaneously increases P(H_c) for Agent 2, because each piece of evidence that confirms H1 (by Agent 1's lights) is also evidence that could have been predicted by the catch-all (by Agent 2's lights). The catch-all likelihood parameter is not washed out by evidence --- it is amplified by it.
+This is the opposite of convergence. Evidence that increases $P(H_1)$ for Agent 1 simultaneously increases $P(H_c)$ for Agent 2, because each piece of evidence that confirms $H_1$ (by Agent 1's lights) is also evidence that could have been predicted by the catch-all (by Agent 2's lights). The catch-all likelihood parameter is not washed out by evidence --- it is amplified by it.
 
 *Takeaway.* Two agents who are equally rational by every Bayesian standard, who see identical evidence and start with identical priors for named hypotheses, end with a 75-percentage-point gap in their confidence. The gap grows with each additional piece of evidence. No amount of evidence, in this setup, brings them together. This is what Section 4.1 must answer and does not.
 
@@ -1212,26 +1207,26 @@ The Bayesian machinery, applied in good faith with reasonable parameters, delive
 #line(length: 100%)
 === 6.4 Demo 4: Hypothesis Space Refinement
 
-*What it shows.* Section 5.2 argued that hypothesis space reformulation --- adding a newly conceived theory --- is the catch-all problem in disguise. When a scientist conceives a new hypothesis H3, she is in effect pulling H3 out of the catch-all and giving it an explicit prior and likelihood. But how much prior probability should H3 inherit? And how does this change the posteriors for H1 and H2, which were already established?
+*What it shows.* Section 5.2 argued that hypothesis space reformulation --- adding a newly conceived theory --- is the catch-all problem in disguise. When a scientist conceives a new hypothesis $H_3$, she is in effect pulling $H_3$ out of the catch-all and giving it an explicit prior and likelihood. But how much prior probability should $H_3$ inherit? And how does this change the posteriors for $H_1$ and $H_2$, which were already established?
 
 The fourth demonstration shows that these questions have no principled answer and that the choice of answer has substantial quantitative consequences.
 
-*Setup.* Before refinement: two named hypotheses H1 (prior 0.40, likelihood 0.70) and H2 (prior 0.25, likelihood 0.30), plus a catch-all (prior 0.35). A single evidence item E has been observed.
+*Setup.* Before refinement: two named hypotheses $H_1$ (prior 0.40, likelihood 0.70) and $H_2$ (prior 0.25, likelihood 0.30), plus a catch-all (prior 0.35). A single evidence item $E$ has been observed.
 
-After refinement: a researcher conceives H3 and pulls it out of the catch-all. Three redistribution strategies are considered, representing different assumptions about how much of the catch-all H3 was "worth":
+After refinement: a researcher conceives $H_3$ and pulls it out of the catch-all. Three redistribution strategies are considered, representing different assumptions about how much of the catch-all $H_3$ was "worth":
 
-- Conservative: H3 inherits 5% of the catch-all's prior (P(H3) = 0.0175)
-- Moderate: H3 inherits 30% of the catch-all's prior (P(H3) = 0.105)
-- Aggressive: H3 inherits 60% of the catch-all's prior (P(H3) = 0.21)
+- Conservative: $H_3$ inherits 5% of the catch-all's prior ($P(H_3) = 0.0175$)
+- Moderate: $H_3$ inherits 30% of the catch-all's prior ($P(H_3) = 0.105$)
+- Aggressive: $H_3$ inherits 60% of the catch-all's prior ($P(H_3) = 0.21$)
 
-For each strategy, H3's likelihood P(E|H3) also varies across 0.1, 0.5, and 0.9. The baseline catch-all likelihood is held at P(E|H_c) = 0.5 for the summary table.
+For each strategy, $H_3$'s likelihood $P(E  |  H_3)$ also varies across 0.1, 0.5, and 0.9. The baseline catch-all likelihood is held at $P(E  |  H_c) = 0.5$ for the summary table.
 
 *Results.* Running `demos/demo4_space_refinement.py` produces:
 
 
 ```
-Impact of refinement on P(H1|E) at P(E|Hc)=0.5:
-Strategy                                 P(E|H3)    Before     After      Shift
+Impact of refinement on $P(H_1  |  E)$ at $P(E  |  H_c)=0.5$:
+Strategy                                 $P(E  |  H_3)$    Before     After      Shift
 --------------------------------------------------------------------------------
 Conservative (H3 gets 5% of Hc)          0.1        0.5283     0.5354     +0.0071
 Conservative (H3 gets 5% of Hc)          0.5        0.5283     0.5283     +0.0000
@@ -1245,11 +1240,11 @@ Aggressive (H3 gets 60% of Hc)           0.9        0.5283     0.4560     -0.072
 ```
 
 
-The shift in P(H1|E) ranges from +10 percentage points (aggressive redistribution, H3 predicts E poorly) to -7 percentage points (aggressive redistribution, H3 predicts E well) --- a swing of up to 17 percentage points in confidence in an existing hypothesis, driven entirely by arbitrary choices about a newly conceived one.
+The shift in $P(H_1  |  E)$ ranges from +10 percentage points (aggressive redistribution, $H_3$ predicts $E$ poorly) to -7 percentage points (aggressive redistribution, $H_3$ predicts $E$ well) --- a swing of up to 17 percentage points in confidence in an existing hypothesis, driven entirely by arbitrary choices about a newly conceived one.
 
-Notice the middle row of each strategy block: when P(E|H3) = P(E|H_c) = 0.5, the shift is exactly zero. This is not a coincidence. The "natural" choice of giving H3 the same likelihood as the residual catch-all produces no change, but only because it is tautologically consistent with what the catch-all already implied. Any deviation in either direction moves P(H1|E), with magnitude determined by how aggressively probability mass was redistributed --- a choice with no principled basis.
+Notice the middle row of each strategy block: when $P(E  |  H_3) = P(E  |  H_c) = 0.5$, the shift is exactly zero. This is not a coincidence. The "natural" choice of giving $H_3$ the same likelihood as the residual catch-all produces no change, but only because it is tautologically consistent with what the catch-all already implied. Any deviation in either direction moves $P(H_1  |  E)$, with magnitude determined by how aggressively probability mass was redistributed --- a choice with no principled basis.
 
-*Takeaway.* Bayesian reasoning is not stable under hypothesis space refinement. Conceiving a new theory should, intuitively, increase the total quality of your epistemic situation without randomly reshuffling confidence in well-established theories. But the mathematics does not deliver this stability: up to a 10-percentage-point shift in confidence in H1 can result from what is, ontologically, just an act of naming something that was already possible. The instability is an artifact of the arbitrary redistribution required whenever catch-all probability mass is converted into named hypothesis probability.
+*Takeaway.* Bayesian reasoning is not stable under hypothesis space refinement. Conceiving a new theory should, intuitively, increase the total quality of your epistemic situation without randomly reshuffling confidence in well-established theories. But the mathematics does not deliver this stability: up to a 10-percentage-point shift in confidence in $H_1$ can result from what is, ontologically, just an act of naming something that was already possible. The instability is an artifact of the arbitrary redistribution required whenever catch-all probability mass is converted into named hypothesis probability.
 
 *Reproduce:* `demos/demo4_space_refinement.py`
 
