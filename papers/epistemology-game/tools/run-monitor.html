@@ -340,9 +340,13 @@
     }
     .turn {
       border: 1px solid var(--border);
+      border-left: 3px solid var(--border);
       border-radius: 3px;
       background: var(--surface-raised);
     }
+    .turn.role-defender   { border-left-color: var(--green); }
+    .turn.role-challenger { border-left-color: var(--amber); }
+    .turn.role-referee    { border-left-color: var(--text-dim); }
     .turn.changed {
       border-color: var(--green);
       box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.12);
@@ -1186,7 +1190,7 @@
         const role = meta.role || "unknown", agent = meta.agent || "unknown", type = meta.type || "turn";
         const title = meta.turn ? "Turn " + meta.turn : turn.name;
         const chips = [role + " \u00b7 " + agent, type, meta.speaker_model || "", meta.timestamp || "", meta.next_speaker ? "next: " + meta.next_speaker : "", meta.dispute_status ? "dispute: " + meta.dispute_status : ""].filter(Boolean);
-        return '<article class="turn ' + (changedTurnNumbers.has(turn.turnNumber) ? "changed" : "") + '" id="turn-' + turn.turnNumber + '">' +
+        return '<article class="turn role-' + escapeHtml(role) + ' ' + (changedTurnNumbers.has(turn.turnNumber) ? "changed" : "") + '" id="turn-' + turn.turnNumber + '">' +
           '<div class="turn-head"><div class="turn-title"><span>' + escapeHtml(title) + '</span><span class="mini">' + escapeHtml(turn.name) + '</span></div>' +
           '<div class="turn-meta">' + chips.map(function(c) { return '<span class="chip">' + escapeHtml(c) + '</span>'; }).join("") + '</div></div>' +
           '<div class="turn-body">' + renderMarkdownBlock(turn.body.trim()) + '</div></article>';
