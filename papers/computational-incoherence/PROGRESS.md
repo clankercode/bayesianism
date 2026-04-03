@@ -1,7 +1,7 @@
 # Progress: Computational Incoherence — Why No Tractable Agent Can Be Bayesian
 
 ## Current Phase
-Phase 5: Writing
+Phase 7: Review Round 1
 
 ## Phase History
 
@@ -36,6 +36,22 @@ Phase 5: Writing
 - **Artifacts:** STEELMAN-defenses.md, STEELMAN-proves-too-much.md, debate-trees/2026-04-03-computational-incoherence-debate.md
 - **Gate decision:** Proceed with narrowed thesis
 - **Notes:** Steelman identified fragmentation and logical induction as most dangerous defenses. Debate tree narrowed the central claim significantly. See "Phase 4 Narrowing" below.
+
+### Phase 5: Writing
+- **Status:** Complete
+- **Date started:** 2026-04-03
+- **Date completed:** 2026-04-03
+- **Artifacts:** paper/00-abstract.md through paper/09-conclusion.md (10 files, ~26,100 words total)
+- **Gate decision:** All critical-path sections hold; proceed to review
+- **Notes:** Sections 4-9 written by Codex agents, Sections 1-3 by native Claude agents. All sections on target for word count. No-escape theorem successfully formalized as semi-formal argument grounded in established results.
+
+### Phase 6: Computational Demos
+- **Status:** Complete
+- **Date started:** 2026-04-03
+- **Date completed:** 2026-04-03
+- **Artifacts:** demos/demo_network_intractability.py, demos/demo_individuation_opacity.py, demos/demo_catch_all_uncomputability.py, demos/demo_coherence_verification.py; plots/ directory with PNG+PDF outputs
+- **Gate decision:** All demos run successfully and support paper claims
+- **Notes:** Verified end-to-end with `.venv/bin/python`. Demo 1 shows a 1,887.8x increase in exact-inference time from 5 to 30 nodes in dense random layered networks. Demo 2 shows posterior divergence up to 0.190 when logical equivalence is missed. Demo 3 shows `P(H1|E)` swinging from 0.550 to 0.071 as `P(E|H_c)` varies, while exact catch-all evaluation slows by 2,674.4x from 15 to 262,143 unpacked alternatives. Demo 4 shows average coherence-check time increasing 12.3x from n=4 to n=8 while the coherent fraction falls from 0.93 to 0.00.
 
 ## Phase 4 Narrowing
 
