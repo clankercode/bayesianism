@@ -1,12 +1,12 @@
 ## 2. The Prior-Individuation Link
 
-This section argues that when a Bayesian agent's prior encodes explanatory preferences --- whether through constraint-based compatibilism or emergent compatibilism --- those preferences implicitly determine how the agent individuates her evidence. The prior and the individuation are not independent inputs to Bayes' theorem; they are joint outputs of a single explanatory judgment. We do not claim that every prior assignment entails a unique individuation. The claim is narrower: in cases where the explanatory preference concerns unification, common causes, or structural simplicity --- precisely the cases that dominate the IBE-Bayesianism literature --- the preference simultaneously constrains both the prior and the evidence model.
+This section argues that when a Bayesian agent's prior encodes explanatory preferences --- whether through constraint-based compatibilism or emergent compatibilism --- those preferences can also constrain how the agent individuates her evidence. The prior and the individuation are therefore not always independent inputs to Bayes' theorem; in the target cases they are joint outputs of a single explanatory judgment. We do not claim that every prior assignment entails a unique individuation. The claim is narrower: in cases where the explanatory preference concerns unification, common causes, or structural simplicity --- precisely the cases that dominate the IBE-Bayesianism literature --- the preference simultaneously constrains both the prior and the evidence model.
 
 ### 2.1 How Explanatory Preferences Enter the Prior
 
 The compatibilist project, in both its constraint-based and emergent forms, requires a mechanism by which explanatory considerations influence Bayesian probabilities. Section 1 described these mechanisms. Here we examine them more closely, because the mechanism that connects explanation to the prior also connects explanation to the individuation.
 
-**Constraint-based mechanisms.** Lipton (2004, p. 115) argues that explanatory considerations help determine priors: if a hypothesis provides a better explanation of the existing evidence, it should receive a higher prior probability. He also argues that explanatory considerations constrain likelihoods: "one way we judge how likely $D$ is on $H$ is by considering how well $H$ would explain $D$" (Lipton 2004, p. 114). On Lipton's picture, the explanatory judgment is doing substantive work in setting both inputs to Bayes' theorem. This is not a deficiency of Lipton's proposal; it is the whole point. The Bayesian formalism alone does not provide a "recipe we can readily follow" (Lipton 2004, p. 113), so explanatory reasoning fills the gap.
+**Constraint-based mechanisms.** Lipton (2004, p. 115) argues that explanatory considerations help determine priors: if a hypothesis provides a better explanation of the existing evidence, it should receive a higher prior probability. He also indicates that explanatory considerations shape likelihood judgments as well: one way we judge how likely the evidence is on a hypothesis is by considering how well the hypothesis would explain that evidence (Lipton 2004, p. 114). On Lipton's picture, the explanatory judgment is doing substantive work in setting both inputs to Bayes' theorem. This is not a deficiency of Lipton's proposal; it is the whole point. The Bayesian formalism alone does not provide a "recipe we can readily follow" (Lipton 2004, p. 113), so explanatory reasoning fills the gap.
 
 Weisberg (2009, p. 139) makes the constraint normative rather than merely descriptive: higher prior probability *should* be assigned to more systematising theories, because systematising power is an epistemic virtue. The constraint operates on both priors (more systematic theories get higher $P(T)$) and on conditional probabilities (if $T$ provides a better explanation of $D$ than $T'$ does, then we should assign $Pr(T \mid D) > Pr(T' \mid D)$; Weisberg 2009, pp. 138--9).
 
@@ -20,7 +20,7 @@ Both mechanisms --- constraint-based and emergent --- share a common feature: th
 
 ### 2.2 How Explanatory Preferences Determine Individuation
 
-The connection we now draw has not, to our knowledge, been made in the literature. An explanatory preference for a unifying or common-cause theory is not merely a judgment about which hypothesis is more plausible. It is simultaneously a judgment about the causal structure of the domain --- and therefore about the dependency structure among observations.
+The connection we now draw has not, to our knowledge, been made in the literature. An explanatory preference for a unifying or common-cause theory is not merely a judgment about which hypothesis is more plausible. In the target class of cases, it is also evidence about the causal structure of the domain --- and therefore about the dependency structure among observations. The bridge from explanatory preference to evidence model is an additional premise of the argument, not something the formal result by itself derives.
 
 Consider the general case. An agent faces two hypotheses:
 
@@ -31,7 +31,7 @@ These hypotheses differ in their explanatory structure. $H_{\text{unify}}$ expla
 
 Both the constraint-based compatibilist and the emergent compatibilist will tend to assign $H_{\text{unify}}$ a higher probability --- the constraint-based compatibilist because unification is an explanatory virtue that should constrain the prior (Weisberg 2009, p. 139), the emergent compatibilist because $H_{\text{unify}}$ has fewer free parameters and thus receives a higher average likelihood under natural priors (Henderson 2014, pp. 708--10; see also Myrvold 2003).
 
-Here is the key observation: *the same judgment that favours $H_{\text{unify}}$ also determines the individuation.* If the agent believes $H_{\text{unify}}$ is more likely --- that the phenomena share a common cause --- then she is committed to an evidence model in which the observations are correlated. She should compute the joint likelihood by marginalising over the latent common cause:
+Here is the key observation: in the target compatibilist cases, *the same judgment that favours $H_{\text{unify}}$ also pushes toward a correlated individuation of the evidence.* If the agent takes $H_{\text{unify}}$ to be the better explanatory framework --- that the phenomena share a common cause --- then she is committed to an evidence model in which the observations are correlated. She should compute the joint likelihood by marginalising over the latent common cause:
 
 $$P(X_1, \ldots, X_n \mid H) = \sum_{z} P(Z = z \mid H) \prod_{i} P(X_i \mid Z = z)$$
 
@@ -39,7 +39,7 @@ If instead she believes $H_{\text{separate}}$ is more likely --- that the phenom
 
 $$P(X_1, \ldots, X_n \mid H) = \prod_{i} P(X_i \mid H)$$
 
-The explanatory judgment does not enter the inference once, through the prior. It enters twice: once through the prior (which hypothesis gets higher initial probability) and once through the individuation (which likelihood function is used to process the evidence). The prior and the individuation are not independent inputs determined by separate considerations. They are joint consequences of a single explanatory commitment about the causal structure of the domain.
+The explanatory judgment does not enter the inference once, through the prior. In these cases it enters twice: once through the prior (which hypothesis gets higher initial probability) and once through the individuation (which likelihood function is used to process the evidence). The prior and the individuation are not independent inputs determined by separate considerations. They are joint consequences of a single explanatory commitment about the causal structure of the domain.
 
 ### 2.3 The Mechanism Illustrated: Copernicus and Ptolemy
 
@@ -93,13 +93,13 @@ But the response concedes the essential point. If background knowledge --- which
 
 In the standard picture, the answer is clear: Bayes' theorem contributes the *evidence*. The prior encodes what the agent believed before seeing the data; the likelihood encodes what the data say; the posterior combines the two. The theorem's value lies in disciplining the prior with empirical information. But when the individuation of that empirical information is itself determined by the same explanatory framework that generated the prior, the "empirical discipline" is compromised. The data have been parsed in a way that is consistent with the prior, so the posterior merely ratifies what the prior (and the explanatory framework behind it) already determined.
 
-The background-knowledge response reframes the smuggling but does not eliminate it. Instead of "the prior determines the individuation," we have "a single explanatory judgment determines both the prior and the individuation." The formal consequence is the same: Bayes' theorem combines two inputs that trace back to the same source, and its output is overdetermined by that source.
+The background-knowledge response reframes the smuggling but does not eliminate it. Instead of "the prior determines the individuation," we have "a single explanatory judgment determines both the prior and the individuation." The formal consequence is the same for the target cases: Bayes' theorem combines two inputs that trace back to the same source, and its output is overdetermined by that source across rival explanatory framings.
 
 To be clear, this is not an objection to using background knowledge. Every inferential framework uses background knowledge. The objection is specifically to the compatibilist claim that Bayes' theorem provides an independent formal framework that *subsumes* IBE. If the explanatory judgment does the work of setting both the prior and the individuation, and Bayes' theorem merely recombines what the judgment produced, then the theorem has not subsumed the explanatory judgment. It has been subsumed *by* it.
 
 ### 2.5 What This Section Establishes
 
-We have argued that, in cases involving unification, common causes, or structural simplicity, the explanatory framework that generates a Bayesian agent's prior also determines how she individuates her evidence. This is not an incidental correlation but a structural feature: the explanatory commitment concerns the causal structure of the domain, and the causal structure determines both which theories are favoured (the prior) and how observations relate to each other (the individuation).
+We have argued that, in cases involving unification, common causes, or structural simplicity, the explanatory framework that generates a Bayesian agent's prior can also constrain how she individuates her evidence. This is not an incidental correlation but a structural feature of the target cases: the explanatory commitment concerns the causal structure of the domain, and that causal-structural judgment bears both on which theories are favoured (the prior) and on how observations relate to each other (the individuation).
 
 This claim is narrower than it might appear. We have not argued that *all* prior assignments determine individuations, nor that *all* individuation choices are shaped by explanatory preferences. The link holds specifically for the class of explanatory preferences --- unification, common-cause reasoning, structural simplicity --- that are central to the IBE-Bayesianism debate. Since these are precisely the cases where the compatibilist strategy is deployed, the link is relevant to the compatibilist thesis even if it does not generalise beyond it.
 

@@ -206,7 +206,7 @@ for n in [1, 2, 3, 5, 8, 10, 15, 20, 50]:
 
 
 print("\n" + "=" * 80)
-print("SELF-CONSISTENCY VERIFICATION")
+print("INTERNAL CHECKS FOR THE WORKED EXAMPLE")
 print("=" * 80)
 
 n = 5
@@ -233,46 +233,27 @@ for i in range(n):
 assert abs(pi_seq - pB) < 1e-12, f"seq={pi_seq}, batch={pB}"
 print(f"3. Conditionalization (sequential=batch for Bob): PASS (diff={abs(pi_seq-pB):.2e})")
 
-# 4. Dutch book immunity
-print(f"4. Dutch book immunity: PASS (coherent by construction)")
+# 4. Coherence under stipulated model
+print(f"4. Coherence under stipulated model: PASS (normalized probabilities at each step)")
 
 # 5. Valid likelihoods
 assert 0 < L_A_d <= 1 and 0 < L_A_nd <= 1
 assert 0 < L_B_d <= 1 and 0 < L_B_nd <= 1
 print(f"5. Valid likelihoods: PASS")
 
-print(f"\nBoth agents pass ALL self-consistency checks.")
+print(f"\nBoth agents pass the internal checks implemented in this script.")
 print(f"Alice posterior: {pA:.4f} (< 0.5, no diagnosis)")
 print(f"Bob posterior:   {pB:.4f} (> 0.5, diagnoses)")
 print(f"Gap: {abs(pA-pB)*100:.1f} pp with SAME prior = {pi}")
 
 
 print("\n" + "=" * 80)
-print("SENSITIVITY: How much prior difference needed to match individuation gap?")
+print("DECISION-THRESHOLD COMPARISON")
 print("=" * 80)
 
-# Using Alice's individuation only, what prior gap gives 51.7pp difference?
 n = 5
 L_A_d = alice_likelihood_allpos(n, p_d, delta)
 L_A_nd = alice_likelihood_allpos(n, p_nd, delta)
-target_gap = abs(pA - pB)  # the individuation gap with same prior
-
-# Binary search for the prior gap needed
-pi_low_search = 0.001
-pi_high_search = 0.999
-while True:
-    gap_test = abs(posterior(L_A_d, L_A_nd, pi_low_search) - posterior(L_A_d, L_A_nd, pi_high_search))
-    if gap_test >= target_gap or pi_high_search - pi_low_search > 0.998:
-        break
-    pi_low_search = max(0.001, pi_low_search - 0.01)
-    pi_high_search = min(0.999, pi_high_search + 0.01)
-
-# More precise: find prior range giving same gap as individuation
-print(f"\nIndividuation gap at n=5: {target_gap*100:.1f} pp")
-print(f"To get the same gap with Alice's individuation only,")
-print(f"you need prior range [{pi_low_search:.3f}, {pi_high_search:.3f}]")
-actual = abs(posterior(L_A_d, L_A_nd, pi_low_search) - posterior(L_A_d, L_A_nd, pi_high_search))
-print(f"Which gives gap: {actual*100:.1f} pp")
 
 # Specific: what priors give 0.50 to Alice?
 # posterior = LR * pi / (LR * pi + (1-pi)) = 0.50
