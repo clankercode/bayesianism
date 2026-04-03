@@ -1,0 +1,14 @@
+{
+  "shortcode": "dog-zzz-002",
+  "school": "dogmatism",
+  "status": "ended",
+  "winner_role": "challenger",
+  "winner_name": "Gideon",
+  "loser_role": "defender",
+  "loser_name": "Fiorella",
+  "termination_reason": "mutual-agreement",
+  "final_turn": 13,
+  "referee_involved": true,
+  "referee_name": "Honora",
+  "recorded_at": "2026-04-04T02:09:12+11:00"
+}

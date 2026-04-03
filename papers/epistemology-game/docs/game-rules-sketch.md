@@ -103,7 +103,7 @@ The challenger may ask whether the answer:
 A position loses a round if its answer commits one of the following failures and cannot repair it without introducing another:
 
 1. **Presuppositional circularity:** in defending itself, the view's alleged support has epistemic force only if the authority, legitimacy, or reliability of the very standard or source under challenge is already granted. Not all circularity is fatal. The defect here is question-begging self-support: the answer does no epistemic work unless the conclusion is already in place.
-2. **Endless regress:** each answer merely pushes the demand upward with no principled resolution.
+2. **Infinite or merely promissory regress:** a view loses if its answer requires an unending chain of further support, or if it replaces an actual answer with a merely promissory claim that the chain could always be extended further in principle. In this game, indefinite extension is not itself a resolution. A successful answer must resolve the challenge without depending on regress as its standing structure of vindication.
 3. **Equivocation:** the view changes the meaning of a key term across levels.
 4. **Ad hoc level-shifting:** the view invokes a different standard only when defending itself.
 5. **Self-exemption:** the view treats its own commitments as exempt from the demands it imposes on ordinary beliefs.
@@ -111,6 +111,9 @@ A position loses a round if its answer commits one of the following failures and
 7. **Failure by its own standards:** once the view's own standards are made explicit, it cannot show that endorsement of itself satisfies them.
 8. **Vacuity or trivial self-application:** the view's self-endorsement satisfies its standard only in a way that any self-endorsement would, so the answer adds no substantive epistemic constraint, no discriminatory force, and no epistemic work beyond restating or instantiating the challenged standard.
 9. **Unlicensed importation:** the answer depends on intuitions, methods, or norms the epistemology cannot acknowledge as legitimate.
+10. **Solipsistic retreat:** the view escapes the self-application demand by retreating to purely private or first-person-inaccessible standards — claiming that the meta-level challenge simply does not reach it because endorsement is a purely internal matter. A view may consistently claim first-personal epistemic standards, but only if it did so at the object level from the start; if so, the game still applies immanently and the view must account for endorsement of its own first-personal framework by those same first-personal standards, which collapses into Rule 7.1 or Rule 7.8. A view that invokes private inaccessibility specifically in response to the meta-level challenge, having not claimed it at the object level, falls under Rule 7.4 and Rule 7.10. A view that consistently claims total private inaccessibility — so that no intersubjective challenge could in principle reach it — has abandoned any claim to being an epistemology in the sense this game tests, and loses on that ground alone.
+11. **Inexplicable adoption:** if a view claims to explain how rational agents form beliefs, the challenger may demand that it explain — using only its own sanctioned epistemic resources — how an initially uncommitted agent could rationally arrive at the view through those same processes. A view loses under this condition if the only way to start applying its methods is to have already adopted the framework, and it provides no non-circular account of what makes that first commitment rational rather than arbitrary. A view that would reject the adoption story it gives for itself as insufficient for ordinary beliefs also loses here (Rule 7.5 applies jointly). This condition does not require views that make no claim about belief formation to answer the adoption demand; but a view that does make such claims cannot exempt its own adoption from them.
+12. **Empirical non-responsiveness:** if a view claims that beliefs should track evidence or be revisable in light of experience, the challenger may demand a concrete example of evidence or argument that would — or did — shift a rational agent's credence in the framework itself, processed through the framework's own mechanism. A view loses if it cannot produce any such example, or if it can only deflect every potential counter-consideration by adjusting auxiliary commitments while leaving the core framework untouched and immune to downward revision. A view that claims ordinary beliefs are empirically revisable but treats its own core commitments as revision-proof is self-exempting under Rule 7.5 and loses on that ground.
 
 ### Rule 8: Honest refusal is allowed, but costly
 
@@ -145,6 +148,10 @@ Likely stress point: whether the stopping point for basic beliefs can also expla
 ### Bayesianism
 
 Likely stress point: whether probabilistic standards for ordinary belief can also justify the prior probabilistic framework or whether the answer shifts to pragmatics, Dutch-book considerations, or meta-level theory choice.
+
+### Infinitism
+
+Likely stress point: whether infinitism can do more than promise principled extendability. Under the current rule set, merely saying that reasons could always be extended further does not count as resolving the self-application challenge; if the answer depends on regress as its standing structure, that is itself a loss under Rule 7.2.
 
 ### Critical Rationalism
 

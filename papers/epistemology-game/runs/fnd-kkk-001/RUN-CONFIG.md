@@ -1,0 +1,24 @@
+# Run Config
+
+- Shortcode: fnd-kkk-001
+- Short prefix: fnd-kkk
+- School: foundationalism
+- School abbreviation: fnd
+- Started: 2026-04-04T02:05:21+11:00
+- First role: defender
+- Defender: Lysander
+- Defender launcher: kimi
+- Defender model: kimi
+- Challenger: Mira
+- Challenger launcher: kimi
+- Challenger model: kimi
+- Referee enabled: true
+- Referee: Nolan
+- Referee launcher: kimi
+- Referee model: kimi
+- Transcript pattern: <DDD>-epistgame-foundationalism.md
+- Transcript is append-only: yes
+- Rewind requires acceptance: yes
+- End requires mutual agreement: yes
+- Temp directory: /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/fnd-kkk-001/tmp
+- Notes: 

@@ -24,3 +24,8 @@
 - Updated `create_run.sh` to prefer indexed school abbreviations for default shortcodes and to record the school abbreviation in `RUN-CONFIG.md` and `RUN-CONFIG.env`.
 - Simplified `launch_glm_selfplay_batch.sh` so it relies on `create_run.sh` for school-abbreviation-based shortcode generation instead of duplicating tag logic.
 - Added a single-file local SPA viewer at `papers/epistemology-game/tools/run-monitor.html` for monitoring live runs, transcripts, logs, and artifacts from the `runs/` directory.
+
+## 2026-04-04
+
+- Refined the rule set again after reviewing newer runs: Rule 7.2 now treats infinite or merely promissory regress as a direct loss condition rather than a permissible "in-principle" escape.
+- Added an explicit infinitism stress-point note to `docs/game-rules-sketch.md`: indefinite extendability does not count as resolving the self-application challenge in this game.

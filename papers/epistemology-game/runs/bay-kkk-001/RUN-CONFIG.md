@@ -1,0 +1,24 @@
+# Run Config
+
+- Shortcode: bay-kkk-001
+- Short prefix: bay-kkk
+- School: bayesianism
+- School abbreviation: bay
+- Started: 2026-04-04T01:59:46+11:00
+- First role: defender
+- Defender: Ianthe
+- Defender launcher: kimi
+- Defender model: kimi
+- Challenger: Julian
+- Challenger launcher: kimi
+- Challenger model: kimi
+- Referee enabled: true
+- Referee: Kaia
+- Referee launcher: kimi
+- Referee model: kimi
+- Transcript pattern: <DDD>-epistgame-bayesianism.md
+- Transcript is append-only: yes
+- Rewind requires acceptance: yes
+- End requires mutual agreement: yes
+- Temp directory: /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/bay-kkk-001/tmp
+- Notes: bayesianism kimi

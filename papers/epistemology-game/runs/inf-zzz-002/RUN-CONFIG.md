@@ -1,0 +1,24 @@
+# Run Config
+
+- Shortcode: inf-zzz-002
+- Short prefix: inf-zzz
+- School: infinitism
+- School abbreviation: inf
+- Started: 2026-04-04T02:13:31+11:00
+- First role: defender
+- Defender: Nerissa
+- Defender launcher: opencode
+- Defender model: zai-coding-plan/glm-5-turbo
+- Challenger: Orion
+- Challenger launcher: opencode
+- Challenger model: zai-coding-plan/glm-5-turbo
+- Referee enabled: true
+- Referee: Portia
+- Referee launcher: opencode
+- Referee model: zai-coding-plan/glm-5-turbo
+- Transcript pattern: <DDD>-epistgame-infinitism.md
+- Transcript is append-only: yes
+- Rewind requires acceptance: yes
+- End requires mutual agreement: yes
+- Temp directory: /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/inf-zzz-002/tmp
+- Notes: 

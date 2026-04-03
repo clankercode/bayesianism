@@ -1,0 +1,24 @@
+# Run Config
+
+- Shortcode: coh-zzz-001
+- Short prefix: coh-zzz
+- School: coherentism
+- School abbreviation: coh
+- Started: 2026-04-04T02:13:31+11:00
+- First role: defender
+- Defender: Kellan
+- Defender launcher: opencode
+- Defender model: zai-coding-plan/glm-5-turbo
+- Challenger: Lucasta
+- Challenger launcher: opencode
+- Challenger model: zai-coding-plan/glm-5-turbo
+- Referee enabled: true
+- Referee: Matthias
+- Referee launcher: opencode
+- Referee model: zai-coding-plan/glm-5-turbo
+- Transcript pattern: <DDD>-epistgame-coherentism.md
+- Transcript is append-only: yes
+- Rewind requires acceptance: yes
+- End requires mutual agreement: yes
+- Temp directory: /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/coh-zzz-001/tmp
+- Notes: 

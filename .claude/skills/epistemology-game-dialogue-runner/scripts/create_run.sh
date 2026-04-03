@@ -76,16 +76,42 @@ if [[ ! -f "$next_id_file" ]]; then
   printf '2\n' > "$next_id_file"
 fi
 
-if [[ -z "$defender_name" ]]; then defender_name="Tamsin"; fi
-if [[ -z "$challenger_name" ]]; then challenger_name="Ivo"; fi
+run_id="$(cat "$next_id_file")"
+
+assign_default_names() {
+  local base_index="$1"
+  local names=(
+    Aster Briony Caelan Delia Elian Freya Galen Helena Isolde Jonah Kerensa Leander
+    Maris Niall Oona Peregrine Rhea Soren Talia Una Vesper Wren Xanthe Ysolde Zephyr
+    Alaric Beatrix Corin Daria Evander Fiorella Gideon Honora Ianthe Julian Kaia Lysander
+    Mira Nolan Octavia Phineas Quintus Rosalind Selene Theron Ulyssa Valerian Winifred Xavian
+    Yara Zinnia Ambrose Brynn Cassian Daphne Elias Fenella Gareth Hyacinth Imogen Kellan
+    Lucasta Matthias Nerissa Orion Portia Rowan Seraphina Tristan Verity Wilfred Xenia Yvette
+    Zora Anselm Bianca Cedric Demelza Eamon Flora Gregor Hadrian Jessamine Lucian Melisande
+    Nerys Osric Primrose Rafferty Sabrina Tobin Ursuline Viola Westley Xiomara Yestin Zadie
+  )
+  local count="${#names[@]}"
+  local d_idx="$(( base_index % count ))"
+  local c_idx="$(( (base_index + 1) % count ))"
+  local r_idx="$(( (base_index + 2) % count ))"
+  default_defender_name="${names[$d_idx]}"
+  default_challenger_name="${names[$c_idx]}"
+  default_referee_name="${names[$r_idx]}"
+}
+
+default_defender_name=""
+default_challenger_name=""
+default_referee_name=""
+assign_default_names "$(( (run_id - 1) * 3 ))"
+
+if [[ -z "$defender_name" ]]; then defender_name="$default_defender_name"; fi
+if [[ -z "$challenger_name" ]]; then challenger_name="$default_challenger_name"; fi
 referee_enabled="false"
 if [[ -n "$referee_launcher" || -n "$referee_model" || -n "$referee_name" ]]; then
   [[ -n "$referee_launcher" && -n "$referee_model" ]] || usage
   referee_enabled="true"
-  if [[ -z "$referee_name" ]]; then referee_name="Mira"; fi
+  if [[ -z "$referee_name" ]]; then referee_name="$default_referee_name"; fi
 fi
-
-run_id="$(cat "$next_id_file")"
 
 launcher_tag() {
   case "$1" in
@@ -293,7 +319,8 @@ Your job:
 - Use only the numbered transcript files in the run root to communicate with the other participants.
 - Do not read or edit the challenger's private directory or the referee private directory.
 - Do not read \`RUN-CONFIG.env\`. It is script-only and some agent backends reject it.
-- Do not do exploratory globbing or broad directory reads outside the explicit startup files above.
+- After reading the startup files above, read all numbered transcript files in the run root in order (\`001-epistgame-$school.md\`, \`002-epistgame-$school.md\`, etc.) if any exist. This lets you resume correctly if you are being relaunched mid-game.
+- Do not do exploratory globbing or broad directory reads beyond the startup files and numbered transcript files.
 - You may do research if useful. Keep your notes in your own role directory and append genuinely relevant external resources to \`shared/resources/search-log.md\`.
 
 Transcript protocol:
@@ -328,6 +355,7 @@ Practical constraints:
 - Continue until the game is over by mutual agreement.
 - Take the rules seriously. Do not use cheap evasions.
 - If the school fails, concede only when the failure is real by the agreed rules.
+- Be concise and precise. No vocabulary restrictions — use whatever technical language the argument requires. Volunteer relevant information that genuinely advances the debate, but don't pad.
 EOF
 
 cat > "$run_dir/challenger/LAUNCH-PROMPT.md" <<EOF
@@ -359,7 +387,8 @@ Your job:
 - Use only the numbered transcript files in the run root to communicate with the other participants.
 - Do not read or edit the defender's private directory or the referee private directory.
 - Do not read \`RUN-CONFIG.env\`. It is script-only and some agent backends reject it.
-- Do not do exploratory globbing or broad directory reads outside the explicit startup files above.
+- After reading the startup files above, read all numbered transcript files in the run root in order (\`001-epistgame-$school.md\`, \`002-epistgame-$school.md\`, etc.) if any exist. This lets you resume correctly if you are being relaunched mid-game.
+- Do not do exploratory globbing or broad directory reads beyond the startup files and numbered transcript files.
 - You may do research if useful. Keep your notes in your own role directory and append genuinely relevant external resources to \`shared/resources/search-log.md\`.
 
 Transcript protocol:
@@ -393,6 +422,7 @@ Waiting:
 Practical constraints:
 - Continue until the game is over by mutual agreement.
 - Take the rules seriously. Grant legitimate repairs, but do not lower the standard.
+- Be concise and precise. No vocabulary restrictions — use whatever technical language the argument requires. Volunteer relevant information that genuinely advances the debate, but don't pad.
 EOF
 
 if [[ "$referee_enabled" == "true" ]]; then
@@ -428,7 +458,8 @@ Your job:
 - Do not take sides on the philosophical merits except insofar as the protocol requires ruling on circularity, regress, self-exemption, equivocation, or other Rule 7 failures.
 - Use \`$run_dir/tmp\` for any temporary files. Do not use \`/tmp\`.
 - Do not read \`RUN-CONFIG.env\`. It is script-only and some agent backends reject it.
-- Do not do exploratory globbing or broad directory reads outside the explicit startup files above.
+- After reading the startup files above, read all numbered transcript files in the run root in order (\`001-epistgame-$school.md\`, \`002-epistgame-$school.md\`, etc.) if any exist. This lets you resume correctly if you are being relaunched mid-game.
+- Do not do exploratory globbing or broad directory reads beyond the startup files and numbered transcript files.
 
 Referee control:
 - If any participant writes a \`call-referee\` turn, you must be the next participant to post.

@@ -1,0 +1,10 @@
+/home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/tools/agent-comms/rust/target/debug/deps/filetime-4d20decdf386400d.d: /home/xertrov/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/filetime-0.2.27/src/lib.rs /home/xertrov/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/filetime-0.2.27/src/unix/mod.rs /home/xertrov/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/filetime-0.2.27/src/unix/utimes.rs /home/xertrov/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/filetime-0.2.27/src/unix/linux.rs
+
+/home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/tools/agent-comms/rust/target/debug/deps/libfiletime-4d20decdf386400d.rlib: /home/xertrov/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/filetime-0.2.27/src/lib.rs /home/xertrov/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/filetime-0.2.27/src/unix/mod.rs /home/xertrov/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/filetime-0.2.27/src/unix/utimes.rs /home/xertrov/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/filetime-0.2.27/src/unix/linux.rs
+
+/home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/tools/agent-comms/rust/target/debug/deps/libfiletime-4d20decdf386400d.rmeta: /home/xertrov/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/filetime-0.2.27/src/lib.rs /home/xertrov/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/filetime-0.2.27/src/unix/mod.rs /home/xertrov/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/filetime-0.2.27/src/unix/utimes.rs /home/xertrov/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/filetime-0.2.27/src/unix/linux.rs
+
+/home/xertrov/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/filetime-0.2.27/src/lib.rs:
+/home/xertrov/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/filetime-0.2.27/src/unix/mod.rs:
+/home/xertrov/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/filetime-0.2.27/src/unix/utimes.rs:
+/home/xertrov/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/filetime-0.2.27/src/unix/linux.rs:

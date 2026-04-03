@@ -1,0 +1,14 @@
+{
+  "shortcode": "coh-zzz-001",
+  "school": "coherentism",
+  "status": "ended",
+  "winner_role": "challenger",
+  "winner_name": "Lucasta",
+  "loser_role": "defender",
+  "loser_name": "Kellan",
+  "termination_reason": "Rule 7.1 presuppositional circularity",
+  "final_turn": 22,
+  "referee_involved": true,
+  "referee_name": "Matthias",
+  "recorded_at": "2026-04-04T02:28:49+11:00"
+}

@@ -1,0 +1,24 @@
+# Run Config
+
+- Shortcode: pc-kkk-001
+- Short prefix: pc-kkk
+- School: phenomenal-conservatism
+- School abbreviation: pc
+- Started: 2026-04-04T02:05:22+11:00
+- First role: defender
+- Defender: Octavia
+- Defender launcher: kimi
+- Defender model: kimi
+- Challenger: Phineas
+- Challenger launcher: kimi
+- Challenger model: kimi
+- Referee enabled: true
+- Referee: Quintus
+- Referee launcher: kimi
+- Referee model: kimi
+- Transcript pattern: <DDD>-epistgame-phenomenal-conservatism.md
+- Transcript is append-only: yes
+- Rewind requires acceptance: yes
+- End requires mutual agreement: yes
+- Temp directory: /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/pc-kkk-001/tmp
+- Notes: 

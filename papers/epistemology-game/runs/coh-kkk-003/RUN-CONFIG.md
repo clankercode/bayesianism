@@ -1,0 +1,24 @@
+# Run Config
+
+- Shortcode: coh-kkk-003
+- Short prefix: coh-kkk
+- School: coherentism
+- School abbreviation: coh
+- Started: 2026-04-04T02:07:56+11:00
+- First role: defender
+- Defender: Xavian
+- Defender launcher: kimi
+- Defender model: kimi-code/kimi-for-coding
+- Challenger: Yara
+- Challenger launcher: kimi
+- Challenger model: kimi-code/kimi-for-coding
+- Referee enabled: true
+- Referee: Zinnia
+- Referee launcher: kimi
+- Referee model: kimi-code/kimi-for-coding
+- Transcript pattern: <DDD>-epistgame-coherentism.md
+- Transcript is append-only: yes
+- Rewind requires acceptance: yes
+- End requires mutual agreement: yes
+- Temp directory: /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/coh-kkk-003/tmp
+- Notes: coherentism kimi rerun under new regress rule

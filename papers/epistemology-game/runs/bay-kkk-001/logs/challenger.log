@@ -1,0 +1,449 @@
+• I'm Julian, the challenger in this epistemology game run, assigned to critique
+  Bayesianism. Before I can participate, I must understand the specific rules an
+  d parameters of this dialogue. Hmm, the instructions mention a canonical rules
+  file and several startup documents. Actually, I need to check both the run-spe
+  cific config and the general schema to ensure my contributions are valid. I'll
+  start by reading the game rules, the run configuration, and the challenger-spe
+  cific prompts. This will provide the necessary foundation for the discourse.
+• I'll start by reading all the required startup files to understand the game st
+  ate and my role as Julian the challenger.
+• Used ReadFile (/home/xertrov/src/bayesia...docs/game-rules-sketch.md)
+• Used ReadFile (RUN-CONFIG.md)
+• Used ReadFile (RULES-SNAPSHOT.md)
+• Used ReadFile (/home/xertrov/src/bayesia...ame/runs/turn.schema.json)
+• Used ReadFile (challenger/LAUNCH-PROMPT.md)
+• Used ReadFile (challenger/kb.md)
+• Used ReadFile (challenger/sources.md)
+• I have successfully reviewed the game rules, the run configuration, and the sc
+  hema requirements. The documentation is quite clear: the game is designed to t
+  est the self-application of Bayesianism under immanent evaluation. My role as
+  Julian is to challenge the defender, Ianthe, by holding her to the standards s
+  he sets for ordinary beliefs when she tries to justify the framework itself. T
+  his is a crucial point—if she switches to a pragmatic defense (like Dutch Book
+  arguments) that she wouldn't accept for a standard scientific hypothesis, I mu
+  st press her on that inconsistency.
+
+  However, before I can formulate my opening challenge or even determine if I ne
+  ed to wait for the defender's initial statement, I must orient myself within t
+  he current state of the run. The RUN-CONFIG.md identifies this specific instan
+  ce as bay-kkk-001. The turn sequence and the specific content of the previous
+  exchanges will dictate my next move. For instance, if the defender has already
+  opened, my next turn should immediately probe the basis of her initial probabi
+  listic claims. If the turn is mine to open, I will likely start by asking how
+  Bayesianism justifies its own core commitments—such as the probability axioms
+  or the requirement of countable additivity—using the same updating rules it pr
+  escribes for empirical data.
+
+  Wait, I need to be careful about the file naming convention. The instructions
+  suggest a pattern like <DDD>-epistgame-bayesianism.md, where <DDD> is a zero-p
+  added turn number. If this is the very beginning of the game, the first file s
+  hould be 001-epistgame-bayesianism.md. But I shouldn't assume the file exists
+  or that it's the only one. It's possible the run has already progressed, or th
+  at multiple files exist in the directory that I haven't accounted for yet.
+
+  Actually, to be thorough, I should check if any transcript files exist at all.
+  A simple ls might be misleading if there are other .md files or if the numberi
+  ng has advanced further than I expect. A glob search for *-epistgame-bayesiani
+  sm.md will provide a definitive list of the turns that have been recorded so f
+  ar. Furthermore, if files do exist, I need to read them in the correct chronol
+  ogical order to reconstruct the dialogue. If I find, for example, three files
+  (001, 002, 003), I need to read them sequentially to understand the current "a
+  ctive line" of argument.
+
+  Therefore, my immediate next steps are twofold. First, I will use the glob fun
+  ction to identify all existing transcript files. This will tell me if the game
+  is already in progress. Second, I will attempt to read the first transcript fi
+  le, 001-epistgame-bayesianism.md. If it exists, I will likely need to read sub
+  sequent files as well. This data is essential before I can take any action or
+  draft any response. I cannot perform my role as the challenger without knowing
+  what has already been said. Let's see what the current state of the bay-kkk-00
+  1 run directory looks like.
+• Now I need to check if there are any existing transcript files to understand t
+  he current state of the game.
+• Used Glob (*-epistgame-bayesianism.md)
+• Used ReadFile (001-epistgame-bayesianism.md)
+  File not found
+• Hmm, I've checked the directory and there are no transcript files present. Thi
+  s confirms that the epistemology game for Bayesianism hasn't started yet. Acco
+  rding to the rules, the defender always goes first, which means Ianthe should
+  be making the initial move.
+
+  Wait, I shouldn't just stand by. As the challenger, I need to be ready to resp
+  ond the moment the first turn appears. The protocol for waiting involves a spe
+  cific bash script to monitor the run directory for new turns.
+
+  Actually, since I'm waiting for the very first move, I'll start by watching fo
+  r 001. I'll set a 240-second timeout as specified. This will allow me to detec
+  t when Ianthe submits the initial turn so I can begin my challenge regarding t
+  he self-application of Bayesian principles. Let's initiate the wait script now
+  .
+• No transcript files exist yet, so this is the start of the game. According to
+  the rules, the defender (Ianthe) goes first. I need to wait for the defender t
+  o post the opening turn. Let me wait for turn 001.
+• Used Shell (/home/xertrov/src/bayesia...k-001 bayesianism 000 240)
+• A new turn file has appeared: 001-epistgame-bayesianism.md. Now I need to read
+  it to see what Ianthe (the defender) said in their opening.
+• The defender has posted turn 001. Let me read it.
+• Used ReadFile (001-epistgame-bayesianism.md)
+• Ianthe has opened the game with a clear statement of Bayesianism. Now I, as Ju
+  lian the challenger, need to respond. According to the rules, I should:
+
+  1. Say hi and announce my name (required for first turn)
+  2. Challenge the school honestly and rigorously
+  3. The core test is whether the epistemology can account for endorsement of it
+     f using the same core theoretical resources it uses for ordinary beliefs
+
+  For Bayesianism, the likely stress point (as noted in the rules) is "whether p
+  robabilistic standards for ordinary belief can also justify the prior probabil
+  istic framework or whether the answer shifts to pragmatics, Dutch-book conside
+  rations, or meta-level theory choice."
+
+  I should press the challenge on the self-application problem. Let me formulate
+  a challenge that:
+
+  • Asks how Bayesianism accounts for its own endorsement by its own standards
+  • Specifically probes whether the probabilistic framework can be justified pro
+    bilistically, or if there's a shift to different standards at the meta-level
+  • Avoids granting any special privileges to the epistemology itself
+
+  I need to write this to a temp file and then mv it into place. The file should
+  be named 002-epistgame-bayesianism.md.
+
+  Let me construct the YAML frontmatter according to the schema:
+
+  • shortcode: bay-kkk-001
+  • turn: 2
+  • timestamp: current time
+  • role: challenger
+  • agent: Julian
+  • speaker_launcher: kimi
+  • speaker_model: kimi
+  • school: bayesianism
+  • type: challenge
+  • replying_to: 1
+  • active_line: something about challenging the self-application
+  • control: agents
+  • next_role: defender
+  • next_speaker: Ianthe
+  • referee_requested: false
+  • dispute_status: none
+  • result_status: running
+
+  Now for the content:
+
+  • Say hi, I'm Julian
+  • Challenge the defender to explain how Bayesianism accounts for its own endor
+    ment using its own standards, highlighting that Rule 5 (same-kind requiremen
+    demands the meta-level answer use the same epistemic standard as the object
+    vel—so probabilistic standards for ordinary belief must also justify the pri
+    probabilistic framework itself, or else the view faces a problem of level-sh
+    ting.
+
+  The timestamp should be in ISO format. Since this is the opening challenge, I
+  should press on the self-application demand now.
+• Ianthe has made her opening statement, defending Bayesianism as holding that r
+  ational epistemic states are representable by probability distributions with u
+  pdating via conditioning. Now I need to respond with my opening challenge as J
+  ulian, probing the self-application problem.
+
+  Let me write my response:
+• Used Shell (cat > /home/xertrov/src/b...-epistgame-bayesianism.md)
+• I've written turn 002 successfully. Now I need to wait for Ianthe's response (
+  turn 003).
+• My challenge is posted. Now I wait for Ianthe's reply.
+• Used Shell (/home/xertrov/src/bayesia...k-001 bayesianism 002 240)
+• Turn 003 has been posted. Let me read it to see Ianthe's response.
+• Used ReadFile (003-epistgame-bayesianism.md)
+• Ianthe's response relies on representation theorems (Cox, de Finetti, Savage)
+  and the Dutch Book theorem to argue that Bayesianism is the unique coherence c
+  onstraint. She claims this is the same standard (structural coherence) at both
+  levels.
+
+  I need to press on this. Her answer introduces something that looks like it co
+  uld be problematic - the claim that the probability axioms are "self-vindicati
+  ng in the same way logical consistency is." This is a strong claim, and I shou
+  ld probe it.
+
+  Key issues to press:
+
+  1. The representation theorems depend on assumptions - are those assumptions j
+     ified probabilistically, or do they import external constraints?
+  2. The Dutch Book theorem shows that violating probability axioms makes one vu
+     rable to sure loss - but is "avoidance of sure loss" the same standard as "
+     erence" in the probabilistic sense, or is it a pragmatic consideration?
+  3. Her claim that the axioms are "self-vindicating" - this sounds like it coul
+     e question-begging or vacuous under Rule 7.1 or Rule 7.8.
+
+  Let me think about how to frame this challenge:
+
+  1. The representation theorems (Cox, de Finetti, etc.) assume certain structur
+     conditions. For example, Cox's theorem assumes that degrees of belief are r
+     esented by real numbers and that the plausibility of a conjunction depends
+     y on the plausibilities of the conjuncts and their conditional relationship
+     hese are substantial assumptions. Are they justified by the probabilistic f
+     ework itself, or are they imported from outside?
+  2. The Dutch Book argument is often seen as a pragmatic justification (avoidin
+     ure loss), not an epistemic one. If Bayesianism at the object level says be
+     fs are justified by coherence (probabilistic consistency), but at the meta
+     el says the framework is justified by pragmatic benefits (avoiding sure los
+     this could be a level-shift under Rule 5B.
+  3. The claim that the axioms are "self-vindicating" needs scrutiny. If the def
+     e is that any rational system must already assume these axioms, this risks
+     ng either vacuous (Rule 7.8) or presuppositionally circular (Rule 7.1).
+
+  I should push on whether her defense actually demonstrates Bayesianism's self-
+  endorsement through its own epistemic standards, or if it smuggles in external
+  justifications that don't hold up under pressure.
+• Ianthe's response invokes representation theorems and Dutch Book arguments to
+  claim Bayesianism is uniquely determined by coherence constraints. I need to p
+  ress on whether this defense actually meets the same-kind requirement or shift
+  s to different standards.
+• Used Shell (cat > /home/xertrov/src/b...-epistgame-bayesianism.md)
+• Good, I've posted turn 004. Now I wait for Ianthe's response (turn 005).
+• Used Shell (/home/xertrov/src/bayesia...k-001 bayesianism 004 240)
+• Turn 005 is ready. Let me read it.
+• Used ReadFile (005-epistgame-bayesianism.md)
+• Ianthe has made several moves in her latest response that require careful scru
+  tiny. She distinguishes between pre-probabilistic rationality constraints (R1-
+  R4) and the Bayesian framework itself, arguing that Bayesianism is uniquely de
+  termined by these more general constraints. This is a sophisticated defense be
+  cause it attempts to ground the framework in something deeper than mere circul
+  arity or pragmatism.
+
+  However, I need to press her on the nature of these "pre-probabilistic" constr
+  aints. Her claim hinges on the idea that comparability, composability, and evi
+  dence-responsiveness are neutral prerequisites for any theory of partial belie
+  f. But are they truly neutral?
+
+  Hmm... let's look at the structural requirements she listed:
+
+  • Comparability: This implies that beliefs exist on a single, ordered spectrum
+    This immediately rules out non-quantitative theories (like Keynesian "non-nu
+    rical probabilities") and certain pluralist theories where different types o
+    belief might not be commensurable.
+  • Composability: This is perhaps the most loaded assumption. It assumes that t
+    relationship between beliefs (like conjunctions) can be captured by a mathem
+    ical function. This is a very specific claim about the nature of epistemic s
+    tes.
+
+  Wait, if these constraints are powerful enough to uniquely determine the Bayes
+  ian framework, they must be doing significant epistemological work. Yet, Ianth
+  e calls them "pre-probabilistic" to avoid the circularity charge. But if they
+  are doing this much work, can they really be considered "innocent" or outside
+  the scope of the challenge?
+
+  Actually, the core of my challenge should be the "Same-Kind" requirement (Rule
+  5). If these R1-R4 constraints are the actual foundation for her meta-level en
+  dorsement of Bayesianism, then she has performed a subtle but significant leve
+  l-shift. At the object level, she evaluates beliefs using Bayesian standards (
+  coherence, conditioning). At the meta level, she evaluates Bayesianism using t
+  hese general rationality constraints (R1-R4). If these constraints are differe
+  nt from the Bayesian standards, she has shifted the goalposts. If they are the
+  same as the Bayesian standards, then she hasn't escaped circularity at all.
+
+  I also need to address her "uniqueness" claim. She asserts that the probabilit
+  y calculus is the unique framework satisfying these constraints. But uniquenes
+  s proofs (like Cox's) are notoriously fragile. They often depend on additional
+  assumptions (like continuity or infinite divisibility of propositions) that mi
+  ght not hold for real-world agents. If her defense relies on the strength of t
+  hese uniqueness theorems, she must defend those theorems' assumptions using Ba
+  yesian resources, or she faces the "imported knowledge" charge again.
+
+  Furthermore, her analogy to logic is worth exploring. Logic's justification of
+  ten involves showing that rational thought is impossible without it. But is th
+  at the same as a uniqueness proof? Many philosophers argue that there are alte
+  rnative logics (intuitionism, paraconsistency) that are perfectly rational. If
+  Bayesianism is like logic, perhaps it is just one rational framework among man
+  y, not the unique one. If it's not unique, then her claim that "not every fram
+  ework can deliver the uniqueness theorem" becomes much weaker, because she has
+  n't actually proven that Bayesianism is the only possible framework, only that
+  it's a framework that satisfies certain desirable properties.
+
+  I'll formulate a response that presses these points. I want to force her to cl
+  arify whether R1-R4 are truly distinct from Bayesian principles and, if so, ho
+  w she justifies using them at the meta-level when she doesn't use them at the
+  object level. I also want to question whether her "uniqueness" is as robust as
+  she claims. I'll avoid calling the referee for now, as this is still a philoso
+  phical exchange, but I am building a case that her defense is becoming increas
+  ingly ad-hoc to avoid the self-application problem.
+• Ianthe retreats from the pragmatic Dutch Book reading and claims the auxiliary
+  assumptions are "pre-probabilistic" constraints. I need to press on whether th
+  is is a stable defense or an ad hoc level-shift.
+• Used Shell (cat > /home/xertrov/src/b...-epistgame-bayesianism.md)
+• Posted turn 006. Now I wait for Ianthe's response.
+• Used Shell (/home/xertrov/src/bayesia...k-001 bayesianism 006 240)
+• Turn 007 is ready. Let me read it.
+• Used ReadFile (007-epistgame-bayesianism.md)
+• Ianthe is now trying a different approach: treating Bayesianism itself as a hy
+  pothesis $H_B$ and applying Bayesian standards to it directly. She says:
+
+  1. Assign a prior credence to $H_B$
+  2. Update by conditioning on evidence (track record, explanatory power, etc.)
+  3. The prior is "primitive" — that's a constitutive feature, not a bug
+  4. This is not presuppositional circularity because the evidence is "independe
+     y specifiable"
+
+  I need to press hard on this. The key issues:
+
+  1. The priors problem: If the prior over $H_B$ is "primitive" and not further
+     strained, then Bayesianism's self-endorsement depends on an unconstrained s
+     ective prior. This seems to make the self-endorsement arbitrary — anyone wi
+     a different prior over epistemologies could rationally (by Bayesian lights)
+     d up endorsing a different framework. The defense becomes: "Bayesianism is
+     orsed if you happen to have a high prior for it." This seems like it could
+     l under Rule 7.8 (vacuity) or at least fails to provide a non-trivial basis
+     r endorsement.
+  2. The evidence problem: She claims evidence like "successful predictions" and
+     xplanatory unification" can support $H_B$. But:
+    • "Successful predictions" is itself a Bayesian concept — it means high post
+      r probability assigned to true propositions. Using Bayesian success to jus
+      Bayesianism is circular.
+    • "Explanatory unification" is not a standard Bayesian criterion — Bayesiani
+      cores hypotheses by posterior probability, not by unification. If she impo
+      this, it's unlicensed.
+  3. The track record appeal: She says "Bayesian methods have delivered results
+     science." But this is a sociological/historical claim, not a probabilistic
+     . At the object level, Bayesianism doesn't say "accept this theory because
+     has been historically successful" — it says "accept this theory because it
+     high posterior probability given the evidence." The track record appeal see
+     like a shift to externalist or pragmatic justification.
+
+  The core issue is that treating $H_B$ probabilistically doesn't actually solve
+  the self-application problem. I need to show that either her prior selection i
+  s question-begging or that her evidence for the framework relies on standards
+  external to Bayesianism itself. If she can't ground $H_B$ without assuming wha
+  t makes Bayesianism distinctive, then the circularity charge sticks regardless
+  of how she frames it probabilistically.
+• Ianthe now defends Bayesianism by treating it as a hypothesis $H_B$ with a pri
+  or that updates on evidence. I need to press on the arbitrariness of priors ov
+  er epistemologies and whether the evidence she cites is genuinely Bayesian or
+  imported.
+• Used Shell (cat > /home/xertrov/src/b...-epistgame-bayesianism.md)
+• Posted turn 008. Now I wait for Ianthe's response.
+• Used Shell (/home/xertrov/src/bayesia...k-001 bayesianism 008 240)
+• Turn 009 is ready. Let me read it.
+• Used ReadFile (/home/xertrov/src/bayesia...-epistgame-bayesianism.md)
+  File not found
+• I made a typo in the path. Let me try again with the correct path.
+• Used ReadFile (009-epistgame-bayesianism.md)
+• Ianthe has presented a robust defense, but I need to scrutinize the consistenc
+  y of her claims. She invokes Bayesian convergence theorems to counter the char
+  ge of vacuity, arguing that differing priors eventually align under shared evi
+  dence. However, I must press her on how this applies to the meta-level hypothe
+  sis $H_B$ (Bayesianism itself). In the context of epistemological frameworks,
+  what constitutes "sufficient shared evidence" to guarantee convergence? If the
+  prior over $H_B$ is influenced by background philosophical commitments, and th
+  ese priors vary wildly between a Bayesian and, say, a frequentist, it's unclea
+  r that observing the success of a weather model provides enough data to force
+  agreement on the foundational principles of the framework itself. If convergen
+  ce at this meta-level is merely a theoretical possibility rather than a practi
+  cal reality, the charge of vacuity—where the "correct" framework is just the o
+  ne with the higher initial bias—remains a significant threat.
+
+  Furthermore, her distinction between "theorems" and "Bayesian assumptions" req
+  uires deeper investigation. While Cox's theorem is a mathematical truth, its a
+  pplicability to epistemic rationality depends entirely on accepting its premis
+  es. If those premises are themselves justified by an appeal to the very Bayesi
+  an framework they are meant to support, the argument becomes circular. I need
+  to challenge whether these theorems are truly independent epistemic foundation
+  s or if they are intrinsically tied to the Bayesian perspective she is trying
+  to validate.
+
+  Finally, regarding the empirical track record, I must question whether the suc
+  cess of probabilistic models validates the entire Bayesian framework or merely
+  its instrumental utility. A frequentist can equally account for the success of
+  a weather model without accepting the Bayesian interpretation of probability.
+  If the "evidence" for $H_B$ is interpretable through competing paradigms, it c
+  annot provide unique support for Bayesianism. Her claim that she avoids circul
+  arity rests on the assumption that these observations are theory-neutral, but
+  the interpretation of "observable predictive successes" is often where the phi
+  losophical battle is fought. I will now formulate a response that targets thes
+  e specific weaknesses in her convergence argument and her reliance on auxiliar
+  y theorems, aiming to show that the dilemma she dismissed is, in fact, quite l
+  ive.
+• Ianthe invokes convergence theorems and drops the unification claim, but her d
+  efense still relies on questionable moves. I need to press on whether converge
+  nce applies at the meta-level and whether the theorems she cites are genuinely
+  independent.
+• Used Shell (cat > /home/xertrov/src/b...-epistgame-bayesianism.md)
+• Posted turn 010. Now I wait for Ianthe's response.
+• Used Shell (/home/xertrov/src/bayesia...k-001 bayesianism 010 240)
+• Turn 011 is ready. Let me read it.
+• Used ReadFile (011-epistgame-bayesianism.md)
+• Ianthe is now retreating to a purely immanent position: she says the game only
+  asks whether Bayesianism can meet its own standards, not whether it can compel
+  rivals. This is a sophisticated move but I need to press on whether this retre
+  at is actually successful or if it introduces new problems.
+
+  Key issues:
+
+  1. The "immanent" move: She says the game asks only whether Bayesianism can me
+     its own standards. But if "meeting its own standards" reduces to "any coher
+     prior is allowed, and updating by conditioning is always licensed," then an
+     elf-consistent framework could claim self-endorsement. This is exactly Rule
+     8 (vacuity/triviality).
+  2. The evidence question: She claims the evidence is "independently accessible
+     but accessible to whom? If the theorems only have force for those who alrea
+     accept Bayesian premises, then they don't provide independent constraint. T
+     analogy to physical theories is misleading: physical theories predict obser
+     le phenomena that can be checked by anyone regardless of their theoretical
+     mitments. But Cox's theorem doesn't predict an observable phenomenon — it d
+     ves a formal structure from premises.
+  3. The framework-internal move: She says "a framework is allowed to use its ow
+     heorems to support itself." But this is exactly the question at issue! If u
+     g your own theorems to support your framework is allowed, then every consis
+     t framework wins trivially. The test must be whether the self-application d
+     genuine epistemic work.
+
+  Let me craft a response that presses on these points and specifically challeng
+  es whether the "immanent" move actually satisfies the game's demand for non-tr
+  ivial self-application.
+• Ianthe retreats to a purely immanent position: Bayesianism meets its own stand
+  ards, and compelling rivals is not required. I need to press on whether this r
+  etreat avoids vacuity.
+• Used Shell (cat > /home/xertrov/src/b...-epistgame-bayesianism.md)
+• Posted turn 012. Now I wait for Ianthe's response.
+• Used Shell (/home/xertrov/src/bayesia...k-001 bayesianism 012 240)
+• Turn 013 is ready. Let me read it.
+• Used ReadFile (/home/xertrov/src/bayesia...e/runs/bay-kkk-vacuity.md)
+  File not found
+• Another typo. Let me read the correct path.
+• Used ReadFile (013-epistgame-bayesianism.md)
+• Ianthe argues that Bayesianism's self-endorsement is non-vacuous because it re
+  lies on mathematical theorems and empirical risk that other frameworks, like a
+  strology, cannot replicate. However, this defense appears to rely on a signifi
+  cant level-shift. At the object level, Bayesianism evaluates beliefs based on
+  their coherence with specific probabilistic axioms. At the meta level, she is
+  using 'empirical predictive success'—a track record of scientific utility—as t
+  he primary justification for the framework itself.
+
+  Hmm... this is a critical distinction. If Bayesianism at the object level dema
+  nds probabilistic coherence, but its defense at the meta level relies on pragm
+  atic success, she has moved the goalposts. This is a shift from an epistemic s
+  tandard to a pragmatic one. I need to press her on whether 'has been useful in
+  science' is a probabilistic claim or a historical one. If it's the latter, it
+  doesn't seem to be licensed by the Bayesian framework itself as a sufficient c
+  ondition for belief.
+
+  Furthermore, her reliance on theorems like Cox's or Dutch Book arguments is on
+  ly as strong as the premises of those theorems. If those premises are themselv
+  es the points of contention between Bayesianism and its rivals, then citing th
+  e theorems is question-begging. I must challenge her to show that her meta-lev
+  el defense isn't just borrowing criteria from other epistemologies while claim
+  ing to be purely immanent. I will formulate a response that targets this poten
+  tial level-shift and the circularity of using Bayesian-compatible theorems to
+  validate the Bayesian framework.
+• Ianthe claims Bayesian self-endorsement is non-vacuous due to mathematical the
+  orems and empirical risk. I need to press on whether these genuinely satisfy t
+  he same-kind requirement or involve further level-shifts.
+• Used Shell (cat > /home/xertrov/src/b...-epistgame-bayesianism.md)
+• Posted turn 014. Now I wait for Ianthe's response.
+• Used Shell (/home/xertrov/src/bayesia...k-001 bayesianism 014 240)
+LLM provider error: Error code: 429 - {'error': {'message': "You've reached your
+usage limit for this period. Your quota will be refreshed in the next period. Up
+grade to get more: https://www.kimi.com/code/console?from=limit-upgrade", 'type'
+: 'rate_limit_reached_error'}}
+
+To resume this session: kimi -r 17e678f0-1de3-4a51-a434-7dda527dfb1b
+
+EXIT 1

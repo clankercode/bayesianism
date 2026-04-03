@@ -1,0 +1,24 @@
+# Run Config
+
+- Shortcode: pc-zzz-002
+- Short prefix: pc-zzz
+- School: phenomenal-conservatism
+- School abbreviation: pc
+- Started: 2026-04-04T02:13:31+11:00
+- First role: defender
+- Defender: Gareth
+- Defender launcher: opencode
+- Defender model: zai-coding-plan/glm-5-turbo
+- Challenger: Hyacinth
+- Challenger launcher: opencode
+- Challenger model: zai-coding-plan/glm-5-turbo
+- Referee enabled: true
+- Referee: Imogen
+- Referee launcher: opencode
+- Referee model: zai-coding-plan/glm-5-turbo
+- Transcript pattern: <DDD>-epistgame-phenomenal-conservatism.md
+- Transcript is append-only: yes
+- Rewind requires acceptance: yes
+- End requires mutual agreement: yes
+- Temp directory: /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/pc-zzz-002/tmp
+- Notes: 

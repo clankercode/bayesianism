@@ -1,0 +1,7 @@
+LLM provider error: Error code: 429 - {'error': {'message': "We're receiving too
+many requests at the moment. Please wait a moment and try again.", 'type': 'rate
+_limit_reached_error'}}
+
+To resume this session: kimi -r 795feb44-1c77-436e-a199-a632b1d042ff
+
+EXIT 1

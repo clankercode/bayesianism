@@ -1,0 +1,27 @@
+[package]
+name = "agent-comms"
+version = "0.1.0"
+edition = "2021"
+authors = ["Kimi (Moonshot AI)"]
+description = "Fast CLI for inter-agent file-based communication"
+license = "MIT"
+
+[dependencies]
+# Lightweight CLI parsing (no derive macro bloat)
+lexopt = { version = "0.3", default-features = false }
+# File watching - minimal features
+notify = { version = "8.0", default-features = false, features = ["macos_kqueue"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+opt-level = "z"
+lto = "fat"
+strip = true
+codegen-units = 1
+panic = "abort"
+
+# Use system allocator instead of jemalloc (smaller)
+[profile.release.package."*"]
+opt-level = "z"
