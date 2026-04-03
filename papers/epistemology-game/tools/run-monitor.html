@@ -1179,6 +1179,22 @@
         els.timelineStamp.textContent = "Watching " + run.shortcode + " for new turns.";
         state.timelinePendingCount = 0; state.timelineDetached = false; updateTimelineNotice(); return;
       }
+      /* ── Bail out if nothing has changed to avoid scroll-jank from innerHTML replacement ── */
+      var timelineUnchanged = true;
+      var prevTurnCount = 0;
+      state.previousTurnMap.forEach(function(val, key) {
+        if (key.startsWith(run.shortcode + ":")) prevTurnCount++;
+      });
+      if (prevTurnCount !== run.turns.length) {
+        timelineUnchanged = false;
+      } else {
+        for (var i = 0; i < run.turns.length; i++) {
+          var tkey = run.shortcode + ":" + run.turns[i].name;
+          var tprev = state.previousTurnMap.get(tkey);
+          if (tprev === undefined || tprev !== run.turns[i].lastModified) { timelineUnchanged = false; break; }
+        }
+      }
+      if (timelineUnchanged) return;
       const changedTurnNumbers = new Set();
       for (const turn of run.turns) {
         const key = run.shortcode + ":" + turn.name;
