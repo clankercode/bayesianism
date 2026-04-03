@@ -67,7 +67,7 @@ curl -L -o Skyrms1990_DynamicsRationalDeliberation.pdf "https://libgen.li/get.ph
 curl -L -o Sober2008_EvidenceEvolution.pdf "https://gateway.pinata.cloud/ipfs/bafykbzaceadkbljyheegeifg222vdafiujfvebao4i5gepjk5audf3qmgksbe"
 ```
 
-Downloaded: 2026-04-02 (original batch), 2026-04-03 (Shimony, Skyrms, Sober, evidence-individuation sources)
+Downloaded: 2026-04-02 (original batch), 2026-04-03 (Shimony, Skyrms, Sober, evidence-individuation sources, additional evidence-individuation sources)
 
 ## Evidence-Individuation Paper Sources (downloaded 2026-04-03)
 
@@ -89,11 +89,44 @@ Downloaded: 2026-04-02 (original batch), 2026-04-03 (Shimony, Skyrms, Sober, evi
 | BovensHartmann2003_BayesianEpistemology.pdf | LibGen (libgen.li) | MD5: 941fc865b8ba24ff79faf4c878877793 | 3.3MB | PDF (searchable, 170pp). Bovens, L. & Hartmann, S. (2003). *Bayesian Epistemology*. OUP. ISBN: 9780199269754 |
 | Popper1963_ConjecturesRefutations.pdf | LibGen (libgen.li) | MD5: ee9741899c60cf701b865d22bf3a57e8 | 1.5MB | PDF (searchable, Routledge Classics edition). Popper, K. (1963/2002). *Conjectures and Refutations: The Growth of Scientific Knowledge*. Routledge. ISBN: 9780415285940 |
 
-### Not freely available as direct download
+## Additional Evidence-Individuation Paper Sources (downloaded 2026-04-03)
+
+### Tier 1 — Essential
+
+| File | Source | URL | Size | Format |
+|------|--------|-----|------|--------|
+| Novack2007_EvidentialVariety.pdf | Sci-Hub (legal status varies by jurisdiction) | https://sci-hub.st/storage/2024/5834/1605fdc848d8d698a16b502e26b5ed42/novack2007.pdf | 75KB | PDF (searchable, 11pp). Novack, Greg (2007). "Does Evidential Variety Depend on How the Evidence Is Described?" *Philosophy of Science* 74(5): 701-711. DOI: 10.1086/525615 |
+| Jones2018_CriticalEpistemologyACH.pdf | Sci-Hub (legal status varies by jurisdiction) | https://sci-hub.st/storage/2024/7306/f88f7a1a513c520f8aed1796a6c54ba3/jones2017.pdf | 1.3MB | PDF (searchable, 18pp). Jones, Nicholaos (2018). "Critical Epistemology for Analysis of Competing Hypotheses." *Intelligence and National Security* 33(2): 273-289. DOI: 10.1080/02684527.2017.1395948 |
+| BroesselHuber2015_BayesianConfirmation.pdf | Sci-Hub (legal status varies by jurisdiction) | https://sci-hub.st/storage/2024/2463/cd17abfd5bb120aed46ed6d9e6d72a94/10.1093@bjps@axu004.pdf | 99KB | PDF (searchable, 13pp). Broessel, Peter & Franz Huber (2015). "Bayesian Confirmation: A Means with No End." *BJPS* 66(4): 737-763. DOI: 10.1093/bjps/axu004 |
+| Longino1979_EvidenceHypothesis.pdf | Sci-Hub (legal status varies by jurisdiction) | https://sci-hub.st/storage/2024/7257/46be1c1dcf1ad7fc007186aca49d5964/longino1979.pdf | 493KB | PDF (searchable, 22pp). Longino, Helen E. (1979). "Evidence and Hypothesis: An Analysis of Evidential Relations." *Philosophy of Science* 46(1): 35-56. DOI: 10.1086/288849 |
+| Strevens2001_AuxiliaryHypotheses.pdf | Sci-Hub (legal status varies by jurisdiction) | https://sci-hub.st/storage/2024/2758/929353d58a017e4ac48c5d6c6e3c2ad3/strevens2001.pdf | 174KB | PDF (searchable, 23pp). Strevens, Michael (2001). "The Bayesian Treatment of Auxiliary Hypotheses." *BJPS* 52(3): 515-537. DOI: 10.1093/bjps/52.3.515. Author preprint also available: https://www.strevens.org/research/prob/auxhyp.pdf |
+| Myrvold2003_VirtueUnification.pdf | Sci-Hub (legal status varies by jurisdiction) | https://sci-hub.st/storage/2024/5546/e9209092c57729d1cdc2857166cacb94/myrvold2003.pdf | 226KB | PDF (searchable, 26pp). Myrvold, Wayne C. (2003). "A Bayesian Account of the Virtue of Unification." *Philosophy of Science* 70(2): 399-423. DOI: 10.1086/375475 |
+
+### Tier 2 — Important
+
+| File | Source | URL | Size | Format |
+|------|--------|-----|------|--------|
+| Claveau2013_IndependenceConditionVET.pdf | Sci-Hub (legal status varies by jurisdiction) | https://sci-hub.st/storage/2024/2107/46df197034f95a15f83b2db7b9d9b1e0/claveau2013.pdf | 707KB | PDF (searchable, 26pp). Claveau, Francois (2013). "The Independence Condition in the Variety-of-Evidence Thesis." *Philosophy of Science* 80(1): 94-118. DOI: 10.1086/668877 |
+| Norton2003_MaterialTheoryInduction.pdf | Sci-Hub (legal status varies by jurisdiction) | https://sci-hub.st/storage/2024/6825/d3bcdc967e43fecad8546b40ce661307/norton2003.pdf | 156KB | PDF (searchable, 24pp). Norton, John D. (2003). "A Material Theory of Induction." *Philosophy of Science* 70(4): 647-670. DOI: 10.1086/378858 |
+| GrunwaldVanOmmen2017_InconsistencyMisspecified.pdf | Sci-Hub (legal status varies by jurisdiction) | https://sci-hub.st/storage/2024/6749/707394485b9f4f90f26e86c21ca40e53/10.1214@17-BA1085.pdf | 1.97MB | PDF (searchable, 35pp). Grunwald, Peter & Thijs van Ommen (2017). "Inconsistency of Bayesian Inference for Misspecified Linear Models, and a Proposal for Repairing It." *Bayesian Analysis* 12(4): 1069-1103. DOI: 10.1214/17-BA1085. Note: *Bayesian Analysis* is an open-access journal; official version at https://projecteuclid.org/journals/bayesian-analysis/volume-12/issue-4/10.1214/17-BA1085.full |
+| Christensen1983_GlymourEvidentialRelevance.pdf | Sci-Hub (legal status varies by jurisdiction) | https://sci-hub.st/storage/2024/5838/1a9415ed134ce1b6357cfd60437415e3/christensen1983.pdf | 232KB | PDF (searchable, 11pp). Christensen, David (1983). "Glymour on Evidential Relevance." *Philosophy of Science* 50(3): 471-481. DOI: 10.1086/289130 |
+
+Note: WheelerScheines2013_CoherenceConfirmation.pdf and StegengaMenon2017_RobustnessIndependentEvidence.pdf were already downloaded in the earlier batch (see above).
+
+### Tier 3 — Useful Context
+
+| File | Source | URL | Size | Format |
+|------|--------|-----|------|--------|
+| SterkenburgDeHeide2022_OpenMindedBayesianism.pdf | Sci-Hub (legal status varies by jurisdiction) | https://sci-hub.st/storage/2024/8624/0c454ffd4d951c22b45ca5d2bff6a7c0/sterkenburg2021.pdf | 604KB | PDF (searchable, 37pp). Sterkenburg, Tom & Rianne de Heide (2022). "On the Truth-Convergence of Open-Minded Bayesianism." *Review of Symbolic Logic* 15(1). DOI: 10.1017/s1755020321000022 |
+| Hajek2007_ReferenceClassProblem.pdf | Sci-Hub (legal status varies by jurisdiction) | https://sci-hub.st/storage/2024/802/8ca1d9b4d6c98dd5a12cf861917731cb/10.1007@s11229-006-9138-5.pdf | 283KB | PDF (searchable, 23pp). Hajek, Alan (2007). "The Reference Class Problem Is Your Problem Too." *Synthese* 156(3): 563-585. DOI: 10.1007/s11229-006-9138-5 |
+
+### Not freely available as direct download (books)
 
 | Book | Status | Best Available Option | Notes |
 |------|--------|-----------------------|-------|
 | Glymour1980_TheoryAndEvidence.pdf | **Not found on LibGen, Anna's Archive, or open repositories** | Internet Archive borrow: https://archive.org/details/theoryevidence0000clar | 382pp, Princeton UP, 1980. ISBN: 069107240X. Requires free IA account; 1-hour or 14-day borrow only. Not on LibGen under any ISBN variant. |
+| SprengerHartmann2019_BayesianPhilSci.pdf | **Not found free** | Open Library: https://openlibrary.org/works/OL21334548W | Sprenger, Jan & Stephan Hartmann (2019). *Bayesian Philosophy of Science*. OUP. ISBN: 9780199672110. DOI: 10.1093/oso/9780199672110.001.0001. Not found on LibGen, Anna's Archive, Sci-Hub, or IPFS mirrors. Available for institutional access via OUP. |
+| Mayo2018_SevereTestingBook.pdf | **Not found free (except annual free access in August)** | CUP free reading in August: https://www.cambridge.org/core/books/statistical-inference-as-severe-testing/D9DF409EF568090F3F60407FF2B973B2 ; Open Library: https://openlibrary.org/works/OL20172506W | Mayo, Deborah G. (2018). *Statistical Inference as Severe Testing: How to Get Beyond the Statistics Wars*. Cambridge UP. ISBN: 9781107054134. DOI: 10.1017/9781107286184. CUP makes it free during August each year. Also available via Internet Archive borrowing. |
 
 ### Download script (evidence-individuation sources)
 
@@ -116,4 +149,26 @@ curl -L -o ScarianoDavenport1987_ViolationsIndependence.pdf "https://sci-hub.st/
 # Pearl 2009: https://libgen.li/ads.php?md5=aea29d62416c43c4b3c94444ecad5beb
 # Bovens & Hartmann 2003: https://libgen.li/ads.php?md5=941fc865b8ba24ff79faf4c878877793
 # Popper 1963: https://libgen.li/ads.php?md5=ee9741899c60cf701b865d22bf3a57e8
+```
+
+### Download script (additional evidence-individuation sources, 2026-04-03)
+
+```bash
+cd resources/
+# Tier 1 — Essential
+curl -L -o Novack2007_EvidentialVariety.pdf "https://sci-hub.st/storage/2024/5834/1605fdc848d8d698a16b502e26b5ed42/novack2007.pdf"
+curl -L -o Jones2018_CriticalEpistemologyACH.pdf "https://sci-hub.st/storage/2024/7306/f88f7a1a513c520f8aed1796a6c54ba3/jones2017.pdf"
+curl -L -o BroesselHuber2015_BayesianConfirmation.pdf "https://sci-hub.st/storage/2024/2463/cd17abfd5bb120aed46ed6d9e6d72a94/10.1093@bjps@axu004.pdf"
+curl -L -o Longino1979_EvidenceHypothesis.pdf "https://sci-hub.st/storage/2024/7257/46be1c1dcf1ad7fc007186aca49d5964/longino1979.pdf"
+curl -L -o Strevens2001_AuxiliaryHypotheses.pdf "https://sci-hub.st/storage/2024/2758/929353d58a017e4ac48c5d6c6e3c2ad3/strevens2001.pdf"
+# Author preprint also at: https://www.strevens.org/research/prob/auxhyp.pdf
+curl -L -o Myrvold2003_VirtueUnification.pdf "https://sci-hub.st/storage/2024/5546/e9209092c57729d1cdc2857166cacb94/myrvold2003.pdf"
+# Tier 2 — Important
+curl -L -o Claveau2013_IndependenceConditionVET.pdf "https://sci-hub.st/storage/2024/2107/46df197034f95a15f83b2db7b9d9b1e0/claveau2013.pdf"
+curl -L -o Norton2003_MaterialTheoryInduction.pdf "https://sci-hub.st/storage/2024/6825/d3bcdc967e43fecad8546b40ce661307/norton2003.pdf"
+curl -L -o GrunwaldVanOmmen2017_InconsistencyMisspecified.pdf "https://sci-hub.st/storage/2024/6749/707394485b9f4f90f26e86c21ca40e53/10.1214@17-BA1085.pdf"
+curl -L -o Christensen1983_GlymourEvidentialRelevance.pdf "https://sci-hub.st/storage/2024/5838/1a9415ed134ce1b6357cfd60437415e3/christensen1983.pdf"
+# Tier 3 — Useful Context
+curl -L -o SterkenburgDeHeide2022_OpenMindedBayesianism.pdf "https://sci-hub.st/storage/2024/8624/0c454ffd4d951c22b45ca5d2bff6a7c0/sterkenburg2021.pdf"
+curl -L -o Hajek2007_ReferenceClassProblem.pdf "https://sci-hub.st/storage/2024/802/8ca1d9b4d6c98dd5a12cf861917731cb/10.1007@s11229-006-9138-5.pdf"
 ```

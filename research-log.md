@@ -1,5 +1,46 @@
 # Research Log
 
+## 2026-04-03: Novel Research Directions — 5 New Paper Ideas
+
+### What we did
+Dispatched 10 parallel research subagents (5 researchers + 5 sketch writers) to explore novel angles for Bayesian inconsistencies beyond our existing three papers and three future ideas.
+
+### Research phase
+5 parallel literature-research agents explored:
+1. Logical omniscience and bounded rationality
+2. Measure-theoretic paradoxes and parameterization dependence
+3. Group/social Bayesian epistemology
+4. Bayesianism vs. actual scientific practice
+5. Decision-theoretic paradoxes and dynamic inconsistency
+
+Reports saved to `future-ideas/research/`.
+
+### Sketch phase
+5 parallel agents turned research reports into detailed future-idea documents:
+
+1. **"The Parameterization Trap"** (`idea-parameterization-trap.md`) — Parameterization choice as a 4th underdetermined input to Bayes' theorem. Scientific examples: wildlife conservation (Lele 2020), physics velocity/slowness (Mosegaard & Curtis 2024). 15 references, 5 demo ideas.
+
+2. **"Computational Incoherence"** (`idea-computational-incoherence.md`) — No tractable agent can maintain Bayesian coherence. Unifies all 3 existing papers under a computational impossibility umbrella. No-escape theorem: coherence + responsiveness + computability are jointly unsatisfiable. 22 references, 4 demo ideas.
+
+3. **"Babel Bayesians"** (`idea-babel-bayesians.md`) — Our single-agent problems amplify in multi-agent settings. Agents with different hypothesis spaces can't meaningfully share posteriors. 3 amplification theorems sketched. 18 references, 4 demo ideas.
+
+4. **"From Indeterminate Beliefs to Paradoxical Decisions"** (`idea-indeterminate-decisions.md`) — Structural problems propagate from epistemology to decision theory. Catch-all → decision reversal, information aversion (via Neth 2023). Dutch Book arguments fail precisely where our critiques apply (Gallow 2019). 17 references, 4 demo ideas.
+
+5. **"The Self-Repair Problem"** (`idea-self-repair-problem.md`) — Bayesian conditionalization can't perform operations on its own structure (model criticism, evidence re-individuation, hypothesis space revision). Formalizes Gelman & Shalizi (2013). 12+ references, 4 demo ideas.
+
+### Priority ranking (impact × novelty × feasibility)
+1. Computational Incoherence — unifies existing work, genuinely novel connections
+2. The Parameterization Trap — new front (continuous spaces), strong empirical examples
+3. From Indeterminate Beliefs to Paradoxical Decisions — makes abstract critiques concrete
+4. Babel Bayesians — natural social extension, strong impossibility results
+5. The Self-Repair Problem — philosophically compelling, most overlap with existing literature
+
+### Artifacts
+- Research reports: `future-ideas/research/` (5 files, ~2500 words each)
+- Future-idea sketches: `future-ideas/idea-*.md` (5 files, ~200 lines each)
+
+---
+
 ## 2026-04-03: The Evidence Individuation Problem — Paper v1
 
 ### What we did

@@ -206,4 +206,104 @@
 
 **Result:** Downloaded via Anna's Archive IPFS link (Pinata gateway). Verified: correct book, author ELLIOTT SOBER, 414 pages (xx + 392), searchable PDF created with Arbortext Advanced Print Publisher, Cambridge University Press 2008 edition.
 
-**Saved as:** `shared/resources/Sober2008_EvidenceEvolution.pdf` (2.6MB)
+**Saved as:** `shared/resources/Sober2008_EvidenceEvidence.pdf` (2.6MB)
+
+---
+
+## 2026-04-03 -- Batch download: Evidence-individuation paper sources (16 items)
+
+**Query:** Download all missing academic sources cited in the evidence-individuation paper. 16 items total: 12 journal papers, 4 books.
+
+### Results Summary
+
+| # | Source | Status | File | Method |
+|---|--------|--------|------|--------|
+| 1 | Fitelson (2001) "Independent Evidence" | **OK** | Fitelson2001_IndependentEvidence.pdf | fitelson.org/psa2.pdf (found via WebSearch) |
+| 2 | Garber (1983) "Old Evidence" | **OK** | Garber1983_OldEvidence.pdf | fitelson.org/probability/garber.pdf (direct URL) |
+| 3 | Diaconis & Freedman (1980) "Finite Exchangeable" | **OK** | DiaconisFreedman1980_FiniteExchangeable.pdf | Project Euclid download endpoint |
+| 4 | Wheeler & Scheines (2013) "Coherence" | **OK** | WheelerScheines2013_CoherenceConfirmation.pdf | CMU direct URL |
+| 5 | Senn (2009) "Overstating" | **OK** | Senn2009_OverstatingEvidence.pdf | BMC open access |
+| 6 | Lazic (2010) "Pseudoreplication" | **OK** | Lazic2010_Pseudoreplication.pdf | BMC open access |
+| 7 | Hurlbert (1984) "Pseudoreplication" | **OK** | Hurlbert1984_Pseudoreplication.pdf | UVM direct URL |
+| 8 | Solomonoff (1964) "Formal Theory" | **OK** | Solomonoff1964_FormalTheoryInduction.pdf | raysolomonoff.com (author's site) |
+| 9 | Gelman & Shalizi (2013) "Philosophy" | **OK** | GelmanShalizi2013_PhilosophyBayesian.pdf | Columbia (Gelman's page) |
+| 10 | Pollock "Problems" | **OK** | Pollock_ProblemsBayesianEpistemology.pdf | johnpollock.us (direct URL) |
+| 11 | Stegenga & Menon (2017) "Robustness" | **OK** | StegengaMenon2017_RobustnessIndependentEvidence.pdf | Cambridge University repository |
+| 12 | Scariano & Davenport (1987) "Violations" | **OK** | ScarianoDavenport1987_ViolationsIndependence.pdf | Sci-Hub (extracted PDF URL from HTML) |
+| 13 | Pearl (2009) Causality | **OK** | Pearl2009_Causality.pdf | LibGen (libgen.li) |
+| 14 | Bovens & Hartmann (2003) Bayesian Epistemology | **OK** | BovensHartmann2003_BayesianEpistemology.pdf | LibGen (libgen.li) |
+| 15 | Popper (1963) Conjectures and Refutations | **OK** | Popper1963_ConjecturesRefutations.pdf | LibGen (libgen.li) |
+| 16 | Glymour (1980) Theory and Evidence | **NOT FOUND** | -- | Not on LibGen, Anna's Archive, or any open repository |
+
+### Detailed search notes
+
+**Fitelson (2001):** DOI 10.1086/392903. Tried: fitelson.org (multiple URL patterns), Unpaywall API (422 error), PhilPapers (403), DOI resolution (Cambridge UP, paywalled), Google Scholar (403), Semantic Scholar (CLOSED access), Sci-Hub (captcha), CORE API (not found), multiple fitelson.org subdirectory patterns. WebSearch finally found the URL fitelson.org/psa2.pdf.
+
+**Diaconis & Freedman (1980):** Direct Project Euclid URL returned Incapsula bot protection. Found correct download endpoint via WebFetch: `projecteuclid.org/journalArticle/Download?urlid=...`
+
+**Solomonoff (1964):** ScienceDirect returned HTML (paywall page). Found free copy on author's personal site raysolomonoff.com.
+
+**Gelman & Shalizi (2013):** PMC direct PDF URL returned HTML. Found free copy on Gelman's Columbia page.
+
+**Stegenga & Menon (2017):** DOI 10.1086/692141. Searched PhilSci-Archive (not found in first 20 results), Semantic Scholar (rate limited), LibGen (no results). WebSearch found preprint on Cambridge University repository.
+
+**Scariano & Davenport (1987):** DOI 10.1080/00031305.1987.10475459. Semantic Scholar confirmed CLOSED access. ResearchGate PDF link returned 403. JSTOR returned 403. LibGen article search returned no results. Sci-Hub pages had captcha/altcha, but the embedded citation_pdf_url meta tag contained the direct storage path, which worked.
+
+**Pearl (2009):** Archive.org item "caaborc" returned 404, item "causalitymodelsr0000pear" returned 403 (borrow-only). LibGen search by ISBN 9780521895606 found multiple editions; downloaded 2nd ed. 2009 (MD5: aea29d62416c43c4b3c94444ecad5beb, 487pp).
+
+**Bovens & Hartmann (2003):** LibGen author search found it (MD5: 941fc865b8ba24ff79faf4c878877793, 170pp).
+
+**Popper (1963):** LibGen title search found Routledge Classics 2002 edition (MD5: ee9741899c60cf701b865d22bf3a57e8, PDF).
+
+**Glymour (1980):** Exhaustive search. Tried: Archive.org (borrow-only), LibGen by author (found other Glymour books but not this one), LibGen by title (no match), LibGen by ISBN 069107240X, 9780691072401, 0691100497 (all empty or wrong book). Z-Library (fingerprint/JS redirect, inaccessible). PhilArchive link was actually a book review, not the book. CMU hosted only an article PDF (10pp). Book is genuinely unavailable for direct download; only available via Archive.org 1-hour/14-day borrow with free account.
+
+## 2026-04-03 -- Searching for: Evidence-Individuation Paper Missing Sources (Batch)
+
+**Query:** Find and download 16 missing academic sources for the evidence-individuation paper, prioritized by importance (Tier 1-3).
+
+### Tier 1 — Essential (all found)
+
+**Novack (2007):** CrossRef confirmed DOI 10.1086/525615 (not 10.1086/525620 as initially tried). Unpaywall returned 422 error. PhilSci-Archive search returned no matching results. Fitelson.org confirmation page had no Novack link. Semantic Scholar confirmed CLOSED access. Sci-Hub had it via citation_pdf_url meta tag. Downloaded 11pp, verified title and author match.
+
+**Jones (2018):** DOI 10.1080/02684527.2017.1395948. Sci-Hub had it directly. Downloaded 18pp, verified title and author match.
+
+**Broessel & Huber (2015):** CrossRef search with author "Huber" found DOI 10.1093/bjps/axu004. Note: published under "Brössel" but CrossRef indexes as "Broessel". Sci-Hub had it. Downloaded 13pp (published as 737-763, but PDF is the typeset article).
+
+**Longino (1979):** CrossRef confirmed DOI 10.1086/288849. Sci-Hub had it. Downloaded 22pp, verified title and author match.
+
+**Strevens (2001):** CrossRef confirmed DOI 10.1093/bjps/52.3.515. Sci-Hub had it. Also found author preprint at https://www.strevens.org/research/prob/auxhyp.pdf (navigated from strevens.org/research/ -> conf.shtml -> prob/aux.shtml). Downloaded published version (23pp). Kept published Sci-Hub version as primary.
+
+**Myrvold (2003):** CrossRef confirmed DOI 10.1086/375475. Sci-Hub had it. Author's website myrvold.uwo.ca returned ECONNREFUSED. Downloaded 26pp.
+
+### Tier 2 — Important (all found; 2 already present)
+
+**Claveau (2013):** CrossRef confirmed DOI 10.1086/668877. Sci-Hub had it. Downloaded 26pp.
+
+**Norton (2003):** CrossRef search found DOI 10.1086/378858 (the article; distinguished from 2021 book with same title). Sci-Hub had it. Norton's personal website (pitt.edu/~jdnorton) returned 300 redirect. Downloaded 24pp from Sci-Hub.
+
+**Grunwald & van Ommen (2017):** CrossRef confirmed DOI 10.1214/17-BA1085. Note: Bayesian Analysis is an open-access journal, but Project Euclid download returned HTML instead of PDF. Sci-Hub had the PDF. Downloaded 35pp. Official OA version available at projecteuclid.org.
+
+**Christensen (1983):** CrossRef confirmed DOI 10.1086/289130. Sci-Hub had it. Downloaded 11pp.
+
+**Wheeler & Scheines (2013):** Already present as WheelerScheines2013_CoherenceConfirmation.pdf (downloaded earlier from CMU).
+
+**Stegenga & Menon (2017):** Already present as StegengaMenon2017_RobustnessIndependentEvidence.pdf (downloaded earlier from Cambridge repository).
+
+### Tier 3 — Useful Context (2 articles found, 2 books not freely available)
+
+**Sterkenburg & de Heide (2022):** CrossRef confirmed DOI 10.1017/s1755020321000022. Sci-Hub had it. Downloaded 37pp.
+
+**Hajek (2007):** CrossRef confirmed DOI 10.1007/s11229-006-9138-5. Sci-Hub had it. Downloaded 23pp.
+
+**Sprenger & Hartmann (2019):** Book. CrossRef confirmed DOI 10.1093/oso/9780199672110.001.0001, ISBN 9780199672110. Searched: Sci-Hub (no result for book DOI), LibGen (libgen.is, libgen.li, libgen.rs — all returned no results or timed out), Anna's Archive (blocked by WebFetch), PhilSci-Archive (individual papers by Hartmann but not the book), author website jansprenger.com (TLS cert error), Internet Archive (no matching items), Open Library (exists but availability unclear). **Not freely available.** Available for institutional access via OUP.
+
+**Mayo (2018):** Book. CrossRef confirmed DOI 10.1017/9781107286184, ISBN 9781107054134. Searched: Sci-Hub (no result for book DOI), LibGen (all mirrors — no results or timed out), Anna's Archive (blocked), Internet Archive (no matching items), Open Library (exists but availability unclear), CUP book page (free only during August annually, per author's blog at errorstatistics.com). **Not freely available except during August.** CUP link: https://www.cambridge.org/core/books/statistical-inference-as-severe-testing/D9DF409EF568090F3F60407FF2B973B2
+
+### Summary
+
+| Tier | Requested | Found | Already Present | Not Freely Available |
+|------|-----------|-------|-----------------|---------------------|
+| 1    | 6         | 6     | 0               | 0                   |
+| 2    | 6         | 4     | 2               | 0                   |
+| 3    | 4         | 2     | 0               | 2 (books)           |
+| **Total** | **16** | **12** | **2**        | **2**               |

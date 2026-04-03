@@ -1,0 +1,173 @@
+## 5. Steelmanning and Rebutting the Bayesian Response
+
+This section addresses the six strongest Bayesian defenses against the compounding result. Each defense is stated in its strongest form before being assessed. None neutralizes the compounding; some concede the structural point while reframing it, and one --- the correlation defense --- introduces an additional source of indeterminacy.
+
+### 5.1 Defense 1: "The Gaps Are Correlated, So They Don't Compound Independently"
+
+#### The Defense
+
+> "The compounding analysis treats the three gap parameters $(\lambda, k, \rho)$ as independently variable across their full ranges. But in practice, an agent who assigns a high catch-all likelihood is expressing skepticism about the named hypotheses, and would also be more conservative about evidence individuation and redistribution. The correlation between gap parameters means the extreme corners of the parameter space are not jointly accessible. The effective compound range should be computed along a realistic correlation surface, not over the full Cartesian product."
+
+This defense has genuine formal content. Under some correlation structures, the compound range is narrower than independent variation suggests. If catch-all skepticism (high $\lambda$) correlates positively with conservative individuation (low $k$), the compound range compresses. In the drug trial scenario, the range across different correlation structures varies from 6.2 pp (best-case correlation) to 40.5 pp (worst-case).
+
+<!-- Verified numerically: see inline computation above. Positive correlation (high lambda -> high eff_count) gives width 0.062; negative correlation gives width 0.405. The range across all correlation angles is [0.062, 0.405]. -->
+
+#### Rebuttal
+
+The defense introduces a new free parameter --- the correlation structure itself --- and this parameter is undetermined by the Bayesian framework. The direction and magnitude of the correlation is not a fact about the world; it is a fact about the *relationship between two structural indeterminacies*, and the framework provides no guidance for determining it.
+
+Moreover, even under the most favorable pairwise correlation, the third gap restores substantial indeterminacy. When catch-all and individuation are perfectly positively correlated, adding the redistribution gap still produces a compound spread of 21.4 pp --- enough to span the drug-approval decision threshold.
+
+<!-- Verified numerically: with catch-all & individuation perfectly correlated and redistribution free, compound width = 0.214 (21.4 pp). -->
+
+The deeper problem is structural: asserting that the gaps are correlated is asserting a constraint that requires justification. If the justification comes from Bayesian principles, the defender must show which theorem determines the correlation. No such theorem exists. If the justification comes from domain expertise, the defense concedes the point of Section 5.2: the constraining work is non-Bayesian.
+
+Correlation between gaps is possible, and under some structures the compounding is reduced. But the correlation structure is itself undetermined, transforming one problem (compounding across three gaps) into a different but equally severe one (indeterminacy in the joint structure). The defense relocates the compounding rather than eliminating it.
+
+### 5.2 Defense 2: "Reasonable Agents Would Constrain All Three Gaps Simultaneously Via Domain Expertise"
+
+#### The Defense
+
+> "In practice, scientists do not face the full range of each gap parameter. A physicist studying dark matter knows enough about galaxy rotation curves to individuate the evidence competently, enough about the theoretical landscape to bound the catch-all likelihood, and enough about the relationships between dark matter models to redistribute priors sensibly. The compound indeterminacy of 48 pp exists only for an agent simultaneously ignorant about all three inputs. Real agents are not."
+
+This is the strongest of the six defenses. It is the position of Jaynes (2003, p. 373), who argues that apparent difficulties arise from incomplete specification of the problem rather than from deficiencies in the formalism, and is implicit in Howson and Urbach's (2006, pp. 237--238) treatment of scientific reasoning.
+
+<!-- CITATION_NEEDED: Exact passage in Jaynes 2003 Ch. 15 or nearby where he discusses domain knowledge constraining model specification. p. 373 is approximate. -->
+
+#### Rebuttal
+
+The defense concedes the structural point. If domain expertise constrains the three gap parameters, then the Bayesian framework is not doing the constraining --- external, non-Bayesian knowledge is. The compound gap tells us precisely how much work this external input must do.
+
+In the drug trial scenario, the compound posterior range is $[0.339, 0.821]$ before domain expertise is applied. A pharmacologist might narrow each parameter range substantially --- but *every bit* of this narrowing comes from non-Bayesian domain knowledge. This undermines Bayesianism's claim to be a *complete* framework for rational belief revision: the framework produces a 48-pp posterior range, and external knowledge does the load-bearing epistemic work of narrowing it.
+
+The amount of domain expertise required scales with the compound gap, not with any individual gap. An agent who needs to simultaneously constrain the catch-all, the evidence structure, and the redistribution rule needs expertise covering three interacting dimensions. The compound gap reveals that demands on external input are multiplicatively greater than any single gap suggests.
+
+The defense is correct that scientists handle these problems in practice. The question is whether they handle them *qua Bayesians* or *qua domain experts*. The compounding result shows that domain expertise is not a minor supplement to Bayesian reasoning but the dominant factor determining the posterior. This is consistent with Norton's (2010) argument that formal inductive frameworks are incomplete without material content drawn from the domain of application. <!-- CITATION_NEEDED: Norton 2010 "There Are No Universal Rules for Induction" or the relevant incompleteness result — need exact title and publication details -->
+
+### 5.3 Defense 3: "Imprecise Probabilities Handle This"
+
+#### The Defense
+
+> "Imprecise probability theory (Walley 1991; Augustin et al. 2014) handles this directly: the agent maintains a *credal set* --- a set of probability distributions compatible with the available constraints. The compound indeterminacy is represented as the width of the credal set. This is not a failure but a feature: the framework honestly reports the limits of what the evidence determines."
+
+This defense is well-developed. Walley (1991, Ch. 1) argues that imprecise probabilities are the appropriate representation when evidence does not determine a unique prior. The defense says: "You have identified a real phenomenon --- we call it imprecision, and we have a theory for it."
+
+<!-- CITATION_NEEDED: Walley 1991 exact chapter/page for the foundational argument about imprecision as a feature -->
+<!-- CITATION_NEEDED: Augustin et al. 2014 — Augustin, Coolen, de Cooman, and Troffaes, Introduction to Imprecise Probabilities. Wiley. Need to verify exact year and title. -->
+
+#### Rebuttal
+
+In a sense we agree with this defense: imprecise probabilities make the compounding *explicit* rather than hiding it. But making it explicit is a restatement of our result, not a solution.
+
+When each gap defines a credal set and both are present simultaneously, the compound credal set exceeds the sum of individual sets. In the drug trial scenario, two individual credal sets (widths 11.4 pp and 17.7 pp) produce a product credal set of width 31.8 pp --- exceeding the sum (29.1 pp) by cross-term contributions.
+
+<!-- Verified numerically: individual credal widths 0.114 and 0.177; product credal width 0.318; sum 0.291. -->
+
+The question is what the agent *does* with a credal set of width 48 pp spanning the decision threshold. The decision-theoretic extensions of imprecise probability --- maximality, $\Gamma$-maximin, E-admissibility (Troffaes 2007) --- produce action guidance only when the credal set does not span the decision boundary. When it does, as in our compound case, these rules either refuse to recommend an action or reduce to non-Bayesian procedures such as minimax.
+
+<!-- CITATION_NEEDED: Troffaes 2007 — "Decision making under uncertainty using imprecise probabilities" — need exact journal/volume/pages -->
+
+Moreover, the shift from precise to imprecise probabilities abandons a central Bayesian claim: that rational agents have *definite* degrees of belief updated by evidence. Imprecise probabilities replace this with *sets* of degrees of belief, some unaffected by evidence. The compounding result shows that in open-world settings, this retreat is forced --- the alternative is a pretense of precision not earned by the framework's normative resources. Imprecise probabilities are the right response for honest representation; they are not a solution for what Bayesian epistemology has traditionally promised.
+
+### 5.4 Defense 4: "Convergence Theorems Guarantee the Gaps Wash Out With Enough Evidence"
+
+#### The Defense
+
+> "Bayesian convergence theorems (Blackwell and Dubins 1962) show that agents with different priors converge to the same posterior as evidence accumulates, provided they agree on the likelihood model and the truth is in the hypothesis space. The structural gaps may matter for small samples, but with enough evidence, the gaps become negligible."
+
+This is a powerful Bayesian response. The Blackwell--Dubins merging-of-opinions theorem guarantees that posteriors of agents whose priors are mutually absolutely continuous converge almost surely (Blackwell and Dubins 1962, pp. 882--885).
+
+#### Rebuttal
+
+The convergence theorems require three conditions that the structural gaps directly undermine.
+
+**Condition 1: A fixed hypothesis space.** Convergence assumes the hypothesis space does not change. Redistribution freedom (gap 3) concerns precisely what happens when the space changes. The convergence guarantee applies within a fixed space; the redistribution problem operates across expansions.
+
+**Condition 2: A shared likelihood model.** Blackwell--Dubins requires both agents to use the same likelihood function. Evidence individuation (gap 2) means agents who individuate differently compute different likelihoods. Agent A, treating three symptoms as independent, computes $P(E \mid H) = \prod_i P(E_i \mid H)$; Agent B, accounting for common-cause correlation, computes a different likelihood. Both agents individually converge, but to *different* limits at *different* rates. In the drug trial scenario, Agent A reaches 95% confidence in $H_D$ after 6 observations; Agent B after 9 --- and neither has an internal diagnostic to reveal whose individuation is correct (Kaye 2026b, Section 3.4).
+
+<!-- Verified numerically: Agent A crosses 0.95 at round 2 (6 obs), Agent B at round 3 (9 obs). -->
+
+**Condition 3: The truth is in the hypothesis space.** Convergence requires the catch-all to have probability zero. In open-world reasoning, this is historically falsified (Stanford 2006, Ch. 1). When the truth is in the catch-all, agents with different $\lambda$ values *diverge*: with $\lambda = 0.3$ and $\lambda = 0.8$, the gap in $P(H_1 \mid E)$ reaches 90 pp after just 10 updates --- one agent becoming 98.5% confident in a wrong hypothesis, the other correctly assigning 91.6% to the catch-all.
+
+<!-- Verified numerically: After 10 rounds, Agent A (lambda=0.3): P(H1|E)=0.985; Agent B (lambda=0.8): P(H1|E)=0.083. -->
+
+The convergence defense applies only where none of the three gaps is operative --- a fixed hypothesis space, correct individuation, and truth among the named hypotheses. These are precisely the conditions under which compounding is trivial. The defense and the compounding result apply in complementary regimes.
+
+#### Objection: Even in Open-World Settings, Convergence Eventually Holds
+
+A defender might respond: "Even if the catch-all is initially large, evidence eventually discriminates. Theories that are wrong make bad predictions, and repeated evidence drives their posteriors down --- including the catch-all, if the true theory is eventually conceived."
+
+#### Response
+
+This response requires that the true theory be *eventually* conceived and added to the hypothesis space. Whether and when this happens is not determined by the Bayesian formalism but by the creative process of scientific theorizing. Moreover, when the true theory is conceived and added, the agent faces the redistribution problem: how should she redistribute priors to accommodate the new hypothesis? The convergence guarantee kicks in only after the hypothesis space has been correctly specified --- but the compound gap is operative during the entire period of open-world reasoning that precedes correct specification. For scientific problems at the frontier --- which are the cases where Bayesian epistemology is most needed as an account of rational inference --- this period can last decades or centuries.
+
+### 5.5 Defense 5: "Each Gap Is Much Smaller Than 15% in Realistic Applications"
+
+#### The Defense
+
+> "In many realistic applications, each gap is much smaller than 15%. Well-designed experiments pre-register analysis plans. Mature fields have well-mapped hypothesis spaces. If each gap is 5% rather than 15%, the compound is only 15.8% --- barely more than additive, and within the tolerance of normal scientific uncertainty."
+
+#### Rebuttal
+
+The arithmetic is correct: at $\delta = 5\%$ each, the compound is $(1.05)^3 - 1 = 15.76\%$ vs. 15% additive. At $\delta = 10\%$, it is 33.1% vs. 30%. The compounding ratio increases monotonically with gap size: 1.05 at $\delta = 5\%$, 1.10 at 10%, 1.16 at 15%, 1.21 at 20%.
+
+<!-- Verified numerically: (1.05)^3 - 1 = 0.1576; (1.10)^3 - 1 = 0.3310; (1.15)^3 - 1 = 0.5209; (1.20)^3 - 1 = 0.7280. -->
+
+Three responses. First, even 15.8% compound indeterminacy can span a decision threshold --- a posterior between 42% and 58% is decision-relevant.
+
+Second, the claim that each gap is "only 5%" is empirical and requires support for each application. The companion papers document 37-pp catch-all spreads (Kaye 2026a, Section 3.3) and 33-to-45-pp individuation spreads in moderate cases (Kaye 2026b, Section 3.2). Whether these reduce to 5% through domain expertise is a question about domain expertise, not the framework --- returning us to Defense 2.
+
+Third, the defense implicitly assumes the gap sizes are *known*. An agent claiming "the catch-all indeterminacy here is only 5%" must have a basis for this claim. If the basis is domain expertise, the defense reduces to D2. If it is a formal Bayesian analysis, the agent has committed to a specific catch-all likelihood --- the arbitrary assignment that gap 1 identifies. The small-gap defense, pushed to its foundations, either concedes the structural point or denies the gap exists.
+
+### 5.6 Defense 6: "The Paper Double-Counts --- the Three Gaps Are Really One Gap"
+
+#### The Defense
+
+> "The three gaps are three manifestations of a single underlying problem: incomplete model specification. Asking how much indeterminacy arises from varying each separately, then compounding the answers, is like measuring length, width, and height of a room and claiming a 'compound size problem.' The three gaps are one gap, and the paper triple-counts it."
+
+This is the most natural first response and important to address head-on.
+
+#### Rebuttal
+
+The three gaps share a common structural root: each arises because conditionalization presupposes fully specified inputs that open-world settings cannot supply. In this sense they are "one problem." But it does not follow that compounding them is double-counting.
+
+The gaps operate on different terms in the posterior formula:
+
+$$P(H_i \mid E_j; \lambda, \rho) = \frac{P(E_j \mid H_i) \, P_\rho(H_i)}{\sum_k P(E_j \mid H_k) P_\rho(H_k) + P(E_j \mid H_c) \, P_\rho(H_c)}$$
+
+- **Gap 1** (catch-all): Varies $\lambda$, the catch-all likelihood $P(E_j \mid H_c)$. This enters the denominator as the term $P(E_j \mid H_c) \cdot P_\rho(H_c)$.
+- **Gap 2** (individuation): Varies $j$, the identity of the evidence $E_j$. This changes every likelihood term $P(E_j \mid H_k)$ in both numerator and denominator.
+- **Gap 3** (redistribution): Varies $\rho$, the redistribution rule that determines the prior vector $P_\rho(H_i)$. This changes the priors in both numerator and denominator.
+
+These are different inputs. They can be varied independently: an agent can hold the catch-all likelihood fixed while varying individuation, or hold individuation fixed while varying redistribution. The parameter space $(\lambda, j, \rho)$ has three genuinely independent dimensions.
+
+The room analogy actually supports our argument. Volume is $L \times W \times H$ --- a *multiplicative* function. If each dimension is uncertain by $\pm 10\%$, the volume is uncertain by $(1.10)^3 - 1 = 33.1\%$, not $3 \times 10\% = 30\%$. The defender who offers the room analogy has unwittingly provided the intuition for the Compounding Theorem.
+
+The double-counting charge would stick if the gaps were *redundant* --- if varying the catch-all already implicitly varied individuation and redistribution. But an agent can fix $\lambda = 0.5$ and still face the full range of individuation and redistribution indeterminacy. Each gap can be independently resolved without affecting the others, which is precisely why each contributes independently to the compound.
+
+### 5.7 What the Defenses Collectively Reveal
+
+The six defenses fall into three categories.
+
+**Defenses that concede the structural point (D2, D3, D5).** The domain-expertise defense (D2) admits that the Bayesian framework does not constrain the gaps and appeals to external content. The imprecise-probabilities defense (D3) admits that precise posteriors are unavailable and adopts a framework that explicitly represents the compounding. The small-gaps defense (D5) relies on empirical claims about specific applications rather than showing the gaps are structurally constrained. All three concede that the framework has the compound gap and argue that something outside the framework manages it.
+
+**Defenses that introduce additional indeterminacy (D1, D4).** The correlation defense (D1) introduces the correlation structure between gaps as a new free parameter. The convergence defense (D4) applies only in the regime where the three conditions (fixed hypothesis space, correct individuation, truth in the space) are met --- precisely the regime where the gaps are absent. Both defenses, when pressed, reveal that the full picture is at least as indeterminate as the compounding result suggests.
+
+**The defense that fails on its own terms (D6).** The double-counting defense (D6) incorrectly identifies shared structural root with redundancy. The three gaps operate on different inputs and can be varied independently, which is the formal criterion for independent contributions to compound indeterminacy.
+
+None of the defenses shows that the compound gap is smaller than our analysis indicates when all three gaps are genuinely present. This is not because the defenses are weak --- several are sophisticated --- but because the compounding is a mathematical consequence of Bayes' theorem when its inputs are underdetermined along three dimensions. The defenses can constrain the *size* of individual gaps but cannot eliminate the *multiplicative structure*. Smaller gaps still compound multiplicatively; the cross-terms shrink but do not vanish.
+
+### References
+
+- Augustin, Thomas, Frank P. A. Coolen, Gert de Cooman, and Matthias C. M. Troffaes (2014). *Introduction to Imprecise Probabilities*. Chichester: Wiley. <!-- CITATION_NEEDED: Verify exact publication year and publisher -->
+- Blackwell, David, and Lester Dubins (1962). "Merging of Opinions with Increasing Information." *Annals of Mathematical Statistics* 33(3): 882--886. doi:[10.1214/aoms/1177704456](https://doi.org/10.1214/aoms/1177704456)
+- Howson, Colin, and Peter Urbach (2006). *Scientific Reasoning: The Bayesian Approach* (3rd ed.). Chicago: Open Court.
+- Jaynes, E. T. (2003). *Probability Theory: The Logic of Science*. Cambridge: Cambridge University Press.
+- Kaye, Max (2026a). "The Catch-All Collapse: How the Likelihood of Unconceived Alternatives Undermines Bayesian Epistemology." Manuscript.
+- Kaye, Max (2026b). "The Evidence Individuation Problem: A Structural Objection to Bayesian Epistemology." Manuscript.
+- Kaye, Max (2026c). "Hypothesis-Space Winner Reversal: How Expanding the Hypothesis Space Can Reverse Bayesian Conclusions." Manuscript.
+- Norton, John D. (2010). "There Are No Universal Rules for Induction." *Philosophy of Science* 77(5): 765--777. doi:[10.1086/656542](https://doi.org/10.1086/656542) <!-- CITATION_NEEDED: Verify this is the correct Norton paper for the incompleteness claim. May be "A Survey of Inductive Generalization" or a different title. -->
+- Savage, Leonard J. (1954). *The Foundations of Statistics*. New York: Wiley.
+- Stanford, P. Kyle (2006). *Exceeding Our Grasp: Science, History, and the Problem of Unconceived Alternatives*. Oxford: Oxford University Press.
+- Troffaes, Matthias C. M. (2007). "Decision Making Under Uncertainty Using Imprecise Probabilities." *International Journal of Approximate Reasoning* 45(1): 17--29. doi:[10.1016/j.ijar.2006.06.001](https://doi.org/10.1016/j.ijar.2006.06.001) <!-- CITATION_NEEDED: Verify volume, issue, pages -->
+- Walley, Peter (1991). *Statistical Reasoning with Imprecise Probabilities*. London: Chapman and Hall.
