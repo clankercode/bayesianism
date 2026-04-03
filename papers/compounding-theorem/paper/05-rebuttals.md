@@ -6,7 +6,7 @@ This section addresses the eight strongest Bayesian defenses against the compoun
 
 #### The Defense
 
-> "The compounding analysis treats the three gap parameters $(\lambda, k, \rho)$ as independently variable across their full ranges. But in practice, an agent who assigns a high catch-all likelihood is expressing skepticism about the named hypotheses, and would also be more conservative about evidence individuation and redistribution. The correlation between gap parameters means the extreme corners of the parameter space are not jointly accessible. The effective compound range should be computed along a realistic correlation surface, not over the full Cartesian product."
+Paraphrased defense. The compounding analysis treats the three gap parameters $(\lambda, k, \rho)$ as independently variable across their full ranges. But in practice, an agent who assigns a high catch-all likelihood may also be more conservative about evidence individuation and redistribution. If so, the extreme corners of the parameter space are not jointly accessible, and the effective compound range should be computed along a realistic correlation surface rather than over the full Cartesian product.
 
 This defense has genuine formal content. Under some correlation structures, the compound range is narrower than independent variation suggests. If catch-all skepticism (high $\lambda$) correlates positively with conservative individuation (low $k$), the compound range compresses. In the drug trial scenario, the range across different correlation structures varies from 6.2 pp (best-case correlation) to 40.5 pp (worst-case).
 
@@ -28,7 +28,7 @@ Correlation between gaps is possible, and under some structures the compounding 
 
 #### The Defense
 
-> "In practice, scientists do not face the full range of each gap parameter. A physicist studying dark matter knows enough about galaxy rotation curves to individuate the evidence competently, enough about the theoretical landscape to bound the catch-all likelihood, and enough about the relationships between dark matter models to redistribute priors sensibly. The compound indeterminacy of 48 pp exists only for an agent simultaneously ignorant about all three inputs. Real agents are not."
+Paraphrased defense. In practice, scientists do not face the full range of each gap parameter. A physicist studying dark matter knows enough about galaxy rotation curves to individuate the evidence competently, enough about the theoretical landscape to bound the catch-all likelihood, and enough about the relationships between dark matter models to redistribute priors sensibly. On this view, the compound indeterminacy of 48 pp exists only for an agent simultaneously ignorant about all three inputs.
 
 This is the strongest of the eight defenses. It is the position of Jaynes (2003, esp. Ch. 15, pp. 451--488), who throughout argues that apparent difficulties arise from incomplete specification of the problem rather than from deficiencies in the formalism, and is implicit in Howson and Urbach's (2006, pp. 237--238) treatment of scientific reasoning.
 
@@ -46,9 +46,9 @@ The defense is correct that scientists handle these problems in practice. The qu
 
 #### The Defense
 
-> "Imprecise probability theory (Walley 1991; Augustin et al. 2014) handles this directly: the agent maintains a *credal set* --- a set of probability distributions compatible with the available constraints. The compound indeterminacy is represented as the width of the credal set. This is not a failure but a feature: the framework honestly reports the limits of what the evidence determines."
+Paraphrased defense. Imprecise probability theory (Walley 1991; Augustin et al. 2014) handles this directly: the agent maintains a *credal set* --- a set of probability distributions compatible with the available constraints. The compound indeterminacy is then represented as the width of the credal set. On this view, the result is not a failure but a feature: the framework honestly reports the limits of what the evidence determines.
 
-This defense is well-developed. Walley (1991, Ch. 1) argues that imprecise probabilities are the appropriate representation when evidence does not determine a unique prior. The defense says: "You have identified a real phenomenon --- we call it imprecision, and we have a theory for it."
+This defense is well-developed. Walley (1991, Ch. 1) argues that imprecise probabilities are the appropriate representation when evidence does not determine a unique prior. On this line, the phenomenon we have identified should be treated as imprecision, and there is already a formal theory for it.
 
 <!-- Citation verified: Walley 1991, Ch. 1, pp. 1-36 -->
 <!-- Citation verified: Augustin et al. 2014, Wiley, ISBN 978-0-470-97381-3 -->
@@ -71,7 +71,7 @@ Moreover, the shift from precise to imprecise probabilities abandons a central B
 
 #### The Defense
 
-> "Bayesian convergence theorems (Blackwell and Dubins 1962) show that agents with different priors converge to the same posterior as evidence accumulates, provided they agree on the likelihood model and the truth is in the hypothesis space. The structural gaps may matter for small samples, but with enough evidence, the gaps become negligible."
+Paraphrased defense. Bayesian convergence theorems (Blackwell and Dubins 1962) show that agents with different priors converge to the same posterior as evidence accumulates, provided they agree on the likelihood model and the truth is in the hypothesis space. On this line, the structural gaps may matter for small samples, but with enough evidence they become negligible.
 
 This is a powerful Bayesian response. The Blackwell--Dubins merging-of-opinions theorem guarantees that posteriors of agents whose priors are mutually absolutely continuous converge almost surely (Blackwell and Dubins 1962, pp. 882--885).
 
@@ -103,7 +103,7 @@ This response requires that the true theory be *eventually* conceived and added 
 
 #### The Defense
 
-> "In many realistic applications, each gap is much smaller than 15%. Well-designed experiments pre-register analysis plans. Mature fields have well-mapped hypothesis spaces. If each gap is 5% rather than 15%, the compound is only 15.8% --- barely more than additive, and within the tolerance of normal scientific uncertainty."
+Paraphrased defense. In many realistic applications, each gap is much smaller than 15%. Well-designed experiments pre-register analysis plans. Mature fields have well-mapped hypothesis spaces. If each gap is 5% rather than 15%, the compound is only 15.8% --- barely more than additive, and within the tolerance of normal scientific uncertainty.
 
 #### Rebuttal
 
@@ -121,7 +121,7 @@ Third, the defense implicitly assumes the gap sizes are *known*. An agent claimi
 
 #### The Defense
 
-> "The three gaps are three manifestations of a single underlying problem: incomplete model specification. Asking how much indeterminacy arises from varying each separately, then compounding the answers, is like measuring length, width, and height of a room and claiming a 'compound size problem.' The three gaps are one gap, and the paper triple-counts it."
+Paraphrased defense. The three gaps are three manifestations of a single underlying problem: incomplete model specification. Asking how much indeterminacy arises from varying each separately, then compounding the answers is, on this view, like measuring length, width, and height of a room and claiming a "compound size problem." The thought is that the paper triple-counts what is really one gap.
 
 This is the most natural first response and important to address head-on.
 
@@ -137,9 +137,9 @@ $$P(H_i \mid E_j; \lambda, \rho) = \frac{P(E_j \mid H_i) \, P_\rho(H_i)}{\sum_k 
 - **Gap 2** (individuation): Varies $j$, the identity of the evidence $E_j$. This changes every likelihood term $P(E_j \mid H_k)$ in both numerator and denominator.
 - **Gap 3** (redistribution): Varies $\rho$, the redistribution rule that determines the prior vector $P_\rho(H_i)$. This changes the priors in both numerator and denominator.
 
-These are different inputs. They can be varied independently: an agent can hold the catch-all likelihood fixed while varying individuation, or hold individuation fixed while varying redistribution. The parameter space $(\lambda, j, \rho)$ has three genuinely independent dimensions.
+These are different inputs. They can be varied separately for purposes of analysis: an agent can hold the catch-all likelihood fixed while varying individuation, or hold individuation fixed while varying redistribution. The parameter space $(\lambda, j, \rho)$ therefore contains three distinct dimensions of variation, even though Section 3.2.3 emphasizes that individuation and redistribution are not philosophically independent.
 
-The room analogy actually supports our argument. Volume is $L \times W \times H$ --- a *multiplicative* function. If each dimension is uncertain by $\pm 10\%$, the volume is uncertain by $(1.10)^3 - 1 = 33.1\%$, not $3 \times 10\% = 30\%$. The defender who offers the room analogy has unwittingly provided the intuition for the Compounding Theorem.
+The room analogy actually supports our argument. Volume is $L \times W \times H$ --- a *multiplicative* function. If each dimension is uncertain by $\pm 10\%$, the volume is uncertain by $(1.10)^3 - 1 = 33.1\%$, not $3 \times 10\% = 30\%$. The defender who offers the room analogy has unwittingly provided the intuition for the interaction pattern we identify in Section 3.
 
 The double-counting charge would stick if the gaps were *redundant* --- if varying the catch-all already implicitly varied individuation and redistribution. But an agent can fix $\lambda = 0.5$ and still face the full range of individuation and redistribution indeterminacy. Each gap can be independently resolved without affecting the others, which is precisely why each contributes independently to the compound.
 
@@ -147,7 +147,7 @@ The double-counting charge would stick if the gaps were *redundant* --- if varyi
 
 #### The Defense
 
-> "The three gaps can be modelled as hierarchical uncertainty. Place hyperpriors over the catch-all likelihood $\lambda$, over the individuation scheme, and over the redistribution rule. Marginalize over these hyperpriors to get a posterior that accounts for all three uncertainties simultaneously. This is standard Bayesian practice --- it doesn't require going outside the framework."
+Paraphrased defense. The three gaps can be modelled as hierarchical uncertainty. Place hyperpriors over the catch-all likelihood $\lambda$, over the individuation scheme, and over the redistribution rule. Marginalize over these hyperpriors to get a posterior that accounts for all three uncertainties simultaneously. On this line, standard Bayesian practice already contains the needed resources.
 
 This is a natural and technically sophisticated response. Hierarchical Bayesian modelling is well-established (Gelman et al. 2013, Ch. 5) and successfully handles many forms of structural uncertainty. The defense says: the three gaps are just three more levels of uncertainty, and the Bayesian framework has a standard tool for uncertainty about uncertainty.
 
@@ -161,7 +161,7 @@ The defense relocates the compounding rather than resolving it. The hierarchical
 
 **(b) The joint distribution problem.** The hierarchical model requires specifying the joint distribution over $(\lambda, j, \rho)$ --- or at minimum, the marginal hyperpriors and their dependence structure. This reintroduces the correlation problem from Defense 1 at the meta-level, and the meta-level correlation structure is no more determined by the Bayesian framework than the object-level one.
 
-**(c) Meta-level compounding.** The Compounding Theorem applies at the meta-level too. The meta-posterior --- obtained by marginalizing over hyperpriors --- is a function of the meta-free-parameters (hyperprior shapes, hyperprior ranges, meta-correlation structure). These meta-parameters compound multiplicatively by the same mechanism as the object-level parameters. The hierarchical move adds a level of abstraction but does not break the multiplicative structure.
+**(c) Meta-level compounding.** The same interaction structure appears at the meta-level too. The meta-posterior --- obtained by marginalizing over hyperpriors --- is a function of the meta-free-parameters (hyperprior shapes, hyperprior ranges, meta-correlation structure). These meta-parameters interact by the same mechanism as the object-level parameters. The hierarchical move adds a level of abstraction but does not break the multiplicative pattern seen in the tested scenarios.
 
 The general pattern is a Bayesian regress: each level of hierarchical modelling introduced to absorb uncertainty at the previous level introduces its own underdetermined inputs, which compound by the same mechanism. The regress terminates only when the agent supplies inputs from outside the Bayesian framework --- at which point the defense reduces to Defense 2 (domain expertise doing the constraining work).
 
@@ -169,7 +169,7 @@ The general pattern is a Bayesian regress: each level of hierarchical modelling 
 
 #### The Defense
 
-> "Solomonoff induction assigns a prior over all computable hypotheses weighted by their Kolmogorov complexity. This resolves all three gaps: the catch-all is handled by the universal prior (all computable alternatives are included), individuation is handled by considering all possible data encodings, and redistribution is determined by the complexity-based prior."
+Paraphrased defense. Solomonoff induction assigns a prior over all computable hypotheses weighted by their Kolmogorov complexity. The thought is that this resolves all three gaps: the catch-all is handled by the universal prior (all computable alternatives are included), individuation is handled by considering all possible data encodings, and redistribution is determined by the complexity-based prior.
 
 This defense appeals to algorithmic probability theory (Solomonoff 1964; Li and Vitányi 2008) as a principled, universal solution. The Solomonoff prior $M(x) = \sum_p 2^{-|p|}$ over all programs $p$ that output $x$ on a universal Turing machine $U$ is, in a precise sense, the most general Bayesian prior: it dominates every computable prior up to a multiplicative constant (Li and Vitányi 2008, Theorem 4.5.2, p. 328).
 

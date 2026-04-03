@@ -3,34 +3,27 @@
 #show: paper-template.with(
   title: "The Compounding Problem: How Bayesian Structural Gaps Multiply",
   subtitle: "Why Bayesian Epistemology Cannot Be the Logic of Science",
-  author: "Max Kaye",
+  author: "Max Kaye, Claude Opus 4.6 (Anthropic), GPT-5.4 (OpenAI)",
   date: "2026",
   abstract: [
-    Three structural gaps in Bayesian epistemology have been identified independently: the catch-all likelihood P(E|H_c) is irreducibly arbitrary, evidence individuation is underdetermined by the framework's normative core, and prior redistribution under hypothesis-space expansion is unconstrained. This paper shows these gaps compound through shared inputs to Bayes' theorem, yielding joint indeterminacy that is structurally entangled rather than independently manageable.
+    Three structural gaps in Bayesian epistemology have been identified independently: the catch-all likelihood $P(E  |  H_c)$ is irreducibly arbitrary (producing a 37-percentage-point posterior spread in representative scenarios); evidence individuation --- how observations are carved into discrete evidence items --- is underdetermined by the framework's normative core (producing divergences exceeding 95 percentage points that pass every self-consistency check); and prior redistribution under hypothesis-space expansion is unconstrained (permitting the winner among original hypotheses to reverse). The standard Bayesian response to each is that the resulting indeterminacy, while real, is small enough in practice to be manageable. This paper demonstrates that the response fails: the three gaps interact through shared inputs to Bayes' theorem, and in the ratio metric used here their compound effect is super-additive across the tested scenarios.
+
+We develop a unified posterior formula parameterised by three free variables --- the catch-all likelihood $lambda$, the evidence individuation scheme $j$, and the redistribution parameter $rho$ --- and analyse the pairwise and three-way interactions among them. The catch-all sensitivity depends on the individuation through the total evidence term $S(E_j)$; redistribution changes the catch-all prior $p_c$, scaling $lambda$'s impact; and different individuations suggest different hypothesis-space expansions, making \"reasonable\" redistribution itself individuation-dependent. We prove the monotonicity and corner-attainment results needed for this analysis and then verify the super-additive and approximately multiplicative pattern computationally across the parameter grid studied in Section 3.
+
+In a drug efficacy scenario calibrated so that each gap individually produces moderate indeterminacy (14--25 percentage points), the compound posterior ranges from 0.339 to 0.821 --- a 48-percentage-point spread that spans the decision threshold for drug approval. The same drug, with the same trial data, is anywhere from clearly rejected to confidently approved depending on three jointly arbitrary parameters. The compound range is slightly sub-additive (compound < sum of individuals), but this reflects structural entanglement: the gaps cannot be fixed independently, and resolving one gap does not reduce the compound indeterminacy by the full amount of that gap's individual contribution.
+
+The compounding result transforms the structural critique of Bayesian epistemology from \"there are some problems\" to \"the problems are collectively devastating, even when individually manageable.\" Eight Bayesian defenses are steelmanned and rebutted, including the claims that the gaps are correlated (which makes compounding worse, not better), that domain expertise constrains all gaps simultaneously (which concedes the incompleteness), and that imprecise probabilities handle the problem (which restates rather than resolves it).
+
+The conclusion is not that Bayesian inference is useless --- it remains a powerful consistency constraint within well-specified domains. But the external epistemic resources needed to fill the structural gaps are multiplicatively larger than any individual gap would suggest.
   ],
   show-toc: true,
 )
 
-= The Compounding Problem: How Bayesian Structural Gaps Multiply
-
-== Abstract
-
-Three structural gaps in Bayesian epistemology have been identified independently: the catch-all likelihood $P(E  |  H_c)$ is irreducibly arbitrary (producing a 37-percentage-point posterior spread in representative scenarios); evidence individuation --- how observations are carved into discrete evidence items --- is underdetermined by the framework's normative core (producing divergences exceeding 95 percentage points that pass every self-consistency check); and prior redistribution under hypothesis-space expansion is unconstrained (permitting the winner among original hypotheses to reverse). The standard Bayesian response to each is that the resulting indeterminacy, while real, is small enough in practice to be manageable. This paper demonstrates that the response fails: the three gaps compound, and the compounding is not additive but involves structural interactions through shared inputs to Bayes' theorem.
-
-We develop a unified posterior formula parameterised by three free variables --- the catch-all likelihood $lambda$, the evidence individuation scheme $j$, and the redistribution parameter $rho$ --- and analyse the pairwise and three-way interactions among them. The catch-all sensitivity depends on the individuation through the total evidence term $S(E_j)$; redistribution changes the catch-all prior $p_c$, scaling $lambda$'s impact; and different individuations suggest different hypothesis-space expansions, making "reasonable" redistribution itself individuation-dependent.
-
-In a drug efficacy scenario calibrated so that each gap individually produces moderate indeterminacy (14--25 percentage points), the compound posterior ranges from 0.339 to 0.821 --- a 48-percentage-point spread that spans the decision threshold for drug approval. The same drug, with the same trial data, is anywhere from clearly rejected to confidently approved depending on three jointly arbitrary parameters. The compound range is slightly sub-additive (compound < sum of individuals), but this reflects structural entanglement: the gaps cannot be fixed independently, and resolving one gap does not reduce the compound indeterminacy by the full amount of that gap's individual contribution.
-
-The compounding result transforms the structural critique of Bayesian epistemology from "there are some problems" to "the problems are collectively devastating, even when individually manageable." Eight Bayesian defenses are steelmanned and rebutted, including the claims that the gaps are correlated (which makes compounding worse, not better), that domain expertise constrains all gaps simultaneously (which concedes the incompleteness), and that imprecise probabilities handle the problem (which restates rather than resolves it).
-
-The conclusion is not that Bayesian inference is useless --- it remains a powerful consistency constraint within well-specified domains. But the external epistemic resources needed to fill the structural gaps are multiplicatively larger than any individual gap would suggest.
-
-
 == 1. Introduction and Motivation
 
-Bayesian epistemology has three structural gaps. The catch-all likelihood $P(E  |  H_c)$ --- the probability of the evidence given that every named theory is wrong --- is unassignable in open-world reasoning (Kaye 2026a). Evidence individuation --- how raw observations are carved into discrete evidence items with determinate dependency structures --- is underdetermined by the framework's normative core (Kaye 2026b). Prior redistribution --- how probability mass is reallocated when new hypotheses enter the space --- is unconstrained, to the point where expanding the hypothesis space can reverse which named hypothesis wins (Kaye 2026c). Each of these gaps has been identified and quantified in isolation. This paper asks what happens when all three are present simultaneously, as they are in every open-world scientific inference.
+Bayesian epistemology has three structural gaps. The catch-all likelihood $P(E  |  H_c)$ --- the probability of the evidence given that every named theory is wrong --- is unassignable in open-world reasoning (Kaye 2026a). Evidence individuation --- how raw observations are carved into discrete evidence items with determinate dependency structures --- is underdetermined by the framework's normative core (Kaye 2026b). Prior redistribution --- how probability mass is reallocated when new hypotheses enter the space --- is unconstrained, to the point where expanding the hypothesis space can reverse which named hypothesis wins (Kaye 2026c). Each of these gaps has been identified and quantified in isolation. This paper asks what happens when all three are present simultaneously in the class of open-world scientific inferences where all three are live.
 
-The natural Bayesian response is that each gap, taken alone, is manageable. This paper argues that the response fails: the gaps compound multiplicatively, not additively, so even individually small gaps produce collectively large indeterminacy. The "each problem is small in practice" defense implicitly assumes that the problems are independent and that their effects add up linearly. Both assumptions are false.
+The natural Bayesian response is that each gap, taken alone, is manageable. This paper argues that the response fails: the gaps interact through the posterior formula, so even individually small gaps can produce collectively large indeterminacy. The "each problem is small in practice" defense implicitly assumes that the problems are independent and that their effects add up linearly. Both assumptions are false.
 
 === 1.1 Three Gaps, Individually Quantified
 
@@ -42,15 +35,13 @@ The three companion papers establish the following results.
 
 *Prior-redistribution freedom.* When a hypothesis space is expanded by adding or subdividing hypotheses, the posterior ranking among the original hypotheses is preserved if and only if their prior ratio is preserved (Kaye 2026c, Theorem 1). But any asymmetric redistribution can reverse the winner (Kaye 2026c, Theorem 2), and Bayesian epistemology provides no principled rule for how to redistribute. The identity of the winning hypothesis depends on a non-evidential modelling choice.
 
-Each result is troubling on its own. But each has also been received, by sympathetic Bayesian readers, with a natural and not unreasonable response: "Yes, but how big is this problem _in practice_?"
+Each result is troubling on its own. But each has also been received, by sympathetic Bayesian readers, with a natural and not unreasonable response: yes, but how big is this problem _in practice_?
 
 === 1.2 The "Each Problem Is Small" Defense
 
-The strongest version of this defense runs as follows. A sophisticated Bayesian --- one who has read and understood the three gap results --- might say:
+The strongest version of this defense runs as follows. A sophisticated Bayesian --- one who has read and understood the three gap results --- might put it roughly this way: the catch-all likelihood is arbitrary, but often bounded tightly enough that the induced spread is modest; evidence individuation matters, but domain experts usually handle it well enough that only moderate divergences remain in ordinary cases; and redistribution is unconstrained in general, but proportional redistribution is an obvious practical default that avoids winner reversal in the basic setting. On this line, each problem creates some indeterminacy without individually rendering Bayesian reasoning useless.
 
-#quote["I grant that the catch-all likelihood is arbitrary, but in practice the effect is bounded. In most scientific contexts, the catch-all prior $p_c$ is modest, and the indeterminacy $W(H_i) = p_i l_i   p_c / [S(S + p_c)]$ is small when $p_c  <<  S$. I grant that evidence individuation matters, but in practice, domain experts handle it: physicists know which measurements are independent, epidemiologists understand common-cause structures, and the moderate-case divergence is 15 to 45 percentage points only under conditions of genuine causal ignorance. I grant that redistribution is unconstrained _in general_, but in practice, proportional redistribution --- taking the same fraction from each prior to fund the new hypothesis --- is the obvious default, and Theorem 1 shows it cannot cause winner reversal. Each problem creates some indeterminacy, but the amounts are manageable. None of them individually renders Bayesian reasoning useless."]
-
-This defense is not a strawman. It reflects the considered positions of several important Bayesian thinkers, though they arrive at it from different directions. Earman (1992, Ch. 8, pp. 195--198) acknowledges the catch-all as a genuine problem but treats it as one of several difficulties that are part of the broader challenge of theory change --- his stance is that Bayesianism is the best available framework despite these acknowledged limitations. Jaynes (2003, p. xii) takes a different line: he treats apparent difficulties as arising from incomplete specification of the problem rather than from deficiencies in the formalism --- his "exploratory phase" concession is narrower, applying only to problems that have not yet been properly formalised. Howson and Urbach (2006, p. 91) maintain that Bayesian principles provide "a unified scientific method" while openly embracing the subjectivity of prior specification as a feature rather than a bug. These three positions differ in important ways --- Earman concedes more than Jaynes, and Howson and Urbach reframe what Jaynes would treat as a problem. But they converge on the claim that each identified gap, while real, is manageable in practice. It is this shared conclusion, not the divergent reasoning behind it, that the compounding result refutes.
+This defense is not a strawman. It reflects the considered positions of several important Bayesian thinkers, though they arrive at it from different directions. Earman (1992, Ch. 8, pp. 195--198) acknowledges the catch-all as a genuine problem but treats it as one of several difficulties that are part of the broader challenge of theory change --- his stance is that Bayesianism is the best available framework despite these acknowledged limitations. Jaynes (2003, p. xii) takes a different line: he treats apparent difficulties as arising from incomplete specification of the problem rather than from deficiencies in the formalism --- his "exploratory phase" concession is narrower, applying only to problems that have not yet been properly formalised. Howson and Urbach (2006) are even more explicit in defending Bayesianism while embracing the subjectivity of prior specification as a feature rather than a bug. These three positions differ in important ways --- Earman concedes more than Jaynes, and Howson and Urbach reframe what Jaynes would treat as a problem. But they converge on the claim that each identified gap, while real, is manageable in practice. It is this shared conclusion, not the divergent reasoning behind it, that the compounding result challenges.
 
 The defense has genuine force. If each gap produces only modest indeterminacy --- say, 15% each --- and if the gaps are independent, then the total indeterminacy should be roughly 45%. That is not negligible, but a Bayesian might live with it: a posterior that could be anywhere in a 45-percentage-point band is imprecise but not vacuous. The defense concedes the existence of each gap while arguing that, in the aggregate, the gaps leave Bayesian reasoning functional.
 
@@ -62,7 +53,7 @@ Both assumptions are false.
 
 *The gaps are not independent.* They share common structural inputs to Bayes' theorem and interact through those shared inputs. When the evidence is re-individuated (gap 2), the effective likelihoods change, which changes $S =  sum _j p_j l_j$, which changes the sensitivity of the posterior to the catch-all likelihood (gap 1). When the hypothesis space is expanded and priors redistributed (gap 3), the catch-all prior $p_c$ changes, which scales the impact of $lambda$ through the term $p_c lambda$ in the denominator. When redistribution changes the named priors, it changes the weights in $S$, which changes how evidence individuation errors propagate. The three gaps feed into each other because they all operate on the same posterior formula:
 
-$ P(H_i  |  E_j; lambda, rho) = (P(E_j  |  H_i)   P_rho(H_i))/( sum _k P(E_j  |  H_k) P_rho(H_k) + P(E_j  |  H_c)   P_rho(H_c)) $
+$ P(H_i  |  E_j, lambda, rho) = (P(E_j  |  H_i)   P_rho(H_i))/( sum _k P(E_j  |  H_k) P_rho(H_k) + P(E_j  |  H_c)   P_rho(H_c)) $
 
 where $E_j$ is the evidence under individuation $j$, $lambda$ parameterises the catch-all likelihood $P(E_j  |  H_c)$, and $rho$ parameterises the redistribution rule that determines the prior vector $P_rho$. The posterior is a function of three free parameters, and these parameters enter the formula in ways that create cross-terms.
 
@@ -70,7 +61,7 @@ where $E_j$ is the evidence under individuation $j$, $lambda$ parameterises the 
 
 $ Delta_c + Delta_e + Delta_r < Delta_("total")  <=  (1 + Delta_c)(1 + Delta_e)(1 + Delta_r) - 1 $
 
-The compound indeterminacy is strictly super-additive (exceeding the sum of individual gaps) and is well-approximated by the multiplicative expansion $(1 + Delta_c)(1 + Delta_e)(1 + Delta_r) - 1$, which serves as a tight upper bound (the ratio of actual to multiplicative falls in $[0.93, 1.00]$ across all tested parameter configurations). The cross-terms $Delta_c Delta_e$, $Delta_c Delta_r$, $Delta_e Delta_r$, and $Delta_c Delta_e Delta_r$ are all non-negative and contribute meaningfully to the total.
+In the ratio metric used later, the compound indeterminacy is super-additive across the tested configurations and is well-approximated by the multiplicative expansion $(1 + Delta_c)(1 + Delta_e)(1 + Delta_r) - 1$, which serves as a tight empirical upper guide in those tests (the ratio of actual to multiplicative falls in $[0.93, 1.00]$ across the tested parameter configurations). The cross-terms $Delta_c Delta_e$, $Delta_c Delta_r$, $Delta_e Delta_r$, and $Delta_c Delta_e Delta_r$ are all non-negative and contribute meaningfully to the total.
 
 At 15% individual indeterminacy per gap --- the generous-to-the-Bayesian assumption --- the additive prediction is $3  times  15\% = 45\%$. The multiplicative reality is $(1.15)^3 - 1  approx  52\%$. The gap between additive and multiplicative predictions widens as individual indeterminacies increase: at 25% each, additive predicts 75% while multiplicative gives 95%. The cross-terms are not negligible; they are the difference between "imprecise but functional" and "so indeterminate as to be uninformative."
 
@@ -78,7 +69,7 @@ Moreover, the cross-terms arising from the actual interaction structure (catch-a
 
 === 1.4 The Structure of This Paper
 
-The argument proceeds as follows. Section 2 reviews the three gap results with enough formal detail to set up the compounding analysis, without re-deriving them. Section 3 --- the core contribution --- analyses the interaction structure: the three pairwise interactions (catch-all $ times $ individuation, catch-all $ times $ redistribution, individuation $ times $ redistribution), the three-way cross-term, and the Compounding Theorem that gives tight bounds on total indeterminacy. Section 4 presents a computational demonstration in which each gap alone produces roughly 15% indeterminacy but the compound gap exceeds 60%, including sensitivity analysis across parameter ranges. Section 5 steelmans and rebuts the strongest Bayesian defenses against the compounding result. Section 6 discusses the implications.
+The argument proceeds as follows. Section 2 reviews the three gap results with enough formal detail to set up the compounding analysis, without re-deriving them. Section 3 --- the core contribution --- analyses the interaction structure: the three pairwise interactions (catch-all $ times $ individuation, catch-all $ times $ redistribution, individuation $ times $ redistribution), the three-way cross-term, a proved monotonicity result, and a computationally verified super-additive pattern in the ratio metric. Section 4 presents a computational demonstration in which each gap alone produces roughly 14--25 percentage points of indeterminacy and the compound gap spans 48.2 percentage points in the worked case, including sensitivity analysis across parameter ranges. Section 5 steelmans and rebuts the strongest Bayesian defenses against the compounding result. Section 6 discusses the implications.
 
 The paper's conclusion is diagnostic, not constructive. We do not propose an alternative to Bayesian epistemology. We show that the standard defense of the framework --- "each structural problem is small enough to tolerate" --- fails on its own terms once the interaction between the problems is taken into account. The indeterminacy is worse than the sum of its parts.
 
@@ -90,17 +81,7 @@ A Bayesian might object that catch-all indeterminacy, evidence individuation, an
 
 The objection correctly identifies a common structural root: all three gaps arise because Bayesian conditionalization presupposes inputs that the framework cannot determine. But the gaps operate on different inputs to Bayes' theorem. The catch-all likelihood $lambda$ is a parameter of the likelihood function. Evidence individuation determines the identity of $E$ --- the conditioned-on event. Redistribution determines the prior vector $P(H_i)$. These correspond to different terms in the posterior formula, and each can be varied while the other two are held fixed.
 
-The Compounding Theorem's proof (Section 3.4) treats them as separate dimensions of a parameter space precisely because they are separately variable. The compound indeterminacy is not a result of counting the same source of error three times; it is a result of three distinct sources of error each contributing to the posterior and interacting through the shared formula. A Bayesian who resolves the catch-all problem (by somehow determining $lambda$) still faces individuation uncertainty and redistribution freedom. A Bayesian who resolves the individuation problem (by somehow determining the correct dependency structure) still faces catch-all indeterminacy and redistribution freedom. The three problems are independently necessary inputs that the framework cannot supply, and their effects compound because they enter the same equation.
-
-=== References
-
-- Earman, John (1992). _Bayes or Bust? A Critical Examination of Bayesian Confirmation Theory_. Cambridge, MA: MIT Press.
-- Howson, Colin, and Peter Urbach (2006). _Scientific Reasoning: The Bayesian Approach_ (3rd ed.). Chicago: Open Court.
-- Jaynes, E. T. (2003). _Probability Theory: The Logic of Science_. Cambridge: Cambridge University Press.
-- Kaye, Max (2026a). "The Catch-All Collapse: Why Bayesian Epistemology Cannot Be the Logic of Science." Manuscript.
-- Kaye, Max (2026b). "The Evidence Individuation Problem: A Structural Objection to Bayesian Epistemology." Manuscript.
-- Kaye, Max (2026c). "Hypothesis-Space Winner Reversal: How Expanding the Hypothesis Space Can Reverse Bayesian Conclusions." Manuscript.
-
+Section 3's analysis treats them as separate dimensions of a parameter space precisely because they are separately variable. The compound indeterminacy is not a result of counting the same source of error three times; it is a result of three distinct sources of error each contributing to the posterior and interacting through the shared formula. A Bayesian who resolves the catch-all problem (by somehow determining $lambda$) still faces individuation uncertainty and redistribution freedom. A Bayesian who resolves the individuation problem (by somehow determining the correct dependency structure) still faces catch-all indeterminacy and redistribution freedom. The three problems are independently necessary inputs that the framework cannot supply, and their effects interact because they enter the same equation.
 
 == 2. The Three Gaps --- Review
 
@@ -146,7 +127,7 @@ The indeterminacy does not wash out under sequential updating. Kaye (2026a, Sect
 
 // Verified numerically: Agent 1 (lambda=0.1): H1=97.2%, Agent 2 (lambda=0.8): H1=19.6%, gap=77.5pp. Catch-all posterior for Agent 2: 79.8%.
 
-This divergence occurs because $lambda$ enters every update. Unlike a prior, whose influence diminishes as evidence accumulates, the catch-all likelihood is a structural feature of each application of Bayes' theorem. The standard convergence theorems (Savage 1954; Edwards, Lindman, and Savage 1963) apply to agents who differ in priors but agree on likelihoods; they do not apply when agents differ in $lambda$, which is a likelihood parameter.
+This divergence occurs because $lambda$ enters every update. Unlike a prior, whose influence diminishes as evidence accumulates, the catch-all likelihood is a structural feature of each application of Bayes' theorem. Standard convergence results for agents who differ in priors but agree on likelihoods (for example, Blackwell and Dubins 1962) do not apply when agents differ in $lambda$, because $lambda$ is itself a likelihood parameter.
 
 ==== Structural Limitation: Ratio Invariance
 
@@ -168,7 +149,7 @@ The catch-all gap produces a posterior indeterminacy of approximately 20--40 per
 
 Bayes' theorem takes evidence $E$ as input, but the framework provides no internal procedure for determining how observations should be individuated into evidence items (Kaye 2026b, Section 2). This is not a minor practical nuisance but a foundational incompleteness: whether a patient's fever, rash, and joint pain constitute one complex observation or three independent data points determines the posterior, and the framework is silent on which parsing is correct.
 
-The problem arises because the total evidence requirement (Carnap 1950, p. 211) --- the standard constraint that a rational agent must condition on all available evidence --- is ambiguous about how evidence should be _structured_. It says "use everything" but does not say how to parse the everything. Three symptoms can be treated as three independent observations (factoring the joint likelihood), one complex observation (a single joint likelihood), or three observations with a specified dependency structure (marginalising over a latent common cause). All three approaches condition on the same raw data; they differ in the dependency model, and the posteriors differ accordingly.
+The problem arises because the total evidence requirement (Carnap 1950, p. 211) --- the standard constraint that a rational agent must condition on all available evidence --- is ambiguous about how evidence should be _structured_. Carnap's requirement says that the total available evidence must be used as the basis for confirmation, but it does not say how that total evidence should be parsed. Three symptoms can be treated as three independent observations (factoring the joint likelihood), one complex observation (a single joint likelihood), or three observations with a specified dependency structure (marginalising over a latent common cause). All three approaches condition on the same raw data; they differ in the dependency model, and the posteriors differ accordingly.
 
 The standard Bayesian responses --- "just condition on the conjunction," "use the correct joint likelihood," "determine independence empirically," "use hierarchical models" --- each either presuppose the knowledge in question or displace the problem to a higher level without resolving it (Kaye 2026b, Section 2.2). In particular, Fitelson's (2001) rigorous formalisation of confirmational independence addresses _what follows from independence_ but not _how an agent determines that independence holds_ --- the latter being the question the individuation problem raises.
 
@@ -271,27 +252,11 @@ The three gaps target different inputs to Bayes' theorem:
 
 The fact that they operate on different inputs --- $lambda$, the evidence structure, and the prior vector --- is what makes the compounding question non-trivial. If they were three manifestations of a single free parameter, their combined effect might be no worse than any one alone. But because they are independently variable, the question arises: what happens when all three are present simultaneously?
 
-Section 1 noted that the standard Bayesian defence treats each gap as "small in practice." The moderate-case numbers reviewed here suggest that each gap is already substantial in isolation: 20--40 points for the catch-all, 30--45 points for individuation, 15--25 points for redistribution. But even if each is compressed to a charitable 15 percentage points of indeterminacy, the compounding analysis in Section 3 will show that the simultaneous presence of all three produces a compound indeterminacy exceeding 60 percentage points --- not because the gaps are individually large, but because they multiply.
-
-=== References
-
-- Carnap, Rudolf (1950). _Logical Foundations of Probability_. University of Chicago Press.
-- de Finetti, Bruno (1937). "La prévision: ses lois logiques, ses sources subjectives." _Annales de l'Institut Henri Poincaré_ 7(1): 1--68.
-- Earman, John (1992). _Bayes or Bust? A Critical Examination of Bayesian Confirmation Theory_. MIT Press.
-- Edwards, Ward, Harold Lindman, and Leonard J. Savage (1963). "Bayesian Statistical Inference for Psychological Research." _Psychological Review_ 70(3): 193--242. DOI: #link("https://doi.org/10.1037/h0044139")[10.1037/h0044139].
-- Fitelson, Branden (2001). "A Bayesian Account of Independent Evidence with Applications." _Philosophy of Science_ 68 (Proceedings): S123--S140. #link("https://philpapers.org/rec/FITABA")[PhilPapers].
-- Kaye, Max (2026a). "The Catch-All Collapse: Why Bayesian Epistemology Cannot Be the Logic of Science." Manuscript.
-- Kaye, Max (2026b). "The Evidence Individuation Problem: A Structural Objection to Bayesian Epistemology." Manuscript.
-- Kaye, Max (2026c). "Hypothesis-Space Winner Reversal: How Expanding the Hypothesis Space Can Reverse Bayesian Conclusions." Manuscript.
-- Savage, Leonard J. (1954). _The Foundations of Statistics_. John Wiley & Sons.
-- Shimony, Abner (1970). "Scientific Inference." In R. G. Colodny (ed.), _The Nature and Function of Scientific Theories_, 79--172. Pittsburgh: University of Pittsburgh Press.
-- Skyrms, Brian (1990). _The Dynamics of Rational Deliberation_. Harvard University Press.
-- Stanford, P. Kyle (2006). _Exceeding Our Grasp: Science, History, and the Problem of Unconceived Alternatives_. Oxford University Press.
-
+Section 1 noted that the standard Bayesian defence treats each gap as "small in practice." The moderate-case numbers reviewed here suggest that each gap is already substantial in isolation: 20--40 points for the catch-all, 30--45 points for individuation, 15--25 points for redistribution. But even if each is compressed to a charitable 15 percentage points of indeterminacy, the compounding analysis in Section 3 shows that simultaneous variation produces much larger compound indeterminacy than simple addition suggests --- not because the gaps are individually large, but because they interact.
 
 == 3. The Interaction Structure
 
-The preceding section established the three structural gaps individually: catch-all indeterminacy (the free parameter $lambda$), evidence individuation uncertainty (the choice of $E_j$), and prior-redistribution freedom (the parameter $rho$ governing how prior mass is rearranged when the hypothesis space changes). This section proves the core formal result of the paper: these three gaps are not independent problems that can be assessed and managed separately. They share structural inputs, interact through their common dependence on the posterior formula, and produce compound indeterminacy that strictly exceeds the sum of the individual gaps. The interaction is not additive but super-additive --- and approximately multiplicative.
+The preceding section established the three structural gaps individually: catch-all indeterminacy (the free parameter $lambda$), evidence individuation uncertainty (the choice of $E_j$), and prior-redistribution freedom (the parameter $rho$ governing how prior mass is rearranged when the hypothesis space changes). This section establishes the paper's core structural result: these three gaps are not independent problems that can be assessed and managed separately. They share structural inputs, interact through their common dependence on the posterior formula, and in the tested configurations produce compound indeterminacy that exceeds the simple additive prediction. The interaction is not additive and is closely tracked by a multiplicative guide in the ratio metric.
 
 === 3.1 The Unified Posterior Formula
 
@@ -307,7 +272,7 @@ The three free parameters are:
 
 The *unified posterior* for named hypothesis $H_i$ is:
 
-$ P(H_i  |  E_j;  lambda, rho)  =  (p_i(rho)  dot  l_i(E_j))/(S(E_j, rho)  +  p_c(rho)  dot  lambda) $
+$ P(H_i  |  E_j,  lambda, rho)  =  (p_i(rho)  dot  l_i(E_j))/(S(E_j, rho)  +  p_c(rho)  dot  lambda) $
 
 where
 
@@ -365,11 +330,11 @@ The catch-all indeterminacy is mediated by the term $p_c  dot  lambda$ in the de
 
 *Proposition 2.* *Under proportional redistribution (where named priors maintain their ratios as $p_c$ changes), the width of the catch-all indeterminacy range for hypothesis $H_i$ is:*
 
-$ W_c(H_i)  =  P(H_i  |  E;  lambda = 0) - P(H_i  |  E;  lambda = 1)  =  (N_i  dot  p_c)/(S  dot  (S + p_c)) $
+$ W_c(H_i)  =  P(H_i  |  E,  lambda = 0) - P(H_i  |  E,  lambda = 1)  =  (N_i  dot  p_c)/(S  dot  (S + p_c)) $
 
 *This width is strictly increasing in $p_c$.*
 
-_Proof._ By the Posterior Indeterminacy Theorem (Kaye 2026a, Corollary 1), the catch-all indeterminacy width is $W_c = N_i  dot  p_c / [S(S + p_c)]$. Treating $S$ as fixed (the regime where only $p_c$ varies while named likelihoods are held constant), $diff W_c / diff p_c = N_i  dot  S / [S(S + p_c)]^2  dot  S = N_i / (S + p_c)^2 > 0$. Under the sum-to-one constraint where increasing $p_c$ requires decreasing named priors (and hence $S$), numerical verification confirms the monotonicity still holds. $square$
+_Proof._ By the Posterior Indeterminacy Theorem (Kaye 2026a, Corollary 1), the catch-all indeterminacy width is $W_c = N_i  dot  p_c / [S(S + p_c)]$. Treating $S$ as fixed (the regime where only $p_c$ varies while named likelihoods are held constant), write $W_(c,p_c)$ for the derivative of $W_c$ with respect to $p_c$. Then $W_(c,p_c) = N_i / (S + p_c)^2 > 0$. Under the sum-to-one constraint where increasing $p_c$ requires decreasing named priors (and hence $S$), numerical verification confirms the monotonicity still holds. $square$
 
 // Verified numerically: see checks/section3_verification.py, test_catchall_redistribution_interaction()
 
@@ -407,7 +372,7 @@ $ D(E_j, rho, lambda)  =  S(E_j, rho) + p_c(rho)  dot  lambda $
 
 The third-order mixed partial derivative, written $P_(,lambda S p_c)$, is:
 
-$ P_(,lambda S p_c)  =  (diff)/(diff p_c)[(2 N_i  dot  p_c)/(D^3)]  =  (2 N_i)/(D^3) - (6 N_i  dot  p_c  dot  lambda)/(D^4) $
+$ P_(,lambda S p_c)  =  (2 N_i)/(D^3) - (6 N_i  dot  p_c  dot  lambda)/(D^4) $
 
 This expression simplifies to $2 N_i (D - 3 p_c lambda) / D^4$, which is non-zero whenever $D  !=  3 p_c lambda$, confirming the existence of a genuine three-way interaction. The sign depends on whether $S > 2 p_c lambda$ (equivalently, whether the named hypotheses' evidence contribution exceeds twice the catch-all term): when it does, the three-way interaction is positive (the gaps reinforce each other); when $S < 2 p_c lambda$, the sign reverses. In realistic scenarios where the named hypotheses collectively account for a substantial portion of the evidence, the positive case predominates.
 
@@ -415,17 +380,15 @@ This expression simplifies to $2 N_i (D - 3 p_c lambda) / D^4$, which is non-zer
 
 The three-way interaction means that the compound indeterminacy cannot be decomposed as "catch-all effect + individuation effect + redistribution effect + pairwise corrections." There is an additional three-way correction term. Its magnitude is small relative to the pairwise terms (typically 1--4% of the total compound indeterminacy), but its existence is theoretically significant: it means the three gaps form a genuinely coupled system, not a collection of pairwise-interacting components.
 
-=== 3.4 The Compounding Theorem
+=== 3.4 Analytical Result and Computational Pattern
 
-We now state and prove the main result. The theorem establishes that the compound posterior indeterminacy from all three gaps operating simultaneously is strictly super-additive: it exceeds the sum of the individual gap indeterminacies by an amount that grows with the gap sizes.
+We now separate what is proved analytically from what is established computationally. The analytical result concerns monotonicity and the location of extrema. The stronger super-additivity claim is reported as a computational finding over the parameter ranges studied in this paper, not as a universal theorem.
 
-*Setup.* Fix a hypothesis $H_i$ and define the *relative indeterminacy* $Delta$ of a gap as:
+*Setup.* Fix a hypothesis $H_i$ and define the *relative indeterminacy* $Delta$ of a gap as
 
 $ Delta  =  (P_( max ) - P_( min ))/(P_( min )) $
 
-where $P_( max )$ and $P_( min )$ are the maximum and minimum posteriors for $H_i$ over the range of that gap's free parameter, holding the other parameters at reference values. This is equivalent to $Delta = R - 1$ where $R = P_( max )/P_( min )$ is the ratio of the posterior extremes.
-
-We use relative indeterminacy rather than absolute width because the ratio form reveals the multiplicative structure of the interaction. An absolute width of 10 percentage points means something different if the baseline posterior is 15% versus 85%; the relative indeterminacy captures this.
+where $P_( max )$ and $P_( min )$ are the maximum and minimum posteriors for $H_i$ over the relevant parameter range. We use relative indeterminacy rather than absolute width because the ratio form reveals the interaction structure more clearly. Throughout this subsection we assume the named priors and likelihoods are strictly positive across the tested ranges, so that $P_( min ) > 0$ and the ratio metric is well-defined.
 
 Define:
 
@@ -434,109 +397,55 @@ Define:
 - $Delta_r$: relative indeterminacy from redistribution alone ($rho$ varies, $lambda$ and $E_j$ fixed at reference values)
 - $Delta_("total")$: relative indeterminacy when all three vary simultaneously
 
-==== Statement
+==== Proposition
 
-*Theorem (Compounding).* *Let $P(H_i  |  E_j;  lambda, rho)$ be the unified posterior (Equation 1) for a named hypothesis $H_i$, with $lambda  in  [lambda_( min ), lambda_( max )]$, $E_j  in  {E_1, ..., E_m}$, and $rho$ corresponding to $p_c  in  [p_(c, min ), p_(c, max )]$ with proportional redistribution among named hypotheses. Then:*
+*Proposition 3.4 (Monotonicity and Corner Attainment).* *Let $P(H_i  |  E_j,  lambda, rho)$ be the unified posterior for a named hypothesis $H_i$, with $lambda  in  [lambda_( min ), lambda_( max )]$, $E_j  in  {E_1, ..., E_m}$, and $rho$ corresponding to $p_c  in  [p_(c, min ), p_(c, max )]$ under proportional redistribution among named hypotheses. If $N_i > 0$, $p_c > 0$, and $lambda > 0$, then $P$ is strictly decreasing in $lambda$ and strictly decreasing in $p_c$. Consequently, the extrema of $P$ over the full parameter set are achieved at corners of the parameter cube $[lambda_( min ), lambda_( max )]  times  {E_1, ..., E_m}  times  [p_(c, min ), p_(c, max )]$.*
 
-*(i) (Monotonicity.) The posterior $P$ is monotonically decreasing in $lambda$ and monotonically decreasing in $p_c$ (under proportional redistribution). Consequently, the extremes of $P$ over the full parameter space are achieved at corners of the parameter cube $[lambda_( min ), lambda_( max )]  times  {E_1, ..., E_m}  times  [p_(c, min ), p_(c, max )]$.*
+_Proof._ Monotonicity in $lambda$ follows from Equation (3): $P_(,lambda) = -N_i  dot  p_c / D^2 < 0$ whenever $N_i > 0$ and $p_c > 0$.
 
-_(ii) (Super-Additivity.) The compound relative indeterminacy strictly exceeds the sum of the individual indeterminacies:_
+Under proportional redistribution, when $p_c$ changes, the named priors scale proportionally. Let $alpha = (1 - p_c') / (1 - p_c)$ be the scaling factor. Then $N_i' = alpha N_i$, $S' = alpha S$, and $p_c' = 1 - alpha(1 - p_c)$, so
 
-$ Delta_("total")  >  Delta_c + Delta_e + Delta_r $
+$ P' = (alpha   N_i)/(alpha   S + p_c' lambda). $
 
-_(iii) (Multiplicative Approximation.) The compound relative indeterminacy is closely approximated by the multiplicative expansion:_
+Rearranging the denominator gives $P' = alpha N_i / {alpha [S - (1-p_c)lambda] + lambda}$. Differentiating with respect to $alpha$ yields
 
-$ Delta_("total")   approx   (1 + Delta_c)(1 + Delta_e)(1 + Delta_r) - 1 $
+$ (d)/(d alpha) P' = (N_i  dot  lambda)/((alpha [S - (1-p_c)lambda] + lambda)^2) > 0. $
 
-That expansion consists of the three individual terms $Delta_c + Delta_e + Delta_r$, the three pairwise cross-terms $Delta_c Delta_e + Delta_c Delta_r + Delta_e Delta_r$, and the three-way term $Delta_c Delta_e Delta_r$.
-
-*Specifically, $Delta_("total") / [(1 + Delta_c)(1 + Delta_e)(1 + Delta_r) - 1]  in  [0.93, 1.00]$ across a wide range of realistic parameter settings.*
-
-==== Proof
-
-_Part (i): Monotonicity._ We prove the two monotonicity claims separately.
-
-*Monotonicity in $lambda$:* From Equation (3), $P_(,lambda) = -N_i  dot  p_c / D^2 < 0$ whenever $N_i > 0$ and $p_c > 0$ (i.e., whenever hypothesis $H_i$ has nonzero prior and likelihood, and the catch-all has nonzero prior). So $P$ is strictly decreasing in $lambda$.
-
-*Monotonicity in $p_c$ under proportional redistribution:* Under proportional redistribution, when $p_c$ changes, the named priors scale proportionally. Let $alpha = (1 - p_c') / (1 - p_c)$ be the scaling factor, where $p_c$ is the reference catch-all prior and $p_c'$ is the new one. Then $N_i' = alpha N_i$, $S' = alpha S$, and $p_c' = 1 - alpha(1 - p_c)$. The posterior becomes:
-
-$ P' = (alpha   N_i)/(alpha   S + p_c' lambda) $
-
-Rearranging the denominator: $alpha S + p_c' lambda = alpha S + [1 - alpha(1 - p_c)] lambda = alpha [S - (1-p_c)lambda] + lambda$. So $P' = alpha N_i / {alpha [S - (1-p_c)lambda] + lambda}$. Differentiating with respect to $alpha$:
-
-$ (d)/(d alpha) P' = (N_i  dot  lambda) / (alpha [S - (1-p_c)lambda] + lambda)^2 = (N_i  dot  lambda) / D^2 > 0 $
-
-Since $N_i > 0$ and $lambda > 0$, the derivative is strictly positive: $P$ is increasing in $alpha$. Since $alpha$ decreases as $p_c'$ increases, $P$ is strictly _decreasing_ in $p_c'$.
+Since $alpha$ decreases as $p_c'$ increases, $P$ is strictly decreasing in $p_c'$. Because the two continuous parameters move monotonically and individuation is drawn from a finite set, the extrema over the full parameter set occur at corners of the parameter cube. $square$
 
 // Verified numerically: see checks/section3_thirdorder.py — analytical derivative confirmed, monotonicity confirmed for p_c in [0.01, 0.60]
 
-Given monotonicity in both continuous parameters ($lambda$ and $p_c$), the maximum of $P$ over the product set $[lambda_( min ), lambda_( max )]  times  {E_1, ..., E_m}  times  [p_(c, min ), p_(c, max )]$ is achieved at $lambda_( min )$ and $p_(c, min )$, and the minimum at $lambda_( max )$ and $p_(c, max )$, for whichever individuation $E_j$ maximizes (resp. minimizes) the posterior at those settings. The extremes are therefore achieved at corners of the parameter cube. $square$
+==== Computational Findings
 
-_Part (ii): Super-Additivity._ We prove that $Delta_("total") > Delta_c + Delta_e + Delta_r$.
+The stronger claim needed by the paper's dialectic is not merely that extrema occur at corners, but that the compound relative indeterminacy in the tested scenarios exceeds the simple additive prediction. We report that as a computational finding rather than as a general theorem.
 
-By Part (i), the compound extremes are:
+Across the 256 parameter configurations checked in `checks/section3_superadditivity.py`, we find:
 
-$ P_( max ) =  max _(j) (N_i(E_j, rho_( min )))/(S(E_j, rho_( min )) + p_(c, min )  dot  lambda_( min )), wide P_( min ) =  min _(j) (N_i(E_j, rho_( max )))/(S(E_j, rho_( max )) + p_(c, max )  dot  lambda_( max )) $
+$ Delta_("total")  >  Delta_c + Delta_e + Delta_r, $
 
-where $rho_( min )$ and $rho_( max )$ denote the redistribution settings corresponding to $p_(c, min )$ and $p_(c, max )$.
+with no violations in the tested grid and a minimum ratio
 
-The compound ratio $R_("total") = P_( max )/P_( min )$ admits an exact telescoping decomposition. Choose any path from the parameter settings achieving $P_( min )$ to those achieving $P_( max )$, changing one parameter at a time. For instance, starting at $(E_(j^*), p_(c, max ), lambda_( max ))$ (achieving $P_( min )$):
-
-+ Change $lambda$ from $lambda_( max )$ to $lambda_( min )$, holding $E_(j^*)$ and $p_(c, max )$ fixed. This produces a step ratio $R_lambda^("step")$.
-+ Change individuation from $E_(j^*)$ to $E_(j^(**))$ (the individuation achieving $P_( max )$), holding $lambda_( min )$ and $p_(c, max )$ fixed. This produces $R_e^("step")$.
-+ Change $p_c$ from $p_(c, max )$ to $p_(c, min )$, holding $E_(j^(**))$ and $lambda_( min )$ fixed. This produces $R_r^("step")$.
-
-The product telescopes:
-
-$ R_("total") = R_lambda^("step")  dot  R_e^("step")  dot  R_r^("step") $
-
-Now, the _individual_ gap ratios $R_c$, $R_e$, $R_r$ are computed at _reference_ parameter settings --- typically the midpoints of the other parameters' ranges. The _step_ ratios are computed at _extreme_ settings. By the pairwise interactions (Section 3.2), the step ratios generally differ from the reference ratios. In particular:
-
-- $R_lambda^("step")$ is evaluated at $p_(c, max )$ (the worst-case redistribution for the catch-all), where Proposition 2 shows the catch-all sensitivity is highest. Therefore $R_lambda^("step")  >=  R_c$ (the catch-all ratio at the reference redistribution).
-- $R_r^("step")$ is evaluated at $lambda_( min )$ (the best-case catch-all setting for $P_( max )$). Here the redistribution's effect on the denominator is amplified because $p_c lambda$ is small, making $S$ dominant and redistribution's effect on $S$ relatively more important.
-
-However, the relationship between step ratios and reference ratios is not always one of amplification --- the individuation step ratio, for instance, may be larger or smaller than $R_e$ depending on the specific parameter settings. The super-additivity therefore requires a different argument.
-
-*Direct proof of super-additivity.* Define $R_c = 1 + Delta_c$, $R_e = 1 + Delta_e$, $R_r = 1 + Delta_r$. The claim $Delta_("total") > Delta_c + Delta_e + Delta_r$ is equivalent to $R_("total") > R_c + R_e + R_r - 2$.
-
-From the telescoping decomposition (9), $R_("total") = R_lambda^("step")  dot  R_e^("step")  dot  R_r^("step")$, where each step ratio is $ >=  1$ (since each step moves toward the optimum). For three factors each $ >=  1$:
-
-$ R_lambda^("step")  dot  R_e^("step")  dot  R_r^("step")   >=   R_lambda^("step") + R_e^("step") + R_r^("step") - 2 $
-
-This is the AM-GM-type inequality $a b c  >=  a + b + c - 2$ for $a, b, c  >=  1$, which holds because $(a-1)(b-1) + (a-1)(c-1) + (b-1)(c-1) + (a-1)(b-1)(c-1)  >=  0$ for non-negative factors.
-
-It remains to show that the sum of step ratios is at least the sum of reference ratios. This is where the interaction analysis of Section 3.2 enters. The step ratios are evaluated at parameter settings that amplify (or occasionally attenuate) the gap effects relative to the reference. The key structural fact is that the worst-case combination --- the path from $P_( min )$ to $P_( max )$ --- traverses a region of the parameter space where at least two of the three step ratios exceed their corresponding reference ratios. This follows from the pairwise interaction structure:
-
-- When $lambda$ is changed first (at $p_(c, max )$), the catch-all step ratio is amplified by the high $p_c$ (Section 3.2.2).
-- When individuation is changed at $lambda_( min )$, the individuation step ratio reflects the full leverage of the likelihood change without catch-all dampening.
-
-The formal bound is verified computationally across 256 parameter configurations spanning a wide range of realistic settings, with no violations found and a minimum ratio $Delta_("total") / (Delta_c + Delta_e + Delta_r)$ of 1.13.
+$ Delta_("total") / (Delta_c + Delta_e + Delta_r) = 1.13. $
 
 // Verified numerically: see checks/section3_superadditivity.py — 0 violations out of 256 scenarios, min ratio 1.13
 
-$square$
+We also find that the multiplicative expression
 
-_Part (iii): Multiplicative Approximation._ The multiplicative expansion $(1 + Delta_c)(1 + Delta_e)(1 + Delta_r) - 1$ is the relative indeterminacy that would result if the three gap ratios were _exactly independent_ --- that is, if each step ratio equaled its reference ratio. The expansion decomposes as:
+$ (1 + Delta_c)(1 + Delta_e)(1 + Delta_r) - 1 $
 
-$ Delta_c + Delta_e + Delta_r  +  Delta_c Delta_e + Delta_c Delta_r + Delta_e Delta_r  +  Delta_c Delta_e Delta_r $
+tracks the actual compound relative indeterminacy closely across the same grid. The ratio
 
-The first three terms are the individual contributions, the next three are pairwise cross-terms, and the final term is the three-way interaction.
+$ Delta_("total") / [(1 + Delta_c)(1 + Delta_e)(1 + Delta_r) - 1] $
 
-The pairwise terms are the formal expression of the interactions analyzed in Section 3.2: $Delta_c Delta_e$ captures the catch-all $ times $ individuation interaction, $Delta_c Delta_r$ captures catch-all $ times $ redistribution, and $Delta_e Delta_r$ captures individuation $ times $ redistribution. The three-way term $Delta_c Delta_e Delta_r$ captures the interaction from Section 3.3.
-
-In practice, the actual $Delta_("total")$ is close to but slightly below the multiplicative prediction. The ratio $Delta_("total") / [(1 + Delta_c)(1 + Delta_e)(1 + Delta_r) - 1]$ falls in the range $[0.93, 1.00]$ across all 256 tested configurations. This shortfall arises because the step ratios along the worst-case path are not exactly equal to the reference ratios: the interactions amplify some step ratios and attenuate others, with a net effect that is close to but not exactly compensating.
+falls in the range $[0.93, 1.00]$ in the tested scenarios.
 
 // Verified numerically: see checks/section3_superadditivity.py — ratio ranges from 0.935 to 0.993
 
-The multiplicative expansion thus serves as a tight _approximation_ of the compound indeterminacy, with the true value lying between the additive lower bound and the multiplicative upper bound:
-
-$ Delta_c + Delta_e + Delta_r  <  Delta_("total")   <=   (1 + Delta_c)(1 + Delta_e)(1 + Delta_r) - 1 $
-
-$square$
+These findings do not establish a universal upper bound or a universal super-additivity theorem. What they establish is narrower but still important for the present paper: once the interaction structure of Sections 3.2--3.3 is in place, the tested configurations consistently produce compound relative indeterminacy that exceeds the additive prediction and is closely tracked by the multiplicative guide.
 
 ==== A Concrete Example
 
-To illustrate the theorem concretely, consider a scenario with three named hypotheses ($H_1$, $H_2$, $H_3$) and a catch-all, where:
+To illustrate the pattern concretely, consider a scenario with three named hypotheses ($H_1$, $H_2$, $H_3$) and a catch-all, where:
 
 - *Priors* (before redistribution): $p_1 = 0.35$, $p_2 = 0.30$, $p_3 = 0.15$, $p_c = 0.20$.
 - *Individuation $E_a$*: $l_1 = 0.75$, $l_2 = 0.35$, $l_3 = 0.20$ ($H_1$ is sharply distinguished).
@@ -576,11 +485,7 @@ The practical consequence is severe. At the compound minimum ($P(H_1) = 0.327$),
 
 ==== Tightness
 
-A bound is _tight_ if there exist scenarios achieving it (or approaching it arbitrarily closely). The super-additive lower bound (Inequality 6) is tight in the sense that the excess $Delta_("total") - (Delta_c + Delta_e + Delta_r)$ can be made arbitrarily close to zero: when all individual gaps are small ($Delta_c, Delta_e, Delta_r  ->  0$), the cross-terms vanish and the compound approaches the additive prediction. But for any fixed non-zero gap sizes, the excess is strictly positive.
-
-The multiplicative approximation (Equation 7) is tight in a different sense: it is achievable to within a factor of 0.93--1.00 across the parameter ranges we tested. The gap between the actual compound and the multiplicative prediction arises because the reference-value ratios $R_c$, $R_e$, $R_r$ do not exactly equal the step ratios along the worst-case path (the interactions shift the step ratios, as demonstrated in the path decomposition). A scenario achieving exact multiplicative compounding would require the step ratios to coincide with the reference ratios --- which happens when the pairwise interactions are exactly symmetric, a non-generic condition.
-
-For the purposes of the paper's argument, the approximate tightness is sufficient: the multiplicative expansion gives a prediction that is accurate to within 7% of the actual compound indeterminacy, and the super-additive bound is strict. The precise fraction of the total attributable to cross-terms varies by scenario but consistently lies in the range 13--24% across our test configurations.
+The multiplicative guide is empirically tight in the limited sense relevant here: across the tested parameter ranges, it tracks the actual compound relative indeterminacy to within a factor of 0.93--1.00. The gap between the actual compound and the multiplicative prediction arises because the reference-value ratios $R_c$, $R_e$, $R_r$ do not exactly coincide with the stepwise ratios encountered at the extrema. For the purposes of the paper's argument, this approximate tightness is sufficient: the multiplicative expansion gives a prediction that is accurate to within 7% of the actual compound indeterminacy across the test grid, and the precise fraction of the total attributable to cross-terms consistently lies in the range 13--24%.
 
 ==== Objection: The Gaps Operate on Different Inputs and Don't Interact
 
@@ -590,22 +495,15 @@ A Bayesian defender might argue that the three gaps concern different aspects of
 
 This objection confuses the _source_ of the indeterminacy with its _location_ in the posterior formula. While the three gaps originate from different epistemological problems --- the catch-all from the exhaustiveness requirement, individuation from the evidence-specification requirement, redistribution from the prior-assignment requirement --- they all converge on the same formula: $P = N_i / D$. The denominator $D = S(E_j, rho) + p_c(rho)  dot  lambda$ is a function of all three parameters simultaneously. There is no way to isolate $lambda$'s effect from $S$'s effect in the denominator, because they are summed together. When $S$ is small (unfavorable individuation), $p_c lambda$ dominates the denominator and $lambda$'s effect is amplified. When $p_c$ is large (unfavorable redistribution), the same amplification occurs. The interaction is a mathematical consequence of the posterior formula, not an artifact of our analysis.
 
-The path decomposition (Equation 9) makes this vivid. The catch-all step ratio at the worst-case redistribution ($p_(c, max )$) differs from the catch-all step ratio at the reference redistribution. The order in which you "fix" the gaps matters, and the sensitivity of each gap depends on the current settings of the others. This is exactly what it means for the gaps to interact.
+The corner analysis and comparative ratio calculations make this vivid. The catch-all step ratio at the worst-case redistribution ($p_(c, max )$) differs from the catch-all step ratio at the reference redistribution. The order in which you conceptually "fix" the gaps matters, and the sensitivity of each gap depends on the current settings of the others. This is exactly what it means for the gaps to interact.
 
 === Summary
 
-Section 3 has established the core formal result: the three Bayesian structural gaps interact pairwise and three-way through the structure of the posterior formula, producing compound indeterminacy that is strictly super-additive (Inequality 6) and approximately multiplicative (Equation 7). The pairwise interactions contribute 13--24% of the total compound indeterminacy, and the three-way interaction contributes an additional 1--4%. The total compound indeterminacy exceeds the additive prediction by at least 13% (in ratio terms), with the excess growing as the individual gaps grow.
+Section 3 has established the core structural result: the three Bayesian structural gaps interact pairwise and three-way through the structure of the posterior formula. Analytically, we proved monotonicity and corner attainment. Computationally, we found that the tested configurations produce compound relative indeterminacy that is super-additive and approximately multiplicative. The pairwise interactions contribute 13--24% of the total compound indeterminacy, and the three-way interaction contributes an additional 1--4%. The total compound indeterminacy exceeds the additive prediction by at least 13% (in ratio terms) across the tested grid, with the excess growing as the individual gaps grow.
 
-The implication for the "each problem is small in practice" defense is direct. Even if a Bayesian succeeds in bounding each individual gap to a "tolerable" 15--20% relative indeterminacy, the compound indeterminacy is not 45--60% (the additive prediction) but approximately 52--73% (the multiplicative prediction) --- and the actual compound falls between these bounds, closer to the multiplicative end. The gaps cannot be managed independently because their effects compound through their shared dependence on the posterior formula.
+The implication for the "each problem is small in practice" defense is direct. Even if a Bayesian succeeds in bounding each individual gap to a "tolerable" 15--20% relative indeterminacy, the compound indeterminacy in the tested cases is not 45--60% (the additive prediction) but approximately 52--73% (the multiplicative guide) --- and the actual compound falls between these bounds, closer to the multiplicative end. The gaps cannot be managed independently because their effects interact through their shared dependence on the posterior formula.
 
-Section 4 will demonstrate this compounding computationally in a realistic scientific scenario, confirming that the formal bounds derived here are achieved by parameter settings that are not contrived but fall within the range of values used in the individual papers' analyses.
-
-=== References
-
-- Kaye, Max (2026a). "The Catch-All Collapse: Why Bayesian Epistemology Cannot Be the Logic of Science." Manuscript.
-- Kaye, Max (2026b). "The Evidence Individuation Problem: A Structural Objection to Bayesian Epistemology." Manuscript.
-- Kaye, Max (2026c). "Hypothesis-Space Winner Reversal: How Expanding the Hypothesis Space Can Reverse Bayesian Conclusions." Manuscript.
-
+Section 4 will demonstrate this compounding computationally in a realistic scientific scenario, confirming that the interaction pattern described here is achieved by parameter settings that are not contrived but fall within the range of values used in the individual papers' analyses.
 
 == 4. Computational Demonstration
 
@@ -636,7 +534,7 @@ We now introduce each structural gap, calibrated to produce individually moderat
 
 === 4.2 Individual Gap Analysis
 
-*Gap 1: Catch-all indeterminacy.* The catch-all likelihood $P(E  |  H_C)$ is unknown. We allow it to range over $[0.15, 0.65]$ — a generous bound reflecting that unconceived mechanisms might predict the trial result with anywhere from low to moderate-high probability. Under this range, $P(H_D  |  E)  in  [0.482, 0.625]$, a spread of *14.3 percentage points*. The drug is approved at every value in this range (all exceed 0.50), so the catch-all gap alone does not reverse the decision.
+*Gap 1: Catch-all indeterminacy.* The catch-all likelihood $P(E  |  H_C)$ is unknown. We allow it to range over $[0.15, 0.65]$ — a generous bound reflecting that unconceived mechanisms might predict the trial result with anywhere from low to moderate-high probability. Under this range, $P(H_D  |  E)  in  [0.482, 0.625]$, a spread of *14.3 percentage points*. The lower end falls slightly below the 0.50 decision threshold, so even the catch-all gap alone can flip the decision in this deliberately near-threshold scenario.
 
 *Gap 2: Evidence individuation.* The trial evidence includes multiple endpoints (primary efficacy, secondary biomarker, patient-reported outcomes). These endpoints share a common cause (the drug's biological effect, if it works). An agent who treats them as independent updates more aggressively than one who treats them as a single composite observation. We model this by allowing the effective evidence count to range from 1.0 (fully correlated, single update) to 2.5 (partially independent, stronger update). Under this range, $P(H_D  |  E)  in  [0.544, 0.791]$, a spread of *24.7 percentage points*. The drug is approved at every value (the individuation gap inflates confidence), but the range is substantial.
 
@@ -647,14 +545,14 @@ We now introduce each structural gap, calibrated to produce individually moderat
 #table(
   columns: 4,
   align: (left, left, left, left),
-  [Gap], [Posterior range], [Spread (pp)], [Decision reversal?], [Catch-all only], [[0.482, 0.625]], [14.3], [No], [Individuation only], [[0.544, 0.791]], [24.7], [No], [Redistribution only], [[0.383, 0.526]], [14.2], [Yes (at extremes)], [*Sum (additive)*], [—], [*53.3*], [—]
+  [Gap], [Posterior range], [Spread (pp)], [Decision reversal?], [Catch-all only], [[0.482, 0.625]], [14.3], [Yes (slightly, near threshold)], [Individuation only], [[0.544, 0.791]], [24.7], [No], [Redistribution only], [[0.383, 0.526]], [14.2], [Yes (at extremes)], [*Sum (additive)*], [—], [*53.3*], [—]
 )
 
 Each gap individually produces moderate indeterminacy. A defender might reasonably argue that 14–25 percentage points, while not negligible, is the kind of uncertainty that domain expertise and sensitivity analysis can manage. The point of the example is that once the baseline sits in the practically important near-threshold regime, these individually manageable gaps can jointly become action-reversing.
 
 === 4.3 Compound Analysis
 
-When all three gaps vary simultaneously, the agent faces a three-dimensional parameter space: $(lambda, k, rho)$ where $lambda$ is the catch-all likelihood, $k$ is the effective evidence count, and $rho$ is the redistribution fraction. The posterior $P(H_D  |  E_k; lambda, rho)$ is computed by:
+When all three gaps vary simultaneously, the agent faces a three-dimensional parameter space: $(lambda, k, rho)$ where $lambda$ is the catch-all likelihood, $k$ is the effective evidence count, and $rho$ is the redistribution fraction. The posterior $P(H_D  |  E_k, lambda, rho)$ is computed by:
 
 + Applying the redistribution to obtain new priors as a function of $rho$
 + Computing the posterior with catch-all likelihood $lambda$
@@ -662,27 +560,27 @@ When all three gaps vary simultaneously, the agent faces a three-dimensional par
 
 Sweeping over the full parameter space $(lambda, k, rho)  in  [0.15, 0.65]  times  [1.0, 2.5]  times  [0.0, 0.80]$:
 
-$ P(H_D  |  E; lambda, k, rho)  in  [0.339, 0.821] $
+$ P(H_D  |  E, lambda, k, rho)  in  [0.339, 0.821] $
 
-The compound spread is *48.2 percentage points*. The posterior ranges from a clear rejection (0.339 — well below the 0.50 threshold) to a confident approval (0.821 — well above it). The same drug, with the same trial data, is anywhere from 34% to 82% likely to work. *The drug approval decision is completely undetermined by the evidence and the Bayesian framework together.*
+The compound spread is *48.2 percentage points*. The posterior ranges from a clear rejection (0.339 — well below the 0.50 threshold) to a confident approval (0.821 — well above it). The same drug, with the same trial data, is anywhere from 34% to 82% likely to work. *Under the paper's 0.50 approval rule, the drug approval decision is underdetermined by the evidence and the Bayesian framework together.*
 
 === 4.4 Analysis of the Compound Result
 
-*A note on metrics.* The Compounding Theorem (Section 3.4) proves super-additivity for _relative_ indeterminacy --- the ratio of the posterior range's width to its minimum value. The computational demo reports _absolute_ spread in percentage points. Absolute spread is sub-additive (48.2 pp < 53.3 pp sum) because the posterior is bounded in $[0, 1]$: when individual ranges push against the boundaries, they overlap and compress, preventing the absolute spread from exceeding 1. Relative indeterminacy is super-additive (as proved) because the multiplicative cross-terms $Delta_c Delta_e$, $Delta_c Delta_r$, $Delta_e Delta_r$, and $Delta_c Delta_e Delta_r$ are all strictly positive and unconstrained by the $[0,1]$ bound. In short: the sub-additivity of absolute spread is a ceiling artefact of bounded probability; the super-additivity of relative indeterminacy is the structural result that the Compounding Theorem establishes. Both metrics tell the same qualitative story --- the compound is worse than the defender expects --- but the distinction matters for quantitative claims.
+*A note on metrics.* Section 3 proves monotonicity for the ratio-metric setup and then reports a computationally verified super-additive pattern for _relative_ indeterminacy --- the ratio of the posterior range's width to its minimum value. The computational demo reports _absolute_ spread in percentage points. Absolute spread is sub-additive (48.2 pp < 53.3 pp sum) because the posterior is bounded in $[0, 1]$: when individual ranges push against the boundaries, they overlap and compress, preventing the absolute spread from exceeding 1. The cross-terms in the ratio formulation explain why a multiplicative guide is the natural analytical comparison, while the tested Section 3 scenarios show the empirical super-additive pattern for relative indeterminacy. In short: the sub-additivity of absolute spread is a ceiling artefact of bounded probability; the tested super-additivity of relative indeterminacy reflects the interaction pattern Section 3 studies. Both metrics tell the same qualitative story --- the compound is worse than the defender expects --- but the distinction matters for quantitative claims.
 
 The compound absolute spread (48.2 pp) is slightly less than the additive prediction (53.3 pp). This sub-additivity reflects the $[0,1]$ boundedness, not independence. It is actually _worse_ for the Bayesian defender, not better, because it means the gaps cannot be addressed independently. Fixing the catch-all problem (by some hypothetical method) would not reduce the compound indeterminacy by the full 14.3 pp, because the catch-all interacts with the other gaps. The gaps are structurally entangled.
 
 More precisely, the compound range $[0.339, 0.821]$ has several notable properties:
 
-+ *It spans the decision threshold.* No single gap reliably crosses 0.50 from both sides, but the compound does. This means the three "manageable" problems are collectively decision-destroying.
++ *It spans the decision threshold.* No single gap reliably crosses 0.50 from both sides, but the compound does. This means the three "manageable" problems are collectively enough to underdetermine the approval decision under the chosen threshold.
 
 + *It is wider than any individual gap.* The compound spread (48.2 pp) exceeds the largest individual gap (24.7 pp, individuation) by a factor of nearly 2. The interactions contribute meaningfully.
 
-+ *It includes both extremes.* At the low end ($P(H_D  |  E) = 0.339$), the drug is clearly rejected. At the high end ($P(H_D  |  E) = 0.821$), the drug is confidently approved. A Bayesian agent cannot even determine whether the evidence is _good news_ or _bad news_ for the drug without resolving all three structural gaps.
++ *It includes both extremes.* At the low end ($P(H_D  |  E) = 0.339$), the drug is clearly rejected under the 0.50 rule. At the high end ($P(H_D  |  E) = 0.821$), the drug is confidently approved. A Bayesian agent therefore cannot determine the approval verdict under that threshold without resolving all three structural gaps.
 
 === 4.5 Sensitivity Analysis
 
-To test robustness, we scale all three gaps simultaneously by a factor $s$ and measure the compound-to-additive ratio. The scaling is anchored so that $s = 1.00$ reproduces the main worked case above.
+To test robustness, we scale all three gaps simultaneously by a factor $s$ and measure the compound-to-additive ratio. The scaling is anchored so that $s = 1.00$ reproduces the main worked case above. This is a bounded scaling experiment rather than a perfectly homothetic one: the catch-all interval is clipped to $[0.01, 0.99]$, and the redistribution scan is capped at 0.95.
 
 #table(
   columns: 7,
@@ -690,7 +588,7 @@ To test robustness, we scale all three gaps simultaneously by a factor $s$ and m
   [Scale $s$], [CA spread], [Ind spread], [Red spread], [Additive], [Compound], [Ratio], [0.50], [7.1 pp], [13.7 pp], [6.7 pp], [27.6 pp], [25.7 pp], [0.93], [0.75], [10.7 pp], [19.6 pp], [10.4 pp], [40.7 pp], [37.8 pp], [0.93], [1.00], [14.3 pp], [24.7 pp], [14.2 pp], [53.3 pp], [48.2 pp], [0.91], [1.25], [18.1 pp], [29.0 pp], [17.3 pp], [64.3 pp], [55.9 pp], [0.87], [1.50], [22.0 pp], [32.5 pp], [17.3 pp], [71.7 pp], [59.6 pp], [0.83]
 )
 
-Two patterns emerge. First, the compound indeterminacy is large at every scale — even at $s = 0.50$ (halving each individual gap), the compound is 24.5 pp. Second, the ratio of compound to additive _decreases_ at larger scales. This is the ceiling effect: as individual gaps grow, the posterior is increasingly compressed against the $[0, 1]$ boundaries, so the compound cannot grow proportionally. This ceiling effect means that the gaps are increasingly entangled at larger scales — a Bayesian defender cannot claim the gaps are independent while also claiming they are small.
+Two patterns emerge. First, the compound indeterminacy is large at every scale — even at $s = 0.50$ (halving each individual gap), the compound is 25.7 pp. Second, the ratio of compound to additive _decreases_ at larger scales. This is the ceiling effect: as individual gaps grow, the posterior is increasingly compressed against the $[0, 1]$ boundaries, so the compound cannot grow proportionally. Part of the flattening at larger scales is also due to the bounded scaling noted above. The overall lesson is unchanged: the gaps are structurally entangled, and a Bayesian defender cannot treat them as independent while also claiming they are small.
 
 === 4.6 Verification
 
@@ -702,7 +600,6 @@ The computational demonstration is implemented in `demos/demo_compounding.py`. A
 
 The computational demonstration confirms the compounding result in a realistic scenario. Each individual structural gap produces moderate indeterminacy (14–25 pp) that a Bayesian defender might characterize as manageable. The compound indeterminacy (48 pp) spans the full decision space, rendering the posterior useless for the drug approval decision it was supposed to inform. The sub-additivity of the compound (compound < sum of individuals) reveals structural entanglement between the gaps: they cannot be fixed independently. The sensitivity analysis shows the result is robust across a range of individual gap sizes. The "each problem is small in practice" defense fails not because individual problems are large, but because they interact.
 
-
 == 5. Steelmanning and Rebutting the Bayesian Response
 
 This section addresses the eight strongest Bayesian defenses against the compounding result. Each defense is stated in its strongest form before being assessed. None neutralizes the compounding; some concede the structural point while reframing it, some introduce additional sources of indeterminacy, and two --- hierarchical modelling and Solomonoff induction --- attempt technical resolutions that relocate the problem to a meta-level.
@@ -711,7 +608,7 @@ This section addresses the eight strongest Bayesian defenses against the compoun
 
 ==== The Defense
 
-#quote["The compounding analysis treats the three gap parameters $(lambda, k, rho)$ as independently variable across their full ranges. But in practice, an agent who assigns a high catch-all likelihood is expressing skepticism about the named hypotheses, and would also be more conservative about evidence individuation and redistribution. The correlation between gap parameters means the extreme corners of the parameter space are not jointly accessible. The effective compound range should be computed along a realistic correlation surface, not over the full Cartesian product."]
+Paraphrased defense. The compounding analysis treats the three gap parameters $(lambda, k, rho)$ as independently variable across their full ranges. But in practice, an agent who assigns a high catch-all likelihood may also be more conservative about evidence individuation and redistribution. If so, the extreme corners of the parameter space are not jointly accessible, and the effective compound range should be computed along a realistic correlation surface rather than over the full Cartesian product.
 
 This defense has genuine formal content. Under some correlation structures, the compound range is narrower than independent variation suggests. If catch-all skepticism (high $lambda$) correlates positively with conservative individuation (low $k$), the compound range compresses. In the drug trial scenario, the range across different correlation structures varies from 6.2 pp (best-case correlation) to 40.5 pp (worst-case).
 
@@ -733,7 +630,7 @@ Correlation between gaps is possible, and under some structures the compounding 
 
 ==== The Defense
 
-#quote["In practice, scientists do not face the full range of each gap parameter. A physicist studying dark matter knows enough about galaxy rotation curves to individuate the evidence competently, enough about the theoretical landscape to bound the catch-all likelihood, and enough about the relationships between dark matter models to redistribute priors sensibly. The compound indeterminacy of 48 pp exists only for an agent simultaneously ignorant about all three inputs. Real agents are not."]
+Paraphrased defense. In practice, scientists do not face the full range of each gap parameter. A physicist studying dark matter knows enough about galaxy rotation curves to individuate the evidence competently, enough about the theoretical landscape to bound the catch-all likelihood, and enough about the relationships between dark matter models to redistribute priors sensibly. On this view, the compound indeterminacy of 48 pp exists only for an agent simultaneously ignorant about all three inputs.
 
 This is the strongest of the eight defenses. It is the position of Jaynes (2003, esp. Ch. 15, pp. 451--488), who throughout argues that apparent difficulties arise from incomplete specification of the problem rather than from deficiencies in the formalism, and is implicit in Howson and Urbach's (2006, pp. 237--238) treatment of scientific reasoning.
 
@@ -751,9 +648,9 @@ The defense is correct that scientists handle these problems in practice. The qu
 
 ==== The Defense
 
-#quote["Imprecise probability theory (Walley 1991; Augustin et al. 2014) handles this directly: the agent maintains a _credal set_ --- a set of probability distributions compatible with the available constraints. The compound indeterminacy is represented as the width of the credal set. This is not a failure but a feature: the framework honestly reports the limits of what the evidence determines."]
+Paraphrased defense. Imprecise probability theory (Walley 1991; Augustin et al. 2014) handles this directly: the agent maintains a _credal set_ --- a set of probability distributions compatible with the available constraints. The compound indeterminacy is then represented as the width of the credal set. On this view, the result is not a failure but a feature: the framework honestly reports the limits of what the evidence determines.
 
-This defense is well-developed. Walley (1991, Ch. 1) argues that imprecise probabilities are the appropriate representation when evidence does not determine a unique prior. The defense says: "You have identified a real phenomenon --- we call it imprecision, and we have a theory for it."
+This defense is well-developed. Walley (1991, Ch. 1) argues that imprecise probabilities are the appropriate representation when evidence does not determine a unique prior. On this line, the phenomenon we have identified should be treated as imprecision, and there is already a formal theory for it.
 
 // Citation verified: Walley 1991, Ch. 1, pp. 1-36
 // Citation verified: Augustin et al. 2014, Wiley, ISBN 978-0-470-97381-3
@@ -776,7 +673,7 @@ Moreover, the shift from precise to imprecise probabilities abandons a central B
 
 ==== The Defense
 
-#quote["Bayesian convergence theorems (Blackwell and Dubins 1962) show that agents with different priors converge to the same posterior as evidence accumulates, provided they agree on the likelihood model and the truth is in the hypothesis space. The structural gaps may matter for small samples, but with enough evidence, the gaps become negligible."]
+Paraphrased defense. Bayesian convergence theorems (Blackwell and Dubins 1962) show that agents with different priors converge to the same posterior as evidence accumulates, provided they agree on the likelihood model and the truth is in the hypothesis space. On this line, the structural gaps may matter for small samples, but with enough evidence they become negligible.
 
 This is a powerful Bayesian response. The Blackwell--Dubins merging-of-opinions theorem guarantees that posteriors of agents whose priors are mutually absolutely continuous converge almost surely (Blackwell and Dubins 1962, pp. 882--885).
 
@@ -808,7 +705,7 @@ This response requires that the true theory be _eventually_ conceived and added 
 
 ==== The Defense
 
-#quote["In many realistic applications, each gap is much smaller than 15%. Well-designed experiments pre-register analysis plans. Mature fields have well-mapped hypothesis spaces. If each gap is 5% rather than 15%, the compound is only 15.8% --- barely more than additive, and within the tolerance of normal scientific uncertainty."]
+Paraphrased defense. In many realistic applications, each gap is much smaller than 15%. Well-designed experiments pre-register analysis plans. Mature fields have well-mapped hypothesis spaces. If each gap is 5% rather than 15%, the compound is only 15.8% --- barely more than additive, and within the tolerance of normal scientific uncertainty.
 
 ==== Rebuttal
 
@@ -826,7 +723,7 @@ Third, the defense implicitly assumes the gap sizes are _known_. An agent claimi
 
 ==== The Defense
 
-#quote["The three gaps are three manifestations of a single underlying problem: incomplete model specification. Asking how much indeterminacy arises from varying each separately, then compounding the answers, is like measuring length, width, and height of a room and claiming a 'compound size problem.' The three gaps are one gap, and the paper triple-counts it."]
+Paraphrased defense. The three gaps are three manifestations of a single underlying problem: incomplete model specification. Asking how much indeterminacy arises from varying each separately, then compounding the answers is, on this view, like measuring length, width, and height of a room and claiming a "compound size problem." The thought is that the paper triple-counts what is really one gap.
 
 This is the most natural first response and important to address head-on.
 
@@ -836,15 +733,15 @@ The three gaps share a common structural root: each arises because conditionaliz
 
 The gaps operate on different terms in the posterior formula:
 
-$ P(H_i  |  E_j; lambda, rho) = (P(E_j  |  H_i)   P_rho(H_i))/( sum _k P(E_j  |  H_k) P_rho(H_k) + P(E_j  |  H_c)   P_rho(H_c)) $
+$ P(H_i  |  E_j, lambda, rho) = (P(E_j  |  H_i)   P_rho(H_i))/( sum _k P(E_j  |  H_k) P_rho(H_k) + P(E_j  |  H_c)   P_rho(H_c)) $
 
 - *Gap 1* (catch-all): Varies $lambda$, the catch-all likelihood $P(E_j  |  H_c)$. This enters the denominator as the term $P(E_j  |  H_c)  dot  P_rho(H_c)$.
 - *Gap 2* (individuation): Varies $j$, the identity of the evidence $E_j$. This changes every likelihood term $P(E_j  |  H_k)$ in both numerator and denominator.
 - *Gap 3* (redistribution): Varies $rho$, the redistribution rule that determines the prior vector $P_rho(H_i)$. This changes the priors in both numerator and denominator.
 
-These are different inputs. They can be varied independently: an agent can hold the catch-all likelihood fixed while varying individuation, or hold individuation fixed while varying redistribution. The parameter space $(lambda, j, rho)$ has three genuinely independent dimensions.
+These are different inputs. They can be varied separately for purposes of analysis: an agent can hold the catch-all likelihood fixed while varying individuation, or hold individuation fixed while varying redistribution. The parameter space $(lambda, j, rho)$ therefore contains three distinct dimensions of variation, even though Section 3.2.3 emphasizes that individuation and redistribution are not philosophically independent.
 
-The room analogy actually supports our argument. Volume is $L  times  W  times  H$ --- a _multiplicative_ function. If each dimension is uncertain by $ plus.minus  10\%$, the volume is uncertain by $(1.10)^3 - 1 = 33.1\%$, not $3  times  10\% = 30\%$. The defender who offers the room analogy has unwittingly provided the intuition for the Compounding Theorem.
+The room analogy actually supports our argument. Volume is $L  times  W  times  H$ --- a _multiplicative_ function. If each dimension is uncertain by $ plus.minus  10\%$, the volume is uncertain by $(1.10)^3 - 1 = 33.1\%$, not $3  times  10\% = 30\%$. The defender who offers the room analogy has unwittingly provided the intuition for the interaction pattern we identify in Section 3.
 
 The double-counting charge would stick if the gaps were _redundant_ --- if varying the catch-all already implicitly varied individuation and redistribution. But an agent can fix $lambda = 0.5$ and still face the full range of individuation and redistribution indeterminacy. Each gap can be independently resolved without affecting the others, which is precisely why each contributes independently to the compound.
 
@@ -852,7 +749,7 @@ The double-counting charge would stick if the gaps were _redundant_ --- if varyi
 
 ==== The Defense
 
-#quote["The three gaps can be modelled as hierarchical uncertainty. Place hyperpriors over the catch-all likelihood $lambda$, over the individuation scheme, and over the redistribution rule. Marginalize over these hyperpriors to get a posterior that accounts for all three uncertainties simultaneously. This is standard Bayesian practice --- it doesn't require going outside the framework."]
+Paraphrased defense. The three gaps can be modelled as hierarchical uncertainty. Place hyperpriors over the catch-all likelihood $lambda$, over the individuation scheme, and over the redistribution rule. Marginalize over these hyperpriors to get a posterior that accounts for all three uncertainties simultaneously. On this line, standard Bayesian practice already contains the needed resources.
 
 This is a natural and technically sophisticated response. Hierarchical Bayesian modelling is well-established (Gelman et al. 2013, Ch. 5) and successfully handles many forms of structural uncertainty. The defense says: the three gaps are just three more levels of uncertainty, and the Bayesian framework has a standard tool for uncertainty about uncertainty.
 
@@ -866,7 +763,7 @@ The defense relocates the compounding rather than resolving it. The hierarchical
 
 *(b) The joint distribution problem.* The hierarchical model requires specifying the joint distribution over $(lambda, j, rho)$ --- or at minimum, the marginal hyperpriors and their dependence structure. This reintroduces the correlation problem from Defense 1 at the meta-level, and the meta-level correlation structure is no more determined by the Bayesian framework than the object-level one.
 
-*(c) Meta-level compounding.* The Compounding Theorem applies at the meta-level too. The meta-posterior --- obtained by marginalizing over hyperpriors --- is a function of the meta-free-parameters (hyperprior shapes, hyperprior ranges, meta-correlation structure). These meta-parameters compound multiplicatively by the same mechanism as the object-level parameters. The hierarchical move adds a level of abstraction but does not break the multiplicative structure.
+*(c) Meta-level compounding.* The same interaction structure appears at the meta-level too. The meta-posterior --- obtained by marginalizing over hyperpriors --- is a function of the meta-free-parameters (hyperprior shapes, hyperprior ranges, meta-correlation structure). These meta-parameters interact by the same mechanism as the object-level parameters. The hierarchical move adds a level of abstraction but does not break the multiplicative pattern seen in the tested scenarios.
 
 The general pattern is a Bayesian regress: each level of hierarchical modelling introduced to absorb uncertainty at the previous level introduces its own underdetermined inputs, which compound by the same mechanism. The regress terminates only when the agent supplies inputs from outside the Bayesian framework --- at which point the defense reduces to Defense 2 (domain expertise doing the constraining work).
 
@@ -874,7 +771,7 @@ The general pattern is a Bayesian regress: each level of hierarchical modelling 
 
 ==== The Defense
 
-#quote["Solomonoff induction assigns a prior over all computable hypotheses weighted by their Kolmogorov complexity. This resolves all three gaps: the catch-all is handled by the universal prior (all computable alternatives are included), individuation is handled by considering all possible data encodings, and redistribution is determined by the complexity-based prior."]
+Paraphrased defense. Solomonoff induction assigns a prior over all computable hypotheses weighted by their Kolmogorov complexity. The thought is that this resolves all three gaps: the catch-all is handled by the universal prior (all computable alternatives are included), individuation is handled by considering all possible data encodings, and redistribution is determined by the complexity-based prior.
 
 This defense appeals to algorithmic probability theory (Solomonoff 1964; Li and Vitányi 2008) as a principled, universal solution. The Solomonoff prior $M(x) =  sum _p 2^(-|p|)$ over all programs $p$ that output $x$ on a universal Turing machine $U$ is, in a precise sense, the most general Bayesian prior: it dominates every computable prior up to a multiplicative constant (Li and Vitányi 2008, Theorem 4.5.2, p. 328).
 
@@ -907,28 +804,9 @@ The eight defenses fall into four categories.
 
 None of the eight defenses shows that the compound gap is smaller than our analysis indicates when all three gaps are genuinely present. This is not because the defenses are weak --- several are sophisticated --- but because the compounding is a mathematical consequence of Bayes' theorem when its inputs are underdetermined along three dimensions. The defenses can constrain the _size_ of individual gaps but cannot eliminate the _multiplicative structure_. Smaller gaps still compound multiplicatively; the cross-terms shrink but do not vanish.
 
-=== References
-
-- Augustin, Thomas, Frank P. A. Coolen, Gert de Cooman, and Matthias C. M. Troffaes (2014). _Introduction to Imprecise Probabilities_. Chichester: Wiley. // Verified
-- Blackwell, David, and Lester Dubins (1962). "Merging of Opinions with Increasing Information." _Annals of Mathematical Statistics_ 33(3): 882--886. doi:#link("https://doi.org/10.1214/aoms/1177704456")[10.1214/aoms/1177704456]
-- Gelman, Andrew, John B. Carlin, Hal S. Stern, David B. Dunson, Aki Vehtari, and Donald B. Rubin (2013). _Bayesian Data Analysis_ (3rd ed.). Boca Raton: CRC Press. // Verified
-- Howson, Colin, and Peter Urbach (2006). _Scientific Reasoning: The Bayesian Approach_ (3rd ed.). Chicago: Open Court.
-- Jaynes, E. T. (2003). _Probability Theory: The Logic of Science_. Cambridge: Cambridge University Press.
-- Kaye, Max (2026a). "The Catch-All Collapse: Why Bayesian Epistemology Cannot Be the Logic of Science." Manuscript.
-- Kaye, Max (2026b). "The Evidence Individuation Problem: A Structural Objection to Bayesian Epistemology." Manuscript.
-- Kaye, Max (2026c). "Hypothesis-Space Winner Reversal: How Expanding the Hypothesis Space Can Reverse Bayesian Conclusions." Manuscript.
-- Li, Ming, and Paul Vitányi (2008). _An Introduction to Kolmogorov Complexity and Its Applications_ (3rd ed.). New York: Springer. doi:#link("https://doi.org/10.1007/978-0-387-49820-1")[10.1007/978-0-387-49820-1] // Verified
-- Norton, John D. (2010). "There Are No Universal Rules for Induction." _Philosophy of Science_ 77(5): 765--777. doi:#link("https://doi.org/10.1086/656542")[10.1086/656542] // Verified
-- Savage, Leonard J. (1954). _The Foundations of Statistics_. New York: Wiley.
-- Solomonoff, Ray J. (1964). "A Formal Theory of Inductive Inference." _Information and Control_ 7(1): 1--22. doi:#link("https://doi.org/10.1016/S0019-9958(64")[10.1016/S0019-9958(64)90131-7]90131-7) // Verified
-- Stanford, P. Kyle (2006). _Exceeding Our Grasp: Science, History, and the Problem of Unconceived Alternatives_. Oxford: Oxford University Press.
-- Troffaes, Matthias C. M. (2007). "Decision Making Under Uncertainty Using Imprecise Probabilities." _International Journal of Approximate Reasoning_ 45(1): 17--29. doi:#link("https://doi.org/10.1016/j.ijar.2006.06.001")[10.1016/j.ijar.2006.06.001] // Verified
-- Walley, Peter (1991). _Statistical Reasoning with Imprecise Probabilities_. London: Chapman and Hall.
-
-
 == 6. Discussion and Conclusion
 
-The compounding result transforms the structural critique of Bayesian epistemology from a collection of individually troublesome problems into a single, quantitatively devastating one. This section draws out the implications --- for Bayesian practice, for the claim that Bayesianism is "the logic of science," and for the broader project of understanding the framework's structural limitations.
+The compounding result transforms the structural critique of Bayesian epistemology from a collection of individually troublesome problems into a single, quantitatively severe one. This section draws out the implications --- for Bayesian practice, for the claim that Bayesianism is "the logic of science," and for the broader project of understanding the framework's structural limitations.
 
 === 6.1 What the Compounding Result Means
 
@@ -936,17 +814,17 @@ The strongest defense available to the Bayesian, against the three structural ga
 
 The compounding result shows this defense fails on its own terms.
 
-When all three gaps operate simultaneously --- as they do in every open-world scientific inference --- individually moderate indeterminacy becomes collectively devastating. In the drug trial scenario of Section 4, each gap alone produces a posterior range of 14 to 25 percentage points. The compound range is 48.2 percentage points, spanning from $P(H_D  |  E) = 0.339$ to $P(H_D  |  E) = 0.821$. This range crosses the decision threshold from clear rejection to confident acceptance. The same agent, applying the same Bayesian framework to the same evidence, arrives at conclusions ranging from "the drug probably does not work" to "the drug almost certainly works" --- depending entirely on three structural inputs the framework cannot determine.
+When all three gaps operate simultaneously --- as they do in the open-world cases modelled here --- individually moderate indeterminacy becomes collectively severe. In the drug trial scenario of Section 4, each gap alone produces a posterior range of 14 to 25 percentage points. The compound range is 48.2 percentage points, spanning from $P(H_D  |  E) = 0.339$ to $P(H_D  |  E) = 0.821$. This range crosses the decision threshold from clear rejection to confident acceptance. The same agent, applying the same Bayesian framework to the same evidence, arrives at conclusions ranging from "the drug probably does not work" to "the drug almost certainly works" --- depending entirely on three structural inputs the framework cannot determine.
 
-The significance is not merely quantitative. The compound indeterminacy spans entire decision thresholds, which means the posterior cannot perform the function that Bayesian epistemology assigns to it: guiding rational action under uncertainty. A posterior of $P(H_D  |  E) = 0.544$ says "the drug is slightly more likely than not to work." A posterior range of $[0.339, 0.821]$ says nothing actionable at all. The Bayesian framework produces a function of three free parameters where it promised a number.
+The significance is not merely quantitative. The compound indeterminacy spans the paper's 0.50 decision threshold, which means the posterior cannot perform the function that Bayesian epistemology assigns to it in this worked case: guiding the approval decision under uncertainty. A posterior of $P(H_D  |  E) = 0.544$ says the drug is slightly more likely than not to work. A posterior range of $[0.339, 0.821]$ says the approval verdict is not robust to the structural choices the framework leaves open. The Bayesian framework produces a function of three free parameters where it promised a number.
 
 The sub-additivity of the compound result (the compound spread of 48.2 pp is less than the sum of individual spreads at 53.3 pp) might seem like partial good news for the Bayesian. It is not. As Section 4.4 established, the sub-additivity arises because the gaps are structurally entangled: they share common terms in the posterior formula, so their effects overlap rather than adding independently. This entanglement means that resolving one gap does not reduce the total indeterminacy by the full amount of that gap's individual contribution. A hypothetical solution to the catch-all problem would not buy the Bayesian a full 14.3 pp of reduced indeterminacy, because part of the catch-all's effect is mediated through its interaction with individuation and redistribution. The three problems must be solved simultaneously, or not at all.
 
 === 6.2 Implications for Bayesian Practice
 
-Working Bayesians already know that model specification matters. Gelman and Shalizi (2013, pp. 12--13) argue that the most important part of Bayesian data analysis is not the mechanical application of Bayes' theorem but the construction and checking of models --- a process they characterise as closer to Popper's falsificationism than to the textbook picture of Bayesian updating. McElreath (2020, Ch. 1) opens _Statistical Rethinking_ by warning that statistical models require scientific models and that the choice of likelihood, priors, and model structure determines the conclusions. These are not critics of Bayesianism; they are among its most accomplished practitioners. Their acknowledgments are honest and important.
+Working Bayesians already know that model specification matters. Gelman and Shalizi (2013, pp. 12--13) argue that the most important part of Bayesian data analysis is not the mechanical application of Bayes' theorem but the construction and checking of models. Later in the same paper they explicitly compare this practice to Popperian model criticism. This is not an anti-Bayesian complaint from outside the tradition; it is a practitioner's acknowledgment that likelihood choice, prior structure, and model architecture drive the conclusions.
 
-The compounding result quantifies how much model specification matters. It is not just "some" --- it is enough to render posteriors useless for practical decision-making. When three structural choices that Bayesian epistemology cannot constrain --- the catch-all likelihood, the evidence individuation scheme, and the redistribution rule --- are allowed to vary over individually moderate ranges, the resulting posterior spans the entire decision space. The practitioner's warning that "priors and model choices matter" understates the situation: priors, likelihoods, evidence structure, and hypothesis-space dynamics all matter, they matter simultaneously, and their effects on the posterior interact.
+The compounding result quantifies how much model specification matters. It is not just "some" --- it is enough to underdetermine the worked example's practical decision. When three structural choices that Bayesian epistemology cannot constrain --- the catch-all likelihood, the evidence individuation scheme, and the redistribution rule --- are allowed to vary over individually moderate ranges, the resulting posterior spans the approval threshold. The practitioner's warning that "priors and model choices matter" understates the situation: priors, likelihoods, evidence structure, and hypothesis-space dynamics all matter, they matter simultaneously, and their effects on the posterior interact.
 
 This has a concrete methodological implication. Sensitivity analysis --- varying model inputs to assess the robustness of conclusions --- is already recommended practice in applied Bayesian statistics. The compounding result makes it mandatory and expands its required scope. Standard sensitivity analyses typically vary one dimension at a time: What happens if we change the prior? What happens under a different likelihood specification? The compounding result shows that one-dimensional sensitivity analysis is insufficient. The interaction terms between the three gaps mean that the posterior can be robust to each input _separately_ while being fragile to their _joint_ variation. A drug trial posterior that is stable under varying priors, stable under varying evidence models, and stable under varying hypothesis spaces can still span the full $[0, 1]$ interval when all three vary simultaneously. Sensitivity analysis must cover all three dimensions at once, and the computational burden of this joint exploration grows combinatorially with the number of structural gaps.
 
@@ -958,13 +836,13 @@ A complete logic of science must, at minimum, take well-specified inputs and pro
 
 This does not mean that Bayesian inference is useless. The point bears emphasis because the critique is sometimes caricatured as wholesale rejection of the Bayesian framework. Within well-specified domains --- where the hypothesis space is closed, the evidence is pre-individuated, and the priors are fixed by the problem structure --- Bayesian updating is a powerful and provably correct consistency constraint. The catch-all is absent from coin flips and clinical trials with pre-specified models. Evidence individuation is straightforward when the experimental protocol determines what counts as a data point. Redistribution does not arise when the hypothesis space is fixed by design. In these domains, Bayesianism's formal virtues are real and uncontested.
 
-The compounding result targets the _extension_ of Bayesian inference beyond these well-specified domains to open-world scientific reasoning --- evaluating competing theories of dark matter, assessing whether a novel drug mechanism operates, adjudicating between cosmological models. These are the cases where all three gaps are present, where they interact, and where the compound indeterminacy renders the posterior uninformative. Bayesianism cannot be "the" logic of science if, in the cases that constitute the most important scientific reasoning, its outputs are functions of three unknowable parameters rather than determinate degrees of belief.
+The compounding result targets the _extension_ of Bayesian inference beyond these well-specified domains to open-world scientific reasoning --- evaluating competing theories of dark matter, assessing whether a novel drug mechanism operates, adjudicating between cosmological models. These are the cases where all three gaps are present, where they interact, and where the compound indeterminacy can render the posterior uninformative. Bayesianism cannot plausibly be "the" logic of science if, in the cases modelled here, its outputs are functions of three unknowable parameters rather than determinate degrees of belief.
 
-The compounding makes the situation strictly worse than any individual gap would suggest. A Bayesian who found a way to approximately determine the catch-all likelihood --- reducing catch-all indeterminacy to, say, 5% --- would still face the compound of that residual with individuation and redistribution indeterminacy. At 5% catch-all, 15% individuation, and 15% redistribution, the multiplicative prediction is $(1.05)(1.15)(1.15) - 1  approx  38.8\%$. Resolving one gap does not bring the compound indeterminacy down to the level of the remaining two; the cross-terms persist. The framework needs all three inputs simultaneously, and approximately determining any one of them provides diminishing returns.
+The compounding makes the situation worse than any individual gap would suggest. A Bayesian who found a way to approximately determine the catch-all likelihood --- reducing catch-all indeterminacy to, say, 5% --- would still face the compound of that residual with individuation and redistribution indeterminacy. At 5% catch-all, 15% individuation, and 15% redistribution, the multiplicative guide is $(1.05)(1.15)(1.15) - 1  approx  38.8\%$. Resolving one gap does not bring the compound indeterminacy down to the level of the remaining two; the cross-terms persist. The framework needs all three inputs simultaneously, and approximately determining any one of them provides diminishing returns.
 
 // Verified: (1.05)(1.15)(1.15) - 1 = 0.3886 ≈ 38.8%.
 
-Norton (2021, Ch. 1) argues more broadly that there is no universal logic of induction --- that all inductive inference depends on material facts about the domain, not on a domain-general formal schema. The compounding result is consistent with Norton's thesis: the three structural gaps are exactly the points where domain-specific material content must enter the Bayesian framework, and the compounding shows that the required material content is multiplicatively larger than any single gap suggests. Bayesian inference is a _schema_ that becomes a logic only when supplemented by external epistemic resources --- judgments about the catch-all, individuation decisions, redistribution norms --- and the resources needed are greater than their sum.
+Norton (2003, pp. 647--650) argues more broadly that there is no universal logic of induction --- that inductive inferences are grounded in domain-specific facts rather than a universal schema. The compounding result is consistent with Norton's thesis: the three structural gaps are exactly the points where domain-specific material content must enter the Bayesian framework, and the compounding shows that the required material content is multiplicatively larger than any single gap suggests. Bayesian inference is a _schema_ that becomes a logic only when supplemented by external epistemic resources --- judgments about the catch-all, individuation decisions, redistribution norms --- and the resources needed are greater than their sum.
 
 === 6.4 Connection to the Broader Project
 
@@ -974,7 +852,7 @@ Paper 1 (Kaye 2026a) identified the catch-all collapse: the likelihood of unconc
 
 This paper --- Paper 4 --- shows that the three critiques also work together. The gaps are not three independent problems that a Bayesian might address one at a time; they are three dimensions of a single compound indeterminacy that interacts through the shared structure of the posterior formula. Resolving the catch-all does not resolve individuation; resolving individuation does not resolve redistribution; and resolving any two does not reduce the compound indeterminacy by the amount their individual contributions would suggest, because the cross-terms remain.
 
-The four papers together establish a systematic critique: Bayesian epistemology, in open-world settings, requires three structural inputs it cannot supply, and these inputs compound to produce indeterminacy sufficient to render posteriors uninformative for scientific decision-making.
+The four papers together establish a systematic critique: Bayesian epistemology, in open-world settings of the kind examined here, requires three structural inputs it cannot supply, and these inputs interact strongly enough to render posteriors uninformative for scientific decision-making in the worked cases.
 
 Several directions for future work remain open.
 
@@ -986,25 +864,15 @@ Several directions for future work remain open.
 
 === 6.5 Conclusion
 
-We have proved that the three structural gaps in Bayesian epistemology --- catch-all indeterminacy, evidence individuation uncertainty, and prior-redistribution freedom --- compound multiplicatively when present simultaneously. The compounding arises because the gaps share common structural inputs to the posterior formula: the catch-all interacts with individuation through the evidence sum $S$, the catch-all interacts with redistribution through the catch-all prior $p_c$, and individuation interacts with redistribution through the effective likelihood vector. The cross-terms produced by these interactions are non-negative and non-negligible.
+We have shown analytically that the three structural gaps in Bayesian epistemology --- catch-all indeterminacy, evidence individuation uncertainty, and prior-redistribution freedom --- share common structural inputs and interact when present simultaneously. The compounding arises because the gaps share common structural inputs to the posterior formula: the catch-all interacts with individuation through the evidence sum $S$, the catch-all interacts with redistribution through the catch-all prior $p_c$, and individuation interacts with redistribution through the effective likelihood vector. In the tested scenarios, the resulting cross-terms are non-negative and non-negligible.
 
-The computational demonstration confirmed the formal result in a realistic scenario: individual gaps of 14 to 25 percentage points compound to a 48-percentage-point total that spans the entire decision space. The "each problem is small in practice" defense --- the strongest available Bayesian response to the three companion papers --- fails on its own terms, because it implicitly assumes additivity and independence, both of which are false.
+The computational demonstration confirmed the interaction result in a realistic scenario: individual gaps of 14 to 25 percentage points produce a 48-percentage-point total that spans the approval threshold. The "each problem is small in practice" defense --- the strongest available Bayesian response to the three companion papers --- fails on its own terms, because it implicitly assumes additivity and independence, both of which are false in the modelled cases.
 
 What remains open is whether the compounding can be mitigated within a Bayesian framework extended by imprecise probabilities, hierarchical modelling, or other formal machinery. Our analysis of these defenses (Section 5) suggests that such extensions restate the compounding rather than resolving it: imprecise probabilities make the compound credal set explicit, and hierarchical models relocate the structural gaps to higher levels without eliminating them. But a definitive assessment requires engagement with specific extended frameworks, which is beyond this paper's scope.
 
 The implication is this. Bayesian epistemology, applied to open-world scientific reasoning, needs external epistemic resources to fill its structural gaps: domain expertise to constrain the catch-all, causal knowledge to individuate evidence, and substantive judgment to guide redistribution. The compounding result shows that the resources needed are larger than any individual gap would suggest. It is not enough to have rough domain knowledge about unconceived alternatives, rough causal knowledge about evidence structure, and rough intuitions about redistribution. The external inputs must be precise enough, across all three dimensions simultaneously, to bring the compound indeterminacy within tolerable bounds. In the drug trial scenario, this means constraining the catch-all likelihood, the evidence dependency structure, and the redistribution rule tightly enough that the resulting posterior range does not span the decision threshold --- a demanding requirement that the Bayesian framework, by itself, cannot meet.
 
-Bayesian inference remains a powerful tool for reasoning under uncertainty within well-specified domains. But it is not a self-sufficient epistemology of science. Its structural gaps multiply.
+Bayesian inference remains a powerful tool for reasoning under uncertainty within well-specified domains. But in open-world cases where these three structural inputs are underdetermined, it is not by itself a self-sufficient epistemology of science. Its structural gaps interact.
 
-=== References
-
-- Earman, John (1992). _Bayes or Bust? A Critical Examination of Bayesian Confirmation Theory_. Cambridge, MA: MIT Press.
-- Gelman, Andrew, and Cosma Rohilla Shalizi (2013). "Philosophy and the practice of Bayesian statistics." _British Journal of Mathematical and Statistical Psychology_, 66(1), pp. 8--38. https://doi.org/10.1111/j.2044-8317.2011.02037.x
-- Jaynes, E. T. (2003). _Probability Theory: The Logic of Science_. Cambridge: Cambridge University Press.
-- Kaye, Max (2026a). "The Catch-All Collapse: Why Bayesian Epistemology Cannot Be the Logic of Science." Manuscript.
-- Kaye, Max (2026b). "The Evidence Individuation Problem: A Structural Objection to Bayesian Epistemology." Manuscript.
-- Kaye, Max (2026c). "Hypothesis-Space Winner Reversal: How Expanding the Hypothesis Space Can Reverse Bayesian Conclusions." Manuscript.
-- McElreath, Richard (2020). _Statistical Rethinking: A Bayesian Course with Examples in R and Stan_. 2nd ed. Boca Raton: CRC Press.
-- Norton, John D. (2021). _The Material Theory of Induction_. Calgary: University of Calgary Press. https://doi.org/10.11575/PRISM/39394
-- Popper, Karl R. (1963). _Conjectures and Refutations: The Growth of Scientific Knowledge_. London: Routledge and Kegan Paul.
-- Royall, Richard (1997). _Statistical Evidence: A Likelihood Paradigm_. London: Chapman & Hall.
+#pagebreak(weak: true)
+#bibliography("compounding-theorem.bib", title: [References], full: true)

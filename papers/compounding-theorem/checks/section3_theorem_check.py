@@ -1,22 +1,16 @@
 #!/usr/bin/env python3
 """
-Focused verification of the Compounding Theorem claims for Section 3.
+Focused verification of the Section 3 interaction claims.
 
-The theorem operates on the RATIO form:
-  R_total >= R_c * R_e * R_r
-where R = P_max / P_min for each gap.
-
-This is equivalent to the multiplicative expansion:
-  (1 + Delta_total) >= (1 + Delta_c)(1 + Delta_e)(1 + Delta_r)
-where Delta = (P_max - P_min) / P_min.
-
-Key mathematical facts to verify:
+This script is exploratory support for the paper's narrower claims:
 1. P = N/(D) where N = p_i(rho) * l_i(E_j) and D = S(E_j,rho) + p_c(rho)*lambda
 2. P is monotone decreasing in lambda
 3. P is monotone decreasing in p_c (under proportional redistribution)
-4. P's dependence on individuation: different E_j produce different N/D ratios
-5. The extremes of the compound range are at corners of the parameter cube
-6. At corners, the ratio R_total factors as a product of ratios from each gap
+4. Different individuations produce different posterior ratios
+5. The extrema of the compound range occur at corners of the parameter cube
+6. The multiplicative guide and additive comparison can be checked directly
+
+It is not treated as a standalone proof of a universal compounding theorem.
 """
 
 import numpy as np
@@ -133,7 +127,7 @@ def scenario_A():
     print(f"\n  Comparison:")
     print(f"    R_total =   {R_total:.4f}")
     print(f"    Product =   {R_c * R_e * R_r:.4f}")
-    print(f"    R_total >= Product? {R_total >= R_c * R_e * R_r - 0.001}")
+    print(f"    Heuristic product comparison satisfied? {R_total >= R_c * R_e * R_r - 0.001}")
 
     # ---- Width analysis ----
     W_c = P_ca_max - P_ca_min
@@ -175,11 +169,11 @@ def scenario_A():
 
 def theorem_proof_structure():
     """
-    Verify the exact proof structure of the Compounding Theorem.
+    Explore the exact ratio decomposition behind the Section 3 analysis.
 
-    The theorem says: R_total >= R_c * R_e * R_r
+    The tempting but false stronger claim is: R_total >= R_c * R_e * R_r
 
-    Proof strategy:
+    What survives is the exact numerator/denominator decomposition:
     P_max / P_min = [N_max / D_min] / [N_min / D_max]
                   = (N_max / N_min) * (D_max / D_min)
 

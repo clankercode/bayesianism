@@ -42,7 +42,7 @@ The indeterminacy does not wash out under sequential updating. Kaye (2026a, Sect
 
 <!-- Verified numerically: Agent 1 (lambda=0.1): H1=97.2%, Agent 2 (lambda=0.8): H1=19.6%, gap=77.5pp. Catch-all posterior for Agent 2: 79.8%. -->
 
-This divergence occurs because $\lambda$ enters every update. Unlike a prior, whose influence diminishes as evidence accumulates, the catch-all likelihood is a structural feature of each application of Bayes' theorem. The standard convergence theorems (Savage 1954; Edwards, Lindman, and Savage 1963) apply to agents who differ in priors but agree on likelihoods; they do not apply when agents differ in $\lambda$, which is a likelihood parameter.
+This divergence occurs because $\lambda$ enters every update. Unlike a prior, whose influence diminishes as evidence accumulates, the catch-all likelihood is a structural feature of each application of Bayes' theorem. Standard convergence results for agents who differ in priors but agree on likelihoods (for example, Blackwell and Dubins 1962) do not apply when agents differ in $\lambda$, because $\lambda$ is itself a likelihood parameter.
 
 #### Structural Limitation: Ratio Invariance
 
@@ -64,7 +64,7 @@ The catch-all gap produces a posterior indeterminacy of approximately 20--40 per
 
 Bayes' theorem takes evidence $E$ as input, but the framework provides no internal procedure for determining how observations should be individuated into evidence items (Kaye 2026b, Section 2). This is not a minor practical nuisance but a foundational incompleteness: whether a patient's fever, rash, and joint pain constitute one complex observation or three independent data points determines the posterior, and the framework is silent on which parsing is correct.
 
-The problem arises because the total evidence requirement (Carnap 1950, p. 211) --- the standard constraint that a rational agent must condition on all available evidence --- is ambiguous about how evidence should be *structured*. It says "use everything" but does not say how to parse the everything. Three symptoms can be treated as three independent observations (factoring the joint likelihood), one complex observation (a single joint likelihood), or three observations with a specified dependency structure (marginalising over a latent common cause). All three approaches condition on the same raw data; they differ in the dependency model, and the posteriors differ accordingly.
+The problem arises because the total evidence requirement (Carnap 1950, p. 211) --- the standard constraint that a rational agent must condition on all available evidence --- is ambiguous about how evidence should be *structured*. Carnap's requirement says that the total available evidence must be used as the basis for confirmation, but it does not say how that total evidence should be parsed. Three symptoms can be treated as three independent observations (factoring the joint likelihood), one complex observation (a single joint likelihood), or three observations with a specified dependency structure (marginalising over a latent common cause). All three approaches condition on the same raw data; they differ in the dependency model, and the posteriors differ accordingly.
 
 The standard Bayesian responses --- "just condition on the conjunction," "use the correct joint likelihood," "determine independence empirically," "use hierarchical models" --- each either presuppose the knowledge in question or displace the problem to a higher level without resolving it (Kaye 2026b, Section 2.2). In particular, Fitelson's (2001) rigorous formalisation of confirmational independence addresses *what follows from independence* but not *how an agent determines that independence holds* --- the latter being the question the individuation problem raises.
 
@@ -167,19 +167,18 @@ The three gaps target different inputs to Bayes' theorem:
 
 The fact that they operate on different inputs --- $\lambda$, the evidence structure, and the prior vector --- is what makes the compounding question non-trivial. If they were three manifestations of a single free parameter, their combined effect might be no worse than any one alone. But because they are independently variable, the question arises: what happens when all three are present simultaneously?
 
-Section 1 noted that the standard Bayesian defence treats each gap as "small in practice." The moderate-case numbers reviewed here suggest that each gap is already substantial in isolation: 20--40 points for the catch-all, 30--45 points for individuation, 15--25 points for redistribution. But even if each is compressed to a charitable 15 percentage points of indeterminacy, the compounding analysis in Section 3 will show that the simultaneous presence of all three produces a compound indeterminacy exceeding 60 percentage points --- not because the gaps are individually large, but because they multiply.
+Section 1 noted that the standard Bayesian defence treats each gap as "small in practice." The moderate-case numbers reviewed here suggest that each gap is already substantial in isolation: 20--40 points for the catch-all, 30--45 points for individuation, 15--25 points for redistribution. But even if each is compressed to a charitable 15 percentage points of indeterminacy, the compounding analysis in Section 3 shows that simultaneous variation produces much larger compound indeterminacy than simple addition suggests --- not because the gaps are individually large, but because they interact.
 
 ### References
 
 - Carnap, Rudolf (1950). *Logical Foundations of Probability*. University of Chicago Press.
 - de Finetti, Bruno (1937). "La prévision: ses lois logiques, ses sources subjectives." *Annales de l'Institut Henri Poincaré* 7(1): 1--68.
 - Earman, John (1992). *Bayes or Bust? A Critical Examination of Bayesian Confirmation Theory*. MIT Press.
-- Edwards, Ward, Harold Lindman, and Leonard J. Savage (1963). "Bayesian Statistical Inference for Psychological Research." *Psychological Review* 70(3): 193--242. DOI: [10.1037/h0044139](https://doi.org/10.1037/h0044139).
+- Blackwell, David, and Lester Dubins (1962). "Merging of Opinions with Increasing Information." *The Annals of Mathematical Statistics* 33(3): 882--886. DOI: [10.1214/aoms/1177704456](https://doi.org/10.1214/aoms/1177704456).
 - Fitelson, Branden (2001). "A Bayesian Account of Independent Evidence with Applications." *Philosophy of Science* 68 (Proceedings): S123--S140. [PhilPapers](https://philpapers.org/rec/FITABA).
 - Kaye, Max (2026a). "The Catch-All Collapse: Why Bayesian Epistemology Cannot Be the Logic of Science." Manuscript.
 - Kaye, Max (2026b). "The Evidence Individuation Problem: A Structural Objection to Bayesian Epistemology." Manuscript.
 - Kaye, Max (2026c). "Hypothesis-Space Winner Reversal: How Expanding the Hypothesis Space Can Reverse Bayesian Conclusions." Manuscript.
-- Savage, Leonard J. (1954). *The Foundations of Statistics*. John Wiley & Sons.
 - Shimony, Abner (1970). "Scientific Inference." In R. G. Colodny (ed.), *The Nature and Function of Scientific Theories*, 79--172. Pittsburgh: University of Pittsburgh Press.
 - Skyrms, Brian (1990). *The Dynamics of Rational Deliberation*. Harvard University Press.
 - Stanford, P. Kyle (2006). *Exceeding Our Grasp: Science, History, and the Problem of Unconceived Alternatives*. Oxford University Press.

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """
-Verify super-additivity: Delta_total > Delta_c + Delta_e + Delta_r
+Computational scan of super-additivity in the tested parameter grid.
 
-The key question is whether this holds IN GENERAL or only in specific scenarios.
-We need to prove it or find a counterexample.
+The key question is whether Delta_total > Delta_c + Delta_e + Delta_r
+holds in the scenarios used to support Section 3. This script is explicitly
+computational; it does not claim to settle the universal case.
 
 The claim: the RATIO P_max/P_min for the compound is strictly larger than
 any individual ratio. This is trivially true. The interesting claim is
@@ -48,7 +49,8 @@ Delta_c + Delta_e + Delta_r = (R_c - 1) + (R_e - 1) + (R_r - 1)
 These use DIFFERENT R values! The path R values are evaluated at extreme settings,
 while the base R values are evaluated at midpoints.
 
-Let me just do a massive scan to check if Delta_total > additive always holds.
+Let me just do a massive scan to check if Delta_total > additive holds
+throughout the tested grid.
 """
 
 import numpy as np

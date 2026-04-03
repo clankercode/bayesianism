@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Exact analysis of the Compounding Theorem.
+Exploratory exact analysis of the Section 3 interaction structure.
 
 The correct theorem formulation: the compound ratio R_total
 factors EXACTLY as:
@@ -9,7 +9,8 @@ factors EXACTLY as:
 where the numerator ratio captures individuation + redistribution
 and the denominator ratio captures all three gaps.
 
-The key insight: the gaps do NOT compound independently via
+The key insight: the gaps do NOT compound independently via the stronger
+product inequality
   R_total >= R_c * R_e * R_r
 because the individual R_c, R_e, R_r are computed at base values
 for the other parameters. At the extreme corners, the interactions
@@ -20,9 +21,9 @@ The correct formulation uses the DIRECT decomposition:
   P_min = min over (lambda, E_j, rho) of P(H_i | E_j; lambda, rho)
   Delta_total = (P_max - P_min) / P_min
 
-And the theorem shows:
-1. Delta_total > Delta_c + Delta_e + Delta_r (strictly super-additive in width)
-   ... actually this isn't always true either. Let me check.
+And the exploratory question was:
+1. Does Delta_total > Delta_c + Delta_e + Delta_r hold universally?
+   ... actually this isn't always straightforward either. Let me check.
 
 2. The relative ratio form:
    R_total = R_c(at worst) * R_e(at worst) * R_r(at worst) / overlap

@@ -27,7 +27,7 @@ We now introduce each structural gap, calibrated to produce individually moderat
 
 ### 4.2 Individual Gap Analysis
 
-**Gap 1: Catch-all indeterminacy.** The catch-all likelihood $P(E \mid H_C)$ is unknown. We allow it to range over $[0.15, 0.65]$ — a generous bound reflecting that unconceived mechanisms might predict the trial result with anywhere from low to moderate-high probability. Under this range, $P(H_D \mid E) \in [0.482, 0.625]$, a spread of **14.3 percentage points**. The drug is approved at every value in this range (all exceed 0.50), so the catch-all gap alone does not reverse the decision.
+**Gap 1: Catch-all indeterminacy.** The catch-all likelihood $P(E \mid H_C)$ is unknown. We allow it to range over $[0.15, 0.65]$ — a generous bound reflecting that unconceived mechanisms might predict the trial result with anywhere from low to moderate-high probability. Under this range, $P(H_D \mid E) \in [0.482, 0.625]$, a spread of **14.3 percentage points**. The lower end falls slightly below the 0.50 decision threshold, so even the catch-all gap alone can flip the decision in this deliberately near-threshold scenario.
 
 **Gap 2: Evidence individuation.** The trial evidence includes multiple endpoints (primary efficacy, secondary biomarker, patient-reported outcomes). These endpoints share a common cause (the drug's biological effect, if it works). An agent who treats them as independent updates more aggressively than one who treats them as a single composite observation. We model this by allowing the effective evidence count to range from 1.0 (fully correlated, single update) to 2.5 (partially independent, stronger update). Under this range, $P(H_D \mid E) \in [0.544, 0.791]$, a spread of **24.7 percentage points**. The drug is approved at every value (the individuation gap inflates confidence), but the range is substantial.
 
@@ -37,7 +37,7 @@ We now introduce each structural gap, calibrated to produce individually moderat
 
 | Gap | Posterior range | Spread (pp) | Decision reversal? |
 |-----|----------------|-------------|-------------------|
-| Catch-all only | [0.482, 0.625] | 14.3 | No |
+| Catch-all only | [0.482, 0.625] | 14.3 | Yes (slightly, near threshold) |
 | Individuation only | [0.544, 0.791] | 24.7 | No |
 | Redistribution only | [0.383, 0.526] | 14.2 | Yes (at extremes) |
 | **Sum (additive)** | — | **53.3** | — |
@@ -56,25 +56,25 @@ Sweeping over the full parameter space $(\lambda, k, \rho) \in [0.15, 0.65] \tim
 
 $$P(H_D \mid E; \lambda, k, \rho) \in [0.339, 0.821]$$
 
-The compound spread is **48.2 percentage points**. The posterior ranges from a clear rejection (0.339 — well below the 0.50 threshold) to a confident approval (0.821 — well above it). The same drug, with the same trial data, is anywhere from 34% to 82% likely to work. **The drug approval decision is completely undetermined by the evidence and the Bayesian framework together.**
+The compound spread is **48.2 percentage points**. The posterior ranges from a clear rejection (0.339 — well below the 0.50 threshold) to a confident approval (0.821 — well above it). The same drug, with the same trial data, is anywhere from 34% to 82% likely to work. **Under the paper's 0.50 approval rule, the drug approval decision is underdetermined by the evidence and the Bayesian framework together.**
 
 ### 4.4 Analysis of the Compound Result
 
-**A note on metrics.** The Compounding Theorem (Section 3.4) proves super-additivity for *relative* indeterminacy --- the ratio of the posterior range's width to its minimum value. The computational demo reports *absolute* spread in percentage points. Absolute spread is sub-additive (48.2 pp < 53.3 pp sum) because the posterior is bounded in $[0, 1]$: when individual ranges push against the boundaries, they overlap and compress, preventing the absolute spread from exceeding 1. Relative indeterminacy is super-additive (as proved) because the multiplicative cross-terms $\Delta_c \Delta_e$, $\Delta_c \Delta_r$, $\Delta_e \Delta_r$, and $\Delta_c \Delta_e \Delta_r$ are all strictly positive and unconstrained by the $[0,1]$ bound. In short: the sub-additivity of absolute spread is a ceiling artefact of bounded probability; the super-additivity of relative indeterminacy is the structural result that the Compounding Theorem establishes. Both metrics tell the same qualitative story --- the compound is worse than the defender expects --- but the distinction matters for quantitative claims.
+**A note on metrics.** Section 3 proves monotonicity for the ratio-metric setup and then reports a computationally verified super-additive pattern for *relative* indeterminacy --- the ratio of the posterior range's width to its minimum value. The computational demo reports *absolute* spread in percentage points. Absolute spread is sub-additive (48.2 pp < 53.3 pp sum) because the posterior is bounded in $[0, 1]$: when individual ranges push against the boundaries, they overlap and compress, preventing the absolute spread from exceeding 1. The cross-terms in the ratio formulation explain why a multiplicative guide is the natural analytical comparison, while the tested Section 3 scenarios show the empirical super-additive pattern for relative indeterminacy. In short: the sub-additivity of absolute spread is a ceiling artefact of bounded probability; the tested super-additivity of relative indeterminacy reflects the interaction pattern Section 3 studies. Both metrics tell the same qualitative story --- the compound is worse than the defender expects --- but the distinction matters for quantitative claims.
 
 The compound absolute spread (48.2 pp) is slightly less than the additive prediction (53.3 pp). This sub-additivity reflects the $[0,1]$ boundedness, not independence. It is actually *worse* for the Bayesian defender, not better, because it means the gaps cannot be addressed independently. Fixing the catch-all problem (by some hypothetical method) would not reduce the compound indeterminacy by the full 14.3 pp, because the catch-all interacts with the other gaps. The gaps are structurally entangled.
 
 More precisely, the compound range $[0.339, 0.821]$ has several notable properties:
 
-1. **It spans the decision threshold.** No single gap reliably crosses 0.50 from both sides, but the compound does. This means the three "manageable" problems are collectively decision-destroying.
+1. **It spans the decision threshold.** No single gap reliably crosses 0.50 from both sides, but the compound does. This means the three "manageable" problems are collectively enough to underdetermine the approval decision under the chosen threshold.
 
 2. **It is wider than any individual gap.** The compound spread (48.2 pp) exceeds the largest individual gap (24.7 pp, individuation) by a factor of nearly 2. The interactions contribute meaningfully.
 
-3. **It includes both extremes.** At the low end ($P(H_D \mid E) = 0.339$), the drug is clearly rejected. At the high end ($P(H_D \mid E) = 0.821$), the drug is confidently approved. A Bayesian agent cannot even determine whether the evidence is *good news* or *bad news* for the drug without resolving all three structural gaps.
+3. **It includes both extremes.** At the low end ($P(H_D \mid E) = 0.339$), the drug is clearly rejected under the 0.50 rule. At the high end ($P(H_D \mid E) = 0.821$), the drug is confidently approved. A Bayesian agent therefore cannot determine the approval verdict under that threshold without resolving all three structural gaps.
 
 ### 4.5 Sensitivity Analysis
 
-To test robustness, we scale all three gaps simultaneously by a factor $s$ and measure the compound-to-additive ratio. The scaling is anchored so that $s = 1.00$ reproduces the main worked case above.
+To test robustness, we scale all three gaps simultaneously by a factor $s$ and measure the compound-to-additive ratio. The scaling is anchored so that $s = 1.00$ reproduces the main worked case above. This is a bounded scaling experiment rather than a perfectly homothetic one: the catch-all interval is clipped to $[0.01, 0.99]$, and the redistribution scan is capped at 0.95.
 
 | Scale $s$ | CA spread | Ind spread | Red spread | Additive | Compound | Ratio |
 |-----------|----------|-----------|-----------|----------|----------|-------|
@@ -84,7 +84,7 @@ To test robustness, we scale all three gaps simultaneously by a factor $s$ and m
 | 1.25 | 18.1 pp | 29.0 pp | 17.3 pp | 64.3 pp | 55.9 pp | 0.87 |
 | 1.50 | 22.0 pp | 32.5 pp | 17.3 pp | 71.7 pp | 59.6 pp | 0.83 |
 
-Two patterns emerge. First, the compound indeterminacy is large at every scale — even at $s = 0.50$ (halving each individual gap), the compound is 24.5 pp. Second, the ratio of compound to additive *decreases* at larger scales. This is the ceiling effect: as individual gaps grow, the posterior is increasingly compressed against the $[0, 1]$ boundaries, so the compound cannot grow proportionally. This ceiling effect means that the gaps are increasingly entangled at larger scales — a Bayesian defender cannot claim the gaps are independent while also claiming they are small.
+Two patterns emerge. First, the compound indeterminacy is large at every scale — even at $s = 0.50$ (halving each individual gap), the compound is 25.7 pp. Second, the ratio of compound to additive *decreases* at larger scales. This is the ceiling effect: as individual gaps grow, the posterior is increasingly compressed against the $[0, 1]$ boundaries, so the compound cannot grow proportionally. Part of the flattening at larger scales is also due to the bounded scaling noted above. The overall lesson is unchanged: the gaps are structurally entangled, and a Bayesian defender cannot treat them as independent while also claiming they are small.
 
 ### 4.6 Verification
 

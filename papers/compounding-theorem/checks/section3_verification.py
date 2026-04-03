@@ -2,13 +2,13 @@
 """
 Verification script for Section 3 (Interaction Structure) of the Compounding Paper.
 
-Checks all formal claims:
+Checks the Section 3 analytical and computational claims:
 1. Unified posterior formula
 2. Catch-all sensitivity formula (dP/dlambda)
 3. Pairwise interaction terms
 4. Three-way interaction
-5. The Compounding Theorem: multiplicative bound
-6. Tightness of the bound
+5. Computational comparison with the multiplicative guide
+6. Accuracy of that guide on the tested grid
 """
 
 import numpy as np
@@ -327,12 +327,12 @@ def test_multiplicative_bound():
 
 
 # ============================================================
-# Test 6: The Compounding Theorem — formal version
+# Test 6: Relative-indeterminacy interaction scan
 # ============================================================
 
 def test_compounding_theorem():
     print("=" * 70)
-    print("TEST 6: The Compounding Theorem (formal version)")
+    print("TEST 6: Relative-indeterminacy interaction scan")
     print("=" * 70)
 
     # The theorem: the posterior is a function P(lambda, S, p_c) = N / (S + p_c * lambda)
@@ -512,10 +512,10 @@ def test_relative_compounding():
     print("TEST 7: Relative width compounding (the multiplicative structure)")
     print("=" * 70)
 
-    # Define relative indeterminacy as Delta = W / P_base
-    # The claim: Delta_total >= Delta_c + Delta_e + Delta_r + cross-terms
-    # In the multiplicative form: (1 + Delta_total) >= (1 + Delta_c)(1 + Delta_e)(1 + Delta_r)
-    # i.e., Delta_total >= product - 1
+    # Define relative indeterminacy using the ratio form Delta = R - 1,
+    # where R = P_max / P_min over the relevant scan.
+    # The stronger multiplicative inequality is not a theorem here; this
+    # test only compares the worked example against that heuristic product.
 
     # But this framing requires care. The "relative" gaps don't compound
     # the same way as widths. Let's work with the ratio form.
@@ -571,10 +571,12 @@ def test_relative_compounding():
     S_base = p1_base * 0.70 + p2_base * 0.40  # = 0.42
     R_c = (S_base + p_c_base * lam_max) / (S_base + p_c_base * lam_min)
 
-    # R_e at base lambda and base redistribution:
-    P_e_max = p1_base * 0.80 / (p1_base * 0.80 + p2_base * 0.50 + p_c_base * lam_base)
-    P_e_min = p1_base * 0.60 / (p1_base * 0.60 + p2_base * 0.30 + p_c_base * lam_base)
-    R_e = P_e_max / P_e_min
+    # R_e from the individuation scan at base lambda and base redistribution.
+    # We take max/min over the two posterior values rather than assuming which
+    # individuation gives the larger posterior in advance.
+    P_e_a = p1_base * 0.60 / (p1_base * 0.60 + p2_base * 0.30 + p_c_base * lam_base)
+    P_e_b = p1_base * 0.80 / (p1_base * 0.80 + p2_base * 0.50 + p_c_base * lam_base)
+    R_e = max(P_e_a, P_e_b) / min(P_e_a, P_e_b)
 
     # R_r at base individuation and base lambda:
     def P_at_pc(p_c_val):
@@ -594,11 +596,11 @@ def test_relative_compounding():
     print(f"  Compound ratio:")
     print(f"    R_total = {R_total:.4f}")
     print(f"    R_total vs product: {R_total:.4f} vs {R_c * R_e * R_r:.4f}")
-    print(f"    R_total >= product? {R_total >= R_c * R_e * R_r - 0.001}")
+    print(f"    Heuristic product comparison satisfied? {R_total >= R_c * R_e * R_r - 0.001}")
 
-    # The key insight for the theorem: the posterior range ratio
-    # compounds at least multiplicatively because P is a ratio N/D,
-    # and the three gaps affect N and D through different channels.
+    # The key insight for the paper is weaker: the posterior range ratio is
+    # naturally analyzed via the ratio decomposition, and the product below
+    # is only a heuristic comparator for this worked example.
 
     # Convert to relative widths:
     Delta_c = (R_c - 1)  # relative spread due to catch-all

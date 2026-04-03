@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
 """
-Compounding Theorem Demonstration
+Compounding problem demonstration.
 
 Shows that when three Bayesian structural gaps (catch-all indeterminacy,
 evidence individuation, prior redistribution) are present simultaneously,
-posterior indeterminacy compounds multiplicatively, not additively.
-
-A drug trial scenario where each gap alone is ~15% but the compound gap
-exceeds 60%.
+their effects interact through the posterior formula. In the worked case,
+the compound absolute spread is much larger than any individual spread and
+the ratio-metric analysis in the paper tracks it closely.
 """
 
 import numpy as np
@@ -271,27 +270,27 @@ def main():
     print(f"  P(H_D|E) ∈ [{comp_min:.3f}, {comp_max:.3f}]  "
           f"range = {comp_range:.3f} ({comp_range*100:.1f} pp)")
     print()
-    print(f"  Compounding ratio: {comp_range/additive:.2f}x the additive prediction")
-    print(f"  Multiplicative excess: {(comp_range - additive)*100:.1f} pp beyond additive")
+    print(f"  Compound/additive ratio: {comp_range/additive:.2f}x")
+    print(f"  Absolute difference from additive: {(comp_range - additive)*100:.1f} pp")
     print()
 
     print(f"  The compound range covers {comp_range*100:.0f}% of the [0,1] interval.")
     print(f"  Individual gaps cover {ca_range*100:.0f}%, {ind_range*100:.0f}%, {red_range*100:.0f}% respectively.")
     print()
     print(f"  KEY RESULT: Each gap alone is 'manageable' ({ca_range*100:.0f}-{ind_range*100:.0f} pp).")
-    print(f"  Combined, the posterior spans {comp_range*100:.0f} pp — from strong rejection")
-    print(f"  to strong acceptance. The posterior is useless for decision-making.")
+    print(f"  Combined, the posterior spans {comp_range*100:.0f} pp — from rejection")
+    print(f"  to approval under the paper's 0.50 threshold. The verdict is underdetermined.")
 
     print()
     print("-" * 70)
     print("DECISION IMPLICATIONS:")
     print("-" * 70)
     print(f"  Drug approval threshold: P(H_D|E) > 0.50")
-    print(f"  Under any single gap: {'Approve' if ca_min > 0.5 else 'DECISION DEPENDS ON GAP PARAMETER'}")
-    print(f"  Under compound gaps: {'Approve' if comp_min > 0.5 else 'DECISION DEPENDS ON GAP PARAMETERS'}")
+    print(f"  Under catch-all alone: {'Approve' if ca_min > 0.5 else 'THRESHOLD DEPENDS ON CATCH-ALL PARAMETER'}")
+    print(f"  Under compound gaps: {'Approve' if comp_min > 0.5 else 'THRESHOLD DEPENDS ON GAP PARAMETERS'}")
     if comp_min < 0.5 < comp_max:
         print(f"  → The compound range SPANS the decision threshold!")
-        print(f"    Approval depends on THREE jointly arbitrary parameters.")
+        print(f"    Approval depends on THREE jointly underdetermined parameters.")
     print()
 
     # ============================================================
@@ -364,7 +363,10 @@ def main():
 
     for scale in scales:
         # Anchor the sensitivity scan to the main worked case: s = 1.00 should
-        # reproduce the Section 4 catch-all interval [0.15, 0.65].
+        # reproduce the Section 4 catch-all interval [0.15, 0.65]. This is a
+        # bounded scaling experiment rather than a pure proportional one because
+        # the catch-all interval and redistribution range are capped to stay in
+        # valid probability bounds.
         ca_r_s = (
             max(0.01, baseline_catchall - catchall_half_width * scale),
             min(0.99, baseline_catchall + catchall_half_width * scale),
@@ -394,10 +396,10 @@ def main():
     print()
     print("=" * 70)
     print("Key finding: When individual gaps are each 'manageable' (~15 pp),")
-    print("the compound range (~48 pp) spans the full decision space, making")
-    print("the posterior useless. The compound is sub-additive (gaps overlap)")
-    print("but this is WORSE for the Bayesian: it means the gaps cannot be")
-    print("fixed independently — they are structurally entangled.")
+    print("the compound range (~48 pp) still spans the paper's decision threshold,")
+    print("so the approval verdict is underdetermined. The compound is sub-additive")
+    print("(gaps overlap), but this is WORSE for the Bayesian: it means the gaps")
+    print("cannot be fixed independently — they are structurally entangled.")
     print("=" * 70)
 
 
