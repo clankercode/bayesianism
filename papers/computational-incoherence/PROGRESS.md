@@ -23,6 +23,7 @@ Phase 1: Planning
 - [2026-04-03] Chose 9-section structure with no-escape theorem as centerpiece. Fallback: semi-formal argument if full formalization is too difficult.
 - [2026-04-03] Scoped paper to Bayesianism-as-epistemology, explicitly excluding Bayesianism-as-statistics.
 - [2026-04-03] Identified critical path: Sections 4 → 5 → 7 (write these first).
+- [2026-04-03] Added `EXISTING-RESULTS-EXTRACTION.md` with exact theorem statements, numeric results, and citation-ready quotes from `catch-all-collapse`, `evidence-individuation`, and `winner-reversal`.
 
 ## Restructuring Count
 - Full restructurings: 0 / 2 max
