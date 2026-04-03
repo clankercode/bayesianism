@@ -1,7 +1,7 @@
 # Progress: Computational Incoherence — Why No Tractable Agent Can Be Bayesian
 
 ## Current Phase
-Phase 1: Planning
+Phase 5: Writing
 
 ## Phase History
 
@@ -10,14 +10,62 @@ Phase 1: Planning
 - **Date started:** 2026-04-03
 - **Date completed:** 2026-04-03
 - **Artifacts:** PLAN.md, EXISTING-RESULTS-EXTRACTION.md, BRAINSTORM-framing.md
-- **Gate decision:** Awaiting user approval
+- **Gate decision:** Approved
 - **Notes:** Plan produced from future-idea sketch and research report. 9 sections outlined. Critical path: Section 4 (no-escape theorem) → Section 5 (catch-all uncomputability) → Section 7 (defenses). 4 computational demos planned. Added a framing brainstorm note covering title alternatives, opening hooks, theorem presentation, diagrams, section ordering, and AI-alignment scope.
+
+### Phase 2: Literature Research
+- **Status:** Complete
+- **Date started:** 2026-04-03
+- **Date completed:** 2026-04-03
+- **Artifacts:** LIT-REVIEW-thorstad.md, LIT-REVIEW-fragmentation.md, LIT-REVIEW-formal-claims.md
+- **Gate decision:** Proceed — contribution confirmed novel
+- **Notes:** Thorstad 2025 does NOT subsume our argument (his "coherence" = preference axioms, not probabilistic; our verification impossibility is strictly stronger). Fragmentation critique is novel. All 6 formal claims verified. Caveat: Dagum & Luby 1997 showed tractable approximation possible under Local Variance Bound.
+
+### Phase 3: Brainstorming
+- **Status:** Complete
+- **Date started:** 2026-04-03
+- **Date completed:** 2026-04-03
+- **Artifacts:** BRAINSTORM-attacks.md, BRAINSTORM-framing.md, BRAINSTORM-examples.md, BRAINSTORM-connections.md
+- **Gate decision:** N/A (brainstorming always proceeds)
+- **Notes:** Key findings: "proves too much" is the strongest objection; title/slogan needs qualification; best examples identified (spectral gap, HRT, ultraviolet catastrophe, mode collapse); CF immune to no-escape theorem.
+
+### Phase 4: Critical Pre-Review
+- **Status:** Complete
+- **Date started:** 2026-04-03
+- **Date completed:** 2026-04-03
+- **Artifacts:** STEELMAN-defenses.md, STEELMAN-proves-too-much.md, debate-trees/2026-04-03-computational-incoherence-debate.md
+- **Gate decision:** Proceed with narrowed thesis
+- **Notes:** Steelman identified fragmentation and logical induction as most dangerous defenses. Debate tree narrowed the central claim significantly. See "Phase 4 Narrowing" below.
+
+## Phase 4 Narrowing
+
+### Narrowed thesis (from debate tree)
+Bayesian epistemology is computationally incoherent as a **universal, self-sufficient normative theory** for bounded agents in unrestricted, logically complex, open-world domains; exact coherence, exact conditionalization, and global self-verification cannot all be tractably maintained there, and the missing structure must come from outside Bayesian norms themselves.
+
+### Concessions the paper must make
+1. Tractable Bayesian agents exist in restricted domains (small hypothesis spaces, structured networks)
+2. Bayesian statistics remains useful as a computational tool
+3. Resource-rational and approximate Bayesian methods survive as engineering practices
+4. The broad title-level slogan is too strong unless heavily qualified
+
+### Qualifications needed
+- Target Bayesianism-as-general-epistemology, not Bayesian practice simpliciter
+- Distinguish global coherence from local model checks
+- Distinguish open-world catch-alls from fixed-model residuals
+- Treat "uncomputable" claims cautiously unless a determinate function and proof are supplied
+- Avoid saying the result refutes every normative ideal or every Bayesian heuristic
+
+### Steelman assessment (most dangerous defenses)
+1. **Fragmentation (Elga & Rayo)** — directly attacks P2 (probabilism → logical omniscience). Rebuttal must show fragment parameters are underdetermined and LoOm restores omniscience within fragments.
+2. **Logical induction (Garrabrant)** — offers rigorous bounded framework. Rebuttal must show it's not genuinely Bayesian and is wildly inefficient at finite times.
+3. **Idealization** and **resource-rationality** rebuttals need sharpening: must argue these abandon a *distinctively Bayesian* claim, not just that exact Bayes is infeasible.
 
 ## Open Issues
 - [ ] Need to read Thorstad (2025) in full to verify differentiation
 - [x] Need to read Elga & Rayo (2022) in full for steelman in Section 7.2 --- **DONE 2026-04-03**, see `LIT-REVIEW-fragmentation.md`
-- [ ] No-escape theorem formalization needs careful definition of "responsiveness"
+- [x] Need to formalize "responsiveness" for no-escape theorem --- **NARROWED 2026-04-03**, debate tree suggests: "no polynomial-time agent can guarantee exact globally coherent, evidence-responsive Bayesian updating and self-verification across unrestricted logically rich domains without extra structure external to Bayesian norms"
 - [ ] Rice's theorem application to catch-all needs verification
+- [ ] Title needs revision to match narrowed thesis (consider "...as Universal Epistemology" or subtitle qualifier)
 
 ## Decisions Log
 - [2026-04-03] Chose 9-section structure with no-escape theorem as centerpiece. Fallback: semi-formal argument if full formalization is too difficult.
@@ -26,6 +74,9 @@ Phase 1: Planning
 - [2026-04-03] Added `EXISTING-RESULTS-EXTRACTION.md` with exact theorem statements, numeric results, and citation-ready quotes from `catch-all-collapse`, `evidence-individuation`, and `winner-reversal`.
 - [2026-04-03] Added `BRAINSTORM-framing.md` exploring alternative titles, hooks, theorem packaging, diagrams, ordering strategies, and a limited AI-alignment connection.
 - [2026-04-03] Completed deep literature review of fragmentation defense (`LIT-REVIEW-fragmentation.md`). Read full text of Elga & Rayo 2022, Bjerring & Tang 2023, Hawke et al. 2020. Found our computational critique of fragmentation appears novel --- no existing paper makes this specific argument.
+- [2026-04-03] Phase 4 narrowed thesis: target "universal, self-sufficient Bayesian epistemology" not all Bayesian practice. Concede tractable restricted domains.
+- [2026-04-03] Phase 4 steelman: fragmentation and logical induction are most dangerous defenses; idealization/resource-rationality rebuttals need sharpening.
+- [2026-04-03] Added `STEELMAN-proves-too-much.md`. Main conclusion: the strongest objection generalizes our argument to all exact global-state epistemologies; response should concede that breadth but argue Bayesianism is especially vulnerable because it treats coherence as constitutive, advertises completeness, and requires a globally coherent credence function rather than local procedural norms.
 
 ## Restructuring Count
 - Full restructurings: 0 / 2 max

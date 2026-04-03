@@ -1,5 +1,42 @@
 # Research Log
 
+## 2026-04-03: Computational Incoherence — "Proves Too Much" Steelman
+
+### What we did
+Read the computational-incoherence plan and the attacks brainstorm, then wrote a dedicated steelman memo on the "proves too much" objection. Pulled comparison sources on AGM belief revision, expected utility maximization, Critical Fallibilism, and Mayo's error statistics.
+
+### Key findings
+- The strongest objection is not "all ideals are hard" but "your theorem generalizes to all **exact global-state epistemologies**."
+- The closest non-Bayesian casualty is **AGM belief revision**, because it also uses logically closed belief sets and idealized global revision operators.
+- **Expected utility maximization** is also hit in rich decision problems, but the dialectical damage is smaller because it is primarily a theory of action given beliefs/utilities, not a complete epistemology.
+- The best disanalogy is **global vs. local**: Bayesianism requires a globally coherent credence state, whereas **Critical Fallibilism** and **error statistics** work via local criticism or local severity assessments.
+- The response is strong enough only if the paper explicitly targets **Bayesianism as a universal, exact, self-contained epistemology**, not Bayesianism simpliciter.
+- Weakest point in the defense: local procedural rivals partly escape by promising less. The paper should own that broader anti-completist moral rather than pretending to have a Bayes-only impossibility theorem.
+
+### Output
+- Memo: [`papers/computational-incoherence/STEELMAN-proves-too-much.md`](papers/computational-incoherence/STEELMAN-proves-too-much.md)
+
+---
+
+## 2026-04-03: Bayesian Sufficiency Claims — Quote Research
+
+### What we did
+Systematic web search for explicit quotes from philosophers, rationalists, statisticians, and AI researchers who claim Bayesian epistemology is sufficient/complete for rational belief revision.
+
+### Key findings
+- **Yudkowsky**: "Probability theory is the set of laws underlying rational belief" (strongest explicit identification). Also: "When you *can* use the exact Bayesian calculation... you are done. You will never find a statistical method that yields a *better* answer."
+- **Jaynes**: "The unique consistent rules for conducting inference (i.e. plausible reasoning) of any kind" (strongest academic claim).
+- **Lindley**: "Statistical inference is firmly based on probability alone."
+- **Bernardo & Smith**: "Complete paradigm for both statistical inference and decision-making."
+- **LessWrong wiki**: "Bayesian probability theory IS the math of epistemic rationality."
+- **Pearl** (counterpoint): "The grammar of probability calculus is insufficient" for causal reasoning.
+- **Nobody** explicitly claims model specification is internal to Bayesianism.
+
+### Output
+- Full report: [`future-ideas/research/bayesian-sufficiency-claims.md`](future-ideas/research/bayesian-sufficiency-claims.md)
+
+---
+
 ## 2026-04-03: Novel Research Directions — 5 New Paper Ideas
 
 ### What we did
