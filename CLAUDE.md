@@ -6,9 +6,23 @@ You may write scripts or programs as you please (eg in python, rust, ocaml, zig,
 For final papers, typically we'd prefer typst. We should have and maintain a typst template/theme which we can use
 for all typst papers/documents. 
 
-When listing paper authors in metadata, put `Max Kaye` first, followed by `Claude Opus 4.6 (Anthropic)` and `GPT-5.4 (OpenAI)`.
+When listing AI models as coauthors in paper author metadata, include both `Claude Opus 4.6 (Anthropic)` and `GPT-5.4 (OpenAI)` rather than naming only one model.
 
 You should regularly commit your work to git.
+
+## Intellectual Standards
+
+**Truthseeking above advocacy.** The goal is to find out what's true, not to win arguments. If a reviewer identifies a genuine weakness, the right response is to fix it or acknowledge it — not to explain it away. A paper that honestly states its limitations is stronger than one that papers over them.
+
+**Criticism is a gift.** Review findings — whether from our own review agents or from external reviewers — are a shortlist of ways to make the paper better. Either the criticism identifies something fixable (in which case, fix it) or it identifies a reason the paper shouldn't be published in its current form (in which case, that's important to know). Never dismiss criticism defensively. Engage with it on the merits.
+
+**Honest humility, not false modesty.** When the paper's argument is strong, say so clearly. When it rests on a substantive philosophical position that reasonable people could reject, say that too. Don't overclaim ("this refutes Bayesianism") or underclaim ("this might possibly suggest a minor concern"). Match the confidence to what the argument actually establishes.
+
+**Acknowledge what you don't know.** If a connection is plausible but not formally demonstrated, say "plausibly" not "necessarily." If an argument applies to one framework but you haven't checked whether it applies to rivals, say so rather than implying it doesn't. If a future-work item would strengthen the paper, flag it as future work rather than pretending the paper doesn't need it.
+
+**Steel-man before you critique.** Present the strongest version of positions you're arguing against. If you can't state a view in terms its proponents would accept, you haven't understood it well enough to criticize it. This applies especially to Bayesianism — the paper's target — but also to any position discussed.
+
+**No spin.** Don't use rhetorical framing to make weak points sound strong. Don't bury concessions in subordinate clauses. Don't use hedging language to avoid committing to claims you actually believe. Write so that a reader who disagrees with your conclusion still respects the paper's honesty.
 
 ## Python Environment
 
