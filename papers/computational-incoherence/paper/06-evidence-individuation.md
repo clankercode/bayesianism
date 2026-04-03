@@ -14,6 +14,8 @@ $$\text{If } \varphi \equiv \psi, \text{ then } P(H \mid \varphi) = P(H \mid \ps
 
 That is not an optional refinement. If $\varphi$ and $\psi$ are logically equivalent, then they describe the same evidence event. Treating them differently means assigning different posteriors to the same informational state.
 
+One might respond that Jeffrey conditionalization (Jeffrey 1965), which allows uncertain evidence via probability shifts on a partition rather than conditioning on a single proposition, reduces this pressure. Under Jeffrey's rule the agent need not reduce her evidence to a single proposition $E$; she can spread evidential impact across multiple partition cells. But Jeffrey conditionalization does not eliminate the individuation problem. The agent must still determine the partition itself and decide how her probability shifts should be distributed across it --- and that determination requires the same equivalence-detection and dependence-recognition that the present section shows to be computationally hard in general.
+
 More strongly, if an agent receives both descriptions, rational updating should not double-count them:
 
 $$\text{If } \varphi \equiv \psi, \text{ then } P(H \mid \varphi \wedge \psi) = P(H \mid \varphi).$$
@@ -80,6 +82,7 @@ What our earlier paper called the evidence individuation problem is, from the pe
 - Chickering, David Maxwell, David Heckerman, and Christopher Meek (2004). "Large-Sample Learning of Bayesian Networks is NP-Hard." *Journal of Machine Learning Research* 5: 1287-1330. [JMLR](https://www.jmlr.org/papers/v5/chickering04a.html)
 - Cook, Stephen A. (1971). "The Complexity of Theorem-Proving Procedures." *Proceedings of the Third Annual ACM Symposium on Theory of Computing*, pp. 151-158. DOI: [10.1145/800157.805047](https://doi.org/10.1145/800157.805047)
 - Fitelson, Branden (2001). "A Bayesian Account of Independent Evidence with Applications." *Philosophy of Science* 68 (Proceedings): S123-S140. [PhilPapers](https://philpapers.org/rec/FITABA)
+- Jeffrey, Richard C. (1965). *The Logic of Decision*. New York: McGraw-Hill.
 - Kaye, Max (2026b). "The Evidence Individuation Problem: A Structural Objection to Bayesian Epistemology." Manuscript.
 - Moretti, Luca, and Ken Akiba (2005). "Probabilistic Measures of Coherence and the Problem of Belief Individuation." *Synthese* 145: 247-271. [Springer](https://link.springer.com/article/10.1007/s11229-005-0193-0)
 - Pearl, Judea (2009). *Causality: Models, Reasoning, and Inference* (2nd ed.). Cambridge: Cambridge University Press, p. 40.

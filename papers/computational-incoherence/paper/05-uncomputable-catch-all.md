@@ -62,7 +62,7 @@ $$
 \mathrm{Pred}_E(p) := [P_p(E) > 0]
 $$
 
-is a non-trivial semantic property of the function or semimeasure computed by $p$. Some programs predict $E$; some do not. The property is extensional: it depends on what the program computes, not on its surface syntax. By Rice's theorem, every non-trivial extensional property of partial computable functions is undecidable (Rice 1953; Sipser 2013, Thm. 5.22). Hence there is no general procedure that, given an arbitrary candidate program $p$, decides whether $p$ contributes positive evidential mass to the catch-all.
+is a non-trivial semantic property of the function or semimeasure computed by $p$. Some programs predict $E$; some do not. The property is extensional: it depends on what the program computes, not on its surface syntax. By Rice's theorem, every non-trivial extensional property of partial computable functions is undecidable (Rice 1953; Sipser 2013, Thm. 5.30). Hence there is no general procedure that, given an arbitrary candidate program $p$, decides whether $p$ contributes positive evidential mass to the catch-all.
 
 The halting-problem intuition is immediate. Fix an evidence string $e$. Given any Turing machine $M$, construct a program $q_M$ that simulates $M$ and outputs $e$ iff $M$ halts. Then:
 
