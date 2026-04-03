@@ -98,6 +98,11 @@ Cache all verification results for quick re-verification in future passes. After
 
 ```markdown
 ### [Date] — Quote verification: "[first few words...]"
+- **File:** [path/to/file.md], line [N]
+- **Quote as it appears in paper:** [exact quoted text including quotation marks and surrounding attribution]
+- **Surrounding sentence:** [the full sentence containing the quote, verbatim — this is the staleness key]
+- **In-text citation as written:** [e.g., "(Earman 1992, p. 63)"]
+- **Reference entry as written:** [exact reference list entry from the paper's References section]
 - **Source:** Author (Year), Title, p. N
 - **Status:** VERIFIED / UNVERIFIED / LIKELY_INACCURATE
 - **Verified by:** [method — e.g., checked against PDF, Google Books preview, author's website]
@@ -106,7 +111,7 @@ Cache all verification results for quick re-verification in future passes. After
 - **Notes:** [any relevant details]
 ```
 
-This cache prevents duplicate verification work across review rounds and sessions. Before verifying a quote, check the cache first — if a previous pass already verified it against the source text, note "Previously verified [date]" and skip unless the surrounding text has changed.
+This cache prevents duplicate verification work across review rounds and sessions. Before verifying a quote, check the cache first. **A cache entry is valid only if the quote text, surrounding sentence, in-text citation, AND reference entry all still match what is in the paper.** If any of these have changed since the cached verification, the entry is stale and must be re-verified. Use `grep` to confirm the surrounding sentence still appears in the file at approximately the same location.
 
 ## Special Considerations for This Project
 

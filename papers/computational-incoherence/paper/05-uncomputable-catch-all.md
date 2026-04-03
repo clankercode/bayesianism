@@ -76,7 +76,7 @@ This matters because the catch-all is an *aggregate over precisely such alternat
 
 ### 5.4 From Component Undecidability to Aggregate Uncomputability
 
-Rice's theorem gives the right diagnosis for the parts. To establish uncomputability of the aggregate, however, one wants a direct result about the sum itself. Here the cleanest route is Solomonoff's universal prior. Solomonoff's proposal assigns prior weight to all computable hypotheses at once by summing over the programs of a universal Turing machine (Solomonoff 1964a, pp. 1-22; Solomonoff 1964b, pp. 224-254). In modern notation, this yields a universal semimeasure $M(x)$ that is, in effect, the ideal open-world Bayesian completion: every computable alternative is already in the prior, weighted by description length.
+Rice's theorem gives the right diagnosis for the parts. To establish uncomputability of the aggregate, however, one wants a direct result about the sum itself. Here the cleanest route is Solomonoff's universal prior. Solomonoff's proposal assigns prior weight to all computable hypotheses at once by summing over the programs of a universal Turing machine (Solomonoff 1964a, pp. 1-22; Solomonoff 1964b, pp. 224-254). In modern notation, this yields a universal semimeasure $M(x)$ that serves as a canonical open-world Bayesian completion: every computable alternative is already in the prior, weighted by description length.
 
 For present purposes, the important fact is not the convergence theorem but the computability status of the mixture itself. Hutter states the result succinctly: Solomonoff's $M$ is enumerable but "not finitely computable" (Hutter 2003, p. 298). That is the exact profile one should expect from the catch-all. The universal mixture is well-defined. It can be approximated from below. But no Turing-computable procedure returns its exact value on all inputs.
 
@@ -110,7 +110,7 @@ The upshot is deliberately narrower than the title slogan of the paper. We are n
 ### References
 
 - Cooper, G. F. (1990). "The Computational Complexity of Probabilistic Inference Using Bayesian Belief Networks." *Artificial Intelligence*, 42(2-3), 393-405. DOI: https://doi.org/10.1016/0004-3702(90)90060-D
-- Earman, J. (1992). *Bayes or Bust? A Critical Examination of Bayesian Confirmation Theory*. MIT Press.
+- Earman, John (1992). *Bayes or Bust? A Critical Examination of Bayesian Confirmation Theory*. Cambridge, MA: MIT Press.
 - Hutter, M. (2003). "On the Existence and Convergence of Computable Universal Priors." In *Algorithmic Learning Theory* (ALT 2003), 298-312. Springer. URL: https://www.hutter1.net/ai/unipriors.htm
 - Rice, H. G. (1953). "Classes of Recursively Enumerable Sets and Their Decision Problems." *Transactions of the American Mathematical Society*, 74(2), 358-366. DOI: https://doi.org/10.2307/1990888
 - Roth, D. (1996). "On the Hardness of Approximate Reasoning." *Artificial Intelligence*, 82(1-2), 273-302. DOI: https://doi.org/10.1016/0004-3702(94)00092-1

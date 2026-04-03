@@ -1,7 +1,7 @@
-# Paper Plan: Computational Incoherence — Why No Tractable Agent Can Be Bayesian
+# Paper Plan: Computational Incoherence — The Impossibility of Tractable Bayesian Epistemology
 
 ## Metadata
-- **Working title:** Computational Incoherence: Why No Tractable Agent Can Be Bayesian
+- **Working title:** Computational Incoherence: The Impossibility of Tractable Bayesian Epistemology
 - **Target length:** 18,000--24,000 words (~40--55 pages typeset)
 - **Primary audience:** LessWrong rationalists (who take Bayesian epistemology seriously and will engage with computational arguments); secondary: academic philosophers of science
 - **Paper type:** New argument with formal results (impossibility theorem + novel connections between existing results)

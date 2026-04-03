@@ -1,7 +1,7 @@
 # Progress: Computational Incoherence — Why No Tractable Agent Can Be Bayesian
 
 ## Current Phase
-Phase 11: Finalization
+Phase 11: Finalization — COMPLETE
 
 ## Phase History
 
@@ -53,6 +53,14 @@ Phase 11: Finalization
 - **Gate decision:** All demos run successfully and support paper claims
 - **Notes:** Verified end-to-end with `.venv/bin/python`. Demo 1 shows a 1,887.8x increase in exact-inference time from 5 to 30 nodes in dense random layered networks. Demo 2 shows posterior divergence up to 0.190 when logical equivalence is missed. Demo 3 shows `P(H1|E)` swinging from 0.550 to 0.071 as `P(E|H_c)` varies, while exact catch-all evaluation slows by 2,674.4x from 15 to 262,143 unpacked alternatives. Demo 4 shows average coherence-check time increasing 12.3x from n=4 to n=8 while the coherent fraction falls from 0.93 to 0.00.
 
+### Phase 11: Finalization
+- **Status:** Complete
+- **Date started:** 2026-04-03
+- **Date completed:** 2026-04-03
+- **Artifacts:** Updated paper sections (01, 03, 04, 06, 08), rebuilt PDF (48 pages)
+- **Gate decision:** Finalization complete; ready for full review suite
+- **Notes:** Resolved all 3 open issues: (1) Thorstad differentiation verified and citations added to Sections 1, 3, 4; (2) Rice's theorem application verified sound; (3) Title revised to "The Impossibility of Tractable Bayesian Epistemology." Also fixed: internal reference removed from Section 6, Kaye 2026a title made consistent in Section 8. All 4 computational demos re-verified. All CRITICAL review issues from Phase 7 confirmed resolved. PDF recompiled with updated content.
+
 ## Phase 4 Narrowing
 
 ### Narrowed thesis (from debate tree)
@@ -77,11 +85,11 @@ Bayesian epistemology is computationally incoherent as a **universal, self-suffi
 3. **Idealization** and **resource-rationality** rebuttals need sharpening: must argue these abandon a *distinctively Bayesian* claim, not just that exact Bayes is infeasible.
 
 ## Open Issues
-- [ ] Need to read Thorstad (2025) in full to verify differentiation
+- [x] Need to read Thorstad (2025) in full to verify differentiation --- **DONE 2026-04-03**, see `LIT-REVIEW-thorstad.md`. Differentiation confirmed: Thorstad addresses preference-theoretic coherence trade-offs, not probabilistic coherence impossibility. Added citations to Sections 1, 3, and 4.
 - [x] Need to read Elga & Rayo (2022) in full for steelman in Section 7.2 --- **DONE 2026-04-03**, see `LIT-REVIEW-fragmentation.md`
 - [x] Need to formalize "responsiveness" for no-escape theorem --- **NARROWED 2026-04-03**, debate tree suggests: "no polynomial-time agent can guarantee exact globally coherent, evidence-responsive Bayesian updating and self-verification across unrestricted logically rich domains without extra structure external to Bayesian norms"
-- [ ] Rice's theorem application to catch-all needs verification
-- [ ] Title needs revision to match narrowed thesis (consider "...as Universal Epistemology" or subtitle qualifier)
+- [x] Rice's theorem application to catch-all needs verification --- **VERIFIED 2026-04-03**. Application is sound: Pred_E(p) is a non-trivial extensional property; halting-problem reduction is valid; transition to Solomonoff/Hutter correctly establishes aggregate uncomputability.
+- [x] Title needs revision to match narrowed thesis --- **REVISED 2026-04-03**. New subtitle: "The Impossibility of Tractable Bayesian Epistemology" (was "Why No Tractable Agent Can Be Bayesian").
 
 ## Decisions Log
 - [2026-04-03] Chose 9-section structure with no-escape theorem as centerpiece. Fallback: semi-formal argument if full formalization is too difficult.

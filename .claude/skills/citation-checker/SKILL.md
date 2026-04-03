@@ -129,15 +129,19 @@ Cache all citation resolution results for quick re-verification in future passes
 
 ```markdown
 ### [Date] — Citation resolution: "[marker or claim summary]"
+- **File:** [path/to/file.md], line [N]
+- **In-text citation as written:** [exact string from the paper, e.g., "(Earman 1992, p. 63)"]
+- **Surrounding sentence:** [the full sentence containing the citation, verbatim — this is the staleness key]
 - **Original marker/claim:** [the CITATION_NEEDED text or incomplete citation]
 - **Resolved to:** Author (Year). *Title*. Publisher/Journal, Vol(Issue), pp. N-M. DOI/URL.
+- **Reference entry as written:** [exact reference list entry from the paper's References section]
 - **Claim status:** Confirmed / Modified / Not found
 - **Search sources used:** [list of sources searched]
 - **Verification method:** [e.g., checked PDF p. 47, Google Books preview, DOI resolution]
 - **Notes:** [any caveats — preprint vs. published, edition differences, etc.]
 ```
 
-This cache prevents duplicate search work across review rounds and sessions. Before resolving a citation, check the cache first — if a previous pass already resolved and verified it, reuse the result unless the claim text has changed. Also log resources encountered during search to `shared/resources/search-log.md` per the project's external resource logging policy.
+This cache prevents duplicate search work across review rounds and sessions. Before resolving a citation, check the cache first. **A cache entry is valid only if the in-text citation string, surrounding sentence, AND reference entry all still match what is in the paper.** If any of these have changed since the cached verification, the entry is stale and must be re-verified. Use `grep` to confirm the surrounding sentence still appears in the file at approximately the same location. Also log resources encountered during search to `shared/resources/search-log.md` per the project's external resource logging policy.
 
 ## Common Mistakes
 
