@@ -77,6 +77,7 @@ Bayesian epistemology is computationally incoherent as a **universal, self-suffi
 - [2026-04-03] Phase 4 narrowed thesis: target "universal, self-sufficient Bayesian epistemology" not all Bayesian practice. Concede tractable restricted domains.
 - [2026-04-03] Phase 4 steelman: fragmentation and logical induction are most dangerous defenses; idealization/resource-rationality rebuttals need sharpening.
 - [2026-04-03] Added `STEELMAN-proves-too-much.md`. Main conclusion: the strongest objection generalizes our argument to all exact global-state epistemologies; response should concede that breadth but argue Bayesianism is especially vulnerable because it treats coherence as constitutive, advertises completeness, and requires a globally coherent credence function rather than local procedural norms.
+- [2026-04-03] Drafted Section 8, `paper/08-cascading-indeterminacy.md`, as the synthesis section unifying catch-all collapse, evidence individuation, winner reversal, and the verification corollary under logical-omniscience failure.
 
 ## Restructuring Count
 - Full restructurings: 0 / 2 max
