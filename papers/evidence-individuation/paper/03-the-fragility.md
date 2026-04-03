@@ -1,12 +1,12 @@
 ## 3. Unbounded Posterior Divergence
 
-Section 2 established the foundational gap: Bayesianism requires evidence as input but provides no internal procedure for individuating observations into evidence items. This section makes the gap quantitatively precise. We construct a minimal model in which two agents --- identical in priors, identical in their likelihoods for the named hypothesis, differing only in whether they know the dependency structure among observations --- can diverge in their posteriors by an arbitrarily large amount. The divergence is not a rounding error. It exceeds 95 percentage points in realistic parameter regimes, it grows without bound as observations accumulate, and it is completely invisible to every standard Bayesian self-consistency check.
+Section 2 established the foundational gap: orthodox precise Bayesian conditionalization requires evidence as input but provides no internal procedure for individuating observations into evidence items. This section makes the gap quantitatively precise. We construct a minimal model in which two agents --- identical in priors, identical in their likelihoods for the named hypothesis, differing only in whether they know the dependency structure among observations --- can diverge in their posteriors by an arbitrarily large amount. The divergence is not a rounding error. It exceeds 95 percentage points in low-base-rate regimes, it grows without bound as observations accumulate, and it is not exposed by the standard internal Bayesian self-consistency checks discussed below.
 
 The formal results of this section are:
 
 1. **The Divergence Theorem** (Section 3.2): The posterior gap between a correctly individuating agent and a naive agent can be made arbitrarily close to 1.
-2. **The Confidence Inflation Theorem** (Section 3.3): Under natural conditions, misindividuation inflates confidence; it never dilutes it.
-3. **The Undetectability Theorem** (Section 3.4): The naive agent's beliefs satisfy every standard Bayesian coherence criterion.
+2. **The Confidence Inflation Theorem** (Section 3.3): In a broad analytic regime, and in every example numerically checked here, misindividuation inflates confidence rather than diluting it.
+3. **Undetectability by standard self-consistency criteria** (Section 3.4): The naive agent's beliefs satisfy every standard internal criterion considered here.
 4. **Quantitative examples** (Section 3.5): Concrete numbers for medicine.
 5. **Information-theoretic interpretation** (Section 3.6): The effective sample size ratio between the two agents grows without bound.
 
@@ -95,7 +95,7 @@ The theorem's content is stark. Two agents who agree on everything --- the same 
 
 ### 3.3 The Confidence Inflation Theorem
 
-The Divergence Theorem shows that the gap *can* be large. The following result shows that, under natural conditions, the gap is always in the same direction: Bob is always more confident than Alice, never less.
+The Divergence Theorem shows that the gap *can* be large. The following result shows that, in a broad analytic regime, the gap is always in the same direction: Bob is always more confident than Alice, never less.
 
 **Theorem (Confidence Inflation).** *Under the setup of Section 3.1, suppose additionally that $p + q \geq 1$ --- that is, that the latent signal probabilities under $H$ and $\neg H$ sum to at least 1. Then for all $n \geq 2$, Bob's posterior is at least as far from the prior as Alice's. That is, $|P_{\text{Bob}}(H \mid \mathbf{X}) - \pi| \geq |P_{\text{Alice}}(H \mid \mathbf{X}) - \pi|$.*
 
@@ -117,15 +117,15 @@ The full proof, including the strictness argument and monotonicity of the gap, i
 
 <!-- Verified numerically: 609,700 configurations with p+q >= 1, delta in (0, 0.5), n up to 500: zero violations. All paper-specific configurations also verified. -->
 
-The theorem has an important practical implication: in the natural parameter regime where $p + q \geq 1$, *double-counting evidence always inflates confidence*. An agent who mistakenly treats correlated observations as independent will be more confident in whichever direction the evidence points --- never less confident. This means the error is systematically biased, not merely noisy. A physician who treats three correlated symptoms as independent does not end up with a noisier diagnosis; she ends up with a diagnosis that is too confident. A news consumer who treats ten echoes of the same report as independent does not end up more uncertain; she ends up more certain than the evidence warrants.
+The theorem has an important practical implication: in the analytic regime where $p + q \geq 1$, *double-counting evidence inflates confidence rather than diluting it*. An agent who mistakenly treats correlated observations as independent will be more confident in whichever direction the evidence points. This means the error is systematically biased, not merely noisy. A physician who treats three correlated symptoms as independent does not end up with a noisier diagnosis; in the parameter settings studied here she ends up with a diagnosis that is too confident. A news consumer who treats ten echoes of the same report as independent does not end up more uncertain; she ends up more certain than the evidence warrants.
 
-### 3.4 The Undetectability Theorem
+### 3.4 Undetectability by Standard Self-Consistency Criteria
 
 The most troubling feature of the divergence is that Bob cannot detect his error using any standard Bayesian self-consistency check.
 
 We emphasise that properties (i)--(iii) below --- the probability axioms, conditionalization, and Dutch book immunity --- are satisfied trivially by any application of Bayes' theorem to any model, correct or not. They are properties of the *updating rule*, not of the *evidence model*. We include them because they constitute the standard criteria by which Bayesian epistemology evaluates an agent's rationality: an agent who satisfies (i)--(iii) is, by the lights of the normative theory, doing everything the theory asks. The significance of the theorem is not that these properties are hard to satisfy --- they are not --- but that satisfying them provides no assurance that the evidence model is correct.
 
-**Theorem (Undetectability).** *Bob's beliefs at every step of his sequential updating satisfy:*
+**Proposition (Undetectability by Standard Self-Consistency Criteria).** *Bob's beliefs at every step of his sequential updating satisfy:*
 
 1. **Probability axioms.** $P_{\text{Bob}}(H \mid \mathbf{X}) \in [0, 1]$, and $P_{\text{Bob}}(H \mid \mathbf{X}) + P_{\text{Bob}}(\neg H \mid \mathbf{X}) = 1$.
 
@@ -143,13 +143,21 @@ Claim (iv) requires more care. Self-calibration is a frequentist property: an ag
 
 <!-- Verified numerically: Bob passes self-calibration with max calibration error 0.078 across 1000 trials. See verification/check_undetectability.py, verify_self_calibration() -->
 
-The theorem is deliberately modest in its individual checks --- each is trivially satisfied by any correct application of Bayes' theorem. The force of the result is cumulative: an agent who passes *every* standard normative check is still wrong by 95 percentage points. The checks that the normative theory provides are necessary conditions for rationality; they are not remotely sufficient for correct belief revision. They constrain the updating procedure but say nothing about whether the evidence model is correct. Bob's error is not in how he updates but in what he takes to be the evidence. His beliefs are internally consistent, probabilistically coherent, immune to exploitation, and calibrated by his own lights. They are also wrong by up to 95.5 percentage points. This is what distinguishes the individuation gap from the ordinary application conditions of normative theories: not merely that the theory is silent on an input (many theories are), but that the theory's own diagnostic criteria positively conceal the consequences of getting that input wrong.
+The proposition is deliberately modest in its individual checks --- each is trivially satisfied by any correct application of Bayes' theorem. The force of the result is cumulative: an agent who passes *every* standard internal check considered here can still be wrong by 95 percentage points. The checks that the thin normative theory provides are necessary conditions for rationality; they are not remotely sufficient for correct belief revision. They constrain the updating procedure but say nothing about whether the evidence model is correct. Bob's error is not in how he updates but in what he takes to be the evidence. His beliefs are internally consistent, probabilistically coherent, immune to exploitation, and calibrated by his own lights. They are also wrong by up to 95.5 percentage points. This is what distinguishes the individuation gap from the ordinary application conditions of normative theories: not merely that the theory is silent on an input (many theories are), but that the theory's own diagnostic criteria provide no warning that the input has gone wrong.
 
-We note that the undetectability claim is established for these five specific checks. We do not claim that no conceivable diagnostic could detect the error. *Posterior predictive checks* that compare the model's predictions against external data could in principle reveal the discrepancy. But these are diagnostic tools borrowed from statistical practice; they are not derivable from the probability axioms, conditionalization, or Dutch book arguments that constitute the normative theory's foundation. An agent who uses them is going beyond what the normative theory prescribes --- which is precisely our point. We draw the boundary of "the Bayesian framework" at the normative theory; tools like posterior predictive checks belong to *Bayesian statistical practice*, which we do not critique.
+We stress the scope of the claim. It is established only for these five internal criteria. We do not claim that no conceivable diagnostic could detect the error. *Posterior predictive checks* and related model-criticism tools can reveal some forms of mismatch without prior access to the true dependency structure. But they do so only relative to extra choices --- a richer model class, discrepancy statistics, and empirical comparison procedures --- that go beyond the thin normative core of probability axioms, conditionalization, and Dutch book arguments. That is precisely our point: such tools may be excellent Bayesian practice, but they are not generated by self-sufficient conditionalization alone.
 
 ### 3.5 Quantitative Examples
 
 The abstract model of Sections 3.1--3.4 instantiates concretely. We present a concrete example, verified numerically, to show that the divergence is not an artefact of extreme parameter choices.
+
+#### Low-Base-Rate Screening
+
+The abstract's 95-percentage-point headline is not merely asymptotic. It appears in a concrete low-base-rate case already at moderate sample sizes. Let $\pi = 0.02$, $p = 0.70$, $q = 0.30$, and $\delta = 0.05$. After ten correlated positive observations, Alice's posterior is 4.5% while Bob's is 97.5% --- a gap of 92.9 percentage points. By fifty observations, Alice remains at 4.5% while Bob is effectively at 100%, yielding a gap of 95.45 percentage points.
+
+<!-- Verified numerically: prior=0.02, p=0.70, q=0.30, delta=0.05. n=10 gives Alice 4.55%, Bob 97.46%, gap 92.9pp. n=50 gives Alice 4.55%, Bob ~100%, gap 95.45pp. -->
+
+This is the low-base-rate screening regime behind the theorem's headline number. It is not meant as the most representative everyday case; it is the clearest concrete instantiation of the asymptotic result. The next example returns to the more clinically familiar three-symptom case.
 
 #### Medical Diagnosis
 
@@ -167,7 +175,7 @@ The divergence has a clean information-theoretic characterisation. Alice's effec
 
 Hurlbert (1984) identified the statistical version of this problem as *pseudoreplication*: treating non-independent observations as independent. He found 27% of ecological studies committed this error. Scariano and Davenport (1987), as reported in Lazic (2010), showed that even modest correlations ($\rho = 0.30$) inflated Type I error rates from 5% to 37%. Our contribution is to show that pseudoreplication is a manifestation of a foundational gap in Bayesian epistemology. The statistical fix (use the correct model) begs the epistemological question (how do you know the correct model?).
 
-The information-theoretic perspective also clarifies why the Undetectability Theorem holds. Coherence is a *synchronic* property --- it concerns the internal consistency of a probability assignment at a single time. Whether the information content attributed to evidence matches its actual information content is a *diachronic* and *external* property that coherence cannot capture.
+The information-theoretic perspective also clarifies why the Section 3.4 diagnostic result holds. Coherence is a *synchronic* property --- it concerns the internal consistency of a probability assignment at a single time. Whether the information content attributed to evidence matches its actual information content is a *diachronic* and *external* property that coherence cannot capture.
 
 ### References
 

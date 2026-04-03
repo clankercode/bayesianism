@@ -16,7 +16,7 @@ Usage
     python tools/md_to_typst.py \\
         --input paper/00-abstract.md paper/01-setup.md \\
         --output paper/output.typ \\
-        --template paper/template.typ \\
+        --template shared/templates/academic-paper.typ \\
         --title "My Paper" \\
         --author "Author Name" \\
         --date "2026-04-02" \\
@@ -63,7 +63,7 @@ DEFAULT_CONFIG = Config(
         glob.glob(str(REPO_ROOT / "papers" / "catch-all-collapse" / "paper" / "[0-9][0-9]-*.md"))
     ),
     output_path=str(REPO_ROOT / "papers" / "catch-all-collapse" / "paper" / "catch-all-collapse.typ"),
-    template_path=str(REPO_ROOT / "papers" / "catch-all-collapse" / "paper" / "template.typ"),
+    template_path=str(REPO_ROOT / "shared" / "templates" / "academic-paper.typ"),
     title="The Catch-All Collapse",
     subtitle="Why Bayesian Epistemology Cannot Be the Logic of Science",
     author="Max Kaye, Claude Opus 4.6 (Anthropic), GPT-5.4 (OpenAI)",
@@ -142,12 +142,25 @@ def _latex_math_to_typst(expr: str) -> str:
     # \mathcal{X} → cal(X)
     s = re.sub(r"\\mathcal\{([^}]+)\}", r"cal(\1)", s)
 
+    # \mathbf{X} → X (drop display-only bolding inside math)
+    s = re.sub(r"\\mathbf\{([^}]+)\}", r"\1", s)
+
+    # \bar{x} → bar(x)
+    s = re.sub(r"\\bar\{([^}]+)\}", r"bar(\1)", s)
+
     # \text{...} → "..."
     s = re.sub(r"\\text\{([^}]+)\}", r'"\1"', s)
 
     # \left and \right (size hints) — drop or keep bare bracket
     s = re.sub(r"\\left\s*", "", s)
     s = re.sub(r"\\right\s*", "", s)
+    s = re.sub(r"\\bigl\s*", "", s)
+    s = re.sub(r"\\bigr\s*", "", s)
+    s = re.sub(r"\\big\s*", "", s)
+
+    # Escaped literal braces
+    s = re.sub(r"\\\{", "{", s)
+    s = re.sub(r"\\\}", "}", s)
 
     # Subscript/superscript braces: x_{abc} → x_(abc), x^{abc} → x^(abc)
     # These are structural — must happen before simple substitutions so
@@ -170,6 +183,16 @@ def _latex_math_to_typst(expr: str) -> str:
 
     s = re.sub(r"([_^])\(([^()]+)\)", _quote_multiletter_group, s)
 
+    # A second \frac pass after formatting/subscript simplification catches
+    # cases like \frac{P(X|H)_{\text{Alice}}}{...} that were too nested for
+    # the first pass.
+    for _ in range(5):
+        s = re.sub(
+            r"\\frac\{([^{}]*)\}\{([^{}]*)\}",
+            r"(\1)/(\2)",
+            s,
+        )
+
     # ------------------------------------------------------------------
     # Simple command substitutions (backslash → typst identifier)
     # ------------------------------------------------------------------
@@ -188,14 +211,18 @@ def _latex_math_to_typst(expr: str) -> str:
         (r"\\setminus", r" without "),
         (r"\\cup",      r" union "),
         (r"\\cap",      r" sect "),
+        (r"\\neq",      r" != "),
         # Logic
+        (r"\\wedge",    r" and "),
         (r"\\lor",      r" or "),
         (r"\\land",     r" and "),
+        (r"\\lnot",     r" not "),
         (r"\\neg",      r" not "),
         (r"\\forall",   r" forall "),
         (r"\\exists",   r" exists "),
         # Operators
         (r"\\cdot",     r" dot "),
+        (r"\\oplus",    r" xor "),
         (r"\\times",    r" times "),
         (r"\\pm",       r" plus.minus "),
         (r"\\sum",      r" sum "),
@@ -744,7 +771,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
     p.add_argument(
         "--template", "-t",
         metavar="FILE",
-        help=f"Path to template.typ. Default: {DEFAULT_CONFIG.template_path}",
+        help=f"Path to the shared Typst template. Default: {DEFAULT_CONFIG.template_path}",
     )
     p.add_argument("--title", help="Paper title.")
     p.add_argument("--subtitle", help="Paper subtitle.")
@@ -824,7 +851,7 @@ def main(argv: list[str] | None = None) -> int:
         print(
             f"Error: template not found: {cfg.template_path}\n"
             "Run with --template to specify an alternate path, or ensure "
-            "paper/template.typ exists.",
+            "shared/templates/academic-paper.typ exists.",
             file=sys.stderr,
         )
         return 1
