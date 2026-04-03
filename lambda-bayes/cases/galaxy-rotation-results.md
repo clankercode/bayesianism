@@ -70,6 +70,22 @@ This box is meant to reflect the source-backed story:
 - by the mid-1970s dark halos should be strong enough to deserve a substantial split
 - by 1983 modified gravity should be explicit, but still modest relative to the already-established hidden-mass family
 
+### Best-current tighter sourced box
+
+- `H_c0 in [0.12, 0.16]`
+- `H_SYS0 in [0.18, 0.25]`
+- `dm_split in [0.40, 0.60]`
+- `mg_split in [0.05, 0.20]`
+
+This is the current best no-overclaiming tightening.
+
+It reflects:
+
+- no late-1950s crisis
+- persistently nontrivial systematics
+- substantial but not near-exhaustive dark-halo explicitness by the mid-1970s
+- a later modified-gravity split that stays clearly smaller than the hidden-mass family
+
 ## Sourced-Box Numerical Ranges
 
 From [galaxy_rotation_boundaries.py](/home/xertrov/src/bayesian-inconsistencies/lambda-bayes/checks/galaxy_rotation_boundaries.py):
@@ -91,6 +107,27 @@ Thresholds in the sourced box:
 
 So the sourced box still has a large acceptable interval for `dm_split`, and `mg_split` is not the binding constraint.
 
+## Best-Current Tighter-Box Numerical Ranges
+
+From the same boundary script:
+
+- `final_H_DM in [0.3725, 0.5920]`
+- `final_H_MG in [0.0079, 0.0635]`
+- `final_H_SYS in [0.1758, 0.3149]`
+- `final_H_c in [0.0795, 0.1954]`
+- Stage-1 catch-all growth margin in `[0.0194, 0.0309]`
+
+Thresholds in the best-current tighter box:
+
+- minimum `dm_split` needed for `final_H_DM > final_H_SYS`:
+  `[0.1800, 0.3333]`
+- maximum `dm_split` compatible with `final_H_c > 0.05`:
+  `[0.7304, 0.7982]`
+- maximum `mg_split` compatible with `final_H_DM > final_H_MG`:
+  `[1.0000, 1.0000]`
+
+So the tighter box still leaves a broad acceptable region.
+
 ## Steelmanned Split Result
 
 From [galaxy_rotation_steelmanned_splits.py](/home/xertrov/src/bayesian-inconsistencies/lambda-bayes/checks/galaxy_rotation_steelmanned_splits.py):
@@ -109,6 +146,18 @@ So the overlap is:
 - `mg_split overlap = [0.0072, 0.1541]`
 
 That means the historically tightened steelman still survives the current consistency check.
+
+Against the best-current tighter explicit-trace region:
+
+- acceptable `dm_split in [0.3333, 0.7304]`
+- acceptable `mg_split in [0.0000, 1.0000]`
+
+So the overlap there is:
+
+- `dm_split overlap = [0.3333, 0.6293]`
+- `mg_split overlap = [0.0072, 0.1541]`
+
+The tighter box still does not produce a non-overlap failure.
 
 ## Verdict
 

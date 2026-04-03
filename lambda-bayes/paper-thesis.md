@@ -31,6 +31,12 @@ This is stronger than a vague mixed thesis and weaker than a universal anti-Baye
   once descendants have distinct likelihoods, coarse loop-based splitting is harmless only if the real split event already lies on the batch boundary
 - so galaxy rotation does not currently give a decisive anti-Bayesian result either
 
+### Retrospective failure scaffold
+
+- the project now also has a first phlogiston dossier where the later winning theory plausibly sits inside the earlier catch-all
+- the current scaffold is only diagnostic, not yet a final sourced verdict
+- but it gives the project a direct way to test whether the method can recognize a truth-in-the-catch-all case
+
 ## What We Can Say Against Bayesianism
 
 The strongest current anti-Bayesian punchline is not:

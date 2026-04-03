@@ -239,6 +239,7 @@ Current recommendation:
 
 - present Eddington sequentially in the main text because it makes the role of `H_SYS` visible
 - keep the bundled form as a compressed summary or appendix calculation
+- treat the later December `1919` to January `1920` correspondence as a follow-on credibility slice rather than as part of the raw eclipse package itself; see [eddington-1919-follow-on.md](/home/xertrov/src/bayesian-inconsistencies/lambda-bayes/cases/eddington-1919-follow-on.md)
 
 ## Narrowed Prior Envelopes
 

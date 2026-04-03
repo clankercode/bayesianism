@@ -42,8 +42,14 @@ Where possible, pair the note with a small reproducible check script under `lamb
 - `eddington-1919.md`
   Contrast case. Novel evidence plus explicit systematics pressure.
 
+- `eddington-1919-follow-on.md`
+  Follow-on note separating the later credibility dispute over systematics from the initial November observational package.
+
 - `comparison-mercury-eddington.md`
   Cross-case synthesis note for the two static cases plus the current galaxy result.
+
+- `phlogiston-oxygen.md`
+  First retrospective-failure scaffold where the later winning theory plausibly sits inside the earlier catch-all.
 
 ### Longitudinal dossiers
 
@@ -58,6 +64,7 @@ Where possible, pair the note with a small reproducible check script under `lamb
 - `mercury-gr-sources.md`
 - `eddington-1919-sources.md`
 - `galaxy-rotation-sources.md`
+- `phlogiston-oxygen-sources.md`
 
 ## Static vs Longitudinal
 

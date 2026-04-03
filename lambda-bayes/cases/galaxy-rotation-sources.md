@@ -172,6 +172,26 @@ Interpretation:
 - modified gravity gets a smaller later split once it becomes explicit in `1983`
 - neither family exhausts the remaining uncertainty
 
+## Best Current Tightening Recommendation
+
+The current source base is now strong enough for one further tightening pass, but not for an aggressive one.
+
+Best current no-overclaiming tighter box:
+
+- `H_c0 in [0.12, 0.16]`
+- `H_SYS0 in [0.18, 0.25]`
+- `dm_split in [0.40, 0.60]`
+- `mg_split in [0.05, 0.20]`
+
+Why this is the tightest current defensible box:
+
+- the reviews explicitly reject an early missing-mass crisis, which pushes against high initial `H_c`
+- systematics remained a real issue through the anomaly-growth stage, which pushes against low initial `H_SYS`
+- by the mid-`1970s` the hidden-mass family should be explicit and substantial, but not near-exhaustive
+- by `1983` modified gravity should be explicit, but still clearly smaller than the already-established hidden-mass family
+
+That is the current best sourced tightening before a deeper archival pass.
+
 ## Modified-Gravity Alternative
 
 ### What the source says

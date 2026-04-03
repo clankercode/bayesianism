@@ -24,6 +24,7 @@ That is more defensible and more original than claiming a brand-new Bayesian fra
 - `current-findings.md`: current best reading across the active cases
 - `paper-thesis.md`: current best paper-level thesis and limits of the result
 - `split-discipline.md`: current explicit standard for disciplined hypothesis splitting in longitudinal traces
+- `paper-draft/`: manuscript-shaped draft sections based on the current mixed-thesis result
 - `cases/`: static dossiers and longitudinal scaffolds
 - `checks/`: reproducible arithmetic and sensitivity scripts
 - `longitudinal-trace-plan.md`: rules for stage-by-stage dynamic cases
@@ -36,6 +37,7 @@ Current priority is now:
 
 - preserve Mercury and Eddington as the headline static comparison
 - use the sourced galaxy-rotation dossier as the first end-to-end dynamic test
+- keep the phlogiston dossier as the first retrospective-failure test
 - tighten the historical envelopes rather than widening the project into more unfinished cases
 - keep the headline claim disciplined: mixed result, not universal collapse
 

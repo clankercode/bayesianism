@@ -248,19 +248,19 @@ Interpretation:
 
 Constraints:
 
-- `u in [0.08, 0.15]`
-- `p_GR in [0.20, 0.30]`
-- `p_NR in [0.10, 0.18]`
-- `p_NM + p_IL in [0.42, 0.62]`
+- `u in [0.08, 0.12]`
+- `p_GR in [0.25, 0.33]`
+- `p_NR in [0.10, 0.16]`
+- `p_NM + p_IL in [0.35, 0.55]`
 - `p_NM >= p_IL`
 
 Representative point:
 
-- `p_GR = 0.25`
-- `p_NM = 0.28`
-- `p_IL = 0.22`
-- `p_NR = 0.13`
-- `u = 0.12`
+- `p_GR = 0.28`
+- `p_NM = 0.27`
+- `p_IL = 0.20`
+- `p_NR = 0.14`
+- `u = 0.11`
 
 ### Envelope B: balanced late-1915 transition
 
@@ -275,7 +275,7 @@ Constraints:
 - `u in [0.05, 0.10]`
 - `p_GR in [0.33, 0.45]`
 - `p_NR in [0.08, 0.14]`
-- `p_NM + p_IL in [0.30, 0.55]`
+- `p_NM + p_IL in [0.28, 0.48]`
 - `p_NM >= p_IL`
 
 Representative point:
@@ -323,8 +323,8 @@ This profile is only a probe. It is not yet a historical claim.
 Using that placeholder profile, the representative points give:
 
 - Envelope A:
-  `ell_GR p_GR = 0.2475`, `D = 0.4405`, robust-0.5 threshold `u < 0.0545`,
-  posterior interval `(0.4416, 0.5619)`
+  `ell_GR p_GR = 0.2772`, `D = 0.4632`, robust-0.5 threshold `u < 0.0912`,
+  posterior interval `(0.4836, 0.5984)`
 - Envelope B:
   `ell_GR p_GR = 0.3960`, `D = 0.5480`, robust-0.5 threshold `u < 0.2440`,
   posterior interval `(0.6111, 0.7226)`
@@ -347,13 +347,13 @@ The dossier now also treats the full current envelopes as objects of analysis ra
 Across the current envelope corners and the first likelihood-band corners:
 
 - Envelope A full box:
-  - `u in [0.08, 0.15]`
-  - `u-threshold in [-0.1740, 0.2260]`
-  - posterior interval for `GR in [0.2849, 0.8046]`
+  - `u in [0.08, 0.12]`
+  - `u-threshold in [-0.0815, 0.2604]`
+  - posterior interval for `GR in [0.3563, 0.8284]`
 - Envelope B full box:
   - `u in [0.05, 0.10]`
-  - `u-threshold in [-0.0005, 0.3927]`
-  - posterior interval for `GR in [0.4482, 0.8906]`
+  - `u-threshold in [0.0205, 0.3927]`
+  - posterior interval for `GR in [0.4534, 0.8906]`
 
 Interpretation:
 
@@ -432,9 +432,9 @@ For each representative point:
 Checked results:
 
 - Envelope A:
-  `u_threshold in [-0.0620, 0.1643]`
+  `u_threshold in [-0.0210, 0.1976]`
 - Envelope B:
-  `u_threshold in [0.1310, 0.3131]`
+  `u_threshold in [0.1460, 0.3320]`
 - Envelope C:
   `u_threshold in [0.2665, 0.4251]`
 
@@ -466,7 +466,7 @@ The condition is:
 Using the placeholder likelihood profile and the representative points:
 
 - Envelope A:
-  `q < 0.4542`
+  `q < 0.8291`
 - Envelope B:
   `q < 1.8767`
 - Envelope C:
@@ -480,9 +480,9 @@ Since `q` is always in `[0, 1]`, this means:
 Under the first likelihood bands, the corresponding `q`-threshold bands are:
 
 - Envelope A:
-  `q-threshold in [-0.5167, 1.3688]`
+  `q-threshold in [-0.1909, 1.7964]`
 - Envelope B:
-  `q-threshold in [1.0917, 2.6092]`
+  `q-threshold in [1.4600, 3.3200]`
 - Envelope C:
   `q-threshold in [3.3313, 5.3138]`
 

@@ -184,11 +184,11 @@ def main() -> None:
 
     check_envelope_probe(
         "Envelope A representative point",
-        p_gr=0.25,
-        p_nm=0.28,
-        p_il=0.22,
-        p_nr=0.13,
-        u=0.12,
+        p_gr=0.28,
+        p_nm=0.27,
+        p_il=0.20,
+        p_nr=0.14,
+        u=0.11,
         ell_gr=0.99,
         ell_nm=0.40,
         ell_il=0.25,
@@ -232,10 +232,10 @@ def main() -> None:
 
     check_threshold_band(
         "Envelope A representative point",
-        p_gr=0.25,
-        p_nm=0.28,
-        p_il=0.22,
-        p_nr=0.13,
+        p_gr=0.28,
+        p_nm=0.27,
+        p_il=0.20,
+        p_nr=0.14,
         ell_gr_low=0.95,
         ell_gr_high=0.995,
         ell_nm_low=0.20,
@@ -282,9 +282,9 @@ def main() -> None:
     print("----------------------")
     check_q_threshold(
         "Envelope A representative point",
-        target_mass=0.2475,
-        conceived_mass=0.4405,
-        catch_all_mass=0.12,
+        target_mass=0.2772,
+        conceived_mass=0.4632,
+        catch_all_mass=0.11,
     )
     check_q_threshold(
         "Envelope B representative point",
@@ -303,9 +303,9 @@ def main() -> None:
     print("-------------------------------------------------------")
     check_q_threshold_band(
         "Envelope A representative point",
-        threshold_min=-0.0620,
-        threshold_max=0.16425,
-        catch_all_mass=0.12,
+        threshold_min=-0.0210,
+        threshold_max=0.1976,
+        catch_all_mass=0.11,
     )
     check_q_threshold_band(
         "Envelope B representative point",
@@ -323,12 +323,12 @@ def main() -> None:
     print("Late-1915 full-envelope scans")
     print("-----------------------------")
     u_band, threshold_band, posterior_band = scan_envelope_box(
-        p_gr_values=[0.20, 0.25, 0.30],
-        p_nm_values=[0.22, 0.28, 0.36, 0.40],
-        p_il_values=[0.10, 0.16, 0.22],
-        p_nr_values=[0.10, 0.13, 0.18],
-        u_range=(0.08, 0.15),
-        nm_il_range=(0.42, 0.62),
+        p_gr_values=[0.25, 0.28, 0.33],
+        p_nm_values=[0.20, 0.27, 0.34],
+        p_il_values=[0.12, 0.16, 0.20, 0.24],
+        p_nr_values=[0.10, 0.14, 0.16],
+        u_range=(0.08, 0.12),
+        nm_il_range=(0.35, 0.55),
         require_nm_ge_il=True,
         ell_gr_values=[0.95, 0.995],
         ell_nm_values=[0.20, 0.60],
@@ -343,11 +343,11 @@ def main() -> None:
 
     u_band, threshold_band, posterior_band = scan_envelope_box(
         p_gr_values=[0.33, 0.40, 0.45],
-        p_nm_values=[0.16, 0.22, 0.28, 0.34, 0.40],
+        p_nm_values=[0.16, 0.22, 0.28, 0.34],
         p_il_values=[0.08, 0.12, 0.16, 0.20],
         p_nr_values=[0.08, 0.12, 0.14],
         u_range=(0.05, 0.10),
-        nm_il_range=(0.30, 0.55),
+        nm_il_range=(0.28, 0.48),
         require_nm_ge_il=True,
         ell_gr_values=[0.95, 0.995],
         ell_nm_values=[0.20, 0.60],

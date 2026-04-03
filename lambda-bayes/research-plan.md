@@ -120,6 +120,16 @@ Why this case matters:
 - if the framework says these confirmations were fragile, that is a strong diagnostic success
 - if it says they were robust, that exposes a limitation honestly
 
+Current best first candidate:
+
+- phlogiston vs oxygen
+
+Why it currently beats caloric as the first dossier:
+
+- the unconceived-alternative structure is cleaner
+- it is already central to the repo's broader Stanford-style framing
+- it is easier to compress into a first compact retrospective-failure note
+
 ## Minimal Theorem Set Needed
 
 Theoretical work should stay minimal and targeted.

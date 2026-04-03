@@ -5,6 +5,7 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 
 python3 lambda-bayes/checks/mercury_case_checks.py
+python3 lambda-bayes/checks/phlogiston_case_checks.py
 python3 lambda-bayes/checks/eddington_case_checks.py
 python3 lambda-bayes/checks/eddington_sequential_checks.py
 python3 lambda-bayes/checks/compare_cases.py

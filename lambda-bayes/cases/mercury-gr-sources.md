@@ -192,7 +192,7 @@ Current suggested working-baseline shift:
 - `u in [0.05, 0.10]`
 - `p_GR in [0.33, 0.45]`
 - `p_NR in [0.08, 0.14]`
-- `p_NM + p_IL in [0.30, 0.55]`
+- `p_NM + p_IL in [0.28, 0.48]`
 - `p_NM >= p_IL`
 
 Why:
@@ -204,6 +204,56 @@ Why:
 So the present best reading is:
 
 - GR-led transition, not settled victory
+
+## Latest Tightening Pass
+
+The latest Mercury pass supports two clarifications.
+
+### `Envelope B` should stay the working favorite
+
+Why:
+
+- Einstein's Mercury success was real and immediate
+- Nordstrom remained live enough that late November `1915` should not be modeled as near-consensus GR
+- the ad hoc Newtonian repair families were still explicit, but no longer the best current story
+
+So the best current reading is:
+
+- `Envelope B` stays the working favorite
+- but only mildly over `Envelope A`
+
+### `Envelope A` should tighten, not disappear
+
+The strongest current no-overclaiming tightening is:
+
+- keep `Envelope A` as the conservative stress case
+- narrow its catch-all and GR bands slightly
+- avoid letting it drift back toward the older high-`u`, weak-GR toy setup
+
+Current best A/B comparison:
+
+- `Envelope A`
+  - `u in [0.08, 0.12]`
+  - `p_GR in [0.25, 0.33]`
+  - `p_NR in [0.10, 0.16]`
+  - `p_NM + p_IL in [0.35, 0.55]`
+- `Envelope B`
+  - `u in [0.05, 0.10]`
+  - `p_GR in [0.33, 0.45]`
+  - `p_NR in [0.08, 0.14]`
+  - `p_NM + p_IL in [0.28, 0.48]`
+
+That is a cleaner historical fork than the earlier wider boxes.
+
+## Likelihood-Ordering Constraint
+
+The strongest current source-backed ordering remains:
+
+- `ell_GR` should be highest
+- `ell_NR` should stay nonzero and explicit
+- `ell_NM` and `ell_IL` should remain substantial enough to matter, but below `ell_GR`
+
+This is enough to justify keeping Nordstrom explicit and to keep the Newtonian repair families separate in the first-pass numerical model.
 
 ## What the First Likelihood Bands Are
 

@@ -288,6 +288,13 @@ def main() -> None:
         dm_values=[0.35, 0.45, 0.55, 0.65],
         mg_values=[0.05, 0.10, 0.20, 0.30],
     )
+    best_current_box = AcceptableBox(
+        name="best-current tighter sourced explicit box",
+        hc_values=[0.12, 0.14, 0.16],
+        hsys_values=[0.18, 0.22, 0.25],
+        dm_values=[0.40, 0.50, 0.60],
+        mg_values=[0.05, 0.10, 0.20],
+    )
 
     print("Galaxy rotation steelmanned split analysis")
     print("=========================================")
@@ -329,7 +336,7 @@ def main() -> None:
         print()
         print("Overlap with explicit-trace acceptable boxes")
         print("--------------------------------------------")
-        for box in [broad_box, sourced_box]:
+        for box in [broad_box, sourced_box, best_current_box]:
             dm_acceptable, mg_acceptable = acceptable_ranges(box)
             dm_overlap = overlap(derived_dm_range, dm_acceptable)
             mg_overlap = overlap(derived_mg_range, mg_acceptable)

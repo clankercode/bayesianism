@@ -376,3 +376,17 @@ And the parallel likelihood picture is:
 - `P(E_S16 | H_SYS)` high
 - `P(E_P | H_SYS)` and `P(E_S4 | H_SYS)` moderate rather than negligible
 - `H_N` weaker than `H_SYS` once the accepted 4-inch-centered package is in view
+
+## Follow-On Slice Recommendation
+
+The current source base now supports a clean structural distinction:
+
+- the November `1919` slice is the observational package itself
+- the December `1919` to January `1920` correspondence is a second credibility dispute about that package
+
+So:
+
+- if Eddington is kept static, the correspondence should constrain the November envelopes
+- if Eddington is made longitudinal, the correspondence should be a second slice that updates mainly on `H_SYS`
+
+That is the best current way to keep evidence and later credibility argument distinct.

@@ -248,15 +248,29 @@ def main() -> None:
             "a later modified-gravity split that remains positive but comparatively modest."
         ),
     )
+    best_current_box = ParameterBox(
+        name="Best-current tighter sourced box",
+        hc_values=[0.12, 0.14, 0.16],
+        hsys_values=[0.18, 0.22, 0.25],
+        dm_values=[0.40, 0.50, 0.60],
+        mg_values=[0.05, 0.10, 0.20],
+        note=(
+            "Best current no-overclaiming tightening: no early crisis, nontrivial systematics, "
+            "substantial but not near-exhaustive dark-halo explicitness by the mid-1970s, and "
+            "a later modified-gravity split that stays clearly smaller than the hidden-mass family."
+        ),
+    )
 
     broad = analyze_box(broad_box)
     sourced = analyze_box(sourced_box)
+    best_current = analyze_box(best_current_box)
 
     print("Galaxy rotation boundary analysis")
     print("================================")
     print()
     print_box_summary(broad_box, broad)
     print_box_summary(sourced_box, sourced)
+    print_box_summary(best_current_box, best_current)
 
     print()
     print("Analytic Stage-1 condition")

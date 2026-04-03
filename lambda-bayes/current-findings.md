@@ -39,6 +39,8 @@ Current best reading:
 - Mercury fragility remains live mainly if the history lands near Envelope A
 - the tightened Envelope B representative point is stronger than before:
   GR now sits at `(0.6111, 0.7226)` with `u` threshold `0.2440`
+- the tightened Envelope A representative point is now a cleaner stress case:
+  GR sits at `(0.4836, 0.5984)` with `u` threshold `0.0912`
 - the full tightened `B` box still reaches near-boundary subregions,
   so Mercury is robust-leaning rather than an unqualified clean win
 
@@ -65,12 +67,27 @@ Current practical implication:
   Envelope A still allows GR as low as `0.2260`, and Envelope B as low as `0.2931`
 - the final presentation should now be sequential rather than bundled,
   because `E_P`, `E_S4`, and `E_S16` make the role of `H_SYS` much clearer while preserving the same posterior under the current factorization assumptions
+- the project now also has a clean structural reason to separate the main November slice from the later credibility dispute:
+  the December `1919` to January `1920` correspondence is best treated as a follow-on `H_SYS`-updating slice rather than as more of the raw eclipse package
 
 ## Comparative Thesis
 
 The best current mixed thesis is:
 
 > Bayesian confirmation under open-world science is not uniformly fragile. Robustness depends on case structure. Cleaner cases with manageable explicit rivals can remain robust, while noisy, systematics-heavy cases can remain fragile even when the headline theory is better supported than its classical rival.
+
+## Retrospective Failure Scaffold
+
+The project now also has a first retrospective-failure dossier:
+
+- phlogiston vs oxygen in the early `1770s`
+
+Current status:
+
+- it is still a scaffold rather than a final sourced case
+- but it gives the project a direct truth-in-the-catch-all diagnostic
+- the first representative scenarios already show the kind of result we need:
+  a cautious open-world reconstruction can make phlogiston non-robust, while a more framework-confident reconstruction can still make it look robust
 
 ## Longitudinal Extension
 
@@ -103,6 +120,11 @@ Current checked end-to-end result:
   - sourced steelman `dm_split in [0.2770, 0.6293]`
   - sourced acceptable `dm_split in [0.3333, 0.6961]`
   - so the source-tightened steelman still survives with non-empty overlap
+- under the best-current tighter sourced box:
+  - `final_H_DM in [0.3725, 0.5920]`
+  - `final_H_MG in [0.0079, 0.0635]`
+  - acceptable `dm_split in [0.3333, 0.7304]`
+  - the historically tightened steelman still overlaps this region
 - the current split-discipline standard is now explicit in [split-discipline.md](/home/xertrov/src/bayesian-inconsistencies/lambda-bayes/split-discipline.md)
 - its clearest current lower-bound failures are now numerical:
   delaying a distinct-likelihood split past the event threshold changes the representative galaxy state by about `0.3272` in max norm in the `10 + 10` comparison,
@@ -112,11 +134,11 @@ Current checked end-to-end result:
 
 ## What Is Most Important Now
 
-1. tighten Mercury Envelope A versus B
-2. deepen the Eddington source base around the exact post-`6 November 1919` slice
-3. keep turning "discipline" into explicit case-independent rules and failure boundaries
-4. keep the paper-level claim disciplined: mixed result, not universal collapse
-5. use galaxy rotation as the dynamic stress test, not as a forced anti-Bayesian showpiece
+1. turn the current notes into a real paper draft rather than leaving them as research fragments
+2. decide whether Eddington should stay a single static case or become a two-slice November-plus-credibility trace
+3. tighten the retrospective phlogiston scaffold into a source-constrained failure dossier
+4. keep turning "discipline" into explicit case-independent rules and failure boundaries
+5. keep the paper-level claim disciplined: mixed result, not universal collapse
 
 ## Current Warning
 

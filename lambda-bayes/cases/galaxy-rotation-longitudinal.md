@@ -18,6 +18,7 @@ What remains unfinished:
 - narrower likelihood bands tied to specific sub-episodes and data sets
 - deeper source work on how aggressively the dark-halo family should dominate by the late 1970s
 - deeper source work on how much prior mass the first explicit modified-gravity family deserves in `1983`
+- a deeper archival pass before the best-current tighter sourced box can be narrowed further without overclaiming
 
 ## Root Question
 
