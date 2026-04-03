@@ -8,6 +8,9 @@ Design principles
 * Registry-based: rules live in an ordered list; add new ones by appending.
 * Configurable: all paths and options live in DEFAULT_CONFIG; override via CLI.
 * Reusable: nothing is baked-in for a specific paper except the default config.
+* Bibliography-aware: markdown `References` sections are stripped from the
+  generated Typst body, deduplicated, and emitted as a BibLaTeX file used via
+  Typst's `#bibliography(..., full: true)` support.
 
 Usage
 -----
@@ -47,6 +50,7 @@ class Config:
     input_files: list[str] = field(default_factory=list)
     output_path: str = ""
     template_path: str = ""
+    bibliography_path: str = ""
     title: str = "The Catch-All Collapse"
     subtitle: str = (
         "Why Bayesian Epistemology Cannot Be the Logic of Science"
@@ -56,6 +60,7 @@ class Config:
     abstract: str = ""
     show_toc: bool = True
     numbered_sections: bool = True
+    emit_bibliography: bool = True
 
 
 DEFAULT_CONFIG = Config(
@@ -64,6 +69,7 @@ DEFAULT_CONFIG = Config(
     ),
     output_path=str(REPO_ROOT / "papers" / "catch-all-collapse" / "paper" / "catch-all-collapse.typ"),
     template_path=str(REPO_ROOT / "shared" / "templates" / "academic-paper.typ"),
+    bibliography_path=str(REPO_ROOT / "papers" / "catch-all-collapse" / "paper" / "catch-all-collapse.bib"),
     title="The Catch-All Collapse",
     subtitle="Why Bayesian Epistemology Cannot Be the Logic of Science",
     author="Max Kaye, Claude Opus 4.6 (Anthropic), GPT-5.4 (OpenAI)",
@@ -145,8 +151,20 @@ def _latex_math_to_typst(expr: str) -> str:
     # \boldsymbol{\theta} → theta
     s = re.sub(r"\\boldsymbol\{([^}]+)\}", r"\1", s)
 
-    # \mathrm{d} / \mathit{x} / \mathsf{X} → bare content
-    s = re.sub(r"\\(?:mathrm|mathit|mathsf)\{([^}]+)\}", r"\1", s)
+    # Text-font commands inside math usually mean either a symbolic single
+    # letter (e.g. \mathrm{d}) or a literal word (e.g. \mathrm{Pred},
+    # \mathrm{true}). Preserve the former as symbols and the latter as text.
+    def _replace_text_font(m: re.Match) -> str:
+        inner = m.group(1).strip()
+        if re.fullmatch(r"[A-Za-z]", inner):
+            return inner
+        return f'"{inner}"'
+
+    s = re.sub(r"\\(?:mathrm|mathit|mathsf)\{([^}]+)\}", _replace_text_font, s)
+
+    # Textual boolean literals inside math should remain textual after
+    # stripping LaTeX font commands, e.g. \mathrm{true} -> "true".
+    s = re.sub(r"(?<![A-Za-z\"])\b(true|false)\b(?![A-Za-z\"])", r'"\1"', s)
 
     # \operatorname{foo} → "foo"
     s = re.sub(r"\\operatorname\*?\{([^}]+)\}", r'"\1"', s)
@@ -156,6 +174,30 @@ def _latex_math_to_typst(expr: str) -> str:
 
     # \text{...} → "..."
     s = re.sub(r"\\text\{([^}]+)\}", r'"\1"', s)
+
+    # \begin{cases} ... \end{cases} → cases(...)
+    def _replace_cases_env(m: re.Match) -> str:
+        inner = m.group(1)
+        items: list[str] = []
+        for row in re.split(r"\\\\", inner):
+            row = row.strip()
+            if not row:
+                continue
+            cells = [cell.strip().rstrip(",") for cell in row.split("&")]
+            items.extend(cell for cell in cells if cell)
+        return "cases(" + ", ".join(items) + ")"
+
+    s = re.sub(
+        r"\\begin\{cases\}(.*?)\\end\{cases\}",
+        _replace_cases_env,
+        s,
+        flags=re.DOTALL,
+    )
+
+    # Arrow commands must be normalized before stripping \left/\right size
+    # hints, otherwise \leftrightarrow and \leftarrow are corrupted.
+    s = re.sub(r"\\leftrightarrow", r" <-> ", s)
+    s = re.sub(r"\\leftarrow", r" <- ", s)
 
     # \left and \right (size hints) — drop or keep bare bracket
     s = re.sub(r"\\left\s*", "", s)
@@ -205,6 +247,7 @@ def _latex_math_to_typst(expr: str) -> str:
     substitutions = [
         # Relations
         (r"\\mid",      r" | "),        # mid bar — typst uses | in math
+        (r"\\models",   r" models "),
         (r"\\approx",   r" approx "),
         (r"\\equiv",    r" equiv "),
         (r"\\leq",      r" <= "),
@@ -218,7 +261,7 @@ def _latex_math_to_typst(expr: str) -> str:
         (r"\\subset",   r" subset "),
         (r"\\setminus", r" without "),
         (r"\\cup",      r" union "),
-        (r"\\cap",      r" sect "),
+        (r"\\cap",      r" inter "),
         (r"\\neq",      r" != "),
         # Logic
         (r"\\wedge",    r" and "),
@@ -231,6 +274,7 @@ def _latex_math_to_typst(expr: str) -> str:
         (r"\\exists",   r" exists "),
         # Operators
         (r"\\cdot",     r" dot "),
+        (r"\\ast",      r" ast "),
         (r"\\oplus",    r" xor "),
         (r"\\times",    r" times "),
         (r"\\pm",       r" plus.minus "),
@@ -247,6 +291,7 @@ def _latex_math_to_typst(expr: str) -> str:
         # Arrows
         (r"\\to",       r" -> "),
         (r"\\rightarrow", r" -> "),
+        (r"\\mapsto",   r" -> "),
         (r"\\leftarrow",  r" <- "),
         (r"\\Rightarrow", r" => "),
         (r"\\Leftrightarrow", r" <==> "),
@@ -290,6 +335,8 @@ def _latex_math_to_typst(expr: str) -> str:
         (r"\\Omega",    r"Omega"),
         # Misc symbols
         (r"\\infty",    r"oo"),
+        (r"\\top",      r"top"),
+        (r"\\bot",      r"bot"),
         (r"\\partial",  r"diff"),
         (r"\\nabla",    r"nabla"),
         (r"\\emptyset", r"emptyset"),
@@ -318,6 +365,10 @@ def _latex_math_to_typst(expr: str) -> str:
             safe_cmd = latex_cmd
         s = re.sub(safe_cmd, typst_sym, s)
 
+    # Commands adjacent to converted macro names can lose their boundary
+    # (e.g. \in\mathcal{C} → \incal(C) after \mathcal conversion).
+    s = re.sub(r"\\in(?=(?:cal|bb)\()", r" in ", s)
+
     # Post-processing: ensure space between the differential `d` and the
     # variable that follows. This arises from inputs like `d\lambda` or `dx`.
     greek_names = (
@@ -327,11 +378,25 @@ def _latex_math_to_typst(expr: str) -> str:
     s = re.sub(rf"\bd({greek_names})\b", r"d \1", s)
     s = re.sub(r"\bd([A-Za-z])\b", r"d \1", s)
 
+    # Modal-logic and operator prefixes can attach directly to converted
+    # Greek/math identifiers (e.g. K\varphi -> Kphi.alt). Insert a space so
+    # Typst doesn't parse them as one unknown identifier.
+    prefixed_math_identifiers = (
+        "alpha|beta|gamma|delta|epsilon|epsilon\\.alt|zeta|eta|theta|iota|"
+        "kappa|lambda|mu|nu|xi|pi|rho|sigma|tau|upsilon|phi|phi\\.alt|chi|"
+        "psi|omega|top|bot"
+    )
+    s = re.sub(
+        rf"\b([A-Za-z])({prefixed_math_identifiers})\b",
+        r"\1 \2",
+        s,
+    )
+
     # Some LaTeX-heavy drafts omit explicit multiplication between adjacent
     # one-letter variables (e.g. `pt`, `pq`, `nu`). Typst treats these as a
     # single identifier, so split only the ambiguous two-letter latin cases.
     protected_two_letter_names = {
-        "mu", "nu", "xi", "pi", "ln",
+        "mu", "nu", "xi", "pi", "ln", "or", "in",
     }
 
     def _split_ambiguous_two_letter_identifier(m: re.Match) -> str:
@@ -345,6 +410,10 @@ def _latex_math_to_typst(expr: str) -> str:
         _split_ambiguous_two_letter_identifier,
         s,
     )
+
+    # Typst math uses commas in function-style argument lists; semicolons are
+    # parsed structurally and can break expressions like \Lambda(E; \mathcal{N}).
+    s = s.replace(";", ",")
 
     return s
 
@@ -524,6 +593,33 @@ def rule_horizontal_rule(text: str) -> str:
     return re.sub(r"^---\s*$", "#line(length: 100%)", text, flags=re.MULTILINE)
 
 
+def rule_escape_inline_typst_markers(text: str) -> str:
+    """Escape inline Typst control markers in prose, e.g. '#P-complete'.
+
+    We only escape markers that begin an inline token such as `#P` or `@foo`,
+    while leaving markdown headings (`# Title`) and generated Typst commands
+    alone. Fenced code blocks are left untouched.
+    """
+    fence_pat = re.compile(r"```.*?```", re.DOTALL)
+
+    def _escape_segment(segment: str) -> str:
+        def _escape_non_math(s: str) -> str:
+            s = re.sub(r"(?<!\\)#(?=[A-Za-z0-9])", r"\\#", s)
+            s = re.sub(r"(?<!\\)@(?=[A-Za-z0-9])", r"\\@", s)
+            return s
+
+        return _apply_outside_math(segment, _escape_non_math)
+
+    result = []
+    last_end = 0
+    for m in fence_pat.finditer(text):
+        result.append(_escape_segment(text[last_end:m.start()]))
+        result.append(m.group(0))
+        last_end = m.end()
+    result.append(_escape_segment(text[last_end:]))
+    return "".join(result)
+
+
 def rule_em_dash(text: str) -> str:
     """Convert triple-dash em-dashes in text (not at line start) to --- typst entity."""
     # Typst handles --- as em dash natively, so nothing to change.
@@ -636,6 +732,7 @@ RULES: list[tuple[str, Callable[[str], str]]] = [
     ("display_math", rule_display_math),
     ("inline_math", rule_inline_math),
     ("code_blocks", rule_code_blocks),
+    ("escape_inline_typst_markers", rule_escape_inline_typst_markers),
     ("tables", rule_tables),
     ("headers", rule_headers),
     ("blockquotes", rule_blockquotes),
@@ -715,6 +812,512 @@ def _parse_table_alignment(sep_line: str, ncols: int) -> list[str]:
 
 
 # ---------------------------------------------------------------------------
+# Bibliography extraction / generation
+# ---------------------------------------------------------------------------
+
+
+@dataclass
+class BibliographyEntry:
+    """A generated BibLaTeX entry derived from a markdown reference item."""
+
+    key: str
+    entry_type: str
+    authors: str
+    date: str
+    title: str
+    fields: dict[str, str] = field(default_factory=dict)
+    raw_items: list[str] = field(default_factory=list)
+    warnings: list[str] = field(default_factory=list)
+
+
+def _derive_bibliography_path(output_path: str) -> str:
+    out = Path(output_path)
+    return str(out.with_suffix(".bib"))
+
+
+def _normalize_reference_identity(text: str) -> str:
+    text = re.sub(r"\[([^\]]+)\]\((https?://[^)]+)\)", r"\1", text)
+    text = re.sub(r"<!--.*?-->", "", text)
+    text = text.replace("*", "").replace("_", "")
+    text = text.lower()
+    text = re.sub(r"[^a-z0-9]+", " ", text)
+    return " ".join(text.split())
+
+
+def _normalize_reference_item_text(text: str) -> str:
+    text = re.sub(r"<!--.*?-->", "", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def _slugify(text: str, max_parts: int = 6) -> str:
+    parts = re.findall(r"[a-z0-9]+", text.lower())
+    return "-".join(parts[:max_parts]) or "ref"
+
+
+def _extract_reference_items(block_text: str) -> list[str]:
+    items: list[str] = []
+    current: list[str] = []
+
+    for raw_line in block_text.splitlines():
+        line = raw_line.strip()
+        if not line:
+            continue
+        if line.startswith("<!--") and line.endswith("-->"):
+            continue
+        if line.startswith(("- ", "* ")):
+            if current:
+                items.append(" ".join(current).strip())
+            current = [line[2:].strip()]
+            continue
+        if current:
+            current.append(line)
+
+    if current:
+        items.append(" ".join(current).strip())
+
+    return [_normalize_reference_item_text(item) for item in items if item.strip()]
+
+
+def extract_references_from_markdown(text: str) -> tuple[str, list[str]]:
+    """Remove markdown References sections and return their list items."""
+    lines = text.splitlines(keepends=True)
+    kept: list[str] = []
+    ref_items: list[str] = []
+    i = 0
+
+    while i < len(lines):
+        line = lines[i]
+        if re.match(r"^#{2,6}\s+References\s*$", line.strip(), re.IGNORECASE):
+            i += 1
+            block_lines: list[str] = []
+            while i < len(lines):
+                next_line = lines[i]
+                if re.match(r"^#{1,6}\s+", next_line):
+                    break
+                block_lines.append(next_line)
+                i += 1
+            ref_items.extend(_extract_reference_items("".join(block_lines)))
+            while kept and not kept[-1].strip():
+                kept.pop()
+            if kept:
+                kept.append("\n")
+            continue
+        kept.append(line)
+        i += 1
+
+    cleaned = "".join(kept)
+    cleaned = re.sub(r"\n{3,}", "\n\n", cleaned).strip() + "\n"
+    return cleaned, ref_items
+
+
+def _extract_reference_extras(text: str) -> tuple[str, dict[str, str], list[str]]:
+    fields: dict[str, str] = {}
+    warnings: list[str] = []
+    working = text
+
+    doi_match = re.search(
+        r"(?i)\bdoi\s*:?\s*(?:\[(?P<label>[^\]]+)\]\((?P<link>https?://doi\.org/[^)]+)\)|(?P<url>https?://doi\.org/\S+)|(?P<doi>10\.\S+))",
+        working,
+    )
+    if doi_match:
+        doi = doi_match.group("doi")
+        if not doi:
+            doi_url = doi_match.group("link") or doi_match.group("url")
+            doi = re.sub(r"^https?://doi\.org/", "", doi_url, flags=re.IGNORECASE)
+        if doi:
+            fields["doi"] = doi.rstrip(" .)")
+        working = working[:doi_match.start()] + working[doi_match.end():]
+
+    for raw_url in re.findall(r"https?://\S+", working):
+        cleaned_url = raw_url.rstrip(" .)")
+        if re.match(r"^https?://doi\.org/", cleaned_url, re.IGNORECASE):
+            if "doi" not in fields:
+                fields["doi"] = re.sub(r"^https?://doi\.org/", "", cleaned_url, flags=re.IGNORECASE)
+            working = working.replace(raw_url, "")
+            continue
+        if "url" not in fields:
+            fields["url"] = cleaned_url
+        else:
+            warnings.append(f"Additional URL not mapped into BibTeX fields: {cleaned_url}")
+        working = working.replace(raw_url, "")
+
+    for label, url in re.findall(r"\[([^\]]+)\]\((https?://[^)]+)\)", working):
+        cleaned_url = url.strip()
+        if re.match(r"^https?://doi\.org/", cleaned_url, re.IGNORECASE):
+            if "doi" not in fields:
+                fields["doi"] = re.sub(r"^https?://doi\.org/", "", cleaned_url, flags=re.IGNORECASE)
+        elif "url" not in fields:
+            fields["url"] = cleaned_url
+        else:
+            warnings.append(f"Additional URL not mapped into BibTeX fields: {cleaned_url}")
+        working = working.replace(f"[{label}]({url})", label)
+
+    isbn_match = re.search(r"(?i)\bisbn\s*:?\s*([0-9xX\-]+)", working)
+    if isbn_match:
+        fields["isbn"] = isbn_match.group(1)
+        working = working[:isbn_match.start()] + working[isbn_match.end():]
+
+    working = re.sub(r"\s+", " ", working).strip()
+    working = re.sub(r"\s+([.,;:])", r"\1", working)
+    return working.strip(), fields, warnings
+
+
+def _extract_leading_author_year(text: str) -> tuple[str, str, str, list[str]]:
+    warnings: list[str] = []
+    match = re.match(
+        r"^(?P<authors>.+?)\s*\((?P<year>(?:\[\d{4}\]\s*)?\d{4}[a-z]?)\)\.\s*(?P<rest>.+)$",
+        text,
+    )
+    if not match:
+        warnings.append("Could not confidently parse leading author/year segment.")
+        return "", "", text.strip(), warnings
+
+    authors = match.group("authors").strip().rstrip(",")
+    year_raw = match.group("year").strip()
+    rest = match.group("rest").strip()
+    year_match = re.search(r"(\d{4})([a-z]?)$", year_raw)
+    year = year_match.group(1) if year_match else ""
+    if year_raw.startswith("["):
+        original_year = re.search(r"\[(\d{4})\]", year_raw)
+        if original_year:
+            warnings.append(f"Original publication year retained only in raw reference: {original_year.group(1)}")
+    return authors, year, rest, warnings
+
+
+def _extract_quoted_title(text: str) -> tuple[str, str]:
+    match = re.match(r'^"([^"]+)"\.?\s*(.*)$', text)
+    if not match:
+        return "", text
+    return match.group(1).strip().rstrip("."), match.group(2).strip()
+
+
+def _extract_italic_title(text: str) -> tuple[str, str]:
+    match = re.search(r"\*([^*]+)\*", text)
+    if not match:
+        return "", text
+    title = match.group(1).strip().rstrip(".")
+    before = text[:match.start()].strip(" ,.")
+    after = text[match.end():].strip()
+    rest = " ".join(part for part in [before, after] if part).strip()
+    return title, rest
+
+
+def _split_location_publisher(text: str) -> tuple[str, str]:
+    match = re.search(r"(?P<location>[^.]+?):\s*(?P<publisher>[^.]+)$", text)
+    if not match:
+        return "", text.strip(" .")
+    return match.group("location").strip(), match.group("publisher").strip()
+
+
+def _normalize_page_range(text: str) -> str:
+    text = text.replace("–", "--")
+    return re.sub(r"(?<=\w)-(?=\w)", "--", text)
+
+
+def _parse_edition(text: str) -> tuple[str, str]:
+    match = re.search(r"(?i)(\d+)(?:st|nd|rd|th)\s+ed\.", text)
+    if not match:
+        return "", text
+    edition = match.group(1)
+    cleaned = (text[:match.start()] + text[match.end():]).strip(" ,.")
+    return edition, cleaned
+
+
+def _parse_volume_issue_pages(text: str) -> dict[str, str]:
+    fields: dict[str, str] = {}
+    cleaned = text.strip(" ,.")
+
+    match = re.search(
+        r"(?P<volume>\d+[A-Za-z]?)\s*(?:\((?P<number>[^)]+)\))?\s*[:;,]\s*(?P<pages>[A-Z]?\d+\s*(?:--|-|–)\s*[A-Z]?\d+)$",
+        cleaned,
+    )
+    if match:
+        fields["volume"] = match.group("volume").strip()
+        if match.group("number"):
+            fields["number"] = match.group("number").strip()
+        fields["pages"] = _normalize_page_range(match.group("pages").strip())
+        return fields
+
+    match = re.search(
+        r"(?P<volume>\d+[A-Za-z]?)\s*(?:\((?P<number>[^)]+)\))?$",
+        cleaned,
+    )
+    if match:
+        fields["volume"] = match.group("volume").strip()
+        if match.group("number"):
+            fields["number"] = match.group("number").strip()
+
+    pages_match = re.search(r"(?i)\bpp?\.\s*([A-Z]?\d+\s*(?:--|-|–)\s*[A-Z]?\d+)$", cleaned)
+    if pages_match:
+        fields["pages"] = _normalize_page_range(pages_match.group(1).strip())
+
+    return fields
+
+
+def _entry_richness(entry: BibliographyEntry) -> int:
+    score = 0
+    for value in [entry.authors, entry.date, entry.title, *entry.fields.values()]:
+        if value:
+            score += len(value)
+    return score
+
+
+def _merge_entry_fields(preferred: BibliographyEntry, candidate: BibliographyEntry) -> BibliographyEntry:
+    merged = BibliographyEntry(
+        key=preferred.key,
+        entry_type=preferred.entry_type,
+        authors=preferred.authors or candidate.authors,
+        date=preferred.date or candidate.date,
+        title=preferred.title or candidate.title,
+        fields=preferred.fields.copy(),
+        raw_items=preferred.raw_items[:] + [item for item in candidate.raw_items if item not in preferred.raw_items],
+        warnings=preferred.warnings[:] + [w for w in candidate.warnings if w not in preferred.warnings],
+    )
+
+    for field_name, value in candidate.fields.items():
+        if field_name not in merged.fields or len(value) > len(merged.fields[field_name]):
+            merged.fields[field_name] = value
+
+    if _entry_richness(candidate) > _entry_richness(preferred):
+        merged.entry_type = candidate.entry_type
+        if candidate.authors:
+            merged.authors = candidate.authors
+        if candidate.date:
+            merged.date = candidate.date
+        if candidate.title:
+            merged.title = candidate.title
+
+    return merged
+
+
+def parse_reference_item(raw_item: str) -> BibliographyEntry:
+    core_text, extra_fields, warnings = _extract_reference_extras(raw_item)
+    authors, year, rest, year_warnings = _extract_leading_author_year(core_text)
+    warnings.extend(year_warnings)
+
+    if not authors:
+        no_year_match = re.match(r'^(?P<authors>.+?)\s+"(?P<title>[^"]+)"\.?\s*(?P<rest>.*)$', core_text)
+        if no_year_match:
+            authors = no_year_match.group("authors").strip().rstrip(".")
+            rest = f'"{no_year_match.group("title").strip()}" {no_year_match.group("rest").strip()}'.strip()
+
+    title = ""
+    entry_type = "misc"
+    fields: dict[str, str] = {}
+
+    quoted_title, remainder = _extract_quoted_title(rest)
+    if quoted_title:
+        title = quoted_title
+        if remainder.startswith("In "):
+            entry_type = "incollection"
+            container = remainder[3:].strip()
+
+            editor_match = re.match(r"(.+?)\s*\((eds?\.|trans\.)\),\s*(.*)$", container, re.IGNORECASE)
+            if editor_match:
+                fields["editor"] = editor_match.group(1).strip()
+                container = editor_match.group(3).strip()
+
+            booktitle, after_booktitle = _extract_italic_title(container)
+            if booktitle:
+                fields["booktitle"] = booktitle
+                container = after_booktitle
+            else:
+                split = container.split(".", 1)
+                fields["booktitle"] = split[0].strip()
+                container = split[1].strip() if len(split) > 1 else ""
+
+            pages_match = re.search(r"(?i)\bpp?\.\s*([A-Z]?\d+\s*(?:--|-|–)\s*[A-Z]?\d+)", container)
+            if pages_match:
+                fields["pages"] = _normalize_page_range(pages_match.group(1))
+                container = container.replace(pages_match.group(0), "").strip(" ,.")
+
+            location, publisher = _split_location_publisher(container)
+            if location:
+                fields["location"] = location
+            if publisher:
+                fields["publisher"] = publisher
+            elif container:
+                fields["note"] = container.strip(" .")
+        elif "*" in remainder:
+            entry_type = "article"
+            journal, suffix = _extract_italic_title(remainder)
+            if journal:
+                fields["journaltitle"] = journal
+            vol_issue_pages = _parse_volume_issue_pages(suffix)
+            fields.update(vol_issue_pages)
+            leftover = suffix
+            if vol_issue_pages.get("pages"):
+                leftover = re.sub(
+                    r".*?(?:[A-Z]?\d+\s*(?:--|-|–)\s*[A-Z]?\d+)\.?\s*$",
+                    "",
+                    suffix,
+                ).strip(" ,.")
+            if not vol_issue_pages and suffix:
+                fields["note"] = suffix.strip(" .")
+        else:
+            entry_type = "misc"
+            fields["note"] = remainder.strip(" .")
+    else:
+        italic_title, remainder = _extract_italic_title(rest)
+        if italic_title:
+            entry_type = "book"
+            title = italic_title
+
+            edition, remainder = _parse_edition(remainder)
+            if edition:
+                fields["edition"] = edition
+
+            volume_match = re.search(r"(?i)\bvol\.\s*([0-9]+)", remainder)
+            if volume_match:
+                fields["volume"] = volume_match.group(1)
+                remainder = remainder.replace(volume_match.group(0), "").strip(" ,.")
+
+            series_match = re.match(r"([^.;]+Series)\.?\s*(.*)$", remainder)
+            if series_match:
+                fields["series"] = series_match.group(1).strip()
+                remainder = series_match.group(2).strip()
+
+            location, publisher = _split_location_publisher(remainder)
+            if location:
+                fields["location"] = location
+            if publisher:
+                fields["publisher"] = publisher
+            elif remainder:
+                publisher_guess = remainder.strip(" .")
+                if publisher_guess:
+                    fields["publisher"] = publisher_guess
+        else:
+            entry_type = "misc"
+            title = rest.strip(" .")
+
+    if not title:
+        warnings.append("Could not confidently isolate a title; falling back to raw remainder.")
+        title = rest.strip(" .") or raw_item
+
+    if re.search(r"(?i)\bmanuscript\b|\bunpublished manuscript\b", raw_item):
+        fields["note"] = fields.get("note") or "Manuscript"
+        if entry_type == "book":
+            entry_type = "misc"
+    elif re.search(r"(?i)\bpdf\b|\bauthor-hosted\b|\bsource pdf used\b", raw_item) and "url" in extra_fields:
+        fields.setdefault("note", "Online source")
+
+    fields.update(extra_fields)
+
+    author_hint = authors.split(" and ", 1)[0]
+    if "," in author_hint:
+        author_hint = author_hint.split(",", 1)[0]
+    else:
+        author_hint = author_hint.split()[-1] if author_hint.split() else "ref"
+    year_hint = year or "nd"
+    key = f"{_slugify(author_hint, max_parts=2)}-{year_hint}-{_slugify(title, max_parts=5)}"
+
+    return BibliographyEntry(
+        key=key,
+        entry_type=entry_type,
+        authors=authors,
+        date=year,
+        title=title,
+        fields=fields,
+        raw_items=[raw_item],
+        warnings=warnings,
+    )
+
+
+def build_bibliography_entries(items: list[str]) -> list[BibliographyEntry]:
+    merged: dict[str, BibliographyEntry] = {}
+    identities: dict[str, str] = {}
+
+    for raw_item in items:
+        parsed = parse_reference_item(raw_item)
+        author_hint = parsed.authors.split(" and ", 1)[0]
+        if "," in author_hint:
+            author_hint = author_hint.split(",", 1)[0]
+        else:
+            author_hint = author_hint.split()[-1] if author_hint.split() else "ref"
+        identity = _normalize_reference_identity(
+            f"{author_hint} {parsed.date} {parsed.title}"
+        )
+
+        if identity in identities:
+            existing_key = identities[identity]
+            merged[existing_key] = _merge_entry_fields(merged[existing_key], parsed)
+            continue
+
+        candidate_key = parsed.key
+        suffix = ord("b")
+        while candidate_key in merged:
+            candidate_key = f"{parsed.key}-{chr(suffix)}"
+            suffix += 1
+        parsed.key = candidate_key
+        identities[identity] = candidate_key
+        merged[candidate_key] = parsed
+
+    return [merged[key] for key in sorted(merged)]
+
+
+def _escape_bibtex_value(value: str) -> str:
+    value = value.replace("\\", "\\\\")
+    value = value.replace("{", "\\{").replace("}", "\\}")
+    value = value.replace("%", "\\%").replace("#", "\\#")
+    value = re.sub(r"\s+", " ", value).strip()
+    return value
+
+
+def render_bibliography(entries: list[BibliographyEntry]) -> str:
+    field_order = [
+        "author",
+        "editor",
+        "title",
+        "journaltitle",
+        "booktitle",
+        "date",
+        "edition",
+        "series",
+        "volume",
+        "number",
+        "pages",
+        "location",
+        "publisher",
+        "doi",
+        "isbn",
+        "url",
+        "note",
+    ]
+
+    chunks: list[str] = [
+        "% Auto-generated by shared/tools/md_to_typst.py from markdown References sections.",
+        "% Review comments and raw source lines are preserved here to avoid silent metadata loss.",
+        "",
+    ]
+
+    for entry in entries:
+        for raw in entry.raw_items:
+            chunks.append(f"% Raw: {raw}")
+        for warning in entry.warnings:
+            chunks.append(f"% WARNING: {warning}")
+
+        chunks.append(f"@{entry.entry_type}{{{entry.key},")
+        chunks.append(f"  author = {{{{{_escape_bibtex_value(entry.authors)}}}}},")
+        chunks.append(f"  title = {{{{{_escape_bibtex_value(entry.title)}}}}},")
+        if entry.date:
+            chunks.append(f"  date = {{{_escape_bibtex_value(entry.date)}}},")
+
+        for field_name in field_order:
+            if field_name in {"author", "title", "date"}:
+                continue
+            value = entry.fields.get(field_name)
+            if value:
+                chunks.append(f"  {field_name} = {{{_escape_bibtex_value(value)}}},")
+
+        if chunks[-1].endswith(","):
+            chunks[-1] = chunks[-1][:-1]
+        chunks.append("}")
+        chunks.append("")
+
+    return "\n".join(chunks).rstrip() + "\n"
+
+
+# ---------------------------------------------------------------------------
 # Core conversion
 # ---------------------------------------------------------------------------
 
@@ -776,7 +1379,7 @@ def strip_leading_title_block_from_markdown(text: str) -> str:
     return text.lstrip()
 
 
-def wrap_in_template(body: str, cfg: Config) -> str:
+def wrap_in_template(body: str, cfg: Config, bibliography_relpath: str | None = None) -> str:
     """Wrap converted body in a typst document using the template."""
     template_path = cfg.template_path
     rel_template = os.path.relpath(
@@ -811,7 +1414,13 @@ def wrap_in_template(body: str, cfg: Config) -> str:
 )
 
 """
-    return header + body
+    bibliography_block = ""
+    if bibliography_relpath:
+        bibliography_block = (
+            "\n#pagebreak(weak: true)\n"
+            f'#bibliography("{bibliography_relpath}", title: [References], full: true)\n'
+        )
+    return header + body + bibliography_block
 
 
 # ---------------------------------------------------------------------------
@@ -840,6 +1449,12 @@ def build_arg_parser() -> argparse.ArgumentParser:
         metavar="FILE",
         help=f"Path to the shared Typst template. Default: {DEFAULT_CONFIG.template_path}",
     )
+    p.add_argument(
+        "--bibliography", "-b",
+        metavar="FILE",
+        help="Output bibliography file generated from markdown References sections. "
+             "Defaults to OUTPUT with a .bib suffix.",
+    )
     p.add_argument("--title", help="Paper title.")
     p.add_argument("--subtitle", help="Paper subtitle.")
     p.add_argument("--author", help="Author name.")
@@ -849,6 +1464,11 @@ def build_arg_parser() -> argparse.ArgumentParser:
         "--no-toc",
         action="store_true",
         help="Suppress table of contents.",
+    )
+    p.add_argument(
+        "--no-bibliography",
+        action="store_true",
+        help="Keep markdown References sections in the Typst body and skip generated bibliography output.",
     )
     p.add_argument(
         "--list-rules",
@@ -863,12 +1483,14 @@ def parse_args_into_config(args: argparse.Namespace) -> Config:
         input_files=DEFAULT_CONFIG.input_files[:],
         output_path=DEFAULT_CONFIG.output_path,
         template_path=DEFAULT_CONFIG.template_path,
+        bibliography_path=DEFAULT_CONFIG.bibliography_path,
         title=DEFAULT_CONFIG.title,
         subtitle=DEFAULT_CONFIG.subtitle,
         author=DEFAULT_CONFIG.author,
         date=DEFAULT_CONFIG.date,
         abstract=DEFAULT_CONFIG.abstract,
         show_toc=DEFAULT_CONFIG.show_toc,
+        emit_bibliography=DEFAULT_CONFIG.emit_bibliography,
     )
     if args.input:
         cfg.input_files = args.input
@@ -876,6 +1498,8 @@ def parse_args_into_config(args: argparse.Namespace) -> Config:
         cfg.output_path = args.output
     if args.template:
         cfg.template_path = args.template
+    if args.bibliography:
+        cfg.bibliography_path = args.bibliography
     if args.title:
         cfg.title = args.title
     if args.subtitle:
@@ -888,6 +1512,10 @@ def parse_args_into_config(args: argparse.Namespace) -> Config:
         cfg.abstract = args.abstract
     if args.no_toc:
         cfg.show_toc = False
+    if args.no_bibliography:
+        cfg.emit_bibliography = False
+    if not args.bibliography:
+        cfg.bibliography_path = _derive_bibliography_path(cfg.output_path)
     return cfg
 
 
@@ -934,12 +1562,31 @@ def main(argv: list[str] | None = None) -> int:
 
     body_markdown = strip_leading_title_block_from_markdown(raw)
     body_markdown = strip_abstract_section_from_markdown(body_markdown)
+    bibliography_relpath: str | None = None
+
+    if cfg.emit_bibliography:
+        body_markdown, reference_items = extract_references_from_markdown(body_markdown)
+        if reference_items:
+            entries = build_bibliography_entries(reference_items)
+            bib_path = Path(cfg.bibliography_path)
+            bib_path.parent.mkdir(parents=True, exist_ok=True)
+            bib_path.write_text(render_bibliography(entries), encoding="utf-8")
+            bibliography_relpath = os.path.relpath(
+                str(bib_path),
+                os.path.dirname(cfg.output_path),
+            )
+            print(
+                f"Generated bibliography: {cfg.bibliography_path} "
+                f"({len(entries)} unique entries from {len(reference_items)} reference items)"
+            )
+        else:
+            print("No markdown References sections found; skipping bibliography generation.")
 
     print("Converting markdown to typst...")
     converted = convert_markdown(body_markdown)
 
     print("Wrapping in template...")
-    output = wrap_in_template(converted, cfg)
+    output = wrap_in_template(converted, cfg, bibliography_relpath=bibliography_relpath)
 
     out_path = Path(cfg.output_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)

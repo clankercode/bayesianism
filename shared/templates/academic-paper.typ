@@ -21,6 +21,7 @@
 // show-toc       : bool    — Include a table of contents. Default: true.
 // toc-depth      : int     — Depth of the table of contents. Default: 3.
 // number-headings: bool    — Auto-number headings. Default: false.
+// abstract-width : relative — Width of the abstract panel. Default: 92%.
 // margin-x       : length  — Left/right margin (symmetric). Default: 25mm.
 // margin-top     : length  — Top margin. Default: 30mm.
 // margin-bot     : length  — Bottom margin. Default: 30mm.
@@ -67,6 +68,7 @@
   show-toc: true,
   toc-depth: 3,
   number-headings: false,
+  abstract-width: 92%,
   margin-x: 25mm,
   margin-top: 30mm,
   margin-bot: 30mm,
@@ -165,10 +167,10 @@
 
   show heading.where(level: 3): it => {
     set par(first-line-indent: 0em)
-    v(1.2em, weak: true)
+    v(1.3em, weak: true)
     block(
-      below: 0.5em,
-      above: 1.2em,
+      below: 0.65em,
+      above: 1.3em,
       {
         set text(size: 11.5pt, weight: "bold", fill: rgb("#30465f"))
         it
@@ -178,12 +180,12 @@
 
   show heading.where(level: 4): it => {
     set par(first-line-indent: 0em)
-    v(0.8em, weak: true)
+    v(1em, weak: true)
     block(
-      below: 0.3em,
-      above: 0.8em,
+      below: 0.55em,
+      above: 1em,
       {
-        set text(size: 11pt, weight: "bold", style: "italic", fill: luma(55))
+        set text(size: 11pt, weight: "bold", style: "italic", fill: luma(50))
         it
       },
     )
@@ -334,15 +336,17 @@
   // Title block
   // ------------------------------------------------------------------
   {
-    set par(first-line-indent: 0em)
+    set par(first-line-indent: 0em, justify: false)
     align(center,
       block(
-        width: 88%,
+        width: 94%,
         [
       #v(0.6cm)
       #line(length: 24%, stroke: 1.4pt + accent)
       #v(0.8em)
-      #text(size: 22pt, weight: "bold", fill: accent, title)
+      #set par(justify: false)
+      #set text(hyphenate: false)
+      #text(size: 20pt, weight: "bold", fill: accent, title)
       #if subtitle != "" {
         v(0.45em)
         text(size: 12.5pt, style: "italic", fill: accent-soft, subtitle)
@@ -366,7 +370,7 @@
     set par(first-line-indent: 0em)
     align(center,
       block(
-        width: 85%,
+        width: abstract-width,
         fill: panel-fill,
         stroke: 0.6pt + panel-stroke,
         inset: (x: 14pt, y: 12pt),

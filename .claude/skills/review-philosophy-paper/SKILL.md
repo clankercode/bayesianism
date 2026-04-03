@@ -89,6 +89,9 @@ If the paper includes both formal arguments and computational demonstrations (sc
 - **Tone:** Is the tone sympathetic and rigorous throughout? Flag any passages that sound dismissive, sarcastic, or triumphalist.
 - **Hedging:** Is hedging proportional? Too much hedging sounds unconfident; too little sounds dogmatic. The paper should state conclusions firmly when the argument supports them and hedge appropriately where it does not.
 - **Structure:** Does the paper flow logically? Are transitions between sections clear? Does the reader always know where they are in the overall argument?
+- **Rendering:** Check for presentation defects that change meaning or professionalism: unwrapped math, degraded Typst conversion, malformed tables/lists/headings, or markdown that will not typeset cleanly.
+
+**Delegate for detailed analysis:** Invoke the `paper-formatting-checker` skill when a draft contains substantial math, is being prepared for Typst conversion, or appears to have formatting/rendering defects.
 
 ## Output Format
 
@@ -122,6 +125,7 @@ List which specialist skills should be invoked for deeper analysis, with specifi
 - `quote-checker` on [specific section]
 - `bayesian-reviewer` on [specific argument]
 - `argument-reasoning-checker` on [specific reasoning chain]
+- `paper-formatting-checker` on [specific section or assembled draft]
 
 ### Recommendation
 One of:

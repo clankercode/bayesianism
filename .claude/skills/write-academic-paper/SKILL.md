@@ -301,12 +301,12 @@ CITATION DISCIPLINE:
 
 ## Phase 7: Review Round 1
 
-**Skills:** `bayesian-reviewer`, `quote-checker`, `math-proof-checker`, `argument-reasoning-checker`, `citation-checker` -- all deployed in **parallel**.
+**Skills:** `bayesian-reviewer`, `quote-checker`, `math-proof-checker`, `argument-reasoning-checker`, `citation-checker`, `paper-formatting-checker` -- all deployed in **parallel**.
 
 **Input:** Complete draft from Phase 5, computational demos from Phase 6.
 
 **Process:**
-Deploy ALL five reviewer skills simultaneously on the complete draft. Each reviewer has a different focus:
+Deploy ALL six reviewer skills simultaneously on the complete draft. Each reviewer has a different focus:
 
 1. **`bayesian-reviewer`** -- Does the paper engage with the strongest Bayesian positions? Would a sophisticated Bayesian accept the characterization of their view? Are known defenses addressed?
 
@@ -318,9 +318,11 @@ Deploy ALL five reviewer skills simultaneously on the complete draft. Each revie
 
 5. **`citation-checker`** -- Are all CITATION_NEEDED markers resolved? Are bibliographic details complete? Do DOIs resolve?
 
+6. **`paper-formatting-checker`** -- Does the markdown render cleanly? Are formulas wrapped correctly? Does the Typst output contain degraded math or other presentation defects?
+
 **Subagent dispatch pattern:**
 ```
-Invoke all five reviewers in parallel, each reviewing the complete draft:
+Invoke all six reviewers in parallel, each reviewing the complete draft:
 
 Reviewer 1 (bayesian-reviewer):
   "Review the complete draft at papers/<slug>/paper/ for Bayesian
@@ -344,6 +346,11 @@ Reviewer 4 (argument-reasoning-checker):
 Reviewer 5 (citation-checker):
   "Resolve all CITATION_NEEDED markers and verify bibliographic
    completeness in papers/<slug>/paper/*.md."
+
+Reviewer 6 (paper-formatting-checker):
+  "Check papers/<slug>/paper/*.md and the assembled Typst output for
+   unwrapped math, degraded conversions, and render-affecting
+   formatting defects. Fix markdown first where possible."
 ```
 
 **Artifacts:**
@@ -352,6 +359,7 @@ Reviewer 5 (citation-checker):
 - `papers/<paper-slug>/paper/REVIEW-math.md`
 - `papers/<paper-slug>/paper/REVIEW-argument.md`
 - `papers/<paper-slug>/paper/REVIEW-citations.md`
+- `papers/<paper-slug>/paper/REVIEW-formatting.md`
 
 **Decision gate -- STRUCTURAL SOUNDNESS:**
 - **Proceed to revision** if: Reviews identify fixable issues (MODERATE or MINOR severity). No reviewer found CRITICAL structural problems.
@@ -420,7 +428,7 @@ INSTRUCTIONS:
 **Input:** Revised draft from Phase 8.
 
 **Process:**
-1. Invoke `review-philosophy-paper` for a comprehensive assessment of the revised draft. This skill orchestrates its own multi-phase review (argument structure, math, quotes, Bayesian steelmanning, prose).
+1. Invoke `review-philosophy-paper` for a comprehensive assessment of the revised draft. This skill orchestrates its own multi-phase review (argument structure, math, quotes, Bayesian steelmanning, prose, and rendering/presentation).
 2. Additionally, re-run any individual reviewer that found CRITICAL issues in Round 1, targeting the revised sections specifically.
 3. Compare Round 2 findings with Round 1 to verify issues were addressed and no new CRITICAL issues were introduced.
 
@@ -472,6 +480,7 @@ INSTRUCTIONS:
    - Check that math renders correctly
    - Check page breaks and section flow
    - Check that the table of contents is accurate
+   - Re-run `paper-formatting-checker` if the generated Typst or PDF exposes conversion defects not obvious in markdown
 
 5. Fix any typesetting issues by adjusting the markdown source or template, then reconvert and recompile.
 
@@ -570,7 +579,7 @@ Use `superpowers:dispatching-parallel-agents` or parallel Agent tool calls where
 | 4. Critical Pre-Review | `steelman-generator`, `debate-tree-builder` | `literature-researcher` |
 | 5. Writing | `write-philosophy-paper` | -- |
 | 6. Computational Demos | `computational-demo-builder` | -- |
-| 7. Review Round 1 | `bayesian-reviewer`, `quote-checker`, `math-proof-checker`, `argument-reasoning-checker`, `citation-checker` | -- |
+| 7. Review Round 1 | `bayesian-reviewer`, `quote-checker`, `math-proof-checker`, `argument-reasoning-checker`, `citation-checker`, `paper-formatting-checker` | -- |
 | 8. Revision | `write-philosophy-paper` | `citation-checker` |
 | 9. Review Round 2 | `review-philosophy-paper` | Any specialist reviewer as needed |
 | 10. Typesetting | (tools, not skills) | -- |

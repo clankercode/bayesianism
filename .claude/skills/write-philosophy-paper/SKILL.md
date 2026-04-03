@@ -175,6 +175,7 @@ After drafting, the output can be reviewed by these existing project skills:
 - **math-proof-checker** for formal derivations
 - **argument-reasoning-checker** for logical structure and proportionality
 - **quote-checker** for citation accuracy
+- **paper-formatting-checker** for unwrapped math, markdown/Typst rendering issues, and other presentation defects that can change meaning
 
 ## Common Mistakes
 
