@@ -307,3 +307,112 @@
 | 2    | 6         | 4     | 2               | 0                   |
 | 3    | 4         | 2     | 0               | 2 (books)           |
 | **Total** | **16** | **12** | **2**        | **2**               |
+
+## 2026-04-03 -- Batch download: Evidence-Individuation paper missing cited sources
+
+**Query:** Download all 15 sources cited in the Evidence Individuation paper but not yet in shared/resources/.
+
+**Method:** Extracted all References sections from paper/0*.md, cross-referenced against existing PDFs in shared/resources/, identified 15 missing sources.
+
+### Results
+
+| # | Source | Method | Result | File |
+|---|--------|--------|--------|------|
+| 1 | Feldman (2009) "Evidentialism, Higher-Order Evidence" | Sci-Hub DOI 10.3366/E1742360009000781 | **SUCCESS** — 17pp | Feldman2009_EvidentialismDisagreement.pdf |
+| 2 | Kelly (2010) "Peer Disagreement" book chapter | Rutgers hosted PDF | **SUCCESS** — 64pp | Kelly2010_PeerDisagreement.pdf |
+| 3 | Stegenga (2011) *Multimodal Evidence* PhD diss | eScholarship noSplash URL w/ browser UA | **SUCCESS** — 246pp | Stegenga2011_MultimodalEvidence.pdf |
+| 4 | Carnap (1950) *Logical Foundations of Probability* | fitelson.org hosted scan | **SUCCESS** — 365pp (scanned) | Carnap1950_LogicalFoundationsProbability.pdf |
+| 5 | Glymour (1980) *Theory and Evidence* (full book) | Exhaustive search: LibGen, Anna's Archive (blocked), web search | **NOT FOUND FREE** — IA borrow only | N/A |
+| 5a | Glymour (1980) "Why I Am Not a Bayesian" (key chapter) | fitelson.org | **SUCCESS** — 16pp | Glymour1980_WhyNotBayesian.pdf |
+| 6 | Spirtes, Glymour & Scheines (2000) *CPS* 2ed | CMU CS dept hosted PDF | **SUCCESS** — 546pp | SpirtesGlymourScheines2000_CausationPredictionSearch.pdf |
+| 7 | Titelbaum (2022) *Fund. Bayesian Epistemology* Vol 1 | fitelson.org (OUP sourced) | **SUCCESS** — 546pp | Titelbaum2022_FundamentalsBayesianEpistemology1.pdf |
+| 8 | Dawid (1982) "Well-Calibrated Bayesian" | Sci-Hub DOI 10.1080/01621459.1982.10477856 | **SUCCESS** — 7pp | Dawid1982_WellCalibratedBayesian.pdf |
+| 9 | Ramsey (1926) "Truth and Probability" | fitelson.org | **SUCCESS** — 41pp | Ramsey1926_TruthAndProbability.pdf |
+| 10 | Bikhchandani et al (1992) "Informational Cascades" | Sci-Hub DOI 10.1086/261849 | **SUCCESS** — 35pp | Bikhchandani1992_InformationalCascades.pdf |
+| 11 | Walsh et al (1979) "Twin Quasars / Grav Lens" | Sci-Hub DOI 10.1038/279381a0 | **SUCCESS** — 4pp | Walsh1979_TwinQuasarsGravLens.pdf |
+| 12 | Edwards, Lindman & Savage (1963) "Bayesian Psych" | Sci-Hub DOI 10.1037/h0044139 | **SUCCESS** — 50pp | EdwardsLindmanSavage1963_BayesianPsychological.pdf |
+| 13 | Hutter (2005) *Universal AI* | Author's website (hutter1.net) | **SUCCESS** — 397pp | Hutter2005_UniversalAI.pdf |
+| 14 | Bishop (2013) "Model-Based ML" | Sci-Hub DOI 10.1098/rsta.2012.0222 | **SUCCESS** — 17pp | Bishop2013_ModelBasedML.pdf |
+| 15 | Joyce (2010) "Imprecise Credences" | Sci-Hub DOI 10.1111/j.1520-8583.2010.00194.x | **SUCCESS** — 43pp | Joyce2010_ImpreciseCredences.pdf |
+
+### Summary
+
+| Status | Count |
+|--------|-------|
+| Downloaded (full text) | 14 |
+| Downloaded (key chapter only) | 1 (Glymour 1980 — "Why I Am Not a Bayesian" chapter) |
+| Not freely available (full book) | 1 (Glymour 1980 — *Theory and Evidence*; IA borrow only) |
+
+### Notes on Glymour (1980)
+
+The full book *Theory and Evidence* by Clark Glymour (Princeton University Press, 1980, 382pp, ISBN 069107240X / 0691100772) was not found on LibGen, Anna's Archive, Sci-Hub, or any open-access repository. The Internet Archive has it for 1-hour borrow only: https://archive.org/details/theoryevidence0000clar. The most commonly cited chapter ("Why I Am Not a Bayesian") was obtained from fitelson.org.
+
+### Notes on Titelbaum (2022)
+
+Only Vol. 1 was obtained. Vol. 2 (*Arguments, Challenges, Alternatives*) was not found free. The paper cites "Vols. 1-2" but the specific claims cited appear to be in Vol. 1.
+
+### Note on Sci-Hub access pattern
+
+Sci-Hub now returns an HTML landing page (with CAPTCHA/altcha challenge) when accessing by DOI. The actual PDF URL is embedded in a `<meta name="citation_pdf_url">` tag. The pattern is: fetch the DOI page, extract the `citation_pdf_url` content attribute, prepend `https://sci-hub.st` if the path is relative, then fetch the PDF directly.
+
+## 2026-04-03 -- Searching for: Greaves & Wallace (2006) "Justifying Conditionalization"
+
+**Query:** Greaves & Wallace (2006) "Justifying Conditionalization: Conditionalization Maximizes Expected Epistemic Utility." *Mind* 115(459): 607-632. DOI: 10.1093/mind/fzl607.
+
+**Search terms used:**
+- `Greaves Wallace 2006 "Justifying Conditionalization" Mind PDF`
+
+**Sources checked:**
+
+| Source | URL | Result |
+|--------|-----|--------|
+| Web search | Google | Found multiple sources including Oxford author page, PhilSci-Archive, Fitelson's course page, Semantic Scholar, PhilPapers, JSTOR |
+| Oxford author page (David Wallace) | `https://users.ox.ac.uk/~mert2255/papers/conditionalization.pdf` | **SUCCESS** -- 270KB PDF, 6 pages. Preprint version dated February 26, 2005. Correct authors, title, abstract. |
+| PhilSci-Archive | `https://philsci-archive.pitt.edu/2212/` | Also available (not downloaded) |
+| Fitelson course page | `https://fitelson.org/current/G&W.pdf` | Also available (not downloaded) |
+
+**Result:** Found author preprint PDF from David Wallace's Oxford page. Verified: correct title, authors (Hilary Greaves, Rutgers; David Wallace, Magdalen College Oxford), abstract matches. Preprint version (Feb 2005) of the published Mind 2006 article.
+
+**Saved as:** `shared/resources/GreavesWallace2006_JustifyingConditionalization.pdf`
+
+---
+
+## 2026-04-03 -- Searching for: Strevens (2006) "The Bayesian Approach to the Philosophy of Science"
+
+**Query:** Strevens (2006) "The Bayesian Approach to the Philosophy of Science." In D. Borchert (ed.), *Encyclopedia of Philosophy*, 2nd ed. Macmillan.
+
+**Search terms used:**
+- `Strevens 2006 "Bayesian Approach to the Philosophy of Science" Encyclopedia of Philosophy PDF`
+
+**Sources checked:**
+
+| Source | URL | Result |
+|--------|-----|--------|
+| Web search | Google | Found PhilPapers entry, Strevens's NYU homepage, ResearchGate, Encyclopedia.com |
+| Strevens NYU homepage | `https://strevens.org/research/simplexuality/Bayes.pdf` | **SUCCESS** -- 132KB PDF, 6 pages. Confirmed: title "The Bayesian Approach to the Philosophy of Science" by Michael Strevens, "For the *Macmillan Encyclopedia of Philosophy*, second edition." |
+
+**Result:** Found author-hosted PDF from Strevens's NYU page. Verified: correct title, author, publication context matches (Macmillan Encyclopedia of Philosophy, 2nd ed).
+
+**Saved as:** `shared/resources/Strevens2006_BayesianApproachPhilSci.pdf`
+
+---
+
+## 2026-04-03 -- Searching for: Hartmann & Sprenger (2010) "Bayesian Epistemology"
+
+**Query:** Hartmann & Sprenger (2010) "Bayesian Epistemology." In Bernecker & Pritchard (eds.), *Routledge Companion to Epistemology*.
+
+**Search terms used:**
+- `Hartmann Sprenger 2010 "Bayesian Epistemology" Routledge Companion Epistemology PDF`
+
+**Sources checked:**
+
+| Source | URL | Result |
+|--------|-----|--------|
+| Web search | Google | Found LMU Munich repository, PhilPapers, Hartmann's homepage, laeuferpaar.de, Academia.edu |
+| Hartmann homepage (2016 revision) | `http://www.stephanhartmann.org/wp-content/uploads/2014/07/HartmannSprenger_BayesEpis.pdf` | Downloaded 220KB PDF -- but dated November 29, 2016 (revised version, not the original 2010 publication) |
+| laeuferpaar.de (Sprenger's site) | `https://www.laeuferpaar.de/Papers/BayesianEpistemology.pdf` | **SUCCESS** -- 210KB PDF, dated February 2, 2010. This is the version matching the publication date. |
+| LMU Munich repository | `https://epub.ub.uni-muenchen.de/20695/` | Also available (not downloaded) |
+
+**Result:** Found the 2010 version from Sprenger's website. Verified: correct title "BAYESIAN EPISTEMOLOGY", correct authors (Stephan Hartmann and Jan Sprenger), dated February 2, 2010 (matches publication year). Replaced the initially downloaded 2016 revision with this original version.
+
+**Saved as:** `shared/resources/HartmannSprenger2010_BayesianEpistemology.pdf`

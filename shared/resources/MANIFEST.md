@@ -172,3 +172,66 @@ curl -L -o Christensen1983_GlymourEvidentialRelevance.pdf "https://sci-hub.st/st
 curl -L -o SterkenburgDeHeide2022_OpenMindedBayesianism.pdf "https://sci-hub.st/storage/2024/8624/0c454ffd4d951c22b45ca5d2bff6a7c0/sterkenburg2021.pdf"
 curl -L -o Hajek2007_ReferenceClassProblem.pdf "https://sci-hub.st/storage/2024/802/8ca1d9b4d6c98dd5a12cf861917731cb/10.1007@s11229-006-9138-5.pdf"
 ```
+
+## Evidence-Individuation Paper — Missing Sources Batch (downloaded 2026-04-03)
+
+### Journal Articles & Book Chapters
+
+| File | Source | URL | Size | Format |
+|------|--------|-----|------|--------|
+| Feldman2009_EvidentialismDisagreement.pdf | Sci-Hub | https://sci-hub.st/storage/2024/3715/af4f035f2ea5970fd27abaafc6585802/hardy2010.pdf | 265KB | PDF (searchable, 17pp). Feldman, Richard (2009). "Evidentialism, Higher-Order Evidence, and Disagreement." *Episteme* 6(3): 294-312. DOI: 10.3366/E1742360009000781 |
+| Kelly2010_PeerDisagreement.pdf | Rutgers (free, no login) | http://fas-philosophy.rutgers.edu/goldman/SeminarFall2007/November%207th/Kelly%20-%20Peer%20Disagreement%20and%20Higher%20Order%20Evidence.pdf | 182KB | PDF (searchable, 64pp). Kelly, Thomas (2010). "Peer Disagreement and Higher Order Evidence." In R. Feldman and T. Warfield (eds.), *Disagreement*. Oxford University Press, pp. 111-174. |
+| Dawid1982_WellCalibratedBayesian.pdf | Sci-Hub | https://sci-hub.st/storage/2024/4337/9419147e07e2577d021fcc1056d0be8c/dawid1982.pdf | 670KB | PDF (searchable, 7pp). Dawid, A. P. (1982). "The Well-Calibrated Bayesian." *JASA* 77(379): 605-613. DOI: 10.1080/01621459.1982.10477856 |
+| Ramsey1926_TruthAndProbability.pdf | fitelson.org (free, no login) | https://fitelson.org/probability/ramsey.pdf | 154KB | PDF (searchable, 41pp). Ramsey, F. P. (1926). "Truth and Probability." In *The Foundations of Mathematics and Other Logical Essays*, ed. R. B. Braithwaite. Kegan Paul (1931), pp. 156-198. |
+| Bikhchandani1992_InformationalCascades.pdf | Sci-Hub | https://sci-hub.st/storage/2024/5854/5dd9b2a29d4beb32c9d28711316915d3/bikhchandani1992.pdf | 3.2MB | PDF (searchable, 35pp). Bikhchandani, S., Hirshleifer, D., and Welch, I. (1992). "A Theory of Fads, Fashion, Custom, and Cultural Change as Informational Cascades." *JPE* 100(5): 992-1026. DOI: 10.1086/261849 |
+| Walsh1979_TwinQuasarsGravLens.pdf | Sci-Hub | https://sci-hub.st/storage/2024/7250/5f75efd13cb1493cc5e5874ccbc408c9/10.1038@279381a0.pdf | 814KB | PDF (searchable, 4pp). Walsh, D., Carswell, R.F., and Weymann, R.J. (1979). "0957+561 A, B: Twin Quasistellar Objects or Gravitational Lens?" *Nature* 279: 381-384. DOI: 10.1038/279381a0 |
+| EdwardsLindmanSavage1963_BayesianPsychological.pdf | Sci-Hub | https://sci-hub.st/storage/2024/3687/9a9132938bd2a0bac0d182aa0481d115/edwards1963.pdf | 3.6MB | PDF (searchable, 50pp). Edwards, W., Lindman, H., and Savage, L. J. (1963). "Bayesian Statistical Inference for Psychological Research." *Psychological Review* 70(3): 193-242. DOI: 10.1037/h0044139 |
+| Bishop2013_ModelBasedML.pdf | Sci-Hub | https://sci-hub.st/storage/2024/5430/9d27ba9715529a1ae9c03e6c977a97e5/bishop2013.pdf | 1.1MB | PDF (searchable, 17pp). Bishop, C. M. (2013). "Model-Based Machine Learning." *Phil Trans Roy Soc A* 371(1984): 20120222. DOI: 10.1098/rsta.2012.0222 |
+| Joyce2010_ImpreciseCredences.pdf | Sci-Hub | https://sci-hub.st/storage/2024/966/1d9ca10f600de001535877fdb068bb10/joyce2010.pdf | 371KB | PDF (searchable, 43pp). Joyce, J. M. (2010). "A Defense of Imprecise Credences in Inference and Decision Making." *Philosophical Perspectives* 24(1): 281-323. DOI: 10.1111/j.1520-8583.2010.00194.x |
+
+### PhD Dissertations
+
+| File | Source | URL | Size | Format |
+|------|--------|-----|------|--------|
+| Stegenga2011_MultimodalEvidence.pdf | eScholarship/UC (open access) | https://escholarship.org/content/qt2x54p2rw/qt2x54p2rw_noSplash_3c0bd655a2ad82755da789a5bf751dad.pdf | 926KB | PDF (searchable, 246pp). Stegenga, Jacob (2011). *Multimodal Evidence*. PhD dissertation, University of California, San Diego. |
+
+### Books
+
+| File | Source | URL | Size | Format |
+|------|--------|-----|------|--------|
+| Carnap1950_LogicalFoundationsProbability.pdf | fitelson.org (free, no login) | http://fitelson.org/confirmation/carnap_logical_foundations_of_probability.pdf | 28MB | PDF (scanned, 365pp). Carnap, Rudolf (1950). *Logical Foundations of Probability*. University of Chicago Press. |
+| SpirtesGlymourScheines2000_CausationPredictionSearch.pdf | CMU CS (free, no login) | https://www.cs.cmu.edu/afs/cs.cmu.edu/project/learn-43/lib/photoz/.g/web/.g/scottd/fullbook.pdf | 2.3MB | PDF (searchable, 546pp). Spirtes, P., Glymour, C., and Scheines, R. (2000). *Causation, Prediction, and Search* (2nd ed.). MIT Press. |
+| Titelbaum2022_FundamentalsBayesianEpistemology1.pdf | fitelson.org (free, no login; sourced from OUP) | http://fitelson.org/piksi/titelbaum_fobe.pdf | 5.2MB | PDF (searchable, 546pp). Titelbaum, Michael G. (2022). *Fundamentals of Bayesian Epistemology*, Vol. 1: Introducing Credences. Oxford University Press. DOI: 10.1093/oso/9780198707608.001.0001 |
+| Hutter2005_UniversalAI.pdf | Author's website (free, no login) | https://hutter1.net/ai/suaibook.pdf | 2.7MB | PDF (searchable, 397pp). Hutter, Marcus (2005). *Universal Artificial Intelligence: Sequential Decisions Based on Algorithmic Probability*. Springer. ISBN: 3-540-22139-5 |
+
+### Partial / Chapter-Level Resources
+
+| File | Source | URL | Size | Format |
+|------|--------|-----|------|--------|
+| Glymour1980_WhyNotBayesian.pdf | fitelson.org (free, no login) | http://fitelson.org/probability/glymour.pdf | 791KB | PDF (searchable, 16pp). Glymour, Clark (1980). "Why I Am Not a Bayesian." Chapter from *Theory and Evidence*, Princeton University Press. The full book is not freely available; Internet Archive offers 1-hour borrow at https://archive.org/details/theoryevidence0000clar |
+
+### Download script (missing sources batch)
+
+```bash
+cd resources/
+# Journal articles (Sci-Hub — legal status varies by jurisdiction)
+curl -L -o Dawid1982_WellCalibratedBayesian.pdf "https://sci-hub.st/storage/2024/4337/9419147e07e2577d021fcc1056d0be8c/dawid1982.pdf"
+curl -L -o Bikhchandani1992_InformationalCascades.pdf "https://sci-hub.st/storage/2024/5854/5dd9b2a29d4beb32c9d28711316915d3/bikhchandani1992.pdf"
+curl -L -o EdwardsLindmanSavage1963_BayesianPsychological.pdf "https://sci-hub.st/storage/2024/3687/9a9132938bd2a0bac0d182aa0481d115/edwards1963.pdf"
+curl -L -o Feldman2009_EvidentialismDisagreement.pdf "https://sci-hub.st/storage/2024/3715/af4f035f2ea5970fd27abaafc6585802/hardy2010.pdf"
+curl -L -o Walsh1979_TwinQuasarsGravLens.pdf "https://sci-hub.st/storage/2024/7250/5f75efd13cb1493cc5e5874ccbc408c9/10.1038@279381a0.pdf"
+curl -L -o Bishop2013_ModelBasedML.pdf "https://sci-hub.st/storage/2024/5430/9d27ba9715529a1ae9c03e6c977a97e5/bishop2013.pdf"
+curl -L -o Joyce2010_ImpreciseCredences.pdf "https://sci-hub.st/storage/2024/966/1d9ca10f600de001535877fdb068bb10/joyce2010.pdf"
+# Free sources
+curl -L -o Ramsey1926_TruthAndProbability.pdf "https://fitelson.org/probability/ramsey.pdf"
+curl -L -o Kelly2010_PeerDisagreement.pdf "http://fas-philosophy.rutgers.edu/goldman/SeminarFall2007/November%207th/Kelly%20-%20Peer%20Disagreement%20and%20Higher%20Order%20Evidence.pdf"
+curl -L -o Glymour1980_WhyNotBayesian.pdf "http://fitelson.org/probability/glymour.pdf"
+curl -L -o Carnap1950_LogicalFoundationsProbability.pdf "http://fitelson.org/confirmation/carnap_logical_foundations_of_probability.pdf"
+curl -L -o SpirtesGlymourScheines2000_CausationPredictionSearch.pdf "https://www.cs.cmu.edu/afs/cs.cmu.edu/project/learn-43/lib/photoz/.g/web/.g/scottd/fullbook.pdf"
+curl -L -o Titelbaum2022_FundamentalsBayesianEpistemology1.pdf "http://fitelson.org/piksi/titelbaum_fobe.pdf"
+curl -L -o Hutter2005_UniversalAI.pdf "https://hutter1.net/ai/suaibook.pdf"
+# Dissertation (eScholarship - may require browser user-agent)
+curl -sL -H "User-Agent: Mozilla/5.0" -o Stegenga2011_MultimodalEvidence.pdf "https://escholarship.org/content/qt2x54p2rw/qt2x54p2rw_noSplash_3c0bd655a2ad82755da789a5bf751dad.pdf"
+```
+
+Downloaded: 2026-04-03
