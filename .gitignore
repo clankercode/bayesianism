@@ -4,3 +4,4 @@ __pycache__/
 **/.lake/
 ;shared/resources/*.pdf
 ;shared/resources/extracts/
+*swp
