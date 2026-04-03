@@ -7,7 +7,7 @@ The formal results of this section are:
 1. **The Divergence Theorem** (Section 3.2): The posterior gap between a correctly individuating agent and a naive agent can be made arbitrarily close to 1.
 2. **The Confidence Inflation Conjecture** (Section 3.3): Under natural conditions, misindividuation inflates confidence; it never dilutes it.
 3. **The Undetectability Theorem** (Section 3.4): The naive agent's beliefs satisfy every standard Bayesian coherence criterion.
-4. **Quantitative examples** (Section 3.5): Concrete numbers for medicine, news, and meta-analysis.
+4. **Quantitative examples** (Section 3.5): Concrete numbers for medicine.
 5. **Information-theoretic interpretation** (Section 3.6): The effective sample size ratio between the two agents grows without bound.
 
 ### 3.1 The Setup
@@ -87,6 +87,10 @@ To achieve $D$ close to 1, use a low base rate. When $\pi$ is small and $q > 0$,
 
 <!-- Verified numerically: max divergence reaches 0.9545 with these parameters. See verification/check_divergence_theorem.py, verify_divergence_grows() -->
 
+The all-positive observation pattern $\mathbf{X} = \mathbf{1}$ is used for expository clarity; the qualitative results hold for arbitrary observation patterns. For a general observation sequence with fraction $f$ of positive observations, Bob's log-likelihood ratio becomes $\Lambda_{\text{Bob}}(n) = n [f \cdot \log(r_H/r_{\neg H}) + (1-f) \cdot \log((1-r_H)/(1-r_{\neg H}))]$. Since $r_H > r_{\neg H}$ implies $(1-r_H) < (1-r_{\neg H})$, the two per-observation log-likelihood ratios have opposite signs, and the coefficient of $n$ vanishes at exactly one critical fraction $f^* = \log\frac{1-r_H}{1-r_{\neg H}} / [\log\frac{1-r_H}{1-r_{\neg H}} - \log\frac{r_H}{r_{\neg H}}]$. For the standard parameters ($p = 0.7, q = 0.3, \delta = 0.05$), this critical fraction is $f^* = 0.5$ --- the observation pattern carries zero net per-observation evidence for either hypothesis. For all other fractions, Bob's LLR grows as $O(n)$ while Alice's converges to a finite constant, and unbounded divergence follows by the same argument as above. The result also extends beyond the binary XOR model: in a continuous latent variable model ($Z \sim \mathcal{N}(\mu_H, \sigma_z^2)$ under $H$, $X_i \mid Z \sim \mathcal{N}(Z, \sigma_\varepsilon^2)$), Alice's log-likelihood ratio converges to $(\mu_H - \mu_{\neg H})(\bar{x} - \bar{\mu}) / \sigma_z^2$ where $\bar{\mu} = (\mu_H + \mu_{\neg H})/2$ while Bob's grows as $O(n)$, confirming that the divergence is a generic consequence of misindividuation, not an artefact of the binary model.
+
+<!-- Verified numerically: divergence grows with n for mixed observations (70% positive, 30% positive, random patterns, and continuous Gaussian model). Critical fraction f*=0.5 for standard parameters. See verification/check_mixed_observations.py -->
+
 The theorem's content is stark. Two agents who agree on everything --- the same prior, the same per-observation likelihoods, the same data --- can reach posteriors that differ by more than 95 percentage points. The difference is driven entirely by whether they treat their observations as one piece of evidence (Alice) or $n$ pieces (Bob). No amount of shared information can bring them into agreement, because the disagreement is not about any empirical fact. It is about how to individuate the evidence they already share.
 
 ### 3.3 The Confidence Inflation Conjecture
@@ -142,13 +146,7 @@ Claim (iv) requires more care. Self-calibration is a frequentist property: an ag
 
 The theorem is deliberately modest in its individual checks --- each is trivially satisfied by any correct application of Bayes' theorem. The force of the result is cumulative: an agent who passes *every* standard normative check is still wrong by 95 percentage points. The checks that the normative theory provides are necessary conditions for rationality; they are not remotely sufficient for correct belief revision. They constrain the updating procedure but say nothing about whether the evidence model is correct. Bob's error is not in how he updates but in what he takes to be the evidence. His beliefs are internally consistent, probabilistically coherent, immune to exploitation, and calibrated by his own lights. They are also wrong by up to 95.5 percentage points. This is what distinguishes the individuation gap from the ordinary application conditions of normative theories: not merely that the theory is silent on an input (many theories are), but that the theory's own diagnostic criteria positively conceal the consequences of getting that input wrong.
 
-We note that the undetectability claim is established for these four specific checks (plus the probability axioms, making five). We do not claim that no conceivable diagnostic could detect the error. In particular, *posterior predictive checks* that compare the model's predictions against external data --- data drawn from the true data-generating process rather than the agent's own model --- could in principle reveal the discrepancy. If Bob generated synthetic data from his independence model and compared the correlation structure to the real observations, he might notice a mismatch. But this goes beyond self-consistency: it requires the agent to have access to the true dependency structure (or at least data generated under it), which is precisely what the individuation problem denies him. The agent who already has the external data needed to diagnose his model error is an agent who has already solved the individuation problem.
-
-More broadly, the Bayesian statistical toolkit includes tools that can detect model misspecification: posterior predictive checks (Gelman et al. 2013), cross-validation, and Bayes factors for model comparison. A competent Bayesian statistician deploying these tools could, in principle, detect the individuation error. Our claim is not that the error is undetectable by any conceivable method, but that it is undetectable by the *normative criteria the theory provides for evaluating rational belief*. Posterior predictive checks are diagnostic tools borrowed from statistical practice; they are not derivable from the axioms of probability, the norm of conditionalization, or the Dutch book arguments that constitute the normative theory's foundation. An agent who uses them is going beyond what the normative theory prescribes --- which is precisely our point.
-
-We draw the boundary of "the Bayesian framework" at the normative theory: the probability axioms, conditionalization, and the coherence constraints derived from Dutch book arguments. Tools like posterior predictive checks and Bayes factors belong to *Bayesian statistical practice*, which we do not critique. Our claim is that the *normative theory* --- the philosophical thesis about what rationality requires --- is incomplete, not that Bayesian methods are useless.
-
-This is not a failure of Bayesian *updating*. It is a failure of Bayesian *epistemology* --- the broader philosophical claim that rationality consists in having coherent credences updated by conditionalization. The problem lies outside the scope of the standard self-consistency criteria that the framework provides.
+We note that the undetectability claim is established for these five specific checks. We do not claim that no conceivable diagnostic could detect the error. *Posterior predictive checks* that compare the model's predictions against external data could in principle reveal the discrepancy. But these are diagnostic tools borrowed from statistical practice; they are not derivable from the probability axioms, conditionalization, or Dutch book arguments that constitute the normative theory's foundation. An agent who uses them is going beyond what the normative theory prescribes --- which is precisely our point. We draw the boundary of "the Bayesian framework" at the normative theory; tools like posterior predictive checks belong to *Bayesian statistical practice*, which we do not critique.
 
 ### 3.5 Quantitative Examples
 
@@ -160,58 +158,17 @@ Returning to the lupus example of Section 1.2, we now instantiate it within the 
 
 <!-- Verified numerically: prior=0.05 gives Alice 21.79%, Bob 66.70%, gap 44.9pp (with p=0.80, q=0.15, delta=0.10). Prior=0.15 gives Alice 48.30%, Bob 87.04%, gap 38.7pp (same parameters). -->
 
-#### News Cascades
-
-An AP wire report states that a major policy change is imminent. Ten news outlets pick up the story. Under the event being true, the AP report has a reliability of 0.85 (they would report it). Under the event being false, the AP would still report with probability 0.20 (editorial error or jumping to conclusions). Each outlet independently decides to republish an AP story with probability 0.95 if AP published, and probability 0.02 if AP did not.
-
-**Alice** recognises the dependency structure: the ten outlets are echoes of a single AP report. She marginalises over whether AP published and obtains $P(H \mid \mathbf{X}) = 0.81$. She is fairly confident --- the AP report is real evidence --- but not certain.
-
-**Bob** treats each of the ten outlets, plus the AP original, as independent confirmations. He obtains $P(H \mid \mathbf{X}) \approx 1.00$ --- virtual certainty.
-
-The gap is approximately 19 percentage points, but what matters more than the gap is the qualitative difference: Alice retains meaningful uncertainty (19% chance the event is false), while Bob has essentially none. In a world where false news cascades are common, Bob's epistemology provides no defence. He will be maximally confident in any claim reported by sufficiently many outlets, regardless of whether those outlets share a source.
-
-<!-- Verified numerically: Alice (informed) 80.95%, Bob (naive) ~100.00%. See verification/check_examples.py, verify_news_cascade() -->
-
-#### Meta-Analysis with Overlapping Cohorts
-
-Five clinical studies each examine the effect of a treatment on 100 patients. Unknown to the meta-analyst, 60% of the patients are shared across all five studies (the studies drew from the same hospital population during the same period). The true effect size is $\mu = 0.3$ with per-observation noise $\sigma = 1.0$.
-
-The naive meta-analysis treats the five studies as independent and estimates a standard error of 0.045. The correct analysis, accounting for the 60% overlap, gives a standard error of 0.083 --- the correct 95% confidence interval is 1.84 times wider than the naive one. Equivalently, the naive analysis inflates precision by a factor of 3.40.
-
-This is not a theoretical curiosity. Senn (2009) catalogues mechanisms of double-counting in meta-analysis, including overlapping cohorts, multi-arm trials reported as multiple two-arm comparisons, and interim analyses treated as independent studies. The statistical literature treats these as practical problems requiring specific fixes. We argue they are instances of a deeper epistemological problem: the meta-analyst, like Bob, has no Bayesian-internal procedure for determining the dependency structure of her evidence.
-
-<!-- Verified numerically: naive SE 0.0447, correct SE 0.0825, ratio 1.84x, precision inflation 3.40x. See verification/check_examples.py, verify_correlated_studies() -->
-
-#### Summary Table
-
-| Domain | $n$ | Alice | Bob | Gap (pp) | Key driver |
-|:---|:---:|:---:|:---:|:---:|:---|
-| Medical (low base rate) | 3 | 22% | 67% | 45 | Shared inflammation |
-| Medical (high base rate) | 3 | 48% | 87% | 39 | Shared inflammation |
-| News cascade | 10 | 81% | ~100% | 19 | Shared wire source |
-| Meta-analysis | 5 | Correct CI | Naive CI | --- | Precision inflated 3.4x |
-
-In every case, the divergence is large enough to change practical decisions, and in every case, Bob's beliefs are internally coherent. The numbers are not worst-case constructions; they arise from parameters representative of real-world settings.
+Further quantitative examples --- news cascades (19pp gap) and meta-analysis with overlapping cohorts (precision inflated 3.4x) --- are developed in Section 4. In every case, the divergence is large enough to change practical decisions, and Bob's beliefs are internally coherent.
 
 ### 3.6 Information-Theoretic Interpretation
 
-The divergence between Alice and Bob has a clean information-theoretic characterisation. Define the *effective sample size* of $n$ observations as the number of independent observations that would carry the same information content.
+The divergence has a clean information-theoretic characterisation. Alice's effective sample size converges to approximately 1 for any $n$: her log-likelihood ratio converges to $\log(p/q) \approx 0.847$ and remains constant. Bob's effective sample size is $n$: his log-likelihood ratio scales linearly (7.54 at $n = 10$, 75.38 at $n = 100$, 376.89 at $n = 500$). The effective sample size ratio is approximately $n : 1$. Bob believes he has $n$ independent data points. Alice knows he has approximately one. The more evidence Bob accumulates, the *more wrong* he becomes.
 
-For Alice, the $n$ correlated observations are generated by a single latent variable $Z$. As $n$ grows, the information about $H$ in $\mathbf{X}$ converges to the information about $H$ in $Z$ alone. The effective sample size is approximately 1 for any $n$ --- more precisely, it is $1 + (n-1) \cdot O(\delta^{2n})$, which converges to 1 exponentially fast. Alice's log-likelihood ratio converges to $\log(p/q) \approx 0.847$ and remains constant thereafter.
+<!-- Verified numerically: Alice's LLR is 0.8473 for all n from 10 to 500. Bob's LLR scales exactly linearly (ratio n=500/n=10 = 50.0000). See verification/check_divergence_theorem.py, verify_information_scaling() -->
 
-<!-- Verified numerically: Alice's LLR is 0.8473 for all n from 10 to 500. See verification/check_divergence_theorem.py, verify_information_scaling() -->
+Hurlbert (1984) identified the statistical version of this problem as *pseudoreplication*: treating non-independent observations as independent. He found 27% of ecological studies committed this error. Scariano and Davenport (1987), as reported in Lazic (2010), showed that even modest correlations ($\rho = 0.30$) inflated Type I error rates from 5% to 37%. Our contribution is to show that pseudoreplication is a manifestation of a foundational gap in Bayesian epistemology. The statistical fix (use the correct model) begs the epistemological question (how do you know the correct model?).
 
-For Bob, the effective sample size is $n$. Each observation is treated as carrying a full unit of information, so the total information scales linearly. Bob's log-likelihood ratio at $n = 10$ is 7.54, at $n = 100$ it is 75.38, and at $n = 500$ it is 376.89.
-
-<!-- Verified numerically: Bob's LLR scales exactly linearly (ratio n=500/n=10 = 50.0000). See verification/check_divergence_theorem.py, verify_information_scaling() -->
-
-The effective sample size ratio between Bob and Alice is therefore approximately $n : 1$ for large $n$. Bob believes he has $n$ independent data points. Alice knows he has (approximately) one. This ratio grows without bound. There is no finite amount of correlated evidence that will cause Bob to reassess his evidence model, because from his perspective, every new observation is further confirmation. The more evidence Bob accumulates, the *more wrong* he becomes --- and the more confident he is in his wrongness.
-
-This connects to a broader point about information and evidence. Shannon information is defined relative to a probability model. If the model is wrong --- specifically, if it assumes independence where there is dependence --- then the computed information content of a data set can exceed the actual information content by an arbitrary factor. The evidence individuation problem is, at its core, the problem that Bayesian epistemology has no internal mechanism for verifying that its probability model assigns the correct information content to a body of evidence.
-
-Hurlbert (1984) identified the statistical version of this problem under the name *pseudoreplication*: treating non-independent observations as independent in statistical inference. He found that 27% of experimental studies in ecology committed this error. Scariano and Davenport (1987), as reported in Lazic (2010), showed that even modest correlations ($\rho = 0.30$) among nominally independent observations inflated Type I error rates from 5% to 37%. Our contribution is to show that pseudoreplication is not merely a statistical pitfall but a manifestation of a foundational gap in Bayesian epistemology. The statistical fix (use the correct model) begs the epistemological question (how do you know the correct model?).
-
-The information-theoretic perspective also clarifies why the Undetectability Theorem holds. Bob's beliefs are coherent because coherence is a *synchronic* property --- it concerns the internal consistency of a probability assignment at a single time. Whether the information content attributed to evidence matches its actual information content is a *diachronic* and *external* property that coherence cannot capture. A perfectly coherent agent can be perfectly wrong about how much she has learned.
+The information-theoretic perspective also clarifies why the Undetectability Theorem holds. Coherence is a *synchronic* property --- it concerns the internal consistency of a probability assignment at a single time. Whether the information content attributed to evidence matches its actual information content is a *diachronic* and *external* property that coherence cannot capture.
 
 ### References
 

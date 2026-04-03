@@ -1,6 +1,6 @@
 ## 7. Computational Demonstrations
 
-The formal arguments in the preceding sections establish that Bayesian posteriors are sensitive to an input --- the individuation of evidence --- that the framework cannot determine. The four demonstrations below make the point in a different register: runnable Python programs that put specific numbers into the machinery and let the output speak. Each setup is representative rather than adversarial. The code is in `demos/` at the root of this paper's directory; running it requires only NumPy and Matplotlib.
+The formal arguments in the preceding sections establish that Bayesian posteriors are sensitive to an input --- the individuation of evidence --- that the framework cannot determine. The two demonstrations below make the point in a different register: runnable Python programs that put specific numbers into the machinery and let the output speak. Each setup is representative rather than adversarial. The code is in `demos/` at the root of this paper's directory; running it requires only NumPy and Matplotlib.
 
 ---
 
@@ -60,68 +60,8 @@ This is not an edge case manufactured to maximise the divergence. Low base rates
 
 ---
 
-### 7.3 Demo 3: News Cascade
+### 7.3 The Cumulative Picture
 
-**What it shows.** The third demonstration illustrates the information cascade problem from Section 1.2. An Associated Press wire report is echoed by multiple news outlets. An informed reader (Alice) recognises the shared source; a naive reader (Bob) treats each outlet as independent confirmation. The demonstration tracks both agents' posteriors from 1 to 20 outlets.
+(Two additional demonstrations --- a news cascade and a correlation sensitivity analysis --- are available in the supplementary code (`demos/demo3_news_cascade.py` and `demos/demo4_correlation_sensitivity.py`). The news cascade demo shows Alice stabilising at 82% while Bob reaches virtual certainty from the same wire-service echoes. The correlation sensitivity demo shows that the individuation problem is continuous, not binary: any misestimation of the dependency structure produces a corresponding posterior error.)
 
-**Setup.** A binary hypothesis $H$ (the reported event occurred) with prior $P(H) = 0.5$. Signal strengths are $P(\text{report} \mid H) = 0.9$ (the AP is reliable if the event occurred) and $P(\text{report} \mid \neg H) = 0.2$ (some chance of a false report). The noise parameter is $\delta = 0.02$, reflecting the near-verbatim echoing between outlets. Alice models the shared source; Bob treats each outlet independently.
-
-**Results.** Running the demo at $n = 10$ outlets produces:
-
-```
-  Naive agent (Bob):      P(H|E) = 1.0000 (100.00%)
-  Informed agent (Alice):  P(H|E) = 0.8182 (81.82%)
-  Divergence: 0.1818
-```
-
-Alice stays at 81.8% after 10 outlets. Her posterior stabilises after approximately 3 outlets, because once the latent variable (the AP report's content) is effectively determined, additional echoes carry no new information about the underlying event. Bob reaches 100.0% by 10 outlets --- for all practical purposes, certainty --- because each outlet contributes an independent factor to his likelihood ratio.
-
-The saved figure (`demos/output/demo3_news_cascade.png`) is a line plot of both agents' posteriors against the number of outlets, with an annotation box at $n = 10$ showing the key comparison. The visual contrast is striking: Alice's curve flattens early while Bob's rises relentlessly toward 1.
-
-The noise parameter $\delta = 0.02$ is deliberately small, reflecting the reality that news outlets echoing a wire report add very little independent content. If anything, the real-world situation is worse: outlets frequently reproduce wire copy verbatim, making $\delta$ effectively zero. The demonstration uses a nonzero $\delta$ to keep the mathematics well-behaved, but the qualitative conclusion --- that echoes create false confidence in the absence of correct individuation --- holds a fortiori for the realistic case.
-
-**Takeaway.** Information cascades are evidence individuation failures at scale. Ten outlets echoing one report do not provide ten times the evidence; they provide roughly one report's worth. An agent who lacks the causal-structural knowledge to recognise the shared source will be driven to near-certainty by what is, informationally, a single data point. This is the individuation problem operating in the wild, not in a philosopher's thought experiment.
-
-**Reproduce:** `python demos/demo3_news_cascade.py`
-
----
-
-### 7.4 Demo 4: Correlation Sensitivity
-
-This fourth demonstration addresses a different question from the first three. **What it shows.** The first three demonstrations contrast an informed agent against a fully naive one. The fourth shows that the problem is not binary --- it is continuous. Even partial misestimation of the correlation between observations produces substantial posterior error. There is no sharp boundary between "independent" and "correlated"; there is a spectrum of assumptions, and the posterior is a function of where on that spectrum the agent sits.
-
-**Setup.** Ten observations ($n = 10$) with prior $P(H) = 0.5$ and signal strengths $P(Z = 1 \mid H) = 0.7$, $P(Z = 1 \mid \neg H) = 0.3$. The demonstration sweeps both the *true* noise parameter and the *assumed* noise parameter from $0.01$ (high correlation, near-identical observations) to $0.45$ (low correlation, near-independent observations). At each grid point, the "true" posterior is computed using the true noise, the "assumed" posterior using the assumed noise, and the absolute error $|P_{\text{true}} - P_{\text{assumed}}|$ is recorded.
-
-**Results.** The error matrix has a clear structure:
-
-- On the diagonal (assumed noise = true noise), the error is exactly zero. When the agent's model of the correlation matches reality, she gets the right answer.
-- Off-diagonal, the error grows continuously with the distance between the assumed and true noise levels.
-- The maximum error is approximately 4.7 percentage points, occurring at the extreme corners where one of the noise values is near 0.01 and the other near 0.45 --- the case where the agent assumes near-independence when the truth is high correlation, or vice versa.
-
-The modest magnitude of errors in Demo 4 (maximum 4.7 percentage points) compared to Demos 1--3 (30--45 percentage points) reflects the different comparison being made. Demos 1--3 compare an informed agent (joint update) against a naive agent (independent updates) --- a comparison between correct and incorrect evidence models. Demo 4 compares two agents who both use the joint model but with different noise parameters --- a comparison *within* the correct model class. The individuation problem is most severe when the agent uses the wrong *type* of model (independent vs. joint), not merely the wrong parameters within the right model.
-
-The saved figure (`demos/output/demo4_correlation_sensitivity.png`) is a heatmap with contour lines. The diagonal white dashed line marks zero error. The off-diagonal regions are colour-coded by error magnitude, with contour labels at 0.5, 1.0, 2.0, 3.0, and 4.0 percentage points. Two text annotations identify the regions: "underestimates noise (overestimates correlation)" and "overestimates noise (underestimates correlation)."
-
-The error magnitudes in this demonstration are modest compared to Demos 1--3 because the signal-to-noise ratio is moderate and $n$ is only 10. With stronger signals or larger $n$, the off-diagonal errors grow substantially --- the 30-percentage-point gap in Demo 1 at $n = 50$ is exactly a point on this surface at extreme assumed-vs-true noise mismatch. The demonstration's value is not in the absolute scale of the errors but in the shape of the surface: the continuous, monotonic growth of error with mismatch. There is no safe region outside the diagonal. There is no threshold below which individuation errors are negligible. The problem is graded, and any misestimation of the dependency structure, however slight, moves the posterior away from the correct value.
-
-**Takeaway.** Evidence individuation is not a problem that admits binary answers. "Are these observations independent?" is the wrong question; the right question is "what is the dependency structure, exactly?" And any error in the answer --- any discrepancy between the true and assumed correlation --- produces a corresponding error in the posterior. The framework does not tolerate even approximate misindividuation without cost.
-
-**Reproduce:** `python demos/demo4_correlation_sensitivity.py`
-
----
-
-### 7.5 The Cumulative Picture
-
-Taken together, the four demonstrations establish:
-
-1. **Scale and persistence:** The posterior divergence between correctly and incorrectly individuating agents reaches 30 percentage points and does not diminish with additional observations (Demo 1).
-
-2. **Practical severity:** In a routine clinical scenario with realistic parameters, misindividuation inflates the posterior by a factor of three and shifts the implied clinical decision (Demo 2).
-
-3. **Ecological prevalence:** Information cascades --- a ubiquitous feature of modern information environments --- are evidence individuation failures operating at scale, creating false confidence from what is informationally a single data point (Demo 3).
-
-4. **Continuity:** The individuation problem is not binary but continuous. Any misestimation of the dependency structure, however small, produces a corresponding posterior error (Demo 4).
-
-None of these demonstrations depend on adversarial parameter choices. The scenarios use representative values --- a 50/50 prior, moderate signal strengths, realistic base rates, small noise parameters reflecting genuine empirical situations. The code is available for inspection and modification, and the qualitative conclusions are robust across the parameter space. Readers are invited to vary the parameters and verify that the structural conclusions hold: Alice stabilises, Bob diverges, and the gap is determined by the individuation choice.
-
-The formal results of Section 3 --- the Divergence Theorem, the Confidence Inflation Conjecture, the Undetectability Theorem --- predict exactly the patterns these demonstrations exhibit. The mathematics says the divergence should be unbounded, that misindividuation inflates confidence in the natural parameter regime, and that no internal check catches the error. The demonstrations show what those results look like when instantiated with specific numbers. The numbers are not surprising given the theorems, but seeing them makes the scale of the problem concrete in a way that abstract bounds cannot.
+Taken together, the demonstrations establish that the posterior divergence between correctly and incorrectly individuating agents reaches 30--45 percentage points in representative parameter regimes, does not diminish with additional observations, and shifts practical decisions (clinical diagnosis, information assessment). None depend on adversarial parameter choices. The formal results of Section 3 --- the Divergence Theorem, the Confidence Inflation Conjecture, the Undetectability Theorem --- predict exactly the patterns these demonstrations exhibit.
