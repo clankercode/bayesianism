@@ -1,5 +1,24 @@
 # Research Log
 
+## 2026-04-03: Iterated Bayes Limit on Fixed Evidence
+
+### What we did
+Investigated the idea of repeatedly updating on the same full body of evidence to see whether a meaningful Bayesian limit exists and whether it could connect to CF-style binary evaluation. Derived the closed form analytically, then built a runnable demo to check the trajectories numerically.
+
+### Key findings
+- Repeating the same Bayes update is exactly a **power-posterior** dynamic: `p_i^(t) ∝ p_i^(0) L_i^t`.
+- In the binary case, repeated updating gives `O_t = O_0 BF^t`, so any `BF > 1` drives the posterior to `1`, any `BF < 1` drives it to `0`, and `BF = 1` leaves it unchanged.
+- In the multi-hypothesis case, the limit selects the **maximum-likelihood hypothesis** (or tie set). Priors wash out only when there is a unique likelihood winner; ties preserve prior ratios inside the tie set.
+- This gives a binary-ish verdict structure, but it is not CF-style refutation. It is a hard **likelihood winner / loser** rule produced by reusing the same evidence.
+- The limit does **not** solve existing project problems. Mis-individuated evidence gets exponentially over-amplified, and the catch-all still controls the outcome whenever its likelihood is competitive.
+- Best use of the idea so far: as a **diagnostic/reductio** or a “Bayes collapses to likelihood maximization in the infinite-power limit” result, not as a constructive repair of Bayesianism.
+
+### Artifacts
+- Note: `future-ideas/research/iterated-bayes-limit-note-2026-04-03.md`
+- Demo: `demos/iterated-bayes/demo_iterated_bayes_limit.py`
+
+---
+
 ## 2026-04-03: Computational Incoherence — "Proves Too Much" Steelman
 
 ### What we did
