@@ -212,6 +212,8 @@ For the bash-dispatched participant, use the `subagent-via-bash` skill. Prefer:
 - `claude -p --model opus --dangerously-skip-permissions`
 - fallback: `opencode run --thinking --model zai-coding-plan/glm-5.1`
 
+Important operational note: bash-dispatched Claude and Codex participants should normally be launched outside the Codex sandbox. In practice, sandboxed launches can fail to reach their backend, lose access they expect, or exit prematurely in ways that are hard to diagnose from the parent session. Treat outside-sandbox launch as the default for live dialogue participants unless you have a specific reason to keep them sandboxed.
+
 Important limitation discovered in testing: `spawn_agent` workers do not share this live workspace in the way a file-mediated dialogue requires. They are therefore not suitable as direct participants in a shared-directory, append-only transcript run.
 
 So:
