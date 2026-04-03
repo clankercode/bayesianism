@@ -48,11 +48,38 @@ This means:
 
 The meta-level answer need not be textually identical to the object-level answer, but it must use the same core theoretical resources.
 
+More explicitly, a meta-level answer counts as the same kind of answer only if all three conditions are met:
+
+1. **Same epistemic standard:** it uses the same basic standard of epistemic appraisal that the view uses at the object level.
+2. **Same admissible move type:** it relies on a kind of consideration the view already treats as epistemically relevant in ordinary cases.
+3. **No meta-only rescue clause:** it does not introduce a special form of support, exemption, or fallback that becomes available only when the epistemology itself is under challenge.
+
+This is meant to be an operational test, not a demand for superficial sameness. The wording, level of abstraction, and target proposition may differ. What must stay fixed is the underlying kind of epistemic work being done.
+
 Examples:
 
 - A view that explains ordinary belief by appeal to justified reasons may not defend itself solely by appeal to bare usefulness, tradition, or sociology unless those were already part of its account of ordinary epistemic endorsement.
-- A view that explains ordinary belief probabilistically may not defend probabilism by switching to a wholly non-probabilistic justificatory standard available only at the meta-level.
+- A view that explains ordinary belief probabilistically may not defend probabilism by switching to a wholly non-probabilistic standard available only at the meta-level.
+- A foundationalist view may appeal to basicness at both levels only if it can explain why the epistemology's own foundations qualify in the same way as ordinary basic beliefs, rather than simply declaring the theory basic by privilege.
+- A coherentist view may appeal to mutual support at both levels only if the epistemology's self-support is part of the same coherence structure rather than a separate reflective bonus unavailable to ordinary beliefs.
 - A non-justificationist view may reject the demand for positive basis, but it must do so in a way that applies uniformly rather than as a special escape hatch once the epistemology itself is challenged.
+
+### Rule 5A: Allowed differences
+
+The following differences do not by themselves violate Rule 5:
+
+- the meta-level answer is more abstract than the object-level answer
+- the answer discusses the epistemology's standards rather than an ordinary proposition
+- the view applies its usual standards to a harder or more global target
+
+### Rule 5B: Disallowed differences
+
+The following normally do violate Rule 5:
+
+- switching from epistemic appraisal to merely pragmatic usefulness when the theory itself is challenged
+- switching from first-order standards to sociological, rhetorical, or historical explanation unless those already count as epistemically relevant within the view
+- allowing a type of support for the epistemology that the view would reject as insufficient for ordinary beliefs
+- invoking a meta-principle that the view cannot itself license by its own standards
 
 ### Rule 6: A challenge may target consistency of application
 
@@ -84,7 +111,7 @@ A view may refuse a demand if the demand misconstrues the view. But the refusal 
 
 ### 1. What counts as the "same core theoretical resources"?
 
-This is the hardest issue. The notion must be strong enough to block evasions but not so strict that every acceptable answer looks illicitly different merely because meta-level questions are more abstract.
+Current proposal: sameness should be judged by sameness of epistemic standard, sameness of admissible move type, and absence of a meta-only rescue clause. This still needs pressure-testing on hard cases, but it is much sharper than the earlier slogan.
 
 ### 2. Must the game be framed in terms of `justification`?
 
