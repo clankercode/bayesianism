@@ -4,6 +4,22 @@ This note tracks which claims in the current draft need verified sources before 
 
 ## Priority 1: Must Verify Before External Circulation
 
+### Status after 2026-04-03 source pass
+
+Resolved in the current draft:
+
+- target-defining citations in [01-introduction.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/01-introduction.md) were tightened to exact locators for Strevens, Greaves and Wallace, and Hartmann and Sprenger,
+- the Section 2 bridge now cites Pollock, Novack, and Jones with passage-level support,
+- the Section 6 open-minded Bayesian discussion now uses exact, source-checked support from Wenmackers and Romeijn and Sterkenburg and de Heide,
+- the references section was normalized and the Wenmackers and Romeijn metadata bug was fixed,
+- the references were split into academic sources vs. illustrative web sources,
+- and the formal sections now point explicitly to the numerical check scripts.
+
+Still open:
+
+- the `House` cases remain illustrative web examples rather than strong final motivating sources,
+- and the `D` branch is still the weakest literature-secure part of the paper.
+
 ### `House, M.D.` motivating cases
 
 Affected draft section:
@@ -22,15 +38,14 @@ Claims needing verification:
 
 Current status:
 
-- used only as heuristic illustrations,
-- uncited in the paper,
-- explicitly marked with a TODO comment in the section draft.
+- now cited in the paper as heuristic illustrations,
+- web-verified rather than academically grounded,
+- acceptable for draft use but still candidates for replacement in a submission-facing version.
 
 Action:
 
-- verify against stable episode summaries or transcripts,
-- cite exact sources in the final paper,
-- if verification becomes messy, replace with a cleaner real-world or clinical illustration.
+- keep only if we are comfortable retaining clearly marked illustrative web sources,
+- otherwise replace with a cleaner real-world or clinical illustration before external circulation.
 
 ### Target-defining Bayesian sources
 
@@ -45,6 +60,12 @@ Claims needing source support:
 - there is a recognizable "thin" Bayesian core centered on priors, likelihoods, and conditionalization,
 - sophisticated Bayesians often broaden the package with causal modeling, model selection, or structured search,
 - retreat-to-modesty is a fair interpretation of that broadening.
+
+Current status:
+
+- substantially improved in the current draft,
+- no longer the primary bottleneck,
+- but still worth one final pass if the paper moves toward external circulation.
 
 Likely source needs:
 
@@ -76,6 +97,11 @@ Need:
 
 - exact sources on awareness growth, Reverse Bayesianism, or related theory-space expansion work,
 - enough detail to state honestly what is already handled there and what our `B` result adds.
+
+Current status:
+
+- now materially improved in Section 6 via Wenmackers and Romeijn plus Sterkenburg and de Heide,
+- no longer a blocking source gap.
 
 ### Local/global obstruction adjacency for `D`
 
@@ -111,11 +137,9 @@ Purpose:
 
 ## Recommended Order
 
-1. verify or replace the `House` examples,
-2. source the thin-core vs broad-package Bayesian distinction,
-3. source awareness-growth / Reverse Bayesianism,
-4. verify the `D` prior-art relation,
-5. then fill in broader repair-literature citations.
+1. verify the `D` prior-art relation,
+2. decide whether to keep or replace the `House` examples,
+3. then, only if the paper is heading outward, do a last citation-polish pass on the introduction and Section 2.
 
 ## Current Editorial Rule
 

@@ -1,5 +1,23 @@
 # Resource Search Log
 
+## 2026-04-03 -- Source verification pass: scoping-problem paper
+
+**Query:** Tighten exact support for the scoping paper's current citation bottlenecks in Sections 1, 2, and 6, and confirm the corrected metadata for Wenmackers & Romeijn (2016).
+
+**Sources checked:**
+
+| Source | URL or local file | Result |
+|--------|-------------------|--------|
+| Strevens (2006) author PDF | `shared/resources/Strevens2006_BayesianApproachPhilSci.pdf` / `https://strevens.org/research/simplexuality/Bayes.pdf` | Confirmed the "complete story" passage; corrected citation from author-PDF page numbering to encyclopedia page 44. |
+| Hartmann & Sprenger (2010) author PDF | `shared/resources/HartmannSprenger2010_BayesianEpistemology.pdf` / `https://www.laeuferpaar.de/Papers/BayesianEpistemology.pdf` | Confirmed the rational-credence passage; corrected locator to published p. 610. |
+| Pollock manuscript | `shared/resources/Pollock_ProblemsBayesianEpistemology.pdf` / `https://johnpollock.us/ftp/PAPERS/Problems%20for%20Bayesian%20Epistemology.pdf` | Confirmed the "what counts as evidence" passage on PDF page 14. |
+| Novack (2007) | `shared/resources/Novack2007_EvidentialVariety.pdf` / `https://philpapers.org/rec/NOVDEV` | Confirmed that the core description-variance claim is on the opening pages and corrected metadata to `74(5): 701-711`, DOI `10.1086/525615`. |
+| Jones (2018) | `shared/resources/Jones2018_CriticalEpistemologyACH.pdf` | Confirmed the evidence-individuation instability framing on the opening pages. |
+| Wenmackers & Romeijn (2016) | `shared/resources/WenmackersRomeijn2016_NewTheoryOldEvidence.pdf` / author manuscript URL | Confirmed catch-all and ratio-preservation claims; corrected the draft's earlier misidentification of the journal/DOI. |
+| Sterkenburg & de Heide (2022) | `shared/resources/SterkenburgDeHeide2022_OpenMindedBayesianism.pdf` | Confirmed the explicit limitation that the open-minded framework addresses incorporation of new hypotheses, not when or how they are conceived. |
+
+**Result:** The main citation bottlenecks in the scoping paper were tightened with exact locators, and the Wenmackers/Romeijn bibliographic bug was fixed. No new downloads were needed because the relevant PDFs were already present locally.
+
 ## 2026-04-02 -- Searching for: de Finetti (1937) "Foresight: Its Logical Laws, Its Subjective Sources"
 
 **Query:** English translation of "La prevision: ses lois logiques, ses sources subjectives" by Bruno de Finetti (1937). Springer reprint DOI: 10.1007/978-1-4612-0919-5_10. Translator: Henry E. Kyburg Jr. Originally in Kyburg & Smokler (eds), *Studies in Subjective Probability*, Wiley 1964.

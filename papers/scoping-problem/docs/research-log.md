@@ -107,3 +107,19 @@
   - `D` has become the first real toy non-uniqueness branch,
   - `A` is a sharpened pressure-test,
   - `C` is now a disciplined backbone rather than a vague bottleneck.
+- Added workflow tracking files to normalize the paper under the `write-academic-paper` lifecycle:
+  - `PLAN.md`
+  - `PROGRESS.md`
+- Completed a dedicated source-verification revision pass on the current draft:
+  - corrected the Strevens and Hartmann/Sprenger locators in the introduction,
+  - tightened the Section 2 evidence-individuation bridge with exact support from Pollock, Novack, and Jones,
+  - corrected the Wenmackers and Romeijn bibliographic metadata and strengthened Section 6 with exact support from Wenmackers/Romeijn and Sterkenburg/de Heide,
+  - split the references into academic sources and illustrative web sources,
+  - and pointed the formal sections to their existing numerical check scripts.
+- Rebuilt the assembled markdown draft, Typst source, and PDF after the source pass.
+- Added a targeted post-source-pass review:
+  - `paper/REVIEW-round3-source-pass-2026-04-03.md`
+- Current status after the source pass:
+  - the citation bottleneck is materially smaller,
+  - the main unresolved submission-facing issue is still literature-positioning for `D`,
+  - and the next best move is a targeted review of the revised draft rather than more architectural rewriting.

@@ -70,6 +70,14 @@ Phase 8: Revision
 - **Gate decision:** Revise
 - **Notes:** The draft was judged argument-complete and build-clean, but not yet citation-complete enough for external circulation.
 
+### Phase 9b: Targeted Post-Revision Review
+- **Status:** Complete
+- **Date started:** 2026-04-03
+- **Date completed:** 2026-04-03
+- **Artifacts:** [REVIEW-round3-source-pass-2026-04-03.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/REVIEW-round3-source-pass-2026-04-03.md)
+- **Gate decision:** Revise (minor)
+- **Notes:** Source precision is no longer the dominant weakness. The main remaining literature-facing risk is the positioning of `D`.
+
 ## Open Issues
 
 - Tighten remaining citations to publication-grade precision.

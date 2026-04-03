@@ -1,11 +1,13 @@
 # Paper Draft Workspace
 
-The project now has a full first-pass markdown draft as well as section files.
+The project now has a source-tightened full draft, a compiled PDF, and workflow tracking files.
 
 Start here:
 
 - [09-full-draft.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/09-full-draft.md)
 - [scoping-problem.pdf](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/scoping-problem.pdf)
+- [../PLAN.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/PLAN.md)
+- [../PROGRESS.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/PROGRESS.md)
 
 Draft architecture:
 
@@ -23,13 +25,21 @@ Supporting research material lives under:
 - [docs/research-notes/18-local-literature-leads.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/docs/research-notes/18-local-literature-leads.md)
 - [REVIEW-round1-2026-04-03.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/REVIEW-round1-2026-04-03.md)
 - [REVIEW-round2-2026-04-03.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/REVIEW-round2-2026-04-03.md)
+- [REVIEW-round3-source-pass-2026-04-03.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/REVIEW-round3-source-pass-2026-04-03.md)
 
-Immediate drafting priority:
+Current state:
 
-1. run a criticism-resistant review pass,
-2. tighten overclaim and novelty language,
-3. decide what citation support the motivating sections require,
-4. then prepare a stitched manuscript for Typst conversion.
+1. the paper is argument-complete,
+2. the draft now has a dedicated source-verification pass on the main citation bottlenecks,
+3. the PDF rebuilds cleanly from the current markdown,
+4. and the remaining highest-risk issue is still literature-positioning for `D`, not basic architecture.
+
+Immediate priority:
+
+1. verify or further narrow the `D` branch,
+2. decide whether the `House` cases stay as illustrative web examples,
+3. run a targeted review pass on the revised source-tightened draft,
+4. then decide whether the paper is ready for submission-facing polish.
 
 Current draft files:
 
