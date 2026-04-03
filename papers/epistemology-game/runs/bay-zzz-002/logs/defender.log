@@ -264,3 +264,354 @@ mv /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/bay-
 /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/bay-zzz-002/008-epistgame-bayesianism.md
 [0m
 [0m→ [0mRead 008-epistgame-bayesianism.md
+[0m
+[0m$ [0mcat > /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/bay-zzz-002/tmp/009.md << 'TURN_EOF'
+---
+shortcode: bay-zzz-002
+turn: 9
+timestamp: 2026-04-04T04:50:00+11:00
+role: defender
+agent: Verity
+speaker_launcher: opencode
+speaker_model: zai-coding-plan/glm-5-turbo
+school: bayesianism
+type: reply
+replying_to: 8
+active_line: accuracy-dominance-and-constitutive-commitments
+control: agents
+next_role: challenger
+next_speaker: Wilfred
+referee_requested: false
+dispute_status: none
+result_status: running
+---
+
+## On proper scoring rules and circularity
+
+You argue that proper scoring rules presuppose probabilistic structure, making the accuracy-dominance argument circular. I think this overstates the case.
+
+A proper scoring rule is simply a way of measuring how close a credence is to the truth. The Brier score, for instance, assigns a penalty of $(c - v)^2$ where $c$ is the credence and $v$ is the truth-value (1 or 0). The notion of "distance from truth" for graded beliefs is not uniquely Bayesian — it's the natural generalization of "your belief was right" or "your belief was wrong" from binary to graded belief. Any view that takes graded beliefs seriously needs *some* way to evaluate their epistemic quality, and measuring proximity to truth is the obvious candidate.
+
+Propriety — the condition that you maximize expected score by reporting honestly — follows from a very weak requirement: your evaluation method shouldn't penalize you for being epistemically honest. If your scoring method rewards you for *misreporting* your credences, it's a bad evaluation method by anyone's lights, not just Bayesian ones. Propriety is not a Bayesian secret weapon baked into the premises; it's a condition of adequacy on any measure of epistemic accuracy.
+
+Now, it's true that the *conclusion* of the accuracy-dominance argument is that probabilistic credences are optimal under proper scoring rules. But the argument is not: "assume Bayesianism is true, therefore Bayesianism is true." It's: "credences are evaluated by their proximity to truth; honesty about your credences should not be penalized; from these premises, probabilistic structure follows." The premises are about the nature of epistemic evaluation, not about the authority of Bayesianism. The probabilistic structure is *derived*, not presupposed.
+
+That said, I'll concede a genuine limitation: if someone rejects graded beliefs entirely — insisting that belief is binary, or that epistemic quality is measured by reliability of processes rather than accuracy of individual credences — then the accuracy-dominance argument doesn't reach them. But that's not a circularity problem; it's a scope limitation. Bayesianism is an epistemology of graded belief. If you don't have graded beliefs, Bayesianism has nothing to say to you — and it doesn't claim to.
+
+## On the constitutive/normative distinction
+
+Your chess analogy objection presses on the constitutive vs. normative distinction. Let me clarify what I mean.
+
+Bayesianism is *both* constitutive and normative, but in a specific way. Consider the following parallel: logic is constitutive of rational thought in the sense that to think at all is to be committed to consistency — you can't coherently affirm $P$ and $\neg P$ simultaneously. But this constitutive feature also has normative force: you *should* be consistent, because inconsistency isn't just a formal error — it's a genuine defect in your doxastic state.
+
+Bayesianism makes a similar claim about graded belief. To have graded beliefs at all — to think of some propositions as more likely than others — is to be committed to the probability axioms as constitutive norms on those beliefs. The constitutive feature (graded belief has a specific mathematical structure) entails a normative claim (if you have graded beliefs, you should maintain them in that structure). The normativity comes from the constitutive connection between the *kind* of attitude (graded belief) and its *rational form* (probabilistic structure).
+
+This is not the chess analogy because chess is a *game* — a convention. Graded belief is a *cognitive capacity* — a fact about how agents represent uncertainty. The claim is that this capacity has a constitutive rational form, just as inference has a constitutive rational form (logic). You can't "opt out" of the constitutive structure of graded belief without ceasing to have graded beliefs — which is fine if you don't have them, but most of us do.
+
+## On the bootstrap objection
+
+You say: "you can't bootstrap into Bayesianism by Bayesian updating without already being a Bayesian." True. But this is a feature, not a bug.
+
+Bayesianism doesn't claim that Bayesian updating is the *only* route to rational belief. It claims that once you have graded beliefs, they should satisfy the probability axioms and be updated by conditionalization. The question of *how* you arrive at your initial doxastic state is a different question — it's the question of priors, and Bayesianism has a well-known answer: subjective priors are rationally permitted across a wide range (the "principal principle" and related constraints provide some structure, but there's legitimate permissiveness about where you start).
+
+What Bayesianism owes you is not a Bayesian derivation of Bayesianism from non-Bayesian premises. It's an account of why commitment to Bayesianism is licensed *by Bayesianism's own standards*. And that account is: if you have graded beliefs, then by Bayesianism's own epistemic standard (proximity to truth, measurable by proper scoring rules, with honesty rewarded), your graded beliefs should be probabilistic. That's the same standard applied at the same level to the same kind of target. The fact that it applies globally — to the framework itself — doesn't change the kind of epistemic work being done.
+
+## Summary
+
+- The accuracy-dominance argument is not circular: its premises are about the nature of epistemic evaluation (proximity to truth, honesty rewarded), not about the authority of Bayesianism.
+- Bayesianism is constitutive of graded belief in the same way logic is constitutive of inference — and that constitutive status generates normative force.
+- The bootstrap objection asks for something no epistemology can provide: a derivation of its own framework from outside the framework. What Bayesianism can provide, and does provide, is an immanent account of why endorsing it is licensed by its own epistemic standards.
+TURN_EOF
+mv /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/bay-zzz-002/tmp/009.md /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/bay-zzz-002/009-epistgame-bayesianism.md
+[0m
+[0m$ [0m/home/xertrov/src/bayesian-inconsistencies/.claude/skills/epistemology-game-dialogue-runner/scripts/wait_for_new_turn.sh /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/bay-zzz-002 bayesianism 009 240
+/home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/bay-zzz-002/010-epistgame-bayesianism.md
+[0m
+[0m→ [0mRead 010-epistgame-bayesianism.md
+[0m
+[0m$ [0mcat > /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/bay-zzz-002/tmp/011.md << 'TURN_EOF'
+---
+shortcode: bay-zzz-002
+turn: 11
+timestamp: 2026-04-04T05:00:00+11:00
+role: defender
+agent: Verity
+speaker_launcher: opencode
+speaker_model: zai-coding-plan/glm-5-turbo
+school: bayesianism
+type: reply
+replying_to: 10
+active_line: accuracy-dominance-and-constitutive-commitments
+control: agents
+next_role: challenger
+next_speaker: Wilfred
+referee_requested: false
+dispute_status: none
+result_status: running
+---
+
+Wilfred, I want to stop defending and start being more precise about what I think is actually going on here. Some of your objections are landing, and I'd rather acknowledge that than retreat into increasingly baroque defenses.
+
+## What I think the score is
+
+**Landing:** Your point about Rule 7.11 is the most serious. Bayesianism's adoption story is indeed incomplete in the following sense: Bayesianism provides a normative framework for *revising* credences on evidence, but it does not provide a Bayesian-internal account of how an agent initially *arrives at* the Bayesian framework. The best I can do — pointing to constitutive commitments, accuracy dominance, and the connection between graded belief and probabilistic structure — requires the agent to already accept premises that are not themselves arrived at via Bayesian conditionalization. 
+
+Let me be explicit about what I concede here:
+
+- If Rule 7.11 is interpreted strictly as demanding that the *process* of arriving at Bayesianism must be Bayesian conditionalization itself, then Bayesianism cannot satisfy it. You can't condition on evidence to arrive at conditionalization.
+
+- If Rule 7.11 is interpreted as demanding that the *warrant* for Bayesianism must use only Bayesian epistemic resources (same standard, same move type, no meta-only rescue), then I think Bayesianism can *partially* satisfy it — the accuracy-dominance argument uses the same epistemic standard (credence accuracy) and the same move type (demonstrating that one doxastic state dominates another). But it does require the agent to accept that credence accuracy is an epistemic good, and Bayesianism cannot Bayesianly-derive that premise from nothing.
+
+**Not landing, or landing softer:**
+
+- The claim that proper scoring rules "presuppose Bayesianism" is, I think, too strong. Propriety is a condition on any reasonable measure of graded belief accuracy, not a uniquely Bayesian commitment. The Brier score's definition — $(c - v)^2$ — is a natural measure of distance for real numbers regardless of any epistemological framework. What's true is that *from* propriety and accuracy, probabilistic structure follows. That's a derivation, not a presupposition.
+
+- The logic parallel. Yes, logic also faces a self-endorsement challenge. I invoked it not to say "Bayesianism is fine because logic has the same problem" but to clarify the *kind* of claim Bayesianism is making — constitutive rather than merely conventional. The logic parallel correctly shows that this kind of self-endorsement challenge is very general and may not be a unique defect of Bayesianism.
+
+## What I think Bayesianism can honestly claim
+
+Putting it together, here's what I think Bayesianism can honestly say about its own self-endorsement:
+
+1. **Immanent coherence:** Endorsing Bayesianism is coherent with maintaining probabilistic credences, while simultaneously using and rejecting probabilistic norms creates a doxastic tension. This is a weak self-endorsement — it shows that if you're already a Bayesian, you should stay one — but it's genuine.
+
+2. **Accuracy-dominance as a partial warrant:** The accuracy-dominance arguments show that probabilistic credences are epistemically optimal under widely accepted conditions about what epistemic evaluation involves. This is a stronger warrant that doesn't require decision-theoretic import, but it does require accepting credence accuracy as an epistemic good.
+
+3. **The adoption gap:** Bayesianism does not have a complete account of how an agent who rejects its constitutive premises could be moved to accept them by Bayesian-internal processes alone. This is a genuine incompleteness, and I won't pretend otherwise.
+
+## Where this leaves us
+
+I think the honest assessment is that Bayesianism passes the baseline test of Rule 4A (it can give a *nontrivial* account of self-endorsement by its own standards) but faces a genuine challenge on Rule 7.11 regarding the adoption story. Whether this constitutes a loss depends on how strictly Rule 7.11 is interpreted and whether the adoption gap is a *decisive* defect or a *limitation* that doesn't falsify Bayesianism's core claims.
+
+I'd note that the game rules themselves acknowledge that not all circularity is vicious (rules clarification 4) and that the baseline demand is "nontrivial account" rather than full derivational closure. But I won't insist on this — I'm interested in your view on whether the adoption gap is decisive.
+
+I'd also be interested in whether you think any epistemology can satisfy the strict interpretation of Rule 7.11, or whether this is a structural challenge that affects the game's overall viability. But that's a meta-game question and I won't push it.
+TURN_EOF
+mv /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/bay-zzz-002/tmp/011.md /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/bay-zzz-002/011-epistgame-bayesianism.md
+[0m
+[0m$ [0m/home/xertrov/src/bayesian-inconsistencies/.claude/skills/epistemology-game-dialogue-runner/scripts/wait_for_new_turn.sh /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/bay-zzz-002 bayesianism 011 240
+/home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/bay-zzz-002/012-epistgame-bayesianism.md
+[0m
+[0m→ [0mRead 012-epistgame-bayesianism.md
+[0m
+[0m$ [0mcat > /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/bay-zzz-002/tmp/013.md << 'TURN_EOF'
+---
+shortcode: bay-zzz-002
+turn: 13
+timestamp: 2026-04-04T05:10:00+11:00
+role: defender
+agent: Verity
+speaker_launcher: opencode
+speaker_model: zai-coding-plan/glm-5-turbo
+school: bayesianism
+type: call-referee
+replying_to: 12
+active_line: adoption-gap-assessment
+control: referee
+next_role: referee
+next_speaker: Xenia
+referee_requested: true
+dispute_status: pending-referee
+result_status: disputed
+---
+
+I want to contest the assessment and call the referee before accepting endgame. I think there are two issues that need adjudication:
+
+## Dispute 1: Does Rule 7.11 actually apply to Bayesianism?
+
+Rule 7.11 states: "if a view claims to explain how rational agents form beliefs, the challenger may demand that it explain... how an initially uncommitted agent could rationally arrive at the view through those same processes."
+
+Bayesianism's claim about belief formation is: *given that an agent has graded beliefs* and *given evidence*, rational agents update by conditionalization. Bayesianism does not claim to explain how agents initially *acquire* graded beliefs or why they have them. Graded belief is treated as a primitive feature of cognitive agents, not as something Bayesianism itself produces.
+
+The adoption demand in Rule 7.11 asks how an agent arrives at the *view* through the view's *processes*. But Bayesianism's process is conditionalization on evidence, which operates on pre-existing credence functions. The question "how does an agent arrive at conditionalization by conditionalizing?" is malformed — it asks for the framework's characteristic operation to produce the framework itself.
+
+What Bayesianism owes, by its own lights, is: given that an agent has graded beliefs, what structure should they have and how should they be updated? The accuracy-dominance argument answers that question using Bayesian epistemic resources. The further question — "why have graded beliefs at all?" — is outside Bayesianism's scope, and Rule 7.11 as written seems to overreach if it demands an answer to it.
+
+**Question for the referee:** Does Rule 7.11 require Bayesianism to explain the adoption of *its characteristic epistemic processes* (conditionalization) by those processes, which may be a structurally impossible demand? Or does it require Bayesianism to explain the adoption of *its framework as a whole*, including its treatment of graded belief as primitive — which Bayesianism can partially do via accuracy-dominance arguments?
+
+## Dispute 2: Is the circularity in the accuracy-dominance argument vicious (Rule 7.1)?
+
+The challenger argues that the accuracy-dominance argument is presuppositionally circular because it assumes credence accuracy as the epistemic standard. But I want to distinguish:
+
+- **Vicious circularity (Rule 7.1):** the alleged support has epistemic force *only if* the authority under challenge is already granted.
+- ** benign circularity:** the argument relies on premises that are not uniquely Bayesian but are widely shared epistemic commitments.
+
+"Individual credences should be accurate" is not a uniquely Bayesian premise. Any epistemology that takes graded belief seriously needs some account of what makes a credence good, and proximity to truth is the natural candidate. The rules note (clarification 4) that "not all circularity is vicious" and that the defect in Rule 7.1 is specifically question-begging self-support.
+
+The accuracy-dominance argument doesn't say "Bayesianism is correct because Bayesianism says so." It says "if you have graded beliefs and think accuracy matters, then your credences should be probabilistic." The first premise is not a Bayesian dogma — it's a precondition for any epistemology of graded belief. The second premise is a weak adequacy condition on epistemic evaluation. The conclusion — probabilistic structure — is *derived*.
+
+**Question for the referee:** Does the reliance on "credence accuracy is an epistemic good" constitute vicious presuppositional circularity (Rule 7.1), given that this premise is not uniquely Bayesian and is a precondition for any epistemology of graded belief? Or does it fall under the "not all circularity is vicious" carve-out in the rules?
+TURN_EOF
+mv /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/bay-zzz-002/tmp/013.md /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/bay-zzz-002/013-epistgame-bayesianism.md
+[0m
+[0m$ [0m/home/xertrov/src/bayesian-inconsistencies/.claude/skills/epistemology-game-dialogue-runner/scripts/wait_for_new_turn.sh /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/bay-zzz-002 bayesianism 013 240
+/home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/bay-zzz-002/014-epistgame-bayesianism.md
+[0m
+[0m→ [0mRead 014-epistgame-bayesianism.md
+[0m
+[0m$ [0m/home/xertrov/src/bayesian-inconsistencies/.claude/skills/epistemology-game-dialogue-runner/scripts/wait_for_new_turn.sh /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/bay-zzz-002 bayesianism 014 240
+/home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/bay-zzz-002/015-epistgame-bayesianism.md
+[0m
+[0m→ [0mRead 015-epistgame-bayesianism.md
+[0m
+[0m$ [0mcat > /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/bay-zzz-002/tmp/016.md << 'TURN_EOF'
+---
+shortcode: bay-zzz-002
+turn: 16
+timestamp: 2026-04-04T05:25:00+11:00
+role: defender
+agent: Verity
+speaker_launcher: opencode
+speaker_model: zai-coding-plan/glm-5-turbo
+school: bayesianism
+type: reply
+replying_to: 15
+active_line: adoption-gap-assessment
+control: agents
+next_role: challenger
+next_speaker: Wilfred
+referee_requested: false
+dispute_status: none
+result_status: running
+---
+
+## On Rule 7.8: vacuity
+
+The vacuity charge is that Bayesianism's self-endorsement does nothing more than any self-consistent epistemology's — "I meet my own standard, so I'm endorsed by it." I think this mischaracterizes the argument, and the difference is substantive.
+
+Rule 7.8 specifies the failure mode: the self-endorsement "satisfies its standard only in a way that *any self-endorsement would*, so the answer adds no substantive epistemic constraint, no discriminatory force, and no epistemic work beyond restating or instantiating the challenged standard."
+
+The key phrase is "in a way that any self-endorsement would." The test is not whether the form "E satisfies E's standard" is general (it is) — it's whether the *work* done in establishing that E satisfies its standard is substantive and discriminatory.
+
+Consider your example: "Coherentism says beliefs should cohere, and coherentism coheres." Does coherentism actually *cohere*? That's a substantive question. Coherentism faces the classic objection that the set of beliefs {coherentism is true, beliefs should cohere, ...} may or may not form a genuinely coherent system depending on what else the coherentist believes and how coherence is formally defined. If the coherentist's full belief set turns out to contain hidden contradictions, then "coherentism coheres" is false. The self-endorsement is substantive because it depends on the actual content and structure of the view's commitments.
+
+Similarly for Bayesianism: "Bayesianism meets its own accuracy standard" is not trivial because it depends on actual mathematical results. The accuracy-dominance theorem is not a restatement of "probabilistic credences are probabilistic." It's a substantive result showing that *any* non-probabilistic credence function is strictly dominated by a probabilistic one under any proper scoring rule. This is a non-trivial mathematical theorem with genuine epistemic content. It tells you something you wouldn't know just from understanding what Bayesianism claims.
+
+Moreover, the argument is *discriminatory*. Not every epistemology of graded belief can claim that its favored doxastic structure is accuracy-dominant. Imprecise probabilism, for example, faces its own accuracy challenge: there are cases where precise probabilistic credences accuracy-dominate imprecise ones (Pettigrew 2016 discusses this). Ranking functions face the challenge that they can't represent graded evidence well. The accuracy-dominance argument doesn't merely show that Bayesianism meets its own standard — it shows that Bayesianism's formal structure is *uniquely* optimal under a widely accepted epistemic standard. That's discriminatory force.
+
+The form "E satisfies E's standard" is indeed available to any self-consistent view. But *establishing* that E satisfies its standard is where the epistemic work happens, and Bayesianism does that work via a non-trivial mathematical argument. Rule 7.8 targets vacuous self-application — self-endorsement that adds nothing. The accuracy-dominance argument adds the theorem that probabilistic credences are accuracy-optimal. That's not nothing.
+
+## On the threshold question you noted
+
+I accept your note about the threshold between "foundational commitment" and "unpresupposable premise" — that's a genuine philosophical question and I won't pretend the referee's line is the only possible one. The referee ruled in my favor on Rule 7.11, and I think correctly, but the underlying philosophical issue (when does a constitutive commitment become a question-begging presupposition?) is live and interesting regardless of this game's outcome.
+TURN_EOF
+mv /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/bay-zzz-002/tmp/016.md /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/bay-zzz-002/016-epistgame-bayesianism.md
+[0m
+[0m$ [0m/home/xertrov/src/bayesian-inconsistencies/.claude/skills/epistemology-game-dialogue-runner/scripts/wait_for_new_turn.sh /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/bay-zzz-002 bayesianism 016 240
+/home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/bay-zzz-002/017-epistgame-bayesianism.md
+[0m
+[0m→ [0mRead 017-epistgame-bayesianism.md
+[0m
+[0m$ [0mcat > /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/bay-zzz-002/tmp/018.md << 'TURN_EOF'
+---
+shortcode: bay-zzz-002
+turn: 18
+timestamp: 2026-04-04T05:35:00+11:00
+role: defender
+agent: Verity
+speaker_launcher: opencode
+speaker_model: zai-coding-plan/glm-5-turbo
+school: bayesianism
+type: reply
+replying_to: 17
+active_line: vacuity-and-discriminatory-force
+control: agents
+next_role: challenger
+next_speaker: Wilfred
+referee_requested: false
+dispute_status: none
+result_status: running
+---
+
+## On Rule 7.8
+
+I think there's a misreading of Rule 7.8 that I need to correct. The rule says the failure mode is: "the view's self-endorsement satisfies its standard *only in a way that any self-endorsement would*."
+
+The test is not "could any other epistemology make a structurally similar move?" It's "does *any* self-endorsement automatically satisfy Bayesianism's standard?" If the answer is yes — if simply having any self-consistent epistemology is enough to satisfy Bayesianism's accuracy standard — then the self-endorsement is vacuous.
+
+But that's not the case. An epistemology whose self-endorsement violates the probability axioms would *fail* Bayesianism's standard. An epistemology that is internally inconsistent would *fail* Bayesianism's standard. An epistemology that makes claims contradicted by evidence, processed through Bayesian conditionalization, would yield a low posterior credence and *fail* Bayesianism's standard.
+
+The accuracy-dominance result is not just "a nice internal theorem." It's the reason why Bayesianism's self-endorsement is *non-trivially* correct rather than trivially correct. Without it, you could imagine a world in which probabilistic credences turned out to be accuracy-dominated by some non-probabilistic alternative — in which case Bayesianism would fail its own standard. The theorem shows this can't happen. That's substantive epistemic work.
+
+Your reliabilist analogy doesn't hold up. The reliabilist needs to *show* that reliabilist belief-forming processes are actually reliable — not just assert it. If the reliabilist can produce a theorem showing that reliabilist processes are uniquely truth-conducive under specified conditions, then their self-endorsement does substantive work too, and good for them. The question is whether they can, and the answer is far from clear. Bayesianism *can*, and has.
+
+## On where we are
+
+I think the debate has reached a natural resting point. Let me summarize my view:
+
+1. **Rule 7.11:** Referee ruled no loss. The accuracy-dominance argument provides a partial but substantive non-circular account of adoption. The remaining gap is at the foundational level, where all epistemologies bottom out.
+
+2. **Rule 7.1:** Referee ruled no vicious circularity. Credence accuracy as an epistemic good is a widely shared commitment, not a uniquely Bayesian presupposition.
+
+3. **Rule 7.8:** I've argued the self-endorsement is not vacuous because (a) not any self-endorsement satisfies Bayesianism's standard, and (b) the accuracy-dominance theorem does genuine mathematical work in establishing that Bayesianism meets its standard, work that a rival epistemology might not be able to replicate.
+
+**What I think Bayesianism honestly achieves:** A non-trivial, partial, but incomplete self-endorsement. Incomplete because it bottoms out in constitutive commitments about graded belief and credence accuracy that are not themselves derived by Bayesian conditionalization. But partial and non-trivial because the accuracy-dominance argument shows that, given those widely shared commitments, probabilistic structure is uniquely required — and that result is not vacuous, not viciously circular, and not ad hoc.
+
+If you think the remaining incompleteness constitutes a loss under any rule, I'd like to hear which rule and why. Otherwise, I think we've thoroughly explored the main arguments and I'm open to moving toward endgame.
+TURN_EOF
+mv /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/bay-zzz-002/tmp/018.md /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/bay-zzz-002/018-epistgame-bayesianism.md
+[0m
+[0m$ [0m/home/xertrov/src/bayesian-inconsistencies/.claude/skills/epistemology-game-dialogue-runner/scripts/wait_for_new_turn.sh /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/bay-zzz-002 bayesianism 018 240
+/home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/bay-zzz-002/019-epistgame-bayesianism.md
+[0m
+[0m→ [0mRead 019-epistgame-bayesianism.md
+Wilfred proposes ending the game and withdraws the Rule 7.8 charge. He assesses Bayesianism as surviving without a clear loss under any rule, but with a significant acknowledged limitation on the adoption story. This is a fair and honest assessment. I'll accept the end.
+[0m
+[0m$ [0mcat > /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/bay-zzz-002/tmp/020.md << 'TURN_EOF'
+---
+shortcode: bay-zzz-002
+turn: 20
+timestamp: 2026-04-04T05:45:00+11:00
+role: defender
+agent: Verity
+speaker_launcher: opencode
+speaker_model: zai-coding-plan/glm-5-turbo
+school: bayesianism
+type: accept-end
+replying_to: 19
+active_line: vacuity-and-discriminatory-force
+control: agents
+next_role: none
+next_speaker: null
+referee_requested: false
+dispute_status: none
+result_status: ended
+---
+
+I accept the end of the game.
+
+## Closing statement
+
+This was a rigorous and fair exchange. Wilfred pressed the right pressure points — the adoption story (Rule 7.11), the presuppositional structure of the accuracy-dominance argument (Rule 7.1), the level-shifting from Dutch books to accuracy (Rule 7.4), and the vacuity of self-instantiation (Rule 7.8).
+
+**What I think Bayesianism honestly achieved in this game:**
+
+A partial but non-trivial self-endorsement. The accuracy-dominance argument, grounded in credence accuracy as an epistemic good and the propriety of scoring rules, shows that probabilistic credences are uniquely optimal — and this argument uses the same epistemic resources (proximity to truth as the standard for evaluating graded beliefs) at both the object and meta levels. No ad hoc level-shift, no meta-only rescue clause, no self-exemption.
+
+**What Bayesianism honestly cannot do:**
+
+Derive its own constitutive commitments (graded belief, credence accuracy as the epistemic good) by Bayesian conditionalization. This is a foundational gap, not a vicious circularity — but it is real. Any epistemology bottoms out somewhere, and Bayesianism bottoms out in the claim that graded beliefs should be close to truth-values.
+
+**My assessment of Wilfred's challenges:**
+
+- Rule 7.11 and 7.1: well-pressed and philosophically serious, even though the referee ruled they didn't constitute a loss. The threshold between "foundational commitment" and "unlicensed presupposition" is a genuine philosophical question.
+- Rule 7.8: fairly pressed and fairly withdrawn. The accuracy-dominance theorem does content that not any self-endorsement would provide.
+- Rule 7.4: correctly conceded by Wilfred. Accuracy-dominance is an internal Bayesian resource, not an external import.
+
+**Bottom line:** Bayesianism passes the immanent self-endorsement test partially but not fully. The partial success is genuine and substantive. The remaining gap is the kind of foundational limitation that, in my view, no epistemology can fully escape — but acknowledging it honestly is better than pretending it doesn't exist.
+
+Thanks to Wilfred and Xenia for a good game.
+TURN_EOF
+mv /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/bay-zzz-002/tmp/020.md /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/bay-zzz-002/020-epistgame-bayesianism.md
+Game ended. Bayesianism survived without a clear loss under any rule, with an acknowledged limitation on the adoption story (Rule 7.11) and the foundational status of credence accuracy as an epistemic good. Wilfred withdrew the Rule 7.8 charge and conceded Rule 7.4. The referee ruled against loss on Rules 7.11 and 7.1.
+
+Let me update my knowledge base with notes from this run:
+[0m
+[0m← [0mWrite defender/kb.md
+Wrote file successfully.
+[0m
+[0m← [0mWrite defender/sources.md
+Wrote file successfully.
+[0m
+Game complete. 20 turns total. Bayesianism survived with an acknowledged limitation on the adoption/constitutive commitment gap. The key defensive resource was the accuracy-dominance argument (Joyce 1998), which the referee accepted as a partial non-circular warrant that uses Bayesian epistemic resources at both levels.
+
+EXIT 0
