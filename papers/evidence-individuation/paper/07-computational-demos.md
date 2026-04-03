@@ -88,7 +88,7 @@ The noise parameter $\delta = 0.02$ is deliberately small, reflecting the realit
 
 ### 7.4 Demo 4: Correlation Sensitivity
 
-**What it shows.** The first three demonstrations contrast an informed agent against a fully naive one. The fourth shows that the problem is not binary --- it is continuous. Even partial misestimation of the correlation between observations produces substantial posterior error. There is no sharp boundary between "independent" and "correlated"; there is a spectrum of assumptions, and the posterior is a function of where on that spectrum the agent sits.
+This fourth demonstration addresses a different question from the first three. **What it shows.** The first three demonstrations contrast an informed agent against a fully naive one. The fourth shows that the problem is not binary --- it is continuous. Even partial misestimation of the correlation between observations produces substantial posterior error. There is no sharp boundary between "independent" and "correlated"; there is a spectrum of assumptions, and the posterior is a function of where on that spectrum the agent sits.
 
 **Setup.** Ten observations ($n = 10$) with prior $P(H) = 0.5$ and signal strengths $P(Z = 1 \mid H) = 0.7$, $P(Z = 1 \mid \neg H) = 0.3$. The demonstration sweeps both the *true* noise parameter and the *assumed* noise parameter from $0.01$ (high correlation, near-identical observations) to $0.45$ (low correlation, near-independent observations). At each grid point, the "true" posterior is computed using the true noise, the "assumed" posterior using the assumed noise, and the absolute error $|P_{\text{true}} - P_{\text{assumed}}|$ is recorded.
 

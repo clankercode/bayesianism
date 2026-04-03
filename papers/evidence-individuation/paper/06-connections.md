@@ -14,7 +14,7 @@ The catch-all collapse is a problem about the *hypothesis space* input to Bayes'
 
 The present paper has established a parallel result for the *evidence* input. Bayes' theorem takes evidence $E$ as given, but the framework is silent on what constitutes a single piece of evidence --- on how raw observations should be partitioned, whether apparent replications share a common cause, and when evidence from different domains should be combined or kept separate.
 
-The formal results of Section 3 show that misindividuation does not merely introduce noise but produces arbitrarily distorted posteriors. An agent who treats $n$ correlated observations as independent computes posteriors that diverge from the correct values by up to 30 percentage points for $n = 50$ (Demo 1) and 45 percentage points for correlated medical symptoms (Demo 2). These distorted posteriors satisfy every Bayesian self-consistency criterion --- coherence, conditionalization, Dutch book immunity --- and are undetectable by standard Bayesian self-consistency criteria.
+The formal results of Section 3 show that misindividuation does not merely introduce noise but produces arbitrarily distorted posteriors. An agent who treats $n$ correlated observations as independent computes posteriors that diverge from the correct values by up to 30 percentage points for $n = 50$ (Demo 1) and 45 percentage points for correlated medical symptoms (Demo 2). These distorted posteriors satisfy the five self-consistency criteria enumerated in Section 3.4 and are undetectable by standard Bayesian diagnostics.
 
 ### 6.3 The Two-Input Problem
 

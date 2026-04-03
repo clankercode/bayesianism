@@ -17,6 +17,8 @@ Consider a binary hypothesis $H$ (true or false) and a sequence of $n$ observati
 - **Latent cause**: $Z \sim \text{Bernoulli}(p)$ under $H$, and $Z \sim \text{Bernoulli}(q)$ under $\neg H$, where $p \neq q$.
 - **Observations**: Each $X_i = Z \oplus \text{Bernoulli}(\delta)$, where $\delta \in (0, 0.5)$ is a small flip probability and $\oplus$ denotes XOR (exclusive or --- the output is 1 if exactly one input is 1). Conditional on $Z$, the observations are independent.
 
+We use the XOR (exclusive or) noise model rather than additive noise because it preserves binary outcomes, keeps the algebra clean, and makes the key quantities (marginal likelihoods, joint likelihoods) expressible in closed form. The qualitative results --- unbounded divergence, undetectability --- do not depend on this specific noise model.
+
 This is a common-cause structure: $Z$ is the shared driver of all observations, and each observation is a noisy copy of $Z$. When $\delta$ is small, each $X_i$ closely tracks $Z$, and the observations are highly correlated. When $\delta = 0$, all observations are identical copies of $Z$.
 
 Two agents observe the same data $\mathbf{X} = (X_1, \ldots, X_n)$ and share the same prior $P(H) = \pi$. They differ in one respect: their evidence models.
@@ -93,7 +95,9 @@ The Divergence Theorem shows that the gap *can* be large. The following result -
 
 **Conjecture (Confidence Inflation).** *Under the setup of Section 3.1, suppose additionally that $p + q \geq 1$ --- that is, that the latent signal probabilities under $H$ and $\neg H$ sum to at least 1. Then for all $n \geq 2$, Bob's posterior is at least as far from the prior as Alice's. That is, $|P_{\text{Bob}}(H \mid \mathbf{X}) - \pi| \geq |P_{\text{Alice}}(H \mid \mathbf{X}) - \pi|$.*
 
-The condition $p + q \geq 1$ holds whenever $q \geq 1 - p$. It is satisfied by the paper's standard example ($p = 0.7, q = 0.3$, where $p + q = 1.0$), by the news cascade example ($p = 0.9, q = 0.2$, where $p + q = 1.1$), and by the Section 1.2 medical example ($p = 0.90, q = 0.10$, where $p + q = 1.0$, on the boundary). The Section 3.5 medical example ($p = 0.80, q = 0.15$, where $p + q = 0.95$) falls just below the condition but has been verified numerically to satisfy the inequality for its specific parameters across all $n$ from 2 to 100. Below $p + q = 1$, violations can occur for sufficiently large $\delta$: when $q$ is small relative to $1 - p$, Alice's marginalisation over $Z$ extracts more discriminative information from the rare-$Z$ branch than Bob's product formula does.
+The condition $p + q \geq 1$ has a natural interpretation: it requires that the latent cause $Z$ is, on balance, more likely to be present than absent when averaging across both hypotheses. This holds whenever the observation is genuinely diagnostic --- when seeing $X_i = 1$ is evidence for $H$ over $\neg H$ in the strong sense that the marginal likelihoods straddle 0.5. In scientific contexts where observations are selected precisely because they are diagnostic, this condition is the norm rather than the exception.
+
+The condition holds whenever $q \geq 1 - p$. It is satisfied by the paper's standard example ($p = 0.7, q = 0.3$, where $p + q = 1.0$), by the news cascade example ($p = 0.9, q = 0.2$, where $p + q = 1.1$), and by the Section 1.2 medical example ($p = 0.90, q = 0.10$, where $p + q = 1.0$, on the boundary). The Section 3.5 medical example ($p = 0.80, q = 0.15$, where $p + q = 0.95$) falls just below the condition but has been verified numerically to satisfy the inequality for its specific parameters across all $n$ from 2 to 100. Below $p + q = 1$, violations can occur for sufficiently large $\delta$: when $q$ is small relative to $1 - p$, Alice's marginalisation over $Z$ extracts more discriminative information from the rare-$Z$ branch than Bob's product formula does.
 
 **Evidence for the conjecture.** The finite-$n$ claim has been verified in two ways:
 
@@ -115,6 +119,8 @@ The conjecture has an important practical implication: in the natural parameter 
 ### 3.4 The Undetectability Theorem
 
 The most troubling feature of the divergence is that Bob cannot detect his error using any standard Bayesian self-consistency check.
+
+We emphasise that properties (i)--(iii) below --- the probability axioms, conditionalization, and Dutch book immunity --- are satisfied trivially by any application of Bayes' theorem to any model, correct or not. They are properties of the *updating rule*, not of the *evidence model*. We include them because they constitute the standard criteria by which Bayesian epistemology evaluates an agent's rationality: an agent who satisfies (i)--(iii) is, by the lights of the normative theory, doing everything the theory asks. The significance of the theorem is not that these properties are hard to satisfy --- they are not --- but that satisfying them provides no assurance that the evidence model is correct.
 
 **Theorem (Undetectability).** *Bob's beliefs at every step of his sequential updating satisfy:*
 
@@ -138,6 +144,10 @@ The theorem's import is this: the standard battery of Bayesian self-consistency 
 
 We note that the undetectability claim is established for these four specific checks (plus the probability axioms, making five). We do not claim that no conceivable diagnostic could detect the error. In particular, *posterior predictive checks* that compare the model's predictions against external data --- data drawn from the true data-generating process rather than the agent's own model --- could in principle reveal the discrepancy. If Bob generated synthetic data from his independence model and compared the correlation structure to the real observations, he might notice a mismatch. But this goes beyond self-consistency: it requires the agent to have access to the true dependency structure (or at least data generated under it), which is precisely what the individuation problem denies him. The agent who already has the external data needed to diagnose his model error is an agent who has already solved the individuation problem.
 
+More broadly, the Bayesian statistical toolkit includes tools that can detect model misspecification: posterior predictive checks (Gelman et al. 2013), cross-validation, and Bayes factors for model comparison. A competent Bayesian statistician deploying these tools could, in principle, detect the individuation error. Our claim is not that the error is undetectable by any conceivable method, but that it is undetectable by the *normative criteria the theory provides for evaluating rational belief*. Posterior predictive checks are diagnostic tools borrowed from statistical practice; they are not derivable from the axioms of probability, the norm of conditionalization, or the Dutch book arguments that constitute the normative theory's foundation. An agent who uses them is going beyond what the normative theory prescribes --- which is precisely our point.
+
+We draw the boundary of "the Bayesian framework" at the normative theory: the probability axioms, conditionalization, and the coherence constraints derived from Dutch book arguments. Tools like posterior predictive checks and Bayes factors belong to *Bayesian statistical practice*, which we do not critique. Our claim is that the *normative theory* --- the philosophical thesis about what rationality requires --- is incomplete, not that Bayesian methods are useless.
+
 This is not a failure of Bayesian *updating*. It is a failure of Bayesian *epistemology* --- the broader philosophical claim that rationality consists in having coherent credences updated by conditionalization. The problem lies outside the scope of the standard self-consistency criteria that the framework provides.
 
 ### 3.5 Quantitative Examples
@@ -146,13 +156,7 @@ The abstract model of Sections 3.1--3.4 instantiates concretely in several domai
 
 #### Medical Diagnosis
 
-A patient presents at a rheumatology clinic with three symptoms: fever, rash, and joint pain. The base rate of lupus among rheumatology referrals is $\pi = 0.05$. A latent inflammatory marker is active with probability 0.80 under lupus and 0.15 under no-lupus. Each symptom manifests with probability 0.90 when the marker is active and 0.10 when it is inactive. All three symptoms are present.
-
-**Alice** (who knows the symptoms share a common inflammatory cause) marginalises over the marker and obtains a posterior of $P(H \mid \mathbf{X}) = 0.22$. **Bob** (who treats the symptoms as conditionally independent given the diagnosis) obtains $P(H \mid \mathbf{X}) = 0.67$.
-
-The gap is 45 percentage points. Alice says "probably not lupus --- the symptoms, while consistent with lupus, are also consistent with a coincidental inflammatory process." Bob says "probably lupus --- three independent confirmations." The clinical decisions flowing from these two assessments are radically different: Alice orders further testing; Bob begins immunosuppressive therapy.
-
-With a higher base rate ($\pi = 0.15$, reflecting a more specialised setting), the gap narrows to 39 percentage points but remains clinically consequential: Alice at 48%, Bob at 87%.
+Returning to the lupus example of Section 1.2, we now instantiate it within the formal model of Section 3.1. The parameters are: base rate $\pi = 0.05$, latent marker probabilities $p = 0.80$ (under lupus) and $q = 0.15$ (under no-lupus), and symptom noise $\delta = 0.10$. With all three symptoms present, Alice (who marginalises over the shared inflammatory marker) obtains a posterior of 22%, while Bob (who multiplies marginal likelihoods) obtains 67% --- a gap of 45 percentage points. With a higher base rate ($\pi = 0.15$), the gap narrows to 39 percentage points but remains clinically consequential: Alice at 48%, Bob at 87%.
 
 <!-- Verified numerically: prior=0.05 gives Alice 21.79%, Bob 66.70%, gap 44.9pp (with p=0.80, q=0.15, delta=0.10). Prior=0.15 gives Alice 48.30%, Bob 87.04%, gap 38.7pp (same parameters). -->
 
