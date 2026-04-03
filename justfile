@@ -5,6 +5,7 @@ python := ".venv/bin/python"
 md_to_typst := "shared/tools/md_to_typst.py"
 md_combine := "shared/tools/md_combine.py"
 typ_to_md := "shared/tools/typ_to_md.py"
+paper_template := "shared/templates/academic-paper.typ"
 
 # --- Paper directories ---
 cac_dir := "papers/catch-all-collapse/paper"
@@ -38,7 +39,7 @@ markdown-ei:
         --input {{ei_dir}}/[0-9][0-9]-*.md \
         --output {{ei_dir}}/evidence-individuation.md \
         --title "The Evidence Individuation Problem" \
-        --subtitle "A Structural Objection to Bayesian Epistemology" \
+        --subtitle "A Structural Objection to Self-Sufficient Bayesian Epistemology" \
         --author "Max Kaye, Claude Opus 4.6 (Anthropic)" \
         --date "2026"
 
@@ -58,7 +59,7 @@ typst-cac:
     {{python}} {{md_to_typst}} \
         --input {{cac_dir}}/[0-9][0-9]-*.md \
         --output {{cac_dir}}/catch-all-collapse.typ \
-        --template {{cac_dir}}/template.typ \
+        --template {{paper_template}} \
         --title "The Catch-All Collapse" \
         --subtitle "Why Bayesian Epistemology Cannot Be the Logic of Science" \
         --author "Max Kaye, Claude Opus 4.6 (Anthropic), GPT-5.4 (OpenAI)" \
@@ -69,9 +70,9 @@ typst-ei:
     {{python}} {{md_to_typst}} \
         --input {{ei_dir}}/[0-9][0-9]-*.md \
         --output {{ei_dir}}/evidence-individuation.typ \
-        --template {{ei_dir}}/template.typ \
+        --template {{paper_template}} \
         --title "The Evidence Individuation Problem" \
-        --subtitle "A Structural Objection to Bayesian Epistemology" \
+        --subtitle "A Structural Objection to Self-Sufficient Bayesian Epistemology" \
         --author "Max Kaye, Claude Opus 4.6 (Anthropic)" \
         --date "2026"
 
@@ -82,15 +83,15 @@ pdf: pdf-cac pdf-ei pdf-wr
 
 # Catch-All Collapse → PDF
 pdf-cac: typst-cac
-    typst compile {{cac_dir}}/catch-all-collapse.typ
+    typst compile --root . {{cac_dir}}/catch-all-collapse.typ
 
 # Evidence Individuation → PDF
 pdf-ei: typst-ei
-    typst compile {{ei_dir}}/evidence-individuation.typ
+    typst compile --root . {{ei_dir}}/evidence-individuation.typ
 
 # Winner Reversal → PDF (handwritten typst, no markdown source)
 pdf-wr:
-    typst compile {{wr_dir}}/winner-reversal.typ
+    typst compile --root . {{wr_dir}}/winner-reversal.typ
 
 # --- Utilities ---
 

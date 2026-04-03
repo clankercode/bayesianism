@@ -1,0 +1,70 @@
+# Research Log
+
+## 2026-04-03
+
+- Created the initial `papers/scoping-problem/` workspace.
+- Moved the project from a single future-idea note toward a paper-style exploratory structure.
+- Current anchor file: [future-ideas/idea-hypothesis-space-for-what.md](/home/xertrov/src/bayesian-inconsistencies/future-ideas/idea-hypothesis-space-for-what.md).
+- Current framing:
+  - the project targets evidential scoping rather than only evidence individuation,
+  - the strongest cautious claim is about nonlocal confidence shifts under shared residual mass / catch-all interaction,
+  - the main exploratory route is a constraint map / candidate impossibility map.
+- Built out first-pass notes for tensions A-D.
+- First-pass ranking:
+  - `B` looks like the strongest theorem candidate,
+  - `C` looks like the philosophical backbone / safest criticism-resistant branch,
+  - `D` looks like the best bridge to catch-all interaction if kept cautious,
+  - `A` looks like the cleanest organizing trilemma even if it stays non-formal.
+- Added a first-pass joint-satisfiability matrix to compare candidate Bayesian repair strategies against the current constraint set.
+- The numbered `00-05` note sequence is now the canonical reading path; duplicate subagent variants remain on disk for now.
+- Added `06-second-pass-proof-agenda.md` to make the current second-pass targets explicit:
+  - `B` as the main toy-formal branch,
+  - `C` as the criticism-resistant backbone,
+  - `A` as a repair pressure-test,
+  - `D` as the cautious modularity/global-coherence payoff branch.
+- Started a second wave of proof-facing subagent work aimed at:
+  - sharpening `B` into a toy-formal impossibility or trilemma result,
+  - pressure-testing `A` in a more explicitly theorem-friendly / complexity-facing direction,
+  - and preparing a further pass on `C` / `D` once the proof-facing memos land.
+- Short-term goal: identify which tension has the best chance of yielding a real theorem, and which should remain as disciplined dilemma arguments.
+- Launched second-pass subagents for A, B, C, D, and theorem-adjacent prior art reconnaissance.
+- Built the first local toy model for `B`:
+  - `research-notes/07-b-toy-model-locality-expansion.md`
+  - `checks/check_b_toy_model.py`
+- Current status of that toy model:
+  - it does not yet prove the full `B` trilemma,
+  - but it does show that if refinement assigns positive explicit mass to a newly explicit neighboring-domain hypothesis, then sufficiently diagnostic later evidence can drive old local hypotheses arbitrarily close to zero,
+  - so any strong locality guarantee fails under full-strength expandability plus stability-under-refinement.
+- Upgraded the `B` toy model into an explicit locality lemma:
+  - `research-notes/08-b-locality-lemma.md`
+- Added the first clean `D` toy note:
+  - `research-notes/09-d-overlapping-residual-embedding.md`
+  - `checks/check_d_overlapping_residual.py`
+- Current status of `D`:
+  - the result is a cautious non-uniqueness claim, not a sweeping nonlocality theorem,
+  - identical local posteriors can be compatible with multiple global embeddings once overlapping hidden residual mass is admitted,
+  - later evidence about the shared hidden mechanism can then yield materially different global updates.
+- Added `research-notes/10-current-results-synthesis.md` to record the strongest current results and the best current paper shape.
+- Pressure-tested the `B` lemma against weaker locality notions:
+  - absolute locality, bounded relative movement, and positive lower-bound old-block locality all fail,
+  - ratio-locality among old hypotheses survives,
+  - this now looks like the cleanest sophisticated Bayesian escape,
+  - which sharpens the next task: explain why ratio-locality is too weak to save the ordinary intuitive locality picture.
+- Added `research-notes/12-b-locality-escape-map.md` to capture the current `B` escape structure in canonical form.
+- Added `research-notes/11-c-strongest-honest-form.md` to sharpen the backbone branch into three explicit readings:
+  - incompleteness,
+  - retreat-to-modesty,
+  - self-undermining against ambitious Bayesian self-presentations.
+- Added `research-notes/12-b-locality-escape-map.md` to capture the current `B` dialectic around strong locality failure versus the surviving ratio-locality escape.
+- Added `research-notes/13-d-coupling-constraints.md` to examine the obvious reply to `D`: uniqueness can be restored, but only by adding disjointness, richer global structure, or a completion principle.
+- Added `research-notes/14-c-core-thesis-wording.md` to capture the current best sentence-level formulations for the paper's thesis and conclusion.
+- Renumbered the prior-art watchlist to `research-notes/16-prior-art-watchlist-b-d.md` so the numbered path remains canonical.
+- Added `paper/00-argument-skeleton.md` as the first draft-facing outline built from the current research stack.
+- Added `research-notes/16-prior-art-watchlist-b-d.md` as a provisional theorem-adjacent watchlist:
+  - `B` currently looks safer on novelty, because the awareness-growth / Reverse Bayesianism literature is clearly adjacent but not obviously identical to the current locality lemma,
+  - `D` looks more exposed to prior-art risk from local/global obstruction work and needs closer checking before any strong novelty claim.
+- Current strategic read:
+  - `B` has become the first real toy impossibility-style branch,
+  - `D` has become the first real toy non-uniqueness branch,
+  - `A` is a sharpened pressure-test,
+  - `C` is now a disciplined backbone rather than a vague bottleneck.
