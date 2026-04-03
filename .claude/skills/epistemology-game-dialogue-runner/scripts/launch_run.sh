@@ -2,7 +2,7 @@
 set -euo pipefail
 
 if [[ $# -lt 1 ]]; then
-  echo "usage: launch_run.sh <run-dir> [defender|challenger|referee ...]" >&2
+  echo "usage: launch_run.sh <run-dir> [defender|challenger|referee ...] [--watchdog]" >&2
   exit 2
 fi
 
@@ -15,7 +15,18 @@ source "$config"
 mkdir -p "$run_dir/logs"
 mkdir -p "$run_dir/tmp"
 
-roles=("$@")
+# Parse optional --watchdog flag from remaining args
+start_watchdog=false
+role_args=()
+for arg in "$@"; do
+  if [[ "$arg" == "--watchdog" ]]; then
+    start_watchdog=true
+  else
+    role_args+=("$arg")
+  fi
+done
+
+roles=("${role_args[@]+"${role_args[@]}"}")
 if [[ ${#roles[@]} -eq 0 ]]; then
   roles=(defender challenger)
   if [[ "${REFEREE_ENABLED:-false}" == "true" ]]; then
@@ -58,15 +69,17 @@ launch_role() {
       exit 1
       ;;
   esac
+  if [[ -s "$log" ]]; then
+    printf '\n\n=== RELAUNCH %s ===\n\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$log"
+  fi
   if [[ "$launcher" == "opencode" || "$launcher" == "kimi" ]]; then
-    : > "$log"
     local session="${SHORTCODE}-${role}"
     tmux has-session -t "$session" 2>/dev/null && tmux kill-session -t "$session"
     tmux new-session -d -s "$session" "bash -lc '$cmd >> \"$log\" 2>&1; status=\$?; printf \"\\nEXIT %s\\n\" \"\$status\" >> \"$log\"'"
     tmux display-message -p -t "$session" '#{pane_pid}' > "$pidfile"
     printf '%s\n' "$session" > "$sessionfile"
   else
-    nohup bash -lc "$cmd" > "$log" 2>&1 &
+    nohup bash -lc "$cmd" >> "$log" 2>&1 &
     echo $! > "$pidfile"
   fi
 }
@@ -81,6 +94,17 @@ fi
 
 if [[ "${REFEREE_ENABLED:-false}" == "true" ]] && should_launch referee; then
   launch_role referee "$REFEREE_LAUNCHER" "$REFEREE_MODEL" "$run_dir/referee/LAUNCH-PROMPT.md"
+fi
+
+if [[ "$start_watchdog" == "true" ]]; then
+  scripts_root="$(cd "$(dirname "$0")" && pwd)"
+  watchdog_script="$scripts_root/watch_run.sh"
+  watchdog_session="${SHORTCODE}-watchdog"
+  watchdog_log="$run_dir/logs/watchdog.log"
+  tmux has-session -t "$watchdog_session" 2>/dev/null && tmux kill-session -t "$watchdog_session" || true
+  tmux new-session -d -s "$watchdog_session" \
+    "bash -lc '$watchdog_script \"$run_dir\" >> \"$watchdog_log\" 2>&1'"
+  echo "watchdog started: $watchdog_session" >&2
 fi
 
 echo "$run_dir"
