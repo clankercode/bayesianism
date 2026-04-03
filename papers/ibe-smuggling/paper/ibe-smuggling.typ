@@ -1,0 +1,729 @@
+#import "../../../shared/templates/academic-paper.typ": *
+
+#show: paper-template.with(
+  title: "The Smuggling Theorem: How Bayesian Encoding of IBE Conceals Explanatory Commitments",
+  subtitle: "Why Bayesian Epistemology Cannot Be the Logic of Science",
+  author: "Max Kaye",
+  date: "2026",
+  abstract: [
+    When Bayesian priors encode explanatory preferences, they can also shape evidence individuation. In a worked diagnosis case, agents with the same prior and the same raw data reach opposite conclusions because they model dependence differently while remaining fully Bayesianly coherent.
+  ],
+  show-toc: true,
+)
+
+= The Smuggling Theorem: How Bayesian Encoding of IBE Conceals Explanatory Commitments
+
+== Abstract
+
+The debate over whether Bayesian epistemology subsumes Inference to the Best Explanation (IBE) has proceeded on a shared assumption: that the evidence on which agents update is pre-individuated --- given as a fixed set of data items with determinate dependency relations. Henderson (2014), Lipton (2004), Weisberg (2009), and their interlocutors all take the evidence term $E$ in Bayes' theorem as settled before the question of priors arises. This paper removes that assumption using a recent result showing that evidence individuation is hypothesis-dependent: how observations are parsed into evidence items depends on substantive theoretical commitments about the causal structure of the data-generating process (Kaye 2026b).
+
+When this result is brought to bear on the Bayesianism--IBE debate, a previously unrecognised problem emerges. The standard compatibilist strategy --- encoding explanatory preferences (for unification, simplicity, or common-cause structure) in the Bayesian prior --- does not merely set the prior; it simultaneously determines how evidence is individuated. An agent whose prior favours common-cause explanations will treat correlated observations as a single composite datum; an agent whose prior favours separate-cause explanations will treat the same observations as independent data points. Since individuation determines the effective likelihoods, the entire posterior is doubly determined by the explanatory judgment: once through the prior (directly) and once through the induced individuation (via the likelihoods). The independent epistemic contribution of Bayes' theorem is substantially diminished: the explanatory commitment predetermines the direction and magnitude of the update, leaving the formal machinery to compute specific consequences rather than to combine genuinely independent sources of information.
+
+We prove a Smuggling Theorem formalising this double determination. In a medical diagnosis scenario, two agents with the same prior probability for the target disease but different explanatory frameworks (one treating symptoms as manifestations of a common cause, the other treating them as independent indicators) reach opposite diagnostic conclusions from identical patient data --- a 51.7-percentage-point gap driven entirely by the individuation difference, not by any prior disagreement. Both agents satisfy every standard Bayesian self-consistency criterion. In the paper's matched 10-percentage-point prior-difference comparison, the individuation-driven gap exceeds the prior-driven gap by a factor of 3.4.
+
+Explicit IBE avoids this problem because explanatory commitments are transparent and criticisable rather than hidden in the formal apparatus. When a scientist argues "these symptoms share a common cause, therefore I treat them as one datum," the individuation decision is visible. When the same judgment is encoded in a Bayesian prior, it silently determines the likelihoods while appearing to be "just a prior." Causal Bayesian approaches (Pearl, Spirtes/Glymour/Scheines) partially mitigate the opacity by representing dependency structures in explicit, inspectable causal models --- but the choice of causal model is itself an explanatory judgment that Bayesian norms cannot adjudicate, and an agent who lacks the explanatory knowledge to select among competing causal models cannot use Bayesian updating to learn the correct one, since the model determines the likelihood function that updating requires. The smuggling problem resurfaces at the level of model selection, where it creates a bootstrapping failure that no amount of data can resolve within the Bayesian framework. The compatibilist thesis --- that Bayesianism can capture everything IBE does --- is technically correct but self-defeating: the encoding reduces Bayes' theorem's independent epistemic contribution to computing a specific consequence of the explanatory judgment, rather than combining it with genuinely independent evidential input.
+
+
+== 1. Introduction: The Assumed Boundary
+
+The debate over whether Bayesianism can accommodate inference to the best explanation (IBE) has produced a rich literature spanning three decades. Incompatibilists argue the two are in conflict; compatibilists argue they can be reconciled. This paper identifies an assumption shared by all sides of the debate --- that the evidence $D$ in Bayes' theorem arrives pre-individuated, its identity fixed before the question of IBE even arises --- and shows that removing this assumption transforms the debate's central question. What looked like a dispute about how explanatory preferences enter the prior turns out to be a dispute about whether the prior secretly determines the evidence itself.
+
+=== 1.1 The Debate Landscape
+
+Three positions have shaped the relationship between Bayesianism and IBE.
+
+*Incompatibilism.* Van Fraassen (1989, pp. 160--70) argued that IBE and Bayesian conditionalization are incompatible. His argument, cast as a dialogue between an orthodox Bayesian ("Peter") and a preacher of IBE, turns on what Henderson (2014, p. 692) calls the "boosting" interpretation: IBE adds bonus probability to explanatory hypotheses beyond what conditionalization on the evidence would warrant. If the Bayesian's posterior already reflects the evidence, then any further boost violates conditionalization. Van Fraassen uses this to argue that IBE is an unsuitable rule of inference, since it falls foul of the dynamic Dutch-book arguments that justify conditionalization (van Fraassen 1989, pp. 166--9).
+
+*Constraint-based compatibilism.* In response, several authors argued that the conflict dissolves when IBE is understood not as a rival updating rule but as a guide to setting Bayesian inputs. On this view, explanatory considerations constrain the assignment of priors and likelihoods rather than competing with conditionalization. Okasha (2000, p. 703) argued that van Fraassen had produced an "idiosyncratic" interpretation of IBE; the explanationist need not be adding a post-conditionalization boost but rather using explanatory reasoning to determine the probabilities that feed into Bayes' theorem. Lipton (2004, p. 113) developed this further, arguing that the Bayesian does not provide a "recipe we can readily follow" for assigning probabilities and that explanatory considerations supply the missing guidance --- we use them because "we are not very good at" abstract probabilistic calculations (Lipton 2004, p. 120). Weisberg (2009, p. 136) framed the marriage more formally: IBE should be used to constrain priors and likelihoods within the "powerful and well-studied formal framework" that Bayesianism provides, with explanatory considerations having "normative primacy" in determining which hypotheses receive higher prior probability (Weisberg 2009, p. 139).
+
+Henderson (2014, p. 693) groups these proposals under the label "constraint-based compatibilism," characterising their shared core as follows: "The basic idea is that explanatory considerations constrain how Bayesian probabilities are assigned." The differences among constraint-based compatibilists concern whether the role of IBE is descriptive (Lipton: people actually do use explanatory heuristics to set probabilities) or normative (Weisberg: they _should_), and whether IBE constrains the priors, the likelihoods, or both.
+
+*Emergent compatibilism.* Henderson (2014) argues that constraint-based compatibilism, while a defensible position, lacks independent motivation. She proposes an alternative: IBE and Bayesianism may be compatible not because explanatory considerations are used to _constrain_ Bayesian probabilities, but because explanatory considerations _emerge_ from the Bayesian account when the Bayesian makes probability assignments that are natural and well-motivated on independent grounds. On this view, IBE would "emerge" from the Bayesian account "without the Bayesian doing anything differently from what she would anyway" (Henderson 2014, p. 699).
+
+Henderson's key move is to distinguish two components of IBE: initial plausibility (how plausible a hypothesis is before considering the evidence) and "loveliness" (how well the hypothesis explains the evidence if true). She then argues that for general theories --- those comprising core claims plus adjustable auxiliary hypotheses --- the Bayesian likelihood naturally rewards loveliness. The likelihood of a general theory $T$ given data $D$ is computed by integrating over the theory's free parameters $theta$:
+
+$ Pr(D  |  T) =  integral  Pr(D  |  theta, T)   Pr(theta  |  T)   d theta $
+
+(Henderson 2014, p. 709). When the prior over parameters $Pr(theta  |  T)$ is spread uniformly over the parameter space, theories whose core claims (rather than auxiliary parameters) do the explanatory work receive higher likelihoods. The Copernican theory gets a higher likelihood than the Ptolemaic theory not because the Bayesian encodes a preference for Copernicus, but because the Ptolemaic theory's extra epicyclic parameters spread probability over many parameter settings that do not fit the data, diluting the average likelihood. Explanatory virtues like simplicity and unification thus emerge from the Bayesian formalism with "natural" priors, rather than being imposed on it.
+
+Henderson's conclusion is that "the methods would be compatible, not because they can be amalgamated, but rather because they capture substantially similar epistemic considerations" (Henderson 2014, p. 712). On this picture, IBE and Bayesianism are complementary descriptions of inference at different levels of granularity, much as thermodynamics and statistical mechanics are complementary descriptions of thermal phenomena.
+
+=== 1.2 The Shared Assumption
+
+Despite their disagreements, all three positions share an assumption that has gone unexamined: the evidence $D$ is treated as a fixed, pre-individuated input to the inference. The debate concerns what happens _after_ $D$ is given --- whether IBE competes with conditionalization (van Fraassen), constrains the prior and likelihood assignments that process $D$ (Lipton, Weisberg, Okasha), or emerges from natural probability assignments over the hypothesis and parameter spaces that $D$ is evaluated against (Henderson). At no point does any participant ask: *what determines the identity of $D$ itself?*
+
+This is not a hidden or implicit assumption. It is visible in the formal apparatus each author employs. Van Fraassen's (1989, pp. 160--70) Preacher/Peter dialogue begins with a fixed hypothesis space and a sequence of die-throw outcomes yielding repeated aces. There is no question about whether each throw is an independent evidence item or whether the sequence should be treated as a single complex observation. Henderson's (2014, p. 709) likelihood integral $Pr(D  |  T) =  integral  Pr(D  |  theta, T) Pr(theta  |  T) d theta$ integrates over the parameters of the theory but holds $D$ fixed. The Copernican and Ptolemaic Bayesians in her Section 7.1.3 observe the same data --- sidereal and synodic periods of the planets --- individuated in the same way. Weisberg (2009, pp. 138--9) discusses IBE's role in constraining priors given "the relevant data" without pausing to ask how the data are carved. Lipton (2004, p. 114) says that "one way we judge how likely $D$ is on $H$ is by considering how well $H$ would explain $D$," presupposing a settled $D$ whose explanation is in question.
+
+This shared assumption is understandable. The debate was framed around the question of whether explanatory considerations play a role in Bayesian inference, and holding the evidence fixed is a natural way to isolate the question. But it is not an innocent idealisation. As we will argue, the identity of $D$ is itself determined by explanatory commitments of exactly the kind at stake in the debate, and this creates a circularity that none of the existing positions can accommodate.
+
+=== 1.3 What Paper 2 Showed
+
+In a companion paper (Kaye 2026b), we established that evidence individuation is hypothesis-dependent: the correct way to parse observations into evidence items depends on substantive theoretical commitments about the causal structure of the domain. The argument proceeds through two results.
+
+First, a _foundational gap_: Bayesian epistemology's normative core --- conditionalization, coherence, Dutch book immunity --- is silent on how observations should be individuated into evidence items. The requirement of total evidence (Carnap 1950, p. 211) requires conditioning on the total available evidence, but it does not specify how that total evidence should be structured. Whether a patient's fever, rash, and joint pain constitute three independent evidence items or three correlated manifestations of a single inflammatory process is a question the framework cannot answer --- yet the posterior depends on the answer.
+
+Second, an _undetectability result_: an agent who individuates evidence incorrectly --- treating correlated observations as independent, for example --- will compute posteriors that satisfy every standard Bayesian self-consistency criterion. Her beliefs are coherent, she conditionalizes correctly, she is immune to Dutch books, and she appears calibrated under her own model. Yet her posteriors can diverge from the correct values by more than 95 percentage points, with the divergence growing without bound as observations accumulate. The error is not merely large; it is positively concealed by the framework's own diagnostic criteria.
+
+These results show that $D$ in Bayes' theorem is not an innocent input. It carries substantive theoretical commitments --- about common causes, dependency structures, the correct granularity of observation --- that shape the posterior at least as powerfully as the prior does. Crucially, different theoretical frameworks imply different individuations of the same raw observations, and Bayesian self-consistency criteria cannot discriminate between them.
+
+=== 1.4 Preview: Removing the Shared Assumption
+
+What happens to the IBE-Bayesianism debate when we remove the assumption of pre-individuated evidence?
+
+The consequences are most severe for the compatibilist positions --- both constraint-based and emergent --- because these positions claim that Bayesianism can accommodate IBE by encoding explanatory preferences in the prior, the likelihood, or both. When the evidence is pre-individuated, this encoding is a one-way street: the explanatory commitment enters the prior, the prior combines with a fixed likelihood and fixed evidence to produce the posterior, and the posterior reflects the explanatory commitment. The formal machinery of Bayes' theorem mediates between the explanatory input and the probabilistic output.
+
+When the evidence is _not_ pre-individuated, the encoding becomes circular. An explanatory commitment encoded in the prior does not merely influence the posterior through the prior term. It also determines how the agent individuates her evidence --- because the explanatory framework that generates the prior simultaneously determines what counts as one observation versus several, what dependency structure the observations exhibit, and therefore what the likelihood function looks like. The prior shapes the evidence, the evidence determines the likelihood, and the likelihood shapes the posterior. Bayes' theorem is no longer mediating between an explanatory input and a probabilistic output. It is laundering the explanatory input through a formal apparatus that adds nothing the explanatory commitment did not already contain.
+
+We call this the _smuggling problem_: the explanatory commitment is smuggled through the Bayesian formalism, emerging in the posterior as if it were a product of conditionalization on evidence, when in fact the "evidence" was itself shaped by the same commitment. Section 2 establishes the mechanism by which priors determine individuation. Section 3 constructs a formal scenario demonstrating the effect and proves the Smuggling Theorem. Section 4 argues that explicit IBE avoids this circularity because its explanatory commitments are transparent and criticizable. Section 5 shows that the standard Bayesian defense --- "the prior can encode everything" --- is actually a concession of the smuggling problem rather than a response to it. Section 6 connects the result to the catch-all collapse and the winner-reversal problem, and Section 7 concludes.
+
+A note on scope: we are not arguing that IBE is a correct mode of inference, nor that Bayesianism is useless. Our claim is targeted: the specific thesis that _Bayesianism subsumes IBE_ --- that explanatory inference is fully captured by Bayesian conditionalization with appropriate priors --- fails when evidence individuation is hypothesis-dependent. This is a claim about the relationship between two inferential frameworks, not a verdict on either.
+
+=== References
+
+- Carnap, Rudolf (1950). _Logical Foundations of Probability_. University of Chicago Press.
+- Henderson, Leah (2014). "Bayesianism and Inference to the Best Explanation." _British Journal for the Philosophy of Science_ 65(4): 687--715. DOI: #link("https://doi.org/10.1093/bjps/axt020")[10.1093/bjps/axt020]
+- Kaye, Max (2026b). "The Evidence Individuation Problem: A Structural Objection to Bayesian Epistemology." Manuscript.
+- Lipton, Peter (2004). _Inference to the Best Explanation_ (2nd ed.). London: Routledge.
+- Okasha, Samir (2000). "Van Fraassen's Critique of Inference to the Best Explanation." _Studies in History and Philosophy of Science_ 31(4): 691--710. DOI: #link("https://doi.org/10.1016/S0039-3681(00")[10.1016/S0039-3681(00)00016-9]00016-9)
+- van Fraassen, Bas C. (1989). _Laws and Symmetry_. Oxford: Oxford University Press.
+- Weisberg, Jonathan (2009). "Locating IBE in the Bayesian Framework." _Synthese_ 167(1): 125--143. DOI: #link("https://doi.org/10.1007/s11229-008-9305-y")[10.1007/s11229-008-9305-y]
+
+
+== 2. The Prior-Individuation Link
+
+This section argues that when a Bayesian agent's prior encodes explanatory preferences --- whether through constraint-based compatibilism or emergent compatibilism --- those preferences implicitly determine how the agent individuates her evidence. The prior and the individuation are not independent inputs to Bayes' theorem; they are joint outputs of a single explanatory judgment. We do not claim that every prior assignment entails a unique individuation. The claim is narrower: in cases where the explanatory preference concerns unification, common causes, or structural simplicity --- precisely the cases that dominate the IBE-Bayesianism literature --- the preference simultaneously constrains both the prior and the evidence model.
+
+=== 2.1 How Explanatory Preferences Enter the Prior
+
+The compatibilist project, in both its constraint-based and emergent forms, requires a mechanism by which explanatory considerations influence Bayesian probabilities. Section 1 described these mechanisms. Here we examine them more closely, because the mechanism that connects explanation to the prior also connects explanation to the individuation.
+
+*Constraint-based mechanisms.* Lipton (2004, p. 115) argues that explanatory considerations help determine priors: if a hypothesis provides a better explanation of the existing evidence, it should receive a higher prior probability. He also argues that explanatory considerations constrain likelihoods: "one way we judge how likely $D$ is on $H$ is by considering how well $H$ would explain $D$" (Lipton 2004, p. 114). On Lipton's picture, the explanatory judgment is doing substantive work in setting both inputs to Bayes' theorem. This is not a deficiency of Lipton's proposal; it is the whole point. The Bayesian formalism alone does not provide a "recipe we can readily follow" (Lipton 2004, p. 113), so explanatory reasoning fills the gap.
+
+Weisberg (2009, p. 139) makes the constraint normative rather than merely descriptive: higher prior probability _should_ be assigned to more systematising theories, because systematising power is an epistemic virtue. The constraint operates on both priors (more systematic theories get higher $P(T)$) and on conditional probabilities (if $T$ provides a better explanation of $D$ than $T'$ does, then we should assign $Pr(T  |  D) > Pr(T'  |  D)$; Weisberg 2009, pp. 138--9).
+
+*Emergent mechanisms.* Henderson (2014, pp. 708--11) argues that explanatory considerations need not be explicitly encoded as constraints. Instead, they emerge from the Bayesian formalism when the prior over a theory's parameters is spread "naturally" over the parameter space. The Bayesian likelihood for a general theory $T$ with free parameters $theta$ is:
+
+$ Pr(D  |  T) =  integral  Pr(D  |  theta, T)   Pr(theta  |  T)   d theta $
+
+When $Pr(theta  |  T)$ is spread broadly --- reflecting the absence of information about which parameter values are correct --- theories with fewer free parameters get higher average likelihoods, because their predictions are concentrated in a smaller region of parameter space. The result is an automatic penalty for complexity that mirrors the explanatory virtue of simplicity. Henderson (2014, p. 710) notes that "in the Copernican theory, the prior probability for specific models is only distributed over cases in which Equation 3 holds, whereas the Ptolemaic prior is spread out over a larger parameter space that includes many possibilities that do not fit the relation."
+
+Both mechanisms --- constraint-based and emergent --- share a common feature: they connect the Bayesian's probability assignments to her explanatory framework. Whether the connection is imposed (Lipton, Weisberg) or emergent (Henderson), the agent's explanatory understanding of the domain shapes her probabilities. This much is uncontroversial; it is the compatibilist thesis itself.
+
+=== 2.2 How Explanatory Preferences Determine Individuation
+
+The connection we now draw has not, to our knowledge, been made in the literature. An explanatory preference for a unifying or common-cause theory is not merely a judgment about which hypothesis is more plausible. It is simultaneously a judgment about the causal structure of the domain --- and therefore about the dependency structure among observations.
+
+Consider the general case. An agent faces two hypotheses:
+
+- $H_("unify")$: The observed phenomena $X_1, ..., X_n$ share a common cause $Z$. They are correlated observations of a single underlying process.
+- $H_("separate")$: The phenomena $X_1, ..., X_n$ are produced by separate, independent mechanisms. They are genuinely independent observations.
+
+These hypotheses differ in their explanatory structure. $H_("unify")$ explains the phenomena by positing a single mechanism, exhibiting the explanatory virtue of unification. $H_("separate")$ explains each phenomenon independently, requiring $n$ separate mechanisms.
+
+Both the constraint-based compatibilist and the emergent compatibilist will tend to assign $H_("unify")$ a higher probability --- the constraint-based compatibilist because unification is an explanatory virtue that should constrain the prior (Weisberg 2009, p. 139), the emergent compatibilist because $H_("unify")$ has fewer free parameters and thus receives a higher average likelihood under natural priors (Henderson 2014, pp. 708--10; see also Myrvold 2003).
+
+Here is the key observation: *the same judgment that favours $H_("unify")$ also determines the individuation.* If the agent believes $H_("unify")$ is more likely --- that the phenomena share a common cause --- then she is committed to an evidence model in which the observations are correlated. She should compute the joint likelihood by marginalising over the latent common cause:
+
+$ P(X_1, ..., X_n  |  H) =  sum _(z) P(Z = z  |  H)  product _(i) P(X_i  |  Z = z) $
+
+If instead she believes $H_("separate")$ is more likely --- that the phenomena are independent --- she is committed to a factored likelihood:
+
+$ P(X_1, ..., X_n  |  H) =  product _(i) P(X_i  |  H) $
+
+The explanatory judgment does not enter the inference once, through the prior. It enters twice: once through the prior (which hypothesis gets higher initial probability) and once through the individuation (which likelihood function is used to process the evidence). The prior and the individuation are not independent inputs determined by separate considerations. They are joint consequences of a single explanatory commitment about the causal structure of the domain.
+
+=== 2.3 The Mechanism Illustrated: Copernicus and Ptolemy
+
+Henderson's (2014, pp. 703--6) Copernicus/Ptolemy example --- the most developed illustration in the emergent compatibilism literature --- makes this link concrete.
+
+Both the Copernican and Ptolemaic theories aim to explain planetary retrograde motion. In the Copernican system, retrograde motion is a consequence of the core claim that planets orbit the sun: when the Earth overtakes an outer planet, the planet appears to move backward against the stars (Henderson 2014, p. 704). This core mechanism also entails a specific relationship between a planet's synodic period $S$ (the time between successive oppositions) and its sidereal period $P$ (the time to complete one orbit):
+
+$ |(1)/(P) - (1)/(E)| = (1)/(S) $
+
+where $E$ is the Earth's orbital period (Henderson 2014, p. 703, Equation 3). This relationship holds for _all_ planets as a consequence of the shared heliocentric geometry. In the Ptolemaic system, retrograde motion is produced by planet-specific epicycles, and the synodic-sidereal relation holds only for specific choices of epicyclic parameters (Henderson 2014, p. 706).
+
+Henderson uses this example to argue for emergent compatibilism: the Bayesian likelihood, computed with natural priors over the parameter space, automatically favours the Copernican theory because its core claims concentrate probability over parameter settings that satisfy the observed relation, while the Ptolemaic theory spreads probability over a larger space including many settings that do not (Henderson 2014, p. 710).
+
+Now consider what the Copernican and Ptolemaic explanatory frameworks imply about evidence individuation. Under the Copernican theory, observations of different planets are linked by a shared mechanism: heliocentric orbits. The retrograde motion of Mars and the retrograde motion of Jupiter are both consequences of Earth's orbital motion relative to an outer planet. The synodic periods of Mars and Jupiter are both determined by the same equation involving Earth's orbital period. This shared mechanism induces correlations across planetary observations. If you have observed Mars's synodic period and it conforms to the heliocentric prediction, this is evidence about the shared mechanism --- evidence that also bears on what you should expect for Jupiter.
+
+Under the Ptolemaic theory, by contrast, each planet's motion is explained by its own deferent and epicycle, with independently adjustable parameters. The synodic period of Mars is determined by Mars's epicyclic parameters; the synodic period of Jupiter is determined by Jupiter's epicyclic parameters. There is no shared mechanism linking them. Observations of different planets are, to a greater degree, evidentially independent.
+
+A Bayesian who favours the Copernican theory --- whether through a constraint-based prior or through emergent likelihood weighting --- is thereby committed to a dependency structure in which cross-planet observations are correlated via the heliocentric mechanism. A Bayesian who favours the Ptolemaic theory is committed to a dependency structure in which cross-planet observations are more independent. These are different evidence individuations, and they produce different likelihoods for the same raw data.
+
+This is not a separate judgment from the prior assignment. It is the _same_ judgment. The Copernican explanatory framework that generates the higher prior for the heliocentric theory simultaneously generates the correlated evidence model. The Ptolemaic explanatory framework that generates the higher prior for the geocentric theory simultaneously generates the more independent evidence model. The prior and the individuation are both outputs of the explanatory commitment; they cannot be varied independently while holding the explanatory commitment fixed.
+
+=== 2.4 The Double Circularity
+
+When evidence individuation is independent of the prior --- as the IBE-Bayesianism literature has assumed --- the inference proceeds in a single direction:
+
+$ "Explanatory judgment" arrow "Prior" arrow "[combine with fixed likelihood and evidence]" arrow "Posterior" $
+
+The explanatory judgment enters once, through the prior. The likelihood and evidence are independent of the judgment. Bayes' theorem combines the judgment-laden prior with the judgment-free evidence to produce a posterior that is genuinely constrained by both.
+
+When evidence individuation is hypothesis-dependent, the picture changes:
+
+$ "Explanatory judgment" arrow "Prior " P(H) $
+
+$ "Explanatory judgment" arrow "Individuation" arrow "Likelihood " P(D  |  H) $
+
+Both pathways then feed into the posterior $P(H  |  D)$. The explanatory judgment enters _twice_: once through the prior and once through the induced individuation that shapes the likelihood. Bayes' theorem combines two inputs that were both determined by the same source. The posterior is a function of the explanatory judgment twice over --- a double circularity.
+
+This double circularity does not arise for every Bayesian inference. It arises specifically when the prior encodes explanatory preferences about the causal or structural features of the domain --- that is, precisely when the compatibilist strategy is being employed. An agent who assigns priors on non-explanatory grounds (by symmetry, by maximum entropy, or by arbitrary stipulation) may avoid the link between prior and individuation. But such an agent is not encoding IBE in her prior, and the compatibilist thesis does not apply to her.
+
+The circularity is also not vicious in the logical sense. The agent is not deriving a contradiction. She is doing something subtler and, we will argue, more problematic: she is using a single explanatory commitment to set both the prior and the evidence model, then combining them through Bayes' theorem as if they were independent constraints. The result is that the posterior is overdetermined by the explanatory judgment. The formal machinery of conditionalization, which is supposed to mediate between prior beliefs and empirical evidence, still computes a genuine update, but it no longer adds an independent cross-framework constraint once both inputs have been jointly determined.
+
+==== Objection: The prior and the individuation are independently determined by background knowledge
+
+A sophisticated Bayesian might respond as follows: the prior and the individuation are not determined by _each other_. They are both determined by the agent's background knowledge, which includes her understanding of the domain's causal structure. This background knowledge informs the prior (she assigns higher probability to theories consistent with her understanding) and the individuation (she models dependencies consistent with her understanding). The connection between prior and individuation is not a circularity; it is the consistent application of a shared knowledge base.
+
+This response has force, and we should be precise about what it does and does not establish. It correctly identifies the mediating variable: background knowledge, not the prior itself, determines the individuation. The prior does not _cause_ the individuation in any direct sense.
+
+==== Response
+
+But the response concedes the essential point. If background knowledge --- which, in the compatibilist framework, _is_ the explanatory judgment --- determines both the prior and the individuation, then the explanatory judgment is doing the decisive cross-framework inferential work. Bayes' theorem receives a prior that reflects the judgment and evidence that has been individuated according to the judgment, and it returns a posterior that reflects the judgment. The theorem still computes a consequence of those inputs; what it no longer provides is an independent way of selecting among rival explanatory framings of the same observations.
+
+In the standard picture, the answer is clear: Bayes' theorem contributes the _evidence_. The prior encodes what the agent believed before seeing the data; the likelihood encodes what the data say; the posterior combines the two. The theorem's value lies in disciplining the prior with empirical information. But when the individuation of that empirical information is itself determined by the same explanatory framework that generated the prior, the "empirical discipline" is compromised. The data have been parsed in a way that is consistent with the prior, so the posterior merely ratifies what the prior (and the explanatory framework behind it) already determined.
+
+The background-knowledge response reframes the smuggling but does not eliminate it. Instead of "the prior determines the individuation," we have "a single explanatory judgment determines both the prior and the individuation." The formal consequence is the same: Bayes' theorem combines two inputs that trace back to the same source, and its output is overdetermined by that source.
+
+To be clear, this is not an objection to using background knowledge. Every inferential framework uses background knowledge. The objection is specifically to the compatibilist claim that Bayes' theorem provides an independent formal framework that _subsumes_ IBE. If the explanatory judgment does the work of setting both the prior and the individuation, and Bayes' theorem merely recombines what the judgment produced, then the theorem has not subsumed the explanatory judgment. It has been subsumed _by_ it.
+
+=== 2.5 What This Section Establishes
+
+We have argued that, in cases involving unification, common causes, or structural simplicity, the explanatory framework that generates a Bayesian agent's prior also determines how she individuates her evidence. This is not an incidental correlation but a structural feature: the explanatory commitment concerns the causal structure of the domain, and the causal structure determines both which theories are favoured (the prior) and how observations relate to each other (the individuation).
+
+This claim is narrower than it might appear. We have not argued that _all_ prior assignments determine individuations, nor that _all_ individuation choices are shaped by explanatory preferences. The link holds specifically for the class of explanatory preferences --- unification, common-cause reasoning, structural simplicity --- that are central to the IBE-Bayesianism debate. Since these are precisely the cases where the compatibilist strategy is deployed, the link is relevant to the compatibilist thesis even if it does not generalise beyond it.
+
+The next section constructs a formal scenario in which the double circularity is quantified: two agents with the same prior but different IBE-inspired explanatory frameworks process the same raw data, reach opposite conclusions, and cannot be distinguished by any Bayesian self-consistency criterion. A later decomposition then reintroduces moderate prior differences to compare their contribution with the individuation effect.
+
+=== References
+
+- Henderson, Leah (2014). "Bayesianism and Inference to the Best Explanation." _British Journal for the Philosophy of Science_ 65(4): 687--715. DOI: #link("https://doi.org/10.1093/bjps/axt020")[10.1093/bjps/axt020]
+- Kaye, Max (2026b). "The Evidence Individuation Problem: A Structural Objection to Bayesian Epistemology." Manuscript.
+- Lipton, Peter (2004). _Inference to the Best Explanation_ (2nd ed.). London: Routledge.
+- Myrvold, Wayne (2003). "A Bayesian Account of the Virtue of Unification." _Philosophy of Science_ 70(2): 399--423. DOI: #link("https://doi.org/10.1086/375475")[10.1086/375475]
+- Weisberg, Jonathan (2009). "Locating IBE in the Bayesian Framework." _Synthese_ 167(1): 125--143. DOI: #link("https://doi.org/10.1007/s11229-008-9305-y")[10.1007/s11229-008-9305-y]
+
+
+== 3. The Smuggling Theorem
+
+Section 2 argued on philosophical grounds that the explanatory framework which generates a Bayesian agent's prior also determines how she individuates her evidence. This section makes the argument formal. We construct a scenario in which two agents --- sharing the same prior, observing the same data --- reach opposite conclusions about a diagnostic question, not because they disagree about the prior probability of the hypothesis, but because their different explanatory frameworks induce different evidence individuations that produce different likelihoods. We then prove the Smuggling Theorem in a narrower and more defensible form: under a single stream of raw data, alternative explanatory frameworks can generate large, norm-undetectable posterior divergence, and in the worked case that individuation-driven divergence dominates the prior-driven effect.
+
+The construction adapts the common-cause model of Kaye (2026b, Section 3) to the IBE context. The key difference from that earlier work is that the two agents here do not differ in knowledge: neither knows the "true" dependency structure while the other is ignorant. Instead, both are applying IBE-inspired explanatory frameworks that generate different but internally consistent causal models. The divergence arises not from ignorance but from a substantive explanatory disagreement that the Bayesian formalism cannot adjudicate.
+
+=== 3.1 Setup
+
+A physician faces a diagnostic question: does the patient have disease $D$? She observes $n$ symptoms $X_1, ..., X_n$, all of which are positive ($X_i = 1$ for all $i$). Her prior probability is $P(D) = pi$.
+
+Two explanatory frameworks compete:
+
+Let $X^+$ denote the all-positive symptom profile: $X_1 = dots.c = X_n = 1$.
+
+- *The unification framework.* Disease $D$ operates through a single latent pathological process $Z$ --- an inflammatory marker, a hormonal pathway, a viral load --- that, when active, produces all $n$ symptoms. The symptoms are correlated observations of this shared cause. Under disease, the marker is active with probability $p_D$; under no disease, it is active with probability $p_( not  D)$ (where $p_D > p_( not  D)$, reflecting that the marker is more likely when the disease is present). Each symptom is a noisy indicator of $Z$: conditional on $Z$, the symptom is present with probability $1 - delta$ if $Z$ is active and with probability $delta$ if $Z$ is inactive, where $delta  in  (0, 0.5)$ is a small noise parameter.
+
+- *The separation framework.* The symptoms arise from separate, independent mechanisms. Each symptom has its own probability of being present under disease and under no disease, and these probabilities are numerically equal to the marginal rates implied by the unification model --- but the symptoms are conditionally independent given the disease status.
+
+The two frameworks agree on every _per-symptom_ probability. They disagree on one thing: whether the symptoms are correlated through a shared cause or independent of each other. This disagreement is an explanatory commitment about the causal structure of the disease --- exactly the kind of commitment that IBE-inspired priors encode.
+
+*Alice (the unifier)* adopts the unification framework. She computes the joint likelihood by marginalising over the latent cause $Z$:
+
+$ P(X^+  |  H)_("Alice") = p_H  dot  (1 - delta)^n + (1 - p_H)  dot  delta^n $
+
+where $p_H$ is the probability of the marker being active under hypothesis $H$ (either $p_D$ or $p_( not  D)$).
+
+*Bob (the splitter)* adopts the separation framework. He computes the likelihood as a product of independent marginal probabilities:
+
+$ P(X^+  |  H)_("Bob") = r_H^n $
+
+where $r_H = p_H(1 - delta) + (1 - p_H)delta$ is the per-symptom marginal probability --- the same marginal that Alice's model implies. Bob's per-symptom likelihoods are numerically correct; what differs is the joint.
+
+Both Alice and Bob use the same prior $P(D) = pi$. The only difference is the evidence model: the joint likelihood function each uses to process the same raw observations.
+
+=== 3.2 The Induced Individuations
+
+The connection to evidence individuation is direct. Alice's model implies that the $n$ symptoms carry the information content of approximately one observation (the latent marker $Z$, observed $n$ times through noisy channels). Bob's model implies that the $n$ symptoms carry the information content of $n$ independent observations. The explanatory framework determines the effective sample size.
+
+This can be made precise through log-likelihood ratios. Define the log-likelihood ratio under each framework:
+
+$ Lambda_("Alice")(n) =  log  (P(X^+  |  D)_("Alice"))/(P(X^+  |   not  D)_("Alice")) wide Lambda_("Bob")(n) =  log  (P(X^+  |  D)_("Bob"))/(P(X^+  |   not  D)_("Bob")) $
+
+As $n$ grows:
+
+- Alice's log-likelihood ratio converges to $ log (p_D / p_( not  D))$, a finite constant. No matter how many correlated symptoms she observes, her evidence saturates --- the information content approaches a fixed limit. Her effective sample size converges to approximately $ log (p_D / p_( not  D)) /  log (r_D / r_( not  D))  approx  1.3$ observations (in Bob's units).
+
+- Bob's log-likelihood ratio grows as $n  dot   log (r_D / r_( not  D))$, increasing linearly without bound. Each symptom adds the full per-observation information increment, as if it were an entirely new piece of evidence.
+
+The ratio of their log-likelihood ratios grows as $O(n)$: at $n = 5$, Bob's LLR is 3.9 times Alice's; at $n = 10$, it is 7.7 times; at $n = 50$, it is 38.6 times.
+
+// Verified numerically: Alice LLR converges to 1.0986 (= log(3)); Bob LLR = n * 0.8473.
+// At n=5: Alice=1.0986, Bob=4.2365, ratio=3.86. At n=10: ratio=7.71. At n=50: ratio=38.56.
+// Alice ESS converges to 1.297. See demos/smuggling_paper_numbers.py
+
+=== 3.3 The Divergence
+
+We instantiate the construction with the following parameters. The disease has a base rate of $pi = 0.20$. Under disease, the latent marker is active with probability $p_D = 0.75$; under no disease, with probability $p_( not  D) = 0.25$. The noise parameter is $delta = 0.10$. Both agents share this prior and these per-symptom probabilities. They observe $n = 5$ symptoms, all positive.
+
+Under these parameters, the per-symptom marginal rates are $r_D = 0.700$ and $r_( not  D) = 0.300$, identical for both agents at the per-observation level.
+
+*Alice's computation.* Her likelihood ratio is $P(X^+  |  D) / P(X^+  |   not  D) = 0.4429 / 0.1476 = 3.00$. Combined with the prior odds of $0.20 / 0.80 = 0.25$, her posterior odds are $0.75$, giving a posterior probability of $P(D  |  X^+)_("Alice") = 42.9\%$.
+
+*Bob's computation.* His likelihood ratio is $0.700^5 / 0.300^5 = 0.1681 / 0.00243 = 69.2$. Combined with the same prior odds of $0.25$, his posterior odds are $17.3$, giving a posterior probability of $P(D  |  X^+)_("Bob") = 94.5\%$.
+
+// Verified numerically: Alice posterior = 0.4286 (42.9%), Bob posterior = 0.9453 (94.5%).
+// L_A_disease = 0.442870, L_A_no = 0.147630, LR_A = 2.9999.
+// L_B_disease = 0.168070, L_B_no = 0.002430, LR_B = 69.1646.
+// See demos/smuggling_paper_numbers.py
+
+Alice and Bob reach _opposite conclusions from the same data with the same prior_. Alice's posterior of 42.9% is below 0.5 --- she does not diagnose disease $D$. Bob's posterior of 94.5% is well above 0.5 --- he diagnoses with high confidence. The gap is 51.7 percentage points. A clinical decision (treat or not) turns entirely on the explanatory framework, not on any difference in prior beliefs or observed symptoms.
+
+The opposite-conclusion result is not an artefact of the specific prior $pi = 0.20$. For any prior in the range $(0.014, 0.250)$ --- a wide interval spanning more than a decade of base rates --- Alice and Bob reach opposite diagnostic conclusions from the same five symptoms. Below $pi = 0.014$, even Bob's amplified evidence is insufficient to cross the 0.5 threshold; above $pi = 0.250$, even Alice's saturated evidence is sufficient. But for the entire range between these values, the explanatory framework alone determines the diagnosis.
+
+// Verified numerically: Alice posterior = 0.50 at pi = 0.2500; Bob posterior = 0.50 at pi = 0.0143.
+// Any prior in (0.0143, 0.2500) gives opposite conclusions. See demos/smuggling_paper_numbers.py
+
+As $n$ increases, the gap stabilises at approximately 57 percentage points: Alice's posterior converges to $42.9\%$ (her evidence saturates) while Bob's posterior converges to $100\%$ (his evidence grows without bound). The width of the opposite-conclusion prior interval also grows: with more symptoms, Bob's threshold drops further while Alice's remains fixed, widening the range of priors for which the explanatory framework alone determines the conclusion.
+
+#table(
+  columns: 6,
+  align: (center, center, center, center, center, center),
+  [$n$], [Alice posterior], [Bob posterior], [Gap (pp)], [LR (Alice)], [LR (Bob)], [2], [42.1%], [57.7%], [15.6], [2.90], [5.44], [3], [42.8%], [76.1%], [33.3], [2.99], [12.7], [5], [42.9%], [94.5%], [51.7], [3.00], [69.2], [8], [42.9%], [99.6%], [56.7], [3.00], [879], [10], [42.9%], [99.9%], [57.1], [3.00], [4,784], [20], [42.9%], [100.0%], [57.1], [3.00], [22.9 million]
+)
+
+*Table 1. Posterior probabilities for disease $D$ given all-positive symptoms, with shared prior $pi = 0.20$. Parameters: $p_D = 0.75$, $p_( not  D) = 0.25$, $delta = 0.10$. Alice (joint likelihood) and Bob (factored likelihood) share the same per-symptom marginal rates ($r_D = 0.700$, $r_( not  D) = 0.300$). All values verified numerically.*
+
+// Verified numerically: all values match. See demos/smuggling_paper_numbers.py
+
+=== 3.4 Decomposition: Individuation Dominates the Prior
+
+The scenario above isolates the individuation effect by giving both agents the same prior. In the full smuggling scenario, the IBE-inspired explanatory framework determines _both_ the prior and the individuation. We now decompose the total posterior gap into its components to show that the individuation effect dominates the prior effect.
+
+Consider a more realistic scenario in which Alice and Bob also differ modestly in their priors --- as the compatibilist says they should, since their explanatory preferences inform their probability assignments. Let Alice have prior $pi_A = 0.15$ (the unifier is slightly more cautious: explaining symptoms through a single mechanism makes her more conservative about disease in general) and Bob have prior $pi_B = 0.25$ (the splitter is slightly more willing to diagnose: independent symptoms each contributing evidence makes disease seem more plausible). The prior difference is a moderate 10 percentage points.
+
+With $n = 5$ all-positive symptoms:
+
+- *Full gap* (different priors AND different individuations): Alice's posterior is 34.6%, Bob's posterior is 95.8%. The gap is 61.2 percentage points.
+
+- *Individuation-only gap* (same prior $pi = 0.20$, different individuations): The gap is 51.7 percentage points, as computed in Section 3.3.
+
+- *Prior-only gap* (different priors $pi_A = 0.15$ vs $pi_B = 0.25$, same individuation): Using Alice's correlated individuation, the gap is 15.4 percentage points. Using Bob's independent individuation, the gap is 3.4 percentage points.
+
+In this matched 10-percentage-point prior-difference comparison, the individuation-only gap exceeds the prior-only gap by a factor of 3.4 (compared to Alice's individuation) to 15.2 (compared to Bob's). Even comparing the individuation effect to the most generous prior-only estimate within this setup, the individuation effect contributes more than three times as much to the posterior divergence.
+
+// Verified numerically: Full gap = 61.2pp (Alice 34.6%, Bob 95.8%).
+// Individuation-only = 51.7pp. Prior-only (Alice's model) = 15.4pp. Prior-only (Bob's model) = 3.4pp.
+// Ratios: 51.7/15.4 = 3.4x, 51.7/3.4 = 15.2x. See demos/smuggling_paper_numbers.py
+
+This decomposition answers a natural objection: "The divergence is just the usual Bayesian disagreement from different priors, dressed up in new language." It is not. The prior difference contributes at most 15 percentage points; the individuation difference contributes 52 percentage points. If both agents used the same individuation --- either Alice's or Bob's --- they would agree on the diagnosis (both above or both below 0.5, for a wide range of priors). It is the individuation, not the prior, that drives them to opposite conclusions.
+
+The result is particularly stark because the individuation difference is itself a consequence of the explanatory framework. The unifier's framework implies correlated evidence, which saturates quickly, producing modest likelihood ratios. The splitter's framework implies independent evidence, which accumulates without bound, producing enormous likelihood ratios. At $n = 5$, Bob's likelihood ratio is 23 times Alice's. At $n = 10$, it is 1,595 times. At $n = 20$, it exceeds 7.6 million times. The explanatory framework does not gently nudge the posterior; it determines the order of magnitude of the evidence.
+
+// Verified numerically: LR ratios: n=5: 69.16/3.00 = 23x. n=10: 4783.74/3.00 = 1595x.
+// n=20: 22884198/3.00 = 7,628,066x. See demos/smuggling_paper_numbers.py
+
+=== 3.5 The Smuggling Theorem
+
+The example of Section 3.3 demonstrates the effect for specific parameters. The following theorem establishes the more general claims this paper actually needs: asymptotic divergence between the rival individuations and opposite-conclusion intervals over a non-empty range of priors.
+
+*Theorem (Smuggling).* *Consider a binary hypothesis $D$ and $n$ observations generated from the common-cause model of Section 3.1, with $p_D > p_( not  D)$ and $delta  in  (0, 0.5)$. Let $P_("joint")(D  |  X^+, pi)$ denote the posterior under Alice's joint likelihood and $P_("fact")(D  |  X^+, pi)$ denote the posterior under Bob's factored likelihood, both with prior $pi$. Then:*
+
+*(i) (Divergence.) For the all-positive observation profile $X^+$, for each prior $pi  in  (0, 1)$ there exists $N(pi)$ such that for all $n > N(pi)$:*
+
+$ P_("fact")(D  |  X^+, pi) - P_("joint")(D  |  X^+, pi) > 0 $
+
+*That is, for sufficiently large $n$, the factored (splitting) individuation assigns a higher posterior to $D$ on the all-positive profile than the joint (unifying) individuation does.*
+
+*(ii) (Opposite conclusions.) Define $pi^*_("joint")(n)$ and $pi^*_("fact")(n)$ as the priors at which each agent's posterior equals exactly $0.5$. Then $pi^*_("fact")(n) < pi^*_("joint")(n)$ for all sufficiently large $n$, and $pi^*_("fact")(n)  ->  0$ while $pi^*_("joint")(n)  ->  p_( not  D) / (p_D + p_( not  D))$. For any prior $pi  in  (pi^*_("fact")(n),   pi^*_("joint")(n))$, the two agents reach opposite conclusions: $P_("joint") < 0.5 < P_("fact")$.*
+
+_Proof._
+
+Part (i). Alice's log-likelihood ratio converges to $Lambda_("Alice")  ->   log (p_D / p_( not  D))$, a finite positive constant. Bob's log-likelihood ratio $Lambda_("Bob") = n  dot   log (r_D / r_( not  D))$ grows without bound (since $r_D > r_( not  D)$ follows from $p_D > p_( not  D)$ and $delta < 0.5$). For any prior $pi$, the posterior is a monotone increasing function of the log-likelihood ratio plus the log prior odds. Since $Lambda_("Bob")(n) > Lambda_("Alice")(n)$ for all sufficiently large $n$, Bob's posterior exceeds Alice's.
+
+Part (ii). The prior at which the posterior equals $0.5$ is $pi^* = 1/(1 + L)$, where $L$ is the likelihood ratio. Alice's likelihood ratio converges to $p_D / p_( not  D)$, so $pi^*_("joint")  ->  1/(1 + p_D/p_( not  D)) = p_( not  D)/(p_D + p_( not  D))$. Bob's likelihood ratio grows without bound, so $pi^*_("fact")  ->  0$. The interval $(pi^*_("fact"), pi^*_("joint"))$ is non-empty for all sufficiently large $n$, and its width approaches $p_( not  D)/(p_D + p_( not  D))$.
+
+$square$
+
+For the parameters of Section 3.3 ($p_D = 0.75$, $p_( not  D) = 0.25$, $delta = 0.10$), the opposite-conclusion interval at $n = 5$ is $(0.014, 0.250)$ --- a range encompassing any base rate from rare to moderately common. Under Alice's joint individuation, the achievable posterior range (sweeping $pi$ from 0.01 to 0.99) is $[0.03, 0.997]$ at $n = 10$; under Bob's factored individuation, the achievable range is $[0.98, 1.00]$. This broad reachable range is not, by itself, a smuggling-specific theorem --- varying priors already changes posteriors in ordinary Bayesian settings. Its significance here is comparative: two explanatory frameworks that process the same raw observations carve that reachable range very differently, and the cross-individuation gap in the worked case dwarfs the gap produced by prior variation alone.
+
+// Verified numerically: Alice range at n=10: [0.0294, 0.9966]. Bob range: [0.9797, 1.0000].
+// Combined range (any individuation + any prior): [0.0030, 1.0000].
+// See demos/smuggling_paper_numbers.py
+
+The theorem's content, stated plainly: when a Bayesian agent uses an IBE-inspired explanatory framework to set her prior, and that framework also determines (as argued in Section 2) how she individuates her evidence, then the posterior is not an independent product of prior and evidence. The explanatory framework controls the posterior twice --- once through the prior and once through the induced individuation's effect on the likelihood --- and the second channel is the dominant one in the worked case. The data still matter within a fixed framework, but they do not by themselves determine which framework, and hence which posterior path, is correct.
+
+=== 3.6 Neither Agent Violates Any Bayesian Norm
+
+The force of the smuggling construction depends on the fact that _both_ agents are fully Bayesian. If one agent could be identified as violating a Bayesian norm, the construction would show only that incorrect Bayesian reasoning produces incorrect results --- which is trivially true. We therefore verify that both Alice and Bob satisfy every standard Bayesian self-consistency criterion.
+
++ *Probability axioms.* Both agents' posteriors are in $[0, 1]$ and their beliefs over the hypothesis space sum to 1. This holds by construction: both apply Bayes' theorem with well-defined likelihoods.
+
++ *Conditionalization.* Both agents update by conditioning on the observed data using Bayes' theorem. Alice conditions on the joint observation; Bob conditions on each symptom sequentially. Bob's sequential updating produces the same result as batch updating: his posterior after updating on $X_1, ..., X_n$ one at a time equals his posterior from a single batch update using the product likelihood $r_D^n$. This has been verified numerically to machine precision.
+
++ *Dutch book immunity.* Both agents maintain coherent probability functions at every step of their updating. No Dutch book can be constructed against either agent based on her stated credences. This follows from the coherence of Bayesian updating (de Finetti 1937; Ramsey 1926).
+
++ *Self-calibration under own model.* If data were generated from Alice's model (correlated symptoms), Alice's posteriors would be calibrated. If data were generated from Bob's model (independent symptoms), Bob's posteriors would be calibrated. Each agent is calibrated by the lights of her own evidence model.
+
++ *Valid likelihoods.* All likelihood values are valid probabilities in $(0, 1]$, and the likelihood ratios are well-defined positive reals.
+
+// Verified numerically: All five checks pass for both agents at n=5, pi=0.20.
+// Sequential vs batch for Bob: diff = 0.00e+00.
+// See demos/smuggling_paper_numbers.py
+
+The diagnostic gap between Alice and Bob --- 51.7 percentage points from the same data and same prior --- is invisible to every Bayesian self-consistency check. This result applies the Undetectability Theorem of Kaye (2026b, Section 3.4): an agent whose evidence model is wrong in the specific way described (treating correlated observations as independent, or vice versa) will satisfy every standard Bayesian criterion while computing posteriors that diverge arbitrarily from those computed under the alternative model. In the Paper 2 construction, one agent was "correct" and the other was "wrong" because one knew the true dependency structure and the other did not. In the present construction, neither agent can claim to be correct on Bayesian grounds alone. Both have internally consistent explanatory frameworks; both generate internally consistent evidence models; both update correctly given their respective models. The question of which individuation is correct is an explanatory question --- about the causal structure of the disease --- that the Bayesian framework cannot answer.
+
+==== Objection: Bayesian model comparison resolves the disagreement
+
+A sophisticated Bayesian might respond: the disagreement between Alice and Bob is precisely a model comparison problem, and Bayesian model comparison is the standard tool for resolving it. Place a prior over the two evidence models (Alice's correlated model $M_A$ and Bob's independent model $M_B$), compute the marginal likelihood of the data under each model (the Bayes factor), and update. If the symptoms are truly correlated, $M_A$ will accumulate higher marginal likelihood; if truly independent, $M_B$ will. The Bayesian framework can accommodate structural uncertainty through hierarchical modelling, Bayesian model averaging, or posterior model probabilities --- this is textbook Bayesian practice, not an exotic extension.
+
+==== Response
+
+This response has more technical substance than the informal version ("gather more data"). Bayesian model comparison is indeed the standard tool for structural uncertainty, and we take it seriously. However, it does not rescue the compatibilist thesis, for three reasons.
+
+First, the response concedes our central claim: the evidence model is not determined by the Bayesian framework but requires substantive investigation into the causal structure of the domain. The Bayesian who resolves the impasse by computing Bayes factors across causal models is not using Bayes' theorem to subsume IBE. She is doing causal reasoning --- investigating whether the symptoms share a common cause --- which is itself a form of explanatory inference. The Bayes factor between $M_A$ and $M_B$ quantifies the evidence's fit to each model, but _which models to compare_ and _what causal structures they encode_ are explanatory commitments that the formalism treats as unanalysed inputs. The resolution of the individuation question requires exactly the kind of explanatory judgment that the compatibilist claimed was already captured by the prior.
+
+Second, the strategy of placing a prior over evidence models introduces a regress. The prior over models is itself an explanatory commitment --- which causal structures are more plausible a priori? --- and it interacts with the individuation in the same way: the agent's explanatory preferences about causal structure will inform her prior over models, which will determine which model she converges to under ambiguous data. Moreover, the data needed to discriminate between models is the very data whose dependence structure is at issue. The marginal likelihood $P(X^+  |  M_A) =  integral  P(X^+  |  theta, M_A) P(theta  |  M_A) d theta$ evaluates the same raw observation profile $X^+$ under Alice's correlated model, while $P(X^+  |  M_B)$ evaluates that same profile under Bob's independent model. The "model comparison" is therefore comparing rival ways of processing the same raw observations, and the comparison itself depends on the dependence assumptions built into each model. The smuggling problem is not solved by adding a meta-level; it is reproduced at the meta-level.
+
+Third, many cases of scientific interest involve dependency structures that cannot be resolved empirically without the very theoretical advance at issue. The examples of Section 2.3 (Copernicus/Ptolemy) and Kaye (2026b, Section 4.3--4.4: gravitational lensing, electromagnetism) are of this kind: the correct individuation is the content of the theory that the evidence is supposed to support. In these cases, the Bayesian cannot learn the evidence model from data without presupposing the theoretical conclusion.
+
+=== 3.7 What This Section Establishes
+
+We have constructed a formal scenario in which two Bayesian agents, sharing the same prior and observing the same data, reach opposite diagnostic conclusions because their different IBE-inspired explanatory frameworks induce different evidence individuations. In the matched 10-percentage-point prior-difference comparison of Section 3.4, the individuation effect dominates the prior effect by a factor of 3.4x, and more generally the individuation-induced component is the primary driver of the divergence in the worked case.
+
+The Smuggling Theorem generalises the example in a narrower sense: it shows that alternative explanatory frameworks applied to the same raw observations can produce systematically divergent posteriors, opposite decisions over a wide prior interval, and asymptotic separation in evidential force. In the worked case, the individuation channel contributes more to the posterior gap than prior variation does. Both agents satisfy every standard Bayesian self-consistency criterion, and neither can be identified as "incorrect" by Bayesian standards.
+
+These are formal results about a specific class of cases --- those involving common-cause structure, where the explanatory framework determines whether observations are correlated or independent. We do not claim that every Bayesian inference exhibits the smuggling effect. The claim is restricted to the cases where the compatibilist strategy is deployed: cases where explanatory preferences (unification, common-cause reasoning, structural simplicity) are encoded in the prior. Since these are precisely the cases that the compatibilist literature highlights as successes of the Bayesian accommodation of IBE, the restriction does not weaken the force of the result against the compatibilist thesis.
+
+The next section argues that explicit IBE avoids this circularity because its explanatory commitments are transparent and available for criticism, rather than concealed in a prior that also --- implicitly and invisibly --- determines the evidence.
+
+=== References
+
+- de Finetti, B. (1937). "La prevision: ses lois logiques, ses sources subjectives." _Annales de l'Institut Henri Poincare_ 7(1): 1--68. English translation in Kyburg & Smokler (eds.), _Studies in Subjective Probability_ (1964).
+- Henderson, Leah (2014). "Bayesianism and Inference to the Best Explanation." _British Journal for the Philosophy of Science_ 65(4): 687--715. DOI: #link("https://doi.org/10.1093/bjps/axt020")[10.1093/bjps/axt020]
+- Kaye, Max (2026b). "The Evidence Individuation Problem: A Structural Objection to Bayesian Epistemology." Manuscript.
+- Ramsey, F. P. (1926). "Truth and Probability." In _The Foundations of Mathematics and Other Logical Essays_, ed. R. B. Braithwaite. London: Kegan Paul (1931), pp. 156--198.
+
+
+== 4. The Transparency Asymmetry
+
+This section argues that explicit IBE and Bayesian encoding of IBE differ in a property we call _transparency_: the structural availability of an inference's substantive commitments for external criticism. When explanatory reasoning proceeds through IBE, the commitments that drive the conclusion --- which explanatory virtues are weighted, how the evidence is parsed, what counts as "best" --- are part of the inferential output and can be challenged directly. When the same commitments are encoded in a Bayesian prior, they are compressed into a number that carries no information about the reasoning that generated it. When those commitments also implicitly determine the evidence individuation (Section 2), a second layer of opacity is added: the likelihood function, typically treated as a "given" in Bayesian analysis, is contaminated by explanatory judgments that neither the agent nor her critics can easily identify. Explicit IBE avoids the double circularity of Section 2.4 not because it makes better inferences, but because its commitments are visible and therefore criticizable.
+
+=== 4.1 What Transparency Means
+
+We use "transparency" in a specific, structural sense. An inference procedure is transparent to the extent that its substantive commitments --- the judgments that make a difference to the conclusion --- are explicitly represented in the procedure's output or articulation in a form that permits criticism. Transparency is not introspective access: we are not asking whether an agent can report her own mental states. It is a property of the inference's _structure_. A transparent inference wears its commitments on its sleeve; an opaque one buries them in inputs that are treated as given.
+
+The relevant question is not whether the agent _could_ explain her reasoning if pressed. It is whether the inferential framework _requires_ the reasoning to be articulated in a form that exposes it to challenge. A framework that demands articulation of explanatory commitments provides more purchase for criticism than one that accepts a number as input and asks no further questions.
+
+This notion of transparency connects to a familiar theme in philosophy of science. Popper (1963, p. 36) emphasizes that scientific claims should be stated in a form open to critical discussion. The point generalises beyond theories to inferential procedures: a procedure whose commitments are hidden from criticism is less epistemically productive than one whose commitments are exposed, because hidden commitments cannot be tested, revised, or refuted. We do not need to accept Popper's falsificationism, or his rejection of IBE, to accept the narrower claim that criticisability is an epistemic virtue.
+
+=== 4.2 IBE's Transparency
+
+When an agent reasons by inference to the best explanation, her explanatory commitments are part of the inferential output. She concludes that $H$ is the best explanation of the evidence, and in doing so she commits to:
+
++ *A parsing of the evidence.* The phenomena to be explained are specified as part of the inference. The agent says: "These are the facts that need explaining" --- and this specification is available for challenge. A critic can respond: "You have misdescribed the phenomena; what you call three independent facts are really three manifestations of one process."
+
++ *A set of explanatory virtues.* The agent appeals to specific features --- simplicity, unification, mechanism, scope --- in judging $H$ to be the "best" explanation. These appeals are part of the argument, not hidden inputs. A critic can respond: "Your notion of simplicity is the wrong one for this domain" or "You are weighting unification too heavily relative to predictive precision."
+
++ *A comparison class.* The agent has considered certain alternatives and judged $H$ superior. The alternatives and the basis for comparison are part of the reasoning and can be challenged: "You have not considered theory $T'$, which explains the evidence equally well without positing unobservables."
+
+Lipton (2004, p. 56) makes this structural point when he argues that IBE involves a two-stage process of _generation_ (identifying candidate explanations) and _selection_ (choosing the best among them). Both stages involve substantive commitments, and both are available for criticism because they are part of the explicit reasoning. The explanationist does not simply announce a conclusion; she presents a case that can be interrogated at every step.
+
+This does not mean that IBE practitioners always make their commitments fully explicit, or that they never smuggle in hidden assumptions. The claim is about the _structure_ of the inference, not the _practice_ of any particular reasoner. IBE as a mode of inference structurally requires that the basis for the explanatory judgment be articulable, because the judgment _is_ the inference. The agent who says "$H$ is the best explanation" without being able to say _why_ has not performed IBE; she has made an assertion.
+
+=== 4.3 Bayesian Encoding's Opacity
+
+When explanatory commitments are encoded in a Bayesian prior, the structural situation is different. The prior $P(H) = 0.7$ carries no information about _why_ 0.7, what explanatory considerations generated it, or how those considerations interact with other aspects of the inference. A critic who disagrees has no foothold: she can offer a different number ($P(H) = 0.3$), but she cannot engage with the _reasoning_ that produced the number, because the reasoning has been compressed away.
+
+This is not merely a practical inconvenience. It is a structural feature of the Bayesian formalism. Bayes' theorem takes as input a prior probability, not an explanatory argument. The formalism does not represent explanatory structure; it represents degrees of belief. When an explanatory judgment --- "Copernicus provides a more unified explanation than Ptolemy" --- is translated into a prior probability --- "$P(H_("Copernicus")) = 0.7$" --- information is lost. The structured judgment (which appeals to unification, identifies the relevant phenomena, and specifies how the explanation works) is replaced by a single number that could have been generated by any reasoning process whatsoever, or by no reasoning process at all.
+
+Henderson (2014, p. 699) acknowledges a version of this point when she distinguishes constraint-based compatibilism from emergent compatibilism. Her objection to constraint-based compatibilism is that it provides no "independent motivation" for using IBE to constrain priors --- the Bayesian just _does_ it, without the formalism generating any reason for the constraints. Henderson's emergent compatibilism is designed to address this by showing that explanatory structure emerges from natural priors without being imposed. But as we argued in Section 2, even emergent compatibilism encodes explanatory preferences in the prior (through the choice of "natural" parameter distributions), and the emergence of explanatory structure does not make the prior's explanatory commitments transparent --- it makes them harder to see.
+
+=== 4.4 The Individuation Layer
+
+The prior is already opaque. The prior-induced individuation (Section 2) adds a second layer of opacity that is, in some respects, worse.
+
+In standard Bayesian practice, the likelihood function $P(D  |  H)$ is treated as relatively uncontroversial compared to the prior. Bayesians who disagree about priors often agree on likelihoods, and the Bayesian literature frequently treats the likelihood as the objective component of the inference --- the part that represents what the data say, as opposed to the prior, which represents what the agent believed before seeing the data. The phrase "letting the data speak" captures this attitude: the likelihood is where the data's voice enters the inference.
+
+But Section 2 showed that when the prior encodes explanatory preferences about causal structure, it implicitly determines the individuation of the evidence, which in turn determines the likelihood. The likelihood is no longer the data's independent voice; it is an echo of the prior's explanatory commitments. A Bayesian who assigns a higher prior to a unifying theory is thereby committed to an evidence model in which observations are correlated via a common cause (Section 2.2), which produces a different likelihood from the factored model implied by a non-unifying theory. The likelihood has been contaminated by the prior.
+
+This contamination is less visible than the prior itself. Bayesian practitioners routinely scrutinise prior choices and conduct sensitivity analyses over alternative priors. The individuation of evidence, by contrast, is typically fixed before the analysis begins and never varied. It is part of the "model specification" that precedes Bayesian inference, and it is rarely subjected to the same critical examination as the prior. As a result, the explanatory commitments encoded in the individuation are even more hidden than those encoded in the prior.
+
+The two layers of opacity compound each other. A critic who notices that the prior encodes an explanatory preference might demand justification for the prior. But even if the prior is defended or modified, the individuation remains fixed --- still silently reflecting the explanatory framework that generated the original prior. To fully expose the explanatory commitments encoded in the Bayesian inference, a critic would need to (a) identify the prior's explanatory basis, (b) trace the link from that basis to the induced individuation, and (c) evaluate whether the individuation is correct independently of the explanatory preference that generated it. The Bayesian formalism provides no tools for any of these steps.
+
+==== Objection: Bayesian priors are transparent too
+
+A sophisticated Bayesian might respond that priors are not as opaque as we have suggested. In careful Bayesian practice, the agent reports not just the prior but the reasoning behind it. Prior elicitation protocols (e.g., O'Hagan et al. 2006) are specifically designed to make the considerations underlying a prior explicit and subject to scrutiny. Sensitivity analysis --- computing posteriors under a range of alternative priors --- is standard practice and serves precisely the function of exposing the inference's dependence on prior commitments. A careful Bayesian who reports her prior, explains its basis, and conducts sensitivity analysis is being fully transparent.
+
+==== Response
+
+This response has force for the prior itself, and we acknowledge that careful Bayesian practice involves more transparency about priors than the bare formalism requires. But the objection does not address the individuation layer, and it concedes an important structural point.
+
+First, the transparency of priors in careful practice is a feature of _Bayesian statistical methodology_, not of the Bayesian formalism. The formalism takes a number as input; it does not require an explanation. That careful practitioners supply explanations is a tribute to their scientific judgment, not a feature of the framework. By contrast, IBE _structurally_ requires the explanatory basis to be articulated --- the inference _is_ the explanatory argument. The difference is between a framework that demands transparency and one that permits it.
+
+Second, and more importantly, even the most careful sensitivity analysis over priors does not expose the individuation. The standard practice is to vary $P(H)$ while holding the evidence model fixed. But if the prior and the individuation are jointly determined by the same explanatory framework (Section 2), then varying the prior while holding the individuation fixed is an incomplete analysis: it explores one dimension of the explanatory commitment while leaving the other dimension unexamined. A Bayesian who reports "my posterior is 0.8 under my preferred prior and 0.6 under a sceptical prior" has not addressed the possibility that both calculations use an individuation that was determined by the same explanatory judgment that generated the preferred prior. The sensitivity analysis is conducted _within_ the explanatory framework, not _across_ frameworks.
+
+=== 4.5 The Causal Bayesian Response
+
+==== Objection: Causal models make individuation transparent
+
+A sophisticated Bayesian working in the causal modelling tradition (Pearl 2000; Spirtes, Glymour, and Scheines 2000) might object that our transparency argument targets only the subjective Bayesian who represents everything through degrees of belief. Causal Bayesians represent dependency structures explicitly in directed acyclic graphs (DAGs) or structural equation models. On this view, Alice's common-cause model and Bob's independent-causes model are not hidden in their priors --- they are distinct, inspectable causal models that are separate inputs to the inference. The DAG specifying that a latent variable $Z$ generates correlated observations is a transparent, criticisable commitment, not an opaque numerical prior. The individuation decision is part of the causal model specification, which is visible and available for challenge. This response, if successful, would substantially narrow the scope of our transparency asymmetry.
+
+==== Response
+
+We concede the genuine force of this objection. Causal DAGs do make individuation more transparent than the bare subjective Bayesian framework. An agent who specifies a DAG in which symptoms $s_1, ..., s_n$ share a common cause $Z$ has made her individuation commitment explicit in a way that the agent who simply assigns $P(H) = 0.7$ has not. The DAG is inspectable, its assumptions are identifiable, and a critic can challenge the posited causal structure directly. To the extent that Bayesian inference is conducted within an explicit causal modelling framework, the first layer of opacity we identified --- the hiddenness of the individuation --- is genuinely reduced.
+
+But this concession supports rather than undermines our central thesis, for three reasons.
+
+*First*, the DAG structure itself is a theoretical commitment that determines the individuation --- it is not a Bayesian output. The question "Should these observations be modelled as effects of a common cause or as independent processes?" is an explanatory question about the causal structure of the world. Bayesian norms (coherence, conditionalization, the probability axioms) provide no guidance on which DAG to adopt. The choice of DAG is precisely the kind of explanatory judgment our paper identifies as doing the real inferential work: it is a judgment about which causal story best explains the observed phenomena. A causal Bayesian who selects a common-cause DAG over an independent-causes DAG is performing inference to the best explanation of the data-generating process, whether or not she uses that label.
+
+*Second*, the causal Bayesian response effectively concedes our core claim. We argue that the individuation must be specified _before_ Bayesian updating can proceed, using reasoning that is not itself Bayesian. The causal Bayesian makes this point vivid: the DAG is a separate input that must be fixed prior to computing likelihoods and posteriors. The causal modelling framework thus provides a clear illustration of the "external input" our paper argues is necessary --- explanatory reasoning about causal structure that is logically prior to, and independent of, the Bayesian machinery. What the causal Bayesian calls "model specification" is what we call "the explanatory judgment that Bayesian formalism cannot generate."
+
+*Third*, the causal Bayesian response narrows the scope of the smuggling problem but does not eliminate it. When two agents share a causal model (agree on the DAG), the individuation is indeed transparent and the smuggling problem does not arise --- their disagreement, if any, is confined to priors over parameters within the shared model, which is the well-behaved case our argument does not target. But when agents disagree about causal structure --- Alice's common-cause DAG versus Bob's independent-causes DAG --- the causal Bayesian framework provides no Bayesian procedure for resolving the disagreement. It offers a language for _expressing_ competing causal theories, not a method for _choosing_ between them that is independent of explanatory judgment. The smuggling problem resurfaces at the level of DAG selection: the choice of causal model determines the individuation, which determines the likelihoods, which drives the posterior --- and this choice is an explanatory commitment that the Bayesian formalism treats as an unanalysed input.
+
+The bootstrapping problem here is severe. An agent who lacks the explanatory knowledge to judge between competing DAGs cannot use Bayesian updating to _learn_ the correct DAG, because the DAG determines the likelihood function that updating requires. To update on data, the agent must already have the causal model that specifies how the data was generated --- but selecting the causal model was the task that updating was supposed to help with. The agent is either stuck (no progress is possible without external explanatory input) or proceeds with an arbitrary DAG choice, in which case individuation errors accumulate with each update, compounding in exactly the way our Paper 4 (Kaye 2026d) describes. The causal Bayesian framework makes the _locus_ of the explanatory commitment more visible, but it does not make the commitment dispensable.
+
+In sum, the causal Bayesian tradition represents an important advance in making structural commitments explicit, and we regard it as moving _closer to_ explicit IBE rather than providing a Bayesian alternative to it. The causal Bayesian's practice --- articulating competing causal models, evaluating which best explains the data-generating process, and then feeding the chosen model into the probabilistic machinery --- is structurally analogous to IBE with a Bayesian bookkeeping step appended. This is a point in favour of explanatory reasoning, not against it.
+
+=== 4.6 Concession: IBE Has Its Own Hidden Commitments
+
+We should be honest about the limits of the transparency asymmetry. IBE has structurally analogous hidden commitments that our argument does not eliminate:
+
++ *Virtue weighting.* When an IBE reasoner judges that $H$ is the "best" explanation, she has implicitly weighted simplicity against unification against scope against mechanism. This weighting is rarely articulated and is arguably as opaque as a Bayesian prior. The IBE practitioner says "$H$ is best" without specifying whether she weighted simplicity at 0.6 and unification at 0.4, or some other combination.
+
++ *The comparison class.* IBE infers to the best explanation _among those considered_. The comparison class --- which alternatives the agent happened to think of --- is rarely fully articulated and is structurally analogous to the Bayesian catch-all problem that our own research programme has identified as a major vulnerability (Kaye 2026a).
+
+These are genuine opacity problems for IBE. We do not claim that IBE is globally transparent while Bayesianism is globally opaque. The asymmetry we identify is narrower and more specific: it concerns the _individuation_ commitment in particular. In IBE, the individuation decision is part of the explanatory argument and is therefore articulable and criticisable --- the reasoner says "these symptoms share a common cause, and I treat them as one datum for that reason." In Bayesian encoding, the individuation is absorbed into the likelihood function via the prior-individuation link (Section 2), where it is invisible to the formalism's own diagnostic tools. IBE's virtue-weighting may be opaque, but its individuation is transparent. Bayesian encoding's prior may be transparent (when carefully elicited), but its individuation is hidden.
+
+The paper's argument therefore does not rest on a general claim that "IBE is transparent and Bayesianism is opaque." It rests on the specific claim that Bayesian encoding adds an _additional layer_ of opacity --- the individuation-via-prior link --- that IBE does not have, and that this additional layer is the one that (per Sections 2--3) drives the posterior divergence.
+
+=== 4.7 What This Section Establishes
+
+We have argued that explicit IBE and Bayesian encoding of IBE differ on a specific dimension of transparency: the individuation commitment. IBE makes this commitment part of the inferential output; Bayesian encoding compresses it into the likelihood function via the prior-individuation link, where it is hidden from standard diagnostic tools including sensitivity analysis.
+
+This asymmetry does not, by itself, show that IBE is a superior mode of inference. Both frameworks have hidden commitments, and transparency is not the only epistemic virtue. The asymmetry becomes significant in combination with the double circularity of Section 2 and the smuggling construction of Section 3: when the Bayesian formalism adds no independent constraint on the individuation (because the explanatory judgment determines both inputs), the additional layer of opacity is a cost with no compensating benefit. The formal machinery conceals a commitment that it does not independently constrain. This is the argument of the next section.
+
+_A note on probabilistic measures of explanatory power._ Schupbach and Sprenger (2011) and Sprenger and Hartmann (2019, Ch. 7) have developed Bayesian measures of explanatory power that formalise explanatory virtues within the probabilistic framework. These measures make explanatory considerations more explicit within Bayesian inference and could be seen as partially bridging the transparency gap. However, they operate on pre-individuated evidence and pre-specified likelihoods --- they measure how well a hypothesis explains evidence that has already been parsed into propositions with determinate probabilistic relationships. They do not address the prior question of how the evidence should be individuated, which is the locus of the smuggling problem. Probabilistic measures of explanatory power are thus compatible with our argument: they provide a useful tool within a fixed evidence model, but they do not determine which evidence model to use.
+
+=== References
+
+- Henderson, Leah (2014). "Bayesianism and Inference to the Best Explanation." _British Journal for the Philosophy of Science_ 65(4): 687--715. DOI: #link("https://doi.org/10.1093/bjps/axt020")[10.1093/bjps/axt020]
+- Lipton, Peter (2004). _Inference to the Best Explanation_ (2nd ed.). London: Routledge.
+- O'Hagan, Anthony, Caitlin E. Buck, Alireza Daneshkhah, J. Richard Eiser, Paul H. Garthwaite, David J. Jenkinson, Jeremy E. Oakley, and Tim Rakow (2006). _Uncertain Judgements: Eliciting Experts' Probabilities_. Chichester: Wiley. DOI: #link("https://doi.org/10.1002/0470033312")[10.1002/0470033312]
+- Pearl, Judea (2000). _Causality: Models, Reasoning, and Inference_. Cambridge: Cambridge University Press.
+- Popper, Karl R. (1963). _Conjectures and Refutations: The Growth of Scientific Knowledge_. London: Routledge and Kegan Paul.
+- Schupbach, Jonah N. and Jan Sprenger (2011). "The Logic of Explanatory Power." _Philosophy of Science_ 78(1): 105--127. DOI: #link("https://doi.org/10.1086/658111")[10.1086/658111]
+- Spirtes, Peter, Clark Glymour, and Richard Scheines (2000). _Causation, Prediction, and Search_ (2nd ed.). Cambridge, MA: MIT Press.
+- Sprenger, Jan and Stephan Hartmann (2019). _Bayesian Philosophy of Science_. Oxford: Oxford University Press.
+
+
+== 5. The "Prior Encodes Everything" Defense Inverted
+
+This section examines the standard Bayesian defense of compatibilism --- that the prior can encode any relevant information, including explanatory preferences --- and argues that in the context of hypothesis-dependent evidence individuation, this defense inverts: the more the prior encodes, the less the formal machinery of Bayes' theorem contributes. When the prior encodes explanatory preferences that determine both the initial plausibility of hypotheses and (via the mechanism of Section 2) the individuation of evidence, conditionalization becomes a tautological recombination of inputs that were jointly determined by a single explanatory judgment. The defense intended to show that Bayesianism can accommodate IBE instead shows that Bayesianism, in accommodating IBE, reduces to IBE with extra steps.
+
+=== 5.1 The Defense
+
+The compatibilist strategy for reconciling Bayesianism with IBE has a simple core: explanatory preferences enter through the prior, and Bayes' theorem does the rest. The strategy has been articulated in several forms.
+
+Lipton (2004, p. 115) argues that explanatory considerations constrain the assignment of prior probabilities: hypotheses that provide better explanations of the existing evidence should receive higher priors. This is not a violation of Bayesian norms; it is a way of filling the gap that the Bayesian formalism leaves open. Bayesianism tells you _how_ to update, but "it does not provide a recipe we can readily follow" for setting priors (Lipton 2004, p. 113). IBE supplies what the formalism lacks.
+
+Weisberg (2009, p. 139) makes the constraint normative: explanatory power _should_ determine priors, because systematising power is an epistemic virtue. The Bayesian who assigns higher prior probability to more explanatory theories is not merely following a useful heuristic; she is doing what rationality requires.
+
+Henderson (2014, p. 699) generalises the strategy. Rather than viewing IBE as an external constraint imposed on the Bayesian formalism, she argues that explanatory structure "emerges" from Bayesian inference with natural priors. The Bayesian need not consciously encode explanatory preferences; the formalism, properly applied, automatically rewards explanatory virtues like simplicity and unification (Henderson 2014, pp. 708--10).
+
+In all three versions, the core move is the same: explanatory preferences enter the Bayesian inference through the prior (and, in Henderson's version, through natural parameter distributions that shape the likelihood), and Bayes' theorem combines these preferences with the evidence to produce a posterior. The defense's conclusion is that Bayesianism is flexible enough to accommodate IBE without modification. The prior can encode everything; therefore, nothing lies outside the Bayesian framework.
+
+This defense is widely regarded as successful. It answers van Fraassen's (1989, pp. 160--70) incompatibilism by showing that IBE need not compete with conditionalization, and it has become the default position in much of the philosophy of science literature. We will argue that it fails specifically when evidence individuation is hypothesis-dependent --- a condition that, as Section 1.2 noted, has been assumed away in the literature but is present in precisely the cases where the compatibilist strategy is deployed.
+
+=== 5.2 The Inversion
+
+The defense asks us to accept that the prior encodes explanatory preferences. We grant this. The defense asks us to accept that Bayes' theorem then combines the prior with the evidence to produce a posterior that reflects both the explanatory preferences and the empirical data. This is where the argument breaks down.
+
+Section 2 established that when the prior encodes explanatory preferences about causal structure --- unification, common causes, structural simplicity --- those preferences implicitly determine how the agent individuates her evidence. The explanatory framework that generates the prior simultaneously generates the evidence model. The prior and the individuation are joint outputs of a single explanatory commitment.
+
+Consider the inferential pathway:
+
++ The agent's explanatory framework $cal(E)$ generates a prior $P(H)$ that favours explanatory hypotheses.
++ The same framework $cal(E)$ determines the individuation of observations into evidence items --- because the explanatory framework specifies the causal structure that determines which observations are correlated.
++ The individuation determines the likelihood $P(D  |  H)$ --- because whether observations are treated as independent or correlated affects the joint probability.
++ Bayes' theorem combines the prior and the likelihood to produce the posterior $P(H  |  D)$.
+
+Every input to step 4 was determined by $cal(E)$. The prior came from $cal(E)$ (step 1). The likelihood came from $cal(E)$ via the individuation (steps 2--3). Bayes' theorem in step 4 is computing:
+
+$ P(H  |  D) = (P_(cal(E))(D  |  H)  dot  P_(cal(E))(H))/(P_(cal(E))(D)) $
+
+where the subscript $cal(E)$ indicates that both the prior and the likelihood are functions of the explanatory framework. The posterior is a function of $cal(E)$ and the raw observations alone. What has Bayes' theorem contributed?
+
+In the standard picture --- where evidence is pre-individuated --- the answer is clear: Bayes' theorem contributes _empirical discipline_. The prior encodes what the agent believed before seeing the data; the likelihood encodes what the data say; the theorem combines the two. The agent's explanatory preferences enter through the prior, but they are disciplined by the data through the likelihood. The posterior reflects both, and neither dominates.
+
+When the evidence is not pre-individuated, this picture collapses. The "discipline" that the likelihood is supposed to provide is itself a product of the explanatory framework. The agent who favours a unifying explanation gets both a higher prior for the unifying hypothesis and a likelihood function that reflects the unifying causal structure --- a likelihood that, as Section 3 demonstrated, can differ dramatically from the rival framework's likelihood while processing the same raw observations. The data do not independently constrain the inference; they have been parsed according to the same framework that generated the prior.
+
+The defense intended to show that Bayesianism subsumes IBE. What it actually shows, once evidence individuation is taken into account, is that explanatory judgment is doing more of the epistemic work than the compatibilist picture acknowledges, while Bayes' theorem largely computes consequences of a judgment that has already shaped both prior and evidence model.
+
+=== 5.3 The Discipline Objection
+
+The most natural Bayesian response is that conditionalization provides rational discipline even when the prior is laden with explanatory commitments. The argument runs as follows: whatever the source of the prior, conditionalization forces the agent to update in a specific, mathematically determined way. The prior fixes a starting point; the evidence moves the agent from that starting point in a direction and by an amount that are uniquely determined by Bayes' theorem. This is genuine discipline. Even if the prior encodes an explanatory preference, the posterior might diverge significantly from the prior if the evidence is sufficiently surprising. The formalism constrains the agent: she cannot simply believe whatever her explanatory framework suggests, because the data might push back.
+
+This response would be compelling if the evidence were independent of the prior. But when the prior determines the individuation (Section 2), the "pushback" from the data is illusory. The data have been parsed in a way that is consistent with the prior's explanatory framework. An agent whose prior favours a unifying theory individuates her evidence in a way that reflects the unifying causal structure, producing a likelihood that is favourable to the unifying theory. An agent whose prior favours separate mechanisms individuates the same raw observations in a way that reflects independence, producing a likelihood that is favourable to the separating theory. Each agent's data "push" in the direction her prior already pointed.
+
+The formal construction of Section 3 makes this concrete. Two agents with the same prior but different IBE-inspired explanatory frameworks process the same raw data and reach opposite conclusions, with the posterior gap driven primarily by the individuation difference rather than the prior difference. Section 3.4 then shows that this remains true when moderate prior differences are reintroduced. The discipline of conditionalization is real in the sense that each agent conditionalizes correctly given her evidence model. But the evidence model is not given; it is determined by the same explanatory framework that produced the prior. The discipline constrains the inference _within_ an explanatory framework but provides no constraint _across_ frameworks. An agent who has chosen her explanatory framework has already determined her posterior up to the noise introduced by the specific data realisation; conditionalization merely computes the result.
+
+To put it differently: conditionalization disciplines the _updating rule_, not the _inputs to the update_. When both inputs (prior and individuation-determined likelihood) are functions of the same explanatory judgment, disciplining the updating rule is like insisting that a calculator performs arithmetic correctly while allowing the user to choose which numbers to enter. The calculator's arithmetic is impeccable; the answer is still whatever the user wanted it to be.
+
+==== Objection: Conditionalization provides discipline even with laden priors --- the agent is constrained to update in a specific direction
+
+A Bayesian might press the discipline objection further: even if the individuation is influenced by the prior, the _direction_ of the update is determined by the data, not the prior. If the data are surprising (low $P(D  |  H)$), the posterior will move toward $ not  H$ regardless of the prior. The agent cannot fully control the posterior because she cannot control how surprising the data are.
+
+==== Response
+
+This objection holds when the individuation is fixed. When the individuation varies with the explanatory framework, the agent does not need to control how surprising the data are, because she controls what counts as "the data." The same raw observations can be more or less surprising depending on how they are individuated. Under a unifying framework, the observations are correlated and their joint occurrence is not surprising (the common cause explains their co-occurrence). Under a separating framework, the same observations are independent and their joint occurrence is moderately surprising (each had to occur separately). The "surprisingness" of the data --- the denominator $P(D)$ --- is itself a function of the explanatory framework.
+
+Section 3's construction illustrates this directly. Agent A, whose framework posits a common cause, finds the data unsurprising: the symptoms co-occur because the common cause is active. Agent B, whose framework posits independence, finds the same data more surprising: each symptom had to arise independently. The "pushback from the data" is experienced differently by the two agents because they are looking at different data (differently individuated observations), even though they are looking at the same raw phenomena.
+
+=== 5.4 Henderson's Emergent Compatibilism Under Scrutiny
+
+Henderson's (2014) emergent compatibilism is the most sophisticated version of the defense, and it deserves separate treatment. Henderson argues that IBE "emerges" from Bayesian inference with natural priors, rather than being explicitly encoded. The Bayesian need not deliberately encode explanatory preferences; the formalism, properly applied with natural priors, automatically produces results that track explanatory virtues. The emergence is from the formalism itself, not from the agent's imposition of external constraints.
+
+Henderson's key formal move is the marginal likelihood integral:
+
+$ Pr(D  |  T) =  integral  Pr(D  |  theta, T)   Pr(theta  |  T)   d theta $
+
+(Henderson 2014, p. 709). When the parameter prior $Pr(theta  |  T)$ is spread broadly --- reflecting genuine uncertainty about parameter values --- simpler theories automatically receive higher marginal likelihoods because their predictions are concentrated in a smaller region of parameter space. Explanatory virtues emerge from the formalism without being imposed.
+
+This is an attractive picture, and it is the strongest version of the compatibilist defense. But it does not escape the smuggling problem for two reasons.
+
+First, the choice of "natural" parameter prior $Pr(theta  |  T)$ is itself a substantive commitment. Henderson (2014, p. 710) acknowledges that the result depends on the parameter prior being "spread uniformly" or "broadly" over the parameter space. But "uniform" is not a theory-free concept. A uniform distribution over one parameterisation is a non-uniform distribution over a reparameterisation (the Jeffreys prior addresses this, but at the cost of introducing its own theoretical commitments about invariance). The choice of parameter space, the choice of parameterisation, and the choice of "natural" prior over that parameterisation all encode commitments about the theory's structure --- commitments that are explanatory in nature, even if they are not labelled as such.
+
+Second, and more directly relevant to our argument: the marginal likelihood integral holds $D$ fixed. Henderson's formal apparatus integrates over the parameter space but not over possible individuations of the data. The integral computes "the probability of _this_ data under _this_ theory, averaged over parameter settings." But "this data" is not pre-given; it is the result of an individuation that, as Section 2 argued, depends on the same theoretical commitments that shape the parameter prior.
+
+Henderson's Copernicus/Ptolemy example (Section 7.1.3 of Henderson 2014) illustrates both points. The Copernican Bayesian integrates over orbital parameters with a prior that reflects heliocentric geometry. The Ptolemaic Bayesian integrates over epicyclic parameters with a prior that reflects geocentric geometry. Henderson shows that the Copernican marginal likelihood is higher because the heliocentric theory concentrates predictions more efficiently. But as we argued in Section 2.3, the two Bayesians also differ in their evidence individuation: the Copernican treats cross-planet observations as correlated (via the shared heliocentric mechanism), while the Ptolemaic treats them as more independent (planet-specific epicycles). This individuation difference affects the likelihoods $Pr(D  |  theta, T)$ inside the integral, not just the parameter prior $Pr(theta  |  T)$ outside it.
+
+Emergent compatibilism does not escape the smuggling problem. It makes the smuggling harder to see, because the explanatory preferences are encoded in "natural" choices that appear theory-free. But the appearance is misleading: the "natural" choices encode the same explanatory commitments that constraint-based compatibilism encodes explicitly, and they determine the individuation through the same mechanism. If anything, emergent compatibilism is more vulnerable to the smuggling critique than constraint-based compatibilism, because the latter at least makes the explanatory input visible (the agent consciously chooses to let IBE constrain her prior), while the former conceals it behind the language of "naturalness" and "emergence."
+
+=== 5.5 The "That's the Point" Response
+
+A final Bayesian response deserves consideration. The Bayesian might say: "Of course the prior does a lot of work. That is the _point_ of Bayesian epistemology. The framework provides a principled way to combine prior beliefs with evidence. If the prior encodes explanatory preferences, and the posterior reflects those preferences, that is exactly what the framework is designed to do. You are describing a feature, not a bug."
+
+This response has a grain of truth. Bayesian epistemology is designed to combine prior beliefs with evidence, and it does so. The question is whether the combination is _genuinely informative_ --- whether the posterior tells you something that neither the prior nor the evidence alone could tell you.
+
+In the standard picture, the answer is yes. The prior encodes what you believed; the evidence tells you something new; the posterior is a principled combination that reflects both. The posterior is informative because it combines two independent sources of information.
+
+When the prior determines the individuation, the answer is qualified. The "two sources" are not independent: the prior shaped the evidence model, so the likelihood is partially a reflection of the prior. Bayes' theorem still performs a valid and non-trivial computation --- different data realisations (which symptoms are present, which are absent) produce different posteriors even within the same explanatory framework, and this computation is genuinely informative about the specific evidential situation. But the _direction_ and _magnitude_ of the update are predetermined by the explanatory framework that generated both the prior and the individuation. The framework constrains the posterior to a region that the explanatory judgment already identified as plausible, and the data selects a specific point within that region. The independent contribution of the Bayesian machinery is reduced from "combining two independent sources" to "computing a specific consequence of a single source."
+
+This is the inversion of the defense. The Bayesian says: "The prior can encode everything, and Bayes' theorem handles the rest." We respond: "When the prior encodes enough to determine the individuation --- including, via the mechanism of Section 2, the causal structure that shapes the likelihood --- then 'the rest' is less than it appears. Bayes' theorem computes a specific posterior from specific data, which is non-trivial, but the explanatory judgment has already constrained which posteriors are reachable. The independent epistemic contribution of the formal machinery is diminished in proportion to the prior's determination of the individuation."
+
+The compatibilist thesis was that Bayesianism _subsumes_ IBE: explanatory inference is a special case of Bayesian inference, properly understood. The smuggling argument inverts this: when evidence individuation is hypothesis-dependent, Bayesian inference (with IBE-inspired priors) is a special case of explanatory inference. The formal machinery is not doing independent work; it is recapitulating a judgment that was already made. The subsumption runs in the opposite direction from the one the compatibilist intended.
+
+=== 5.6 What This Section Establishes
+
+We have argued that the "prior encodes everything" defense, when applied in contexts where evidence individuation is hypothesis-dependent, inverts from a strength to a weakness. The more the prior encodes --- particularly explanatory preferences about causal structure --- the more it determines the individuation, and the less the formal machinery of Bayes' theorem contributes independently. Conditionalization provides discipline over the updating rule but not over the inputs, and when both inputs (prior and individuation-determined likelihood) are functions of the same explanatory judgment, the discipline is formal rather than substantive. Henderson's emergent compatibilism does not escape this problem; it conceals it behind the language of naturalness.
+
+This conclusion is limited in scope. We are not arguing that priors are always uninformative, or that Bayesian inference is always vacuous. In cases where the evidence is genuinely pre-individuated --- where the individuation is determined by features of the domain that are independent of the hypotheses under consideration --- the standard picture holds: the prior encodes one source of information, the evidence provides another, and Bayes' theorem combines them informatively. Our argument applies specifically to cases where the compatibilist strategy is deployed: where the prior encodes explanatory preferences about the causal or structural features of the domain, and those preferences determine the individuation. These are, as we noted in Section 2.5, precisely the cases that are central to the IBE-Bayesianism debate.
+
+=== References
+
+- Henderson, Leah (2014). "Bayesianism and Inference to the Best Explanation." _British Journal for the Philosophy of Science_ 65(4): 687--715. DOI: #link("https://doi.org/10.1093/bjps/axt020")[10.1093/bjps/axt020]
+- Lipton, Peter (2004). _Inference to the Best Explanation_ (2nd ed.). London: Routledge.
+- van Fraassen, Bas C. (1989). _Laws and Symmetry_. Oxford: Oxford University Press.
+- Weisberg, Jonathan (2009). "Locating IBE in the Bayesian Framework." _Synthese_ 167(1): 125--143. DOI: #link("https://doi.org/10.1007/s11229-008-9305-y")[10.1007/s11229-008-9305-y]
+
+
+== 6. Connections and Implications
+
+This section connects the smuggling argument to the broader research programme and draws out its implications for the philosophy of science. We show that the smuggling problem, combined with the catch-all collapse (Kaye 2026a) and evidence individuation (Kaye 2026b), reveals that all three inputs to Bayesian inference in open-world settings --- the hypothesis space, the evidence, and the connection between them --- are underdetermined by explanatory judgments that the framework cannot produce. We then argue that the subsumption thesis (Bayesianism subsumes IBE) fails specifically in open-world scientific reasoning, and we state carefully what this does and does not show.
+
+=== 6.1 Three Inputs, Three Underdeterminations
+
+Bayes' theorem in its standard form computes a posterior from structured inputs:
+
+$ P(H_i  |  D) = (P(D  |  H_i)   P(H_i))/( sum _j P(D  |  H_j)   P(H_j) + P(D  |  H_c)   P(H_c)) $
+
+This formula requires three categories of input: a hypothesis space ${H_1, ..., H_n, H_c}$, an evidence specification $D$, and the probabilistic connections between them (priors and likelihoods). The three papers in this research programme have shown that each category is underdetermined in open-world scientific reasoning.
+
+*The hypothesis space.* The catch-all collapse (Kaye 2026a) showed that in open-world reasoning --- where the true theory may not yet have been conceived --- the hypothesis space includes a catch-all $H_c$ whose likelihood $P(D  |  H_c)$ is a free parameter. The posterior of the leading hypothesis ranges from 22% to 59% depending solely on this parameter, and agents who agree on everything except the catch-all assignment diverge to a 75-percentage-point gap under sequential updating. The free parameter cannot be eliminated: assigning it a definite value is arbitrary, leaving it unspecified makes posteriors indeterminate, and claiming exhaustiveness is historically falsified.
+
+*The evidence.* The evidence individuation problem (Kaye 2026b) showed that $D$ is not a pre-given input. How observations are parsed into evidence items --- whether correlated observations are treated as one complex piece of evidence or multiple independent pieces --- is a substantive judgment that depends on theoretical commitments about the causal structure of the domain. Two agents with different individuations can diverge by more than 95 percentage points, with the divergence undetectable by all standard Bayesian self-consistency criteria.
+
+*The connection between them.* The present paper has shown that the priors and likelihoods connecting hypotheses to evidence are not independently determined. When the prior encodes explanatory preferences (the compatibilist strategy), those preferences also determine the individuation, creating a double circularity. The prior shapes the evidence, the evidence shapes the likelihood, and the likelihood shapes the posterior. The independent constraining role of Bayes' theorem is therefore diminished across rival explanatory frameworks, even though the theorem still computes non-trivial updates within a fixed framework.
+
+These three underdeterminations are not redundant. The catch-all collapse concerns the _completeness_ of the hypothesis space. Evidence individuation concerns the _identity_ of the evidence. The smuggling problem concerns the _independence_ of the probabilistic connections. Each can be stated without reference to the others. But they compound each other. An agent facing all three simultaneously has a posterior that is a function of three sources of indeterminacy: the catch-all likelihood (what probability to assign to unconceived alternatives), the individuation (how to parse her observations), and the prior-individuation link (whether her prior has contaminated her evidence model). No amount of data can resolve these indeterminacies from within the framework, because the framework's diagnostics are blind to all three (the Undetectability Theorem of Kaye 2026b applies to the individuation; the catch-all collapse is unresolvable by construction; and the smuggling is undetectable because both agents in the construction satisfy all Bayesian norms).
+
+=== 6.2 Connection to Winner Reversal
+
+The winner-reversal phenomenon (Kaye 2026c) showed that expanding the hypothesis space can reverse the ranking of existing hypotheses: the previous winner becomes the loser, even when the new hypothesis itself does not win. This reversal requires asymmetric redistribution of prior mass when new hypotheses enter the space, and Bayesianism provides no principled rule for such redistribution.
+
+The smuggling problem creates a new mechanism for winner reversal. When prior-induced individuation changes --- because the introduction of a new hypothesis alters the agent's explanatory framework --- the individuation change affects the likelihoods of all hypotheses, not just the new one. An agent who adds a unifying hypothesis to her space may simultaneously (a) redistribute prior mass toward the new hypothesis and (b) shift to a more correlated evidence model that changes the likelihoods of all existing hypotheses. The likelihood change can reverse the ranking of the original hypotheses independently of the prior redistribution.
+
+This is a more severe form of winner reversal than the one established in Kaye (2026c), because the original winner-reversal result required asymmetric prior redistribution --- a choice the agent makes at the point of hypothesis introduction. The smuggling-induced version can occur even under symmetric prior redistribution, because the individuation shift (which is an automatic consequence of the changed explanatory framework) provides the asymmetry. The reversal is driven not by a deliberate choice about priors but by the implicit connection between explanatory commitments and evidence structure.
+
+=== 6.3 The Subsumption Thesis in Open-World Reasoning
+
+The compatibilist thesis --- that Bayesianism subsumes IBE --- has been the default position in much of the philosophy of science literature since the work of Lipton (2004), Weisberg (2009), and Henderson (2014). The thesis claims that explanatory inference is fully captured by Bayesian conditionalization with appropriate priors: anything IBE can do, Bayesianism can do, and Bayesianism also provides the formal precision and self-consistency guarantees that IBE lacks.
+
+The smuggling argument does not refute this thesis in its weakest form. In closed-world settings --- where the hypothesis space is genuinely exhaustive and the evidence is pre-individuated --- the subsumption may hold. The Bayesian can encode explanatory preferences in the prior, conditionalize on pre-parsed evidence, and produce posteriors that track explanatory structure. Nothing in our argument challenges this.
+
+But the subsumption thesis is typically advanced as a claim about scientific reasoning in general, not just about reasoning within well-specified models. Henderson (2014, p. 712) argues that IBE and Bayesianism "capture substantially similar epistemic considerations"; Weisberg (2009, p. 136) proposes locating IBE within "the powerful and well-studied formal framework" of Bayesianism. These are claims about the general relationship between the two modes of inference, not claims restricted to closed-world settings.
+
+In open-world settings, the subsumption fails. The smuggling argument shows that Bayesian encoding of IBE does not preserve the content of the explanatory inference. When explanatory commitments are translated into priors, information is lost (Section 4): the structured judgment about which theory provides the best explanation, why, and how the evidence should be parsed is compressed into a number. When the prior implicitly determines the individuation, the formal machinery no longer supplies an independent cross-framework constraint (Section 5): the posterior is a function of the explanatory judgment twice over, and Bayes' theorem mainly computes consequences internal to a framework whose evidential structure has already been fixed. The subsumption of IBE into Bayesianism is not a neutral embedding that preserves content; it is a lossy compression that conceals commitments and weakens the independence of the evidential check that the evidence was supposed to provide.
+
+This does not mean that IBE should replace Bayesianism. IBE has its own well-known difficulties --- the underdetermination of explanatory virtues, the lack of formal precision, the problem of choosing among competing explanations. Our claim is narrower: the specific thesis that Bayesianism _subsumes_ IBE fails in open-world reasoning, because the subsumption requires that evidence individuation be independent of explanatory commitments, and it is not.
+
+=== 6.4 What This Does Not Show
+
+We conclude by stating carefully what this paper's argument does not establish.
+
+*Not an argument that IBE is correct.* We have shown that Bayesian encoding of IBE is lossy and circular, but this does not vindicate IBE as a mode of inference. IBE may have its own fatal problems. Our argument is about the _relationship_ between two frameworks, not a verdict on either.
+
+*Not an argument that Bayesianism is useless.* The catch-all collapse (Paper 1), the evidence individuation problem (Paper 2), and the smuggling theorem (this paper) concern Bayesianism _as a general epistemology of science_ --- as "the logic of science," in Jaynes's (2003) phrase. They do not concern Bayesianism as a statistical tool for inference within well-specified models. Model comparison, parameter estimation, prediction, and decision-making under uncertainty all remain domains where Bayesian methods are powerful and well-justified. The critique is about foundations, not about practice.
+
+*Not an argument that the problems are insoluble.* We have shown that the current compatibilist positions (constraint-based and emergent) do not handle hypothesis-dependent evidence individuation. It remains possible that a future version of the compatibilist thesis could address this problem --- perhaps by requiring that individuation be specified independently of the prior and subjected to its own justificatory standards. We have identified the problem; we have not shown it is unfixable.
+
+*Not an argument from ignorance.* Our argument does not depend on the Bayesian being ignorant of the individuation problem. Even a Bayesian who is fully aware that her prior influences her individuation faces the double circularity: awareness does not break the link between explanatory commitments and evidence structure. The circularity is structural, not psychological.
+
+=== References
+
+- Henderson, Leah (2014). "Bayesianism and Inference to the Best Explanation." _British Journal for the Philosophy of Science_ 65(4): 687--715. DOI: #link("https://doi.org/10.1093/bjps/axt020")[10.1093/bjps/axt020]
+- Jaynes, Edwin T. (2003). _Probability Theory: The Logic of Science_. Cambridge: Cambridge University Press.
+- Kaye, Max (2026a). "The Catch-All Collapse: How Unconceived Alternatives Undermine Bayesian Confirmation." Manuscript.
+- Kaye, Max (2026b). "The Evidence Individuation Problem: A Structural Objection to Bayesian Epistemology." Manuscript.
+- Kaye, Max (2026c). "Hypothesis-Space Winner Reversal: How Expanding the Hypothesis Space Can Reverse Bayesian Conclusions." Manuscript.
+- Lipton, Peter (2004). _Inference to the Best Explanation_ (2nd ed.). London: Routledge.
+- Weisberg, Jonathan (2009). "Locating IBE in the Bayesian Framework." _Synthese_ 167(1): 125--143. DOI: #link("https://doi.org/10.1007/s11229-008-9305-y")[10.1007/s11229-008-9305-y]
+
+
+== 7. Conclusion
+
+The debate over whether Bayesianism can accommodate inference to the best explanation has been conducted, for three decades, under a shared assumption: that the evidence $D$ in Bayes' theorem is pre-individuated --- its identity fixed before the question of IBE arises. This paper has shown what happens when the assumption is removed.
+
+=== 7.1 What Was Established
+
+When evidence individuation is hypothesis-dependent --- when the correct parsing of observations into evidence items depends on the same theoretical commitments at stake in the inference --- the standard compatibilist strategy of encoding IBE preferences in the prior creates a double circularity. The explanatory framework that generates the prior also determines the individuation, the individuation determines the likelihood, and the likelihood shapes the posterior. Bayes' theorem receives inputs that were jointly determined by a single explanatory judgment, and its output is correspondingly overdetermined by that judgment. The formal machinery of conditionalization still computes genuine updates within a fixed framework, but it does not supply an independent cross-framework empirical check when the framework itself fixes the evidence model.
+
+The argument proceeded through five steps. Section 1 identified the shared assumption of pre-individuated evidence in the IBE-Bayesianism literature, from van Fraassen's (1989) incompatibilism through Lipton's (2004) and Weisberg's (2009) constraint-based compatibilism to Henderson's (2014) emergent compatibilism. Section 2 established the mechanism by which prior explanatory commitments determine evidence individuation, using Henderson's Copernicus/Ptolemy example to illustrate the link. Section 3 constructed a formal scenario demonstrating that two IBE-inspired Bayesian agents, processing the same raw data under the same prior, reach opposite conclusions because their different explanatory frameworks induce different individuations --- and that neither violates any Bayesian norm. It then showed that moderate prior differences do less work than the individuation difference. Section 4 argued that explicit IBE avoids this circularity because its commitments are transparent and criticizable, while Bayesian encoding conceals them. Section 5 showed that the "prior encodes everything" defense inverts: the more the prior encodes, the less independent work the formal machinery can do across rival explanatory frameworks.
+
+Each step was qualified to reflect its actual scope. The prior-individuation link (Section 2) was shown for the class of explanatory preferences --- unification, common causes, structural simplicity --- that are central to the IBE-Bayesianism debate, not for all prior assignments. The transparency asymmetry (Section 4) is a structural property of the two frameworks, not a claim about individual practitioners. The inversion of the defense (Section 5) applies to cases where the compatibilist strategy is deployed, not to all Bayesian inference.
+
+=== 7.2 What Remains Open
+
+Several questions are left open by this paper.
+
+*Whether the smuggling problem is fixable.* We have shown that the current compatibilist positions do not handle hypothesis-dependent evidence individuation. It remains possible that a modified compatibilism could address the problem --- perhaps by requiring that individuation be justified independently of the prior, or by developing formal tools for sensitivity analysis across individuations rather than just across priors. We have identified the structural gap; we have not shown it is permanently unfillable.
+
+*The formal construction without Section 3.* This paper's argument is primarily philosophical, relying on the prior-individuation link (Section 2) and the transparency and inversion arguments (Sections 4--5). The formal construction of Section 3 provides quantitative illustration, but the philosophical argument stands independently. Whether the formal construction can be strengthened --- for example, by providing tighter bounds on the individuation-induced component of the posterior gap, or by extending the construction to continuous hypothesis spaces --- is a technical question we leave for future work.
+
+*The scope of the prior-individuation link.* We argued that explanatory preferences about causal structure determine individuation. Whether the link extends to other types of explanatory preferences --- mechanism, analogy, fertility --- is an open question. The link is clearest for unification and common-cause reasoning, which are the focus of the IBE-Bayesianism literature, but its full scope remains to be explored.
+
+*Henderson's emergent compatibilism.* Section 5.4 argued that emergent compatibilism does not escape the smuggling problem because "natural" priors still encode explanatory commitments. A full assessment of emergent compatibilism would require engaging with the technical details of Henderson's marginal likelihood argument in greater depth than space permits here, particularly the question of whether there exists a genuinely theory-neutral choice of parameter prior that avoids the prior-individuation link. We conjecture that no such choice exists in cases involving competing causal structures, but this remains to be demonstrated.
+
+=== 7.3 The Paper's Contribution
+
+This paper contributes to the IBE-Bayesianism debate by identifying a previously unrecognised consequence of a previously unexamined assumption. The consequence is the smuggling problem: Bayesian encoding of IBE preferences creates a double circularity through the prior-individuation link, substantially reducing Bayes' theorem's independent constraining role across rival explanatory frameworks. The assumption is pre-individuated evidence: that the identity of $D$ is settled before the question of IBE arises.
+
+Neither the consequence nor the assumption was accessible to the existing debate. The consequence requires the prior-individuation link, which depends on the hypothesis-dependence of evidence individuation established in Kaye (2026b). The assumption was shared by all participants and visible only once the evidence individuation problem was formalised.
+
+The paper's conclusion is not that IBE is superior to Bayesianism, or that Bayesianism should be abandoned. It is that the specific thesis of subsumption --- that Bayesianism can fully capture explanatory inference by encoding IBE preferences in the prior --- fails in open-world scientific reasoning. The encoding conceals commitments that explicit IBE makes transparent, and the formal machinery does not provide an independent check strong enough to restore subsumption when the prior determines the evidence model. This is a claim about the relationship between two inferential frameworks, and it invites a response from compatibilists that takes evidence individuation seriously --- a response that, to our knowledge, has not yet been offered.
+
+=== References
+
+- Henderson, Leah (2014). "Bayesianism and Inference to the Best Explanation." _British Journal for the Philosophy of Science_ 65(4): 687--715. DOI: #link("https://doi.org/10.1093/bjps/axt020")[10.1093/bjps/axt020]
+- Kaye, Max (2026b). "The Evidence Individuation Problem: A Structural Objection to Bayesian Epistemology." Manuscript.
+- Lipton, Peter (2004). _Inference to the Best Explanation_ (2nd ed.). London: Routledge.
+- van Fraassen, Bas C. (1989). _Laws and Symmetry_. Oxford: Oxford University Press.
+- Weisberg, Jonathan (2009). "Locating IBE in the Bayesian Framework." _Synthese_ 167(1): 125--143. DOI: #link("https://doi.org/10.1007/s11229-008-9305-y")[10.1007/s11229-008-9305-y]

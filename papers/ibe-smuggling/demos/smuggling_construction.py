@@ -1,20 +1,28 @@
 #!/usr/bin/env python3
 """
-Smuggling Construction Demo — Section 3 of the IBE Smuggling paper.
+Exploratory smuggling construction demo from an earlier development stage.
 
-Two agents with different IBE-inspired priors process the same raw data.
+This script keeps the original `H_unify` / `H_separate` framing and a wider
+parameter sweep used while searching for useful constructions. It is not the
+paper's final Section 3 demo. For the paper-aligned same-prior construction and
+the published decomposition numbers, use `smuggling_paper_numbers.py` and
+`smuggling_construction_v2.py`.
+
+Two agents with different priors and different evidence models process the same
+raw data.
 Agent A ("Alice the Unifier") favours H_unify and uses a joint likelihood
   (marginalising over a latent common cause).
 Agent B ("Bob the Splitter") favours H_separate and uses a factored likelihood
   (treating observations as independent).
 
-We decompose the posterior gap into:
+It decomposes the posterior gap into:
   (i)   prior-only component  (same individuation, different priors)
   (ii)  individuation-only component  (same prior, different individuations)
   (iii) actual gap  (different priors AND different individuations)
 
-The goal is to show that (ii) >> (i), confirming that individuation drives
-the divergence.
+Depending on the parameter regime, either component can dominate. The point of
+the script is exploratory comparison, not validation of the paper's final
+headline ratio claims.
 
 Model:
   - Binary hypothesis: H_unify (common cause) vs H_separate (independent causes)
@@ -152,7 +160,7 @@ def run_scenario(n, k, p_unify, p_sep, delta, r_sep, pi_A, pi_B):
 
 def main():
     print("=" * 80)
-    print("SMUGGLING CONSTRUCTION: Decomposing posterior gap")
+    print("EXPLORATORY SMUGGLING CONSTRUCTION: Earlier search script")
     print("=" * 80)
 
     # ================================================================
@@ -258,13 +266,13 @@ def main():
     print(f"  Ratio (indiv/prior):      {res['indiv_only_gap_mid']/max(res['prior_only_gap'],1e-10):.2f}x")
 
     # ================================================================
-    # THE SMUGGLING THEOREM: posterior is a free parameter
+    # Comparative scan: prior sweep under rival individuations
     # ================================================================
     print("\n" + "=" * 80)
-    print("SMUGGLING THEOREM: Posterior as free parameter")
+    print("COMPARATIVE RANGE SCAN: Prior sweep under rival individuations")
     print("=" * 80)
     print("\nFor n=10, all positive, sweeping prior from 0.01 to 0.99:")
-    print("Showing that Alice and Bob can each reach ANY target posterior")
+    print("Showing how Alice and Bob map the same prior sweep into very different posteriors")
 
     n, k = 10, 10
     print(f"\n{'Prior':>8} {'Alice post':>12} {'Bob post':>12} {'Gap':>8}")
@@ -283,7 +291,7 @@ def main():
         )
         print(f"{pi:8.2f} {post_alice:12.6f} {post_bob:12.6f} {abs(post_alice-post_bob):8.4f}")
 
-    # Show the range of posteriors achievable
+    # Show the range of posteriors each framework reaches under the same sweep.
     print("\nRange of Alice posteriors (prior 0.01 to 0.99):")
     alice_posts = []
     bob_posts = []
@@ -309,7 +317,7 @@ def main():
     # Sweep across n values
     # ================================================================
     print("\n" + "=" * 80)
-    print("CRITICAL CHECK: Individuation vs Prior dominance across n")
+    print("Exploratory check: individuation vs prior dominance across n")
     print("=" * 80)
 
     print(f"\n{'n':>4} {'prior_gap':>10} {'indiv_gap':>10} {'actual_gap':>10} {'ratio':>8} {'dominates':>10}")

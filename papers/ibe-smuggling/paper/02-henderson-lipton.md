@@ -71,13 +71,15 @@ The explanatory judgment enters once, through the prior. The likelihood and evid
 
 When evidence individuation is hypothesis-dependent, the picture changes:
 
-$$\text{Explanatory judgment} \rightarrow \begin{cases} \text{Prior } P(H) \\ \text{Individuation} \rightarrow \text{Likelihood } P(D \mid H) \end{cases} \rightarrow \text{Posterior } P(H \mid D)$$
+$$\text{Explanatory judgment} \rightarrow \text{Prior } P(H)$$
 
-The explanatory judgment enters *twice*: once through the prior and once through the induced individuation that shapes the likelihood. Bayes' theorem combines two inputs that were both determined by the same source. The posterior is a function of the explanatory judgment twice over --- a double circularity.
+$$\text{Explanatory judgment} \rightarrow \text{Individuation} \rightarrow \text{Likelihood } P(D \mid H)$$
+
+Both pathways then feed into the posterior $P(H \mid D)$. The explanatory judgment enters *twice*: once through the prior and once through the induced individuation that shapes the likelihood. Bayes' theorem combines two inputs that were both determined by the same source. The posterior is a function of the explanatory judgment twice over --- a double circularity.
 
 This double circularity does not arise for every Bayesian inference. It arises specifically when the prior encodes explanatory preferences about the causal or structural features of the domain --- that is, precisely when the compatibilist strategy is being employed. An agent who assigns priors on non-explanatory grounds (by symmetry, by maximum entropy, or by arbitrary stipulation) may avoid the link between prior and individuation. But such an agent is not encoding IBE in her prior, and the compatibilist thesis does not apply to her.
 
-The circularity is also not vicious in the logical sense. The agent is not deriving a contradiction. She is doing something subtler and, we will argue, more problematic: she is using a single explanatory commitment to set both the prior and the evidence model, then combining them through Bayes' theorem as if they were independent constraints. The result is that the posterior is overdetermined by the explanatory judgment. The formal machinery of conditionalization, which is supposed to mediate between prior beliefs and empirical evidence, becomes a pass-through: it recombines inputs that were already jointly determined, adding no independent constraint of its own.
+The circularity is also not vicious in the logical sense. The agent is not deriving a contradiction. She is doing something subtler and, we will argue, more problematic: she is using a single explanatory commitment to set both the prior and the evidence model, then combining them through Bayes' theorem as if they were independent constraints. The result is that the posterior is overdetermined by the explanatory judgment. The formal machinery of conditionalization, which is supposed to mediate between prior beliefs and empirical evidence, still computes a genuine update, but it no longer adds an independent cross-framework constraint once both inputs have been jointly determined.
 
 #### Objection: The prior and the individuation are independently determined by background knowledge
 
@@ -87,7 +89,7 @@ This response has force, and we should be precise about what it does and does no
 
 #### Response
 
-But the response concedes the essential point. If background knowledge --- which, in the compatibilist framework, *is* the explanatory judgment --- determines both the prior and the individuation, then the explanatory judgment is doing all the inferential work. Bayes' theorem receives a prior that reflects the judgment and evidence that has been individuated according to the judgment, and it returns a posterior that reflects the judgment. What has the theorem contributed?
+But the response concedes the essential point. If background knowledge --- which, in the compatibilist framework, *is* the explanatory judgment --- determines both the prior and the individuation, then the explanatory judgment is doing the decisive cross-framework inferential work. Bayes' theorem receives a prior that reflects the judgment and evidence that has been individuated according to the judgment, and it returns a posterior that reflects the judgment. The theorem still computes a consequence of those inputs; what it no longer provides is an independent way of selecting among rival explanatory framings of the same observations.
 
 In the standard picture, the answer is clear: Bayes' theorem contributes the *evidence*. The prior encodes what the agent believed before seeing the data; the likelihood encodes what the data say; the posterior combines the two. The theorem's value lies in disciplining the prior with empirical information. But when the individuation of that empirical information is itself determined by the same explanatory framework that generated the prior, the "empirical discipline" is compromised. The data have been parsed in a way that is consistent with the prior, so the posterior merely ratifies what the prior (and the explanatory framework behind it) already determined.
 
@@ -101,12 +103,12 @@ We have argued that, in cases involving unification, common causes, or structura
 
 This claim is narrower than it might appear. We have not argued that *all* prior assignments determine individuations, nor that *all* individuation choices are shaped by explanatory preferences. The link holds specifically for the class of explanatory preferences --- unification, common-cause reasoning, structural simplicity --- that are central to the IBE-Bayesianism debate. Since these are precisely the cases where the compatibilist strategy is deployed, the link is relevant to the compatibilist thesis even if it does not generalise beyond it.
 
-The next section constructs a formal scenario in which the double circularity is quantified: two agents with different IBE-inspired priors process the same raw data, reach opposite conclusions, and cannot be distinguished by any Bayesian self-consistency criterion.
+The next section constructs a formal scenario in which the double circularity is quantified: two agents with the same prior but different IBE-inspired explanatory frameworks process the same raw data, reach opposite conclusions, and cannot be distinguished by any Bayesian self-consistency criterion. A later decomposition then reintroduces moderate prior differences to compare their contribution with the individuation effect.
 
 ### References
 
 - Henderson, Leah (2014). "Bayesianism and Inference to the Best Explanation." *British Journal for the Philosophy of Science* 65(4): 687--715. DOI: [10.1093/bjps/axt020](https://doi.org/10.1093/bjps/axt020)
 - Kaye, Max (2026b). "The Evidence Individuation Problem: A Structural Objection to Bayesian Epistemology." Manuscript.
 - Lipton, Peter (2004). *Inference to the Best Explanation* (2nd ed.). London: Routledge.
-- Myrvold, Wayne (2003). "A Bayesian Account of the Virtue of Unification." *Philosophy of Science* 70(2): 399--423.
-- Weisberg, Jonathan (2009). "Locating IBE in the Bayesian Framework." *Synthese* 167(1): 125--44.
+- Myrvold, Wayne (2003). "A Bayesian Account of the Virtue of Unification." *Philosophy of Science* 70(2): 399--423. DOI: [10.1086/375475](https://doi.org/10.1086/375475)
+- Weisberg, Jonathan (2009). "Locating IBE in the Bayesian Framework." *Synthese* 167(1): 125--143. DOI: [10.1007/s11229-008-9305-y](https://doi.org/10.1007/s11229-008-9305-y)
