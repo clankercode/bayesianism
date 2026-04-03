@@ -36,13 +36,21 @@ After an answer invoking an epistemology `E`, the challenger may ask:
 
 ### Rule 4: Immanent evaluation
 
-The challenge must be assessed by the standards of the epistemology under examination.
+The challenge is assessed primarily by the standards of the epistemology under examination.
 
 This means:
 
 - the game asks whether the view can meet its own standards for belief and self-endorsement
 - a rival epistemology's standards do not by themselves settle the round
 - cross-framework comparison may still be interesting later, but it is not the basic win condition of this game
+
+But immanent evaluation does not permit fiat immunization. A view may not escape a loss condition simply by declaring that question-begging, vacuity, inconsistency, or a meta-only rescue is acceptable by its own lights. Those remain game-level defects if they are present.
+
+### Rule 4A: Baseline and stronger ambitions
+
+The baseline demand of the game is that a view give a nontrivial account of why endorsement of itself is licensed by its own standards.
+
+If a view claims stronger achievements than licensed endorsement — for example truth-tracking, correctness, knowledge, reliability, rational preference over rivals, or superior error-correction — then it must also be able to give a nontrivial account of those stronger claims by its own standards.
 
 ### Rule 5: Same-kind requirement
 
@@ -94,14 +102,15 @@ The challenger may ask whether the answer:
 
 A position loses a round if its answer commits one of the following failures and cannot repair it without introducing another:
 
-1. **Vicious circularity:** the answer relies on the very claim or source whose credentials are under challenge in a way that provides no independent epistemic support by the theory's own lights.
+1. **Presuppositional circularity:** in defending itself, the view's alleged support has epistemic force only if the authority, legitimacy, or reliability of the very standard or source under challenge is already granted. Not all circularity is fatal. The defect here is question-begging self-support: the answer does no epistemic work unless the conclusion is already in place.
 2. **Endless regress:** each answer merely pushes the demand upward with no principled resolution.
 3. **Equivocation:** the view changes the meaning of a key term across levels.
 4. **Ad hoc level-shifting:** the view invokes a different standard only when defending itself.
 5. **Self-exemption:** the view treats its own commitments as exempt from the demands it imposes on ordinary beliefs.
 6. **Inconsistency or self-contradiction:** the meta-level answer conflicts with commitments the view makes at the object level, or the view's standards and verdicts cannot be jointly maintained without contradiction.
 7. **Failure by its own standards:** once the view's own standards are made explicit, it cannot show that endorsement of itself satisfies them.
-8. **Unlicensed importation:** the answer depends on intuitions, methods, or norms the epistemology cannot acknowledge as legitimate.
+8. **Vacuity or trivial self-application:** the view's self-endorsement satisfies its standard only in a way that any self-endorsement would, so the answer adds no substantive epistemic constraint, no discriminatory force, and no epistemic work beyond restating or instantiating the challenged standard.
+9. **Unlicensed importation:** the answer depends on intuitions, methods, or norms the epistemology cannot acknowledge as legitimate.
 
 ### Rule 8: Honest refusal is allowed, but costly
 
@@ -123,7 +132,9 @@ If a view says the believer need not access the basis, the game cannot simply as
 
 ### 4. Is all circularity vicious?
 
-The paper should not simply stipulate this. It needs to engage directly with defenses of epistemic circularity and reflective self-trust.
+No. The game should distinguish circularity in general from presuppositional circularity in particular. A view does not automatically lose merely because some self-referential structure appears in its self-application. It loses under Rule 7.1 only when the alleged support for the view has epistemic force only on the assumption that the very standard or source under challenge is already valid.
+
+A separate question is whether the self-application is nontrivial. Even if a view avoids Rule 7.1, it may still fail if its self-endorsement is vacuous or merely self-reinstantiating in a way that does no real epistemic work.
 
 ## Early Test Cases
 
