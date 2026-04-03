@@ -128,7 +128,9 @@
 - Strengthened the motivating section with a non-fiction analogue:
   - added Kramer et al. (2021) on building-related illness from mold infestation after dampness damage,
   - so the motivating chapter no longer depends solely on `House` for widened-domain vividness.
+- Added a further targeted post-revision review:
+  - `paper/REVIEW-round4-post-revision-2026-04-03.md`
 - Current status after the source pass:
   - the citation bottleneck is materially smaller,
   - the main unresolved submission-facing issue is still how far to push `D` rhetorically, not whether it has any adjacent literature at all,
-  - and the next best move is a targeted review of the revised draft rather than more architectural rewriting.
+  - and the draft is now close to the point where the next meaningful progress should come from either specialist re-review or submission-facing polish rather than further conceptual rebuilding.

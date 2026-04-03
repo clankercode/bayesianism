@@ -78,6 +78,14 @@ Phase 8: Revision
 - **Gate decision:** Revise (minor)
 - **Notes:** Source precision is no longer the dominant weakness. The main remaining literature-facing risk is the positioning of `D`.
 
+### Phase 9c: Targeted Post-Positioning Review
+- **Status:** Complete
+- **Date started:** 2026-04-03
+- **Date completed:** 2026-04-03
+- **Artifacts:** [REVIEW-round4-post-revision-2026-04-03.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/REVIEW-round4-post-revision-2026-04-03.md)
+- **Gate decision:** Revise (very minor)
+- **Notes:** After the source pass, `D` positioning pass, and motivating-case strengthening, no new major structural issue was found. Remaining work is mostly calibration and polish.
+
 ## Open Issues
 
 - Tighten remaining citations to publication-grade precision.

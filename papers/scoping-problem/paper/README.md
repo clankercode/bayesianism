@@ -27,6 +27,7 @@ Supporting research material lives under:
 - [REVIEW-round1-2026-04-03.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/REVIEW-round1-2026-04-03.md)
 - [REVIEW-round2-2026-04-03.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/REVIEW-round2-2026-04-03.md)
 - [REVIEW-round3-source-pass-2026-04-03.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/REVIEW-round3-source-pass-2026-04-03.md)
+- [REVIEW-round4-post-revision-2026-04-03.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/REVIEW-round4-post-revision-2026-04-03.md)
 
 Current state:
 
@@ -38,10 +39,10 @@ Current state:
 
 Immediate priority:
 
-1. verify or further narrow the `D` branch,
-2. decide whether the `House` cases stay as illustrative web examples,
-3. run a targeted review pass on the revised source-tightened draft,
-4. then decide whether the paper is ready for submission-facing polish.
+1. decide whether to run specialist re-review on the now-revised draft,
+2. if not, move directly into submission-facing polish,
+3. keep `D` in its current secondary role unless stronger literature results appear,
+4. and treat the `House` material as optional supplementary theatre rather than a load-bearing example.
 
 Current draft files:
 
