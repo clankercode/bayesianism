@@ -74,21 +74,21 @@ More precisely, the compound range $[0.339, 0.821]$ has several notable properti
 
 ### 4.5 Sensitivity Analysis
 
-To test robustness, we scale all three gaps simultaneously by a factor $s$ and measure the compound-to-additive ratio:
+To test robustness, we scale all three gaps simultaneously by a factor $s$ and measure the compound-to-additive ratio. The scaling is anchored so that $s = 1.00$ reproduces the main worked case above.
 
 | Scale $s$ | CA spread | Ind spread | Red spread | Additive | Compound | Ratio |
 |-----------|----------|-----------|-----------|----------|----------|-------|
-| 0.50 | 5.5 pp | 13.7 pp | 6.7 pp | 26.0 pp | 24.5 pp | 0.95 |
-| 0.75 | 8.4 pp | 19.6 pp | 10.4 pp | 38.4 pp | 36.1 pp | 0.94 |
-| 1.00 | 11.4 pp | 24.7 pp | 14.2 pp | 50.3 pp | 46.1 pp | 0.92 |
-| 1.25 | 14.6 pp | 29.0 pp | 17.3 pp | 60.8 pp | 53.5 pp | 0.88 |
-| 1.50 | 17.9 pp | 32.5 pp | 17.3 pp | 67.7 pp | 56.8 pp | 0.84 |
+| 0.50 | 7.1 pp | 13.7 pp | 6.7 pp | 27.6 pp | 25.7 pp | 0.93 |
+| 0.75 | 10.7 pp | 19.6 pp | 10.4 pp | 40.7 pp | 37.8 pp | 0.93 |
+| 1.00 | 14.3 pp | 24.7 pp | 14.2 pp | 53.3 pp | 48.2 pp | 0.91 |
+| 1.25 | 18.1 pp | 29.0 pp | 17.3 pp | 64.3 pp | 55.9 pp | 0.87 |
+| 1.50 | 22.0 pp | 32.5 pp | 17.3 pp | 71.7 pp | 59.6 pp | 0.83 |
 
 Two patterns emerge. First, the compound indeterminacy is large at every scale — even at $s = 0.50$ (halving each individual gap), the compound is 24.5 pp. Second, the ratio of compound to additive *decreases* at larger scales. This is the ceiling effect: as individual gaps grow, the posterior is increasingly compressed against the $[0, 1]$ boundaries, so the compound cannot grow proportionally. This ceiling effect means that the gaps are increasingly entangled at larger scales — a Bayesian defender cannot claim the gaps are independent while also claiming they are small.
 
 ### 4.6 Verification
 
-The computational demonstration is implemented in `demos/demo_compounding.py`. All numerical results reported in this section were produced by that script and verified by direct computation. The script uses exact arithmetic (no Monte Carlo sampling or approximation) and produces publication-quality plots. Running the script reproduces every number in this section.
+The computational demonstration is implemented in `demos/demo_compounding.py`. All numerical results reported in this section were produced by that script and verified by direct computation. The script uses deterministic grid evaluation rather than Monte Carlo sampling and produces publication-quality plots. Running the script reproduces every number in this section.
 
 <!-- All numbers verified: run .venv/bin/python papers/compounding-theorem/demos/demo_compounding.py -->
 

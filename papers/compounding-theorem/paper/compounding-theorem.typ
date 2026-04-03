@@ -6,7 +6,7 @@
   author: "Max Kaye",
   date: "2026",
   abstract: [
-    Three structural gaps in Bayesian epistemology—catch-all likelihoods, evidence individuation, and prior redistribution—interact rather than remaining isolated. This paper argues that even when each gap looks manageable on its own, their combined effect can leave a posterior spanning opposed decisions in open-world scientific reasoning.
+    Three structural gaps in Bayesian epistemology have been identified independently: the catch-all likelihood P(E|H_c) is irreducibly arbitrary, evidence individuation is underdetermined by the framework's normative core, and prior redistribution under hypothesis-space expansion is unconstrained. This paper shows these gaps compound through shared inputs to Bayes' theorem, yielding joint indeterminacy that is structurally entangled rather than independently manageable.
   ],
   show-toc: true,
 )
@@ -21,7 +21,7 @@ We develop a unified posterior formula parameterised by three free variables ---
 
 In a drug efficacy scenario calibrated so that each gap individually produces moderate indeterminacy (14--25 percentage points), the compound posterior ranges from 0.339 to 0.821 --- a 48-percentage-point spread that spans the decision threshold for drug approval. The same drug, with the same trial data, is anywhere from clearly rejected to confidently approved depending on three jointly arbitrary parameters. The compound range is slightly sub-additive (compound < sum of individuals), but this reflects structural entanglement: the gaps cannot be fixed independently, and resolving one gap does not reduce the compound indeterminacy by the full amount of that gap's individual contribution.
 
-The compounding result transforms the structural critique of Bayesian epistemology from "there are some problems" to "the problems are collectively devastating, even when individually manageable." Six Bayesian defenses are steelmanned and rebutted, including the claims that the gaps are correlated (which makes compounding worse, not better), that domain expertise constrains all gaps simultaneously (which concedes the incompleteness), and that imprecise probabilities handle the problem (which restates rather than resolves it).
+The compounding result transforms the structural critique of Bayesian epistemology from "there are some problems" to "the problems are collectively devastating, even when individually manageable." Eight Bayesian defenses are steelmanned and rebutted, including the claims that the gaps are correlated (which makes compounding worse, not better), that domain expertise constrains all gaps simultaneously (which concedes the incompleteness), and that imprecise probabilities handle the problem (which restates rather than resolves it).
 
 The conclusion is not that Bayesian inference is useless --- it remains a powerful consistency constraint within well-specified domains. But the external epistemic resources needed to fill the structural gaps are multiplicatively larger than any individual gap would suggest.
 
@@ -369,7 +369,7 @@ $ W_c(H_i)  =  P(H_i  |  E;  lambda = 0) - P(H_i  |  E;  lambda = 1)  =  (N_i  d
 
 *This width is strictly increasing in $p_c$.*
 
-_Proof._ By the Posterior Indeterminacy Theorem (Kaye 2026a, Corollary 1), the catch-all indeterminacy width is $W_c = N_i  dot  p_c / [S(S + p_c)]$. Treating $S$ as fixed (the regime where only $p_c$ varies while named likelihoods are held constant), $W_(c,p_c) = N_i / (S + p_c)^2 > 0$. Under the sum-to-one constraint where increasing $p_c$ requires decreasing named priors (and hence $S$), numerical verification confirms the monotonicity still holds. $square$
+_Proof._ By the Posterior Indeterminacy Theorem (Kaye 2026a, Corollary 1), the catch-all indeterminacy width is $W_c = N_i  dot  p_c / [S(S + p_c)]$. Treating $S$ as fixed (the regime where only $p_c$ varies while named likelihoods are held constant), $diff W_c / diff p_c = N_i  dot  S / [S(S + p_c)]^2  dot  S = N_i / (S + p_c)^2 > 0$. Under the sum-to-one constraint where increasing $p_c$ requires decreasing named priors (and hence $S$), numerical verification confirms the monotonicity still holds. $square$
 
 // Verified numerically: see checks/section3_verification.py, test_catchall_redistribution_interaction()
 
@@ -407,7 +407,7 @@ $ D(E_j, rho, lambda)  =  S(E_j, rho) + p_c(rho)  dot  lambda $
 
 The third-order mixed partial derivative, written $P_(,lambda S p_c)$, is:
 
-$ P_(,lambda S p_c)  =  ((2 N_i)/(D^3)) - ((6 N_i  dot  p_c  dot  lambda)/(D^4)) $
+$ P_(,lambda S p_c)  =  (diff)/(diff p_c)[(2 N_i  dot  p_c)/(D^3)]  =  (2 N_i)/(D^3) - (6 N_i  dot  p_c  dot  lambda)/(D^4) $
 
 This expression simplifies to $2 N_i (D - 3 p_c lambda) / D^4$, which is non-zero whenever $D  !=  3 p_c lambda$, confirming the existence of a genuine three-way interaction. The sign depends on whether $S > 2 p_c lambda$ (equivalently, whether the named hypotheses' evidence contribution exceeds twice the catch-all term): when it does, the three-way interaction is positive (the gaps reinforce each other); when $S < 2 p_c lambda$, the sign reverses. In realistic scenarios where the named hypotheses collectively account for a substantial portion of the evidence, the positive case predominates.
 
@@ -682,19 +682,19 @@ More precisely, the compound range $[0.339, 0.821]$ has several notable properti
 
 === 4.5 Sensitivity Analysis
 
-To test robustness, we scale all three gaps simultaneously by a factor $s$ and measure the compound-to-additive ratio:
+To test robustness, we scale all three gaps simultaneously by a factor $s$ and measure the compound-to-additive ratio. The scaling is anchored so that $s = 1.00$ reproduces the main worked case above.
 
 #table(
   columns: 7,
   align: (left, left, left, left, left, left, left),
-  [Scale $s$], [CA spread], [Ind spread], [Red spread], [Additive], [Compound], [Ratio], [0.50], [5.5 pp], [13.7 pp], [6.7 pp], [26.0 pp], [24.5 pp], [0.95], [0.75], [8.4 pp], [19.6 pp], [10.4 pp], [38.4 pp], [36.1 pp], [0.94], [1.00], [11.4 pp], [24.7 pp], [14.2 pp], [50.3 pp], [46.1 pp], [0.92], [1.25], [14.6 pp], [29.0 pp], [17.3 pp], [60.8 pp], [53.5 pp], [0.88], [1.50], [17.9 pp], [32.5 pp], [17.3 pp], [67.7 pp], [56.8 pp], [0.84]
+  [Scale $s$], [CA spread], [Ind spread], [Red spread], [Additive], [Compound], [Ratio], [0.50], [7.1 pp], [13.7 pp], [6.7 pp], [27.6 pp], [25.7 pp], [0.93], [0.75], [10.7 pp], [19.6 pp], [10.4 pp], [40.7 pp], [37.8 pp], [0.93], [1.00], [14.3 pp], [24.7 pp], [14.2 pp], [53.3 pp], [48.2 pp], [0.91], [1.25], [18.1 pp], [29.0 pp], [17.3 pp], [64.3 pp], [55.9 pp], [0.87], [1.50], [22.0 pp], [32.5 pp], [17.3 pp], [71.7 pp], [59.6 pp], [0.83]
 )
 
 Two patterns emerge. First, the compound indeterminacy is large at every scale — even at $s = 0.50$ (halving each individual gap), the compound is 24.5 pp. Second, the ratio of compound to additive _decreases_ at larger scales. This is the ceiling effect: as individual gaps grow, the posterior is increasingly compressed against the $[0, 1]$ boundaries, so the compound cannot grow proportionally. This ceiling effect means that the gaps are increasingly entangled at larger scales — a Bayesian defender cannot claim the gaps are independent while also claiming they are small.
 
 === 4.6 Verification
 
-The computational demonstration is implemented in `demos/demo_compounding.py`. All numerical results reported in this section were produced by that script and verified by direct computation. The script uses exact arithmetic (no Monte Carlo sampling or approximation) and produces publication-quality plots. Running the script reproduces every number in this section.
+The computational demonstration is implemented in `demos/demo_compounding.py`. All numerical results reported in this section were produced by that script and verified by direct computation. The script uses deterministic grid evaluation rather than Monte Carlo sampling and produces publication-quality plots. Running the script reproduces every number in this section.
 
 // All numbers verified: run .venv/bin/python papers/compounding-theorem/demos/demo_compounding.py
 
