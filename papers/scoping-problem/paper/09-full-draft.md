@@ -278,13 +278,13 @@ The medical model uses:
 
 - `M1`,
 - `M2`,
-- `C_M = H1 \cup H2 \cup X \cup R`.
+- $C_M = H_1 \cup H_2 \cup X \cup R$.
 
 The housing model uses:
 
 - `H1`,
 - `H2`,
-- `C_H = M1 \cup M2 \cup X \cup R`.
+- $C_H = M_1 \cup M_2 \cup X \cup R$.
 
 Suppose the local posteriors are:
 
@@ -324,8 +324,8 @@ So the local posteriors do not determine the values of `X` and `R` separately. T
 
 For example:
 
-- Embedding A: `X=0.10`, `R=0.00`
-- Embedding B: `X=0.02`, `R=0.08`
+- Embedding A: $X = 0.10$, $R = 0.00$
+- Embedding B: $X = 0.02$, $R = 0.08$
 
 Both reproduce exactly the same local posteriors, yet they differ materially in how much mass is assigned to the shared hidden cross-domain cause.
 
