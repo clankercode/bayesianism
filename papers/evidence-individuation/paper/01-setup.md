@@ -112,7 +112,6 @@ The paper proceeds as follows. Section 2 develops the Gap argument. Section 3 de
 
 ### References
 
-- Bogen, James. "Theory and Observation in Science." *Stanford Encyclopedia of Philosophy*. [SEP](https://plato.stanford.edu/entries/science-theory-observation/)
 - Bovens, Luc, and Stephan Hartmann (2003). *Bayesian Epistemology*. Oxford University Press.
 - Feldman, Richard (2009). "Evidentialism, Higher-Order Evidence, and Disagreement." *Episteme* 6(3): 294--312. DOI: [10.3366/E1742360009000781](https://doi.org/10.3366/E1742360009000781)
 - Fitelson, Branden (2001). "A Bayesian Account of Independent Evidence with Applications." *Philosophy of Science* 68 (Proceedings): S123--S140. [PhilPapers](https://philpapers.org/rec/FITABA)
@@ -122,9 +121,8 @@ The paper proceeds as follows. Section 2 develops the Gap argument. Section 3 de
 - Jaynes, E. T. (2003). *Probability Theory: The Logic of Science*. Cambridge: Cambridge University Press.
 - Jones, Nicholaos (2018). "Critical Epistemology for Analysis of Competing Hypotheses." *Intelligence and National Security* 33(2): 273--289. DOI: [10.1080/02684527.2017.1395948](https://doi.org/10.1080/02684527.2017.1395948)
 - Kelly, Thomas (2010). "Peer Disagreement and Higher Order Evidence." In R. Feldman and T. Warfield (eds.), *Disagreement*. Oxford University Press, pp. 111--174.
-- Moretti, Luca, and Ken Akiba (2007). "Probabilistic Measures of Coherence and the Problem of Belief Individuation." *Synthese* 154(1): 73--95. DOI: [10.1007/s11229-005-0193-0](https://doi.org/10.1007/s11229-005-0193-0)
 - Novack, Greg (2007). "Does Evidential Variety Depend on How the Evidence Is Described?" *Philosophy of Science* 74(5): 691--701. [Cambridge](https://www.cambridge.org/core/journals/philosophy-of-science/article/abs/does-evidential-variety-depend-on-how-the-evidence-is-described/5EFD8FBAB2D62F44595EFFF96888CDA9)
 - Pearl, Judea (2009). *Causality: Models, Reasoning, and Inference* (2nd ed.). Cambridge University Press.
 - Pollock, John L. "Problems for Bayesian Epistemology." Unpublished manuscript (Pollock died in 2009; the paper was never published). [PDF](https://johnpollock.us/ftp/PAPERS/Problems%20for%20Bayesian%20Epistemology.pdf)
 - Stegenga, Jacob (2011). *Multimodal Evidence*. PhD dissertation, University of California, San Diego. [eScholarship](https://escholarship.org/uc/item/2x54p2rw)
-- Talbott, William (2008). "Bayesian Epistemology." *Stanford Encyclopedia of Philosophy*. [SEP](https://plato.stanford.edu/entries/epistemology-bayesian/)
+- Stegenga, Jacob, and Tarun Menon (2017). "Robustness and Independent Evidence." *Philosophy of Science* 84(3): 414--435. DOI: [10.1086/692145](https://doi.org/10.1086/692145)

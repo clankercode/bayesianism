@@ -148,7 +148,6 @@ The paper proceeds as follows. Section 2 develops the Gap argument. Section 3 de
 
 === References
 
-- Bogen, James. "Theory and Observation in Science." _Stanford Encyclopedia of Philosophy_. #link("https://plato.stanford.edu/entries/science-theory-observation/")[SEP]
 - Bovens, Luc, and Stephan Hartmann (2003). _Bayesian Epistemology_. Oxford University Press.
 - Feldman, Richard (2009). "Evidentialism, Higher-Order Evidence, and Disagreement." _Episteme_ 6(3): 294--312. DOI: #link("https://doi.org/10.3366/E1742360009000781")[10.3366/E1742360009000781]
 - Fitelson, Branden (2001). "A Bayesian Account of Independent Evidence with Applications." _Philosophy of Science_ 68 (Proceedings): S123--S140. #link("https://philpapers.org/rec/FITABA")[PhilPapers]
@@ -158,12 +157,11 @@ The paper proceeds as follows. Section 2 develops the Gap argument. Section 3 de
 - Jaynes, E. T. (2003). _Probability Theory: The Logic of Science_. Cambridge: Cambridge University Press.
 - Jones, Nicholaos (2018). "Critical Epistemology for Analysis of Competing Hypotheses." _Intelligence and National Security_ 33(2): 273--289. DOI: #link("https://doi.org/10.1080/02684527.2017.1395948")[10.1080/02684527.2017.1395948]
 - Kelly, Thomas (2010). "Peer Disagreement and Higher Order Evidence." In R. Feldman and T. Warfield (eds.), _Disagreement_. Oxford University Press, pp. 111--174.
-- Moretti, Luca, and Ken Akiba (2007). "Probabilistic Measures of Coherence and the Problem of Belief Individuation." _Synthese_ 154(1): 73--95. DOI: #link("https://doi.org/10.1007/s11229-005-0193-0")[10.1007/s11229-005-0193-0]
 - Novack, Greg (2007). "Does Evidential Variety Depend on How the Evidence Is Described?" _Philosophy of Science_ 74(5): 691--701. #link("https://www.cambridge.org/core/journals/philosophy-of-science/article/abs/does-evidential-variety-depend-on-how-the-evidence-is-described/5EFD8FBAB2D62F44595EFFF96888CDA9")[Cambridge]
 - Pearl, Judea (2009). _Causality: Models, Reasoning, and Inference_ (2nd ed.). Cambridge University Press.
 - Pollock, John L. "Problems for Bayesian Epistemology." Unpublished manuscript (Pollock died in 2009; the paper was never published). #link("https://johnpollock.us/ftp/PAPERS/Problems%20for%20Bayesian%20Epistemology.pdf")[PDF]
 - Stegenga, Jacob (2011). _Multimodal Evidence_. PhD dissertation, University of California, San Diego. #link("https://escholarship.org/uc/item/2x54p2rw")[eScholarship]
-- Talbott, William (2008). "Bayesian Epistemology." _Stanford Encyclopedia of Philosophy_. #link("https://plato.stanford.edu/entries/epistemology-bayesian/")[SEP]
+- Stegenga, Jacob, and Tarun Menon (2017). "Robustness and Independent Evidence." _Philosophy of Science_ 84(3): 414--435. DOI: #link("https://doi.org/10.1086/692145")[10.1086/692145]
 
 
 == 2. The Foundational Incompleteness
@@ -279,7 +277,6 @@ We have not yet shown that _getting the individuation wrong_ is catastrophic. Th
 - Carnap, Rudolf (1950). _Logical Foundations of Probability_. University of Chicago Press.
 - Earman, James (1992). _Bayes or Bust? A Critical Examination of Bayesian Confirmation Theory_. MIT Press.
 - Fitelson, Branden (2001). "A Bayesian Account of Independent Evidence with Applications." _Philosophy of Science_ 68 (Proceedings): S123--S140. #link("https://philpapers.org/rec/FITABA")[PhilPapers]
-- Garber, Daniel (1983). "Old Evidence and Logical Omniscience in Bayesian Confirmation Theory." In J. Earman (ed.), _Testing Scientific Theories_. Minnesota Studies in the Philosophy of Science, vol. 10. University of Minnesota Press, pp. 99--131.
 - Glymour, Clark (1980). _Theory and Evidence_. Princeton University Press.
 - Jones, Nicholaos (2018). "Critical Epistemology for Analysis of Competing Hypotheses." _Intelligence and National Security_ 33(2): 273--289. DOI: #link("https://doi.org/10.1080/02684527.2017.1395948")[10.1080/02684527.2017.1395948]
 - Moretti, Luca, and Ken Akiba (2007). "Probabilistic Measures of Coherence and the Problem of Belief Individuation." _Synthese_ 154(1): 73--95. DOI: #link("https://doi.org/10.1007/s11229-005-0193-0")[10.1007/s11229-005-0193-0]
@@ -444,7 +441,7 @@ We note that the undetectability claim is established for these five specific ch
 
 === 3.5 Quantitative Examples
 
-The abstract model of Sections 3.1--3.4 instantiates concretely in several domains. We present three examples, each verified numerically, to show that the divergence is not an artefact of extreme parameter choices.
+The abstract model of Sections 3.1--3.4 instantiates concretely. We present a concrete example, verified numerically, to show that the divergence is not an artefact of extreme parameter choices.
 
 ==== Medical Diagnosis
 
@@ -452,7 +449,7 @@ Returning to the lupus example of Section 1.2, we now instantiate it within the 
 
 // Verified numerically: prior=0.05 gives Alice 21.79%, Bob 66.70%, gap 44.9pp (with p=0.80, q=0.15, delta=0.10). Prior=0.15 gives Alice 48.30%, Bob 87.04%, gap 38.7pp (same parameters).
 
-Further quantitative examples --- news cascades (19pp gap) and meta-analysis with overlapping cohorts (precision inflated 3.4x) --- are developed in Section 4. In every case, the divergence is large enough to change practical decisions, and Bob's beliefs are internally coherent.
+Further quantitative examples --- including news cascades (19pp gap) --- are developed in Section 4. In every case, the divergence is large enough to change practical decisions, and Bob's beliefs are internally coherent.
 
 === 3.6 Information-Theoretic Interpretation
 
@@ -468,12 +465,10 @@ The information-theoretic perspective also clarifies why the Undetectability The
 
 - Dawid, A. P. (1982). "The Well-Calibrated Bayesian." _Journal of the American Statistical Association_ 77(379): 605--613. DOI: 10.1080/01621459.1982.10477856.
 - de Finetti, B. (1937). "La prévision: ses lois logiques, ses sources subjectives." _Annales de l'Institut Henri Poincaré_ 7(1): 1--68. English translation in Kyburg & Smokler (eds.), _Studies in Subjective Probability_ (1964).
-- Fitelson, B. (2001). "A Bayesian Account of Independent Evidence with Applications." _Philosophy of Science_ 68 (Proceedings): S123--S140.
 - Hurlbert, S. H. (1984). "Pseudoreplication and the Design of Ecological Field Experiments." _Ecological Monographs_ 54(2): 187--211.
 - Lazic, S. E. (2010). "The Problem of Pseudoreplication in Neuroscientific Studies." _BMC Neuroscience_ 11:5. DOI: #link("https://doi.org/10.1186/1471-2202-11-5")[10.1186/1471-2202-11-5]
 - Ramsey, F. P. (1926). "Truth and Probability." In _The Foundations of Mathematics and Other Logical Essays_, ed. R. B. Braithwaite. London: Kegan Paul (1931), pp. 156--198.
 - Scariano, S. M. and Davenport, J. M. (1987). "The Effects of Violations of Independence Assumptions in the One-Way ANOVA." _American Statistician_ 41(2): 123--129. DOI: #link("https://doi.org/10.1080/00031305.1987.10475459")[10.1080/00031305.1987.10475459]
-- Senn, S. (2009). "Overstating the Evidence --- Double Counting in Meta-Analysis and Related Problems." _BMC Medical Research Methodology_ 9:10. DOI: 10.1186/1471-2288-9-10.
 
 
 == 4. Evidence Individuation in Practice
@@ -839,12 +834,13 @@ We note this possibility with the same modesty we applied in the companion paper
 
 === References
 
-- Becker, B. J. (2000). "Multivariate Meta-analysis." In H. E. A. Tinsley and S. D. Brown (Eds.), _Handbook of Applied Multivariate Statistics and Mathematical Modeling_, pp. 499--525. Academic Press.
 - Bishop, C. M. (2013). "Model-Based Machine Learning." _Philosophical Transactions of the Royal Society A_ 371(1984): 20120222. DOI: #link("https://doi.org/10.1098/rsta.2012.0222")[10.1098/rsta.2012.0222]
-- Hurlbert, S. H. (1984). "Pseudoreplication and the Design of Ecological Field Experiments." _Ecological Monographs_ 54(2): 187--211. #link("https://doi.org/10.2307/1942661")[doi:10.2307/1942661]
 - Jaynes, E. T. (2003). _Probability Theory: The Logic of Science_. Cambridge: Cambridge University Press.
 - Joyce, J. M. (2010). "A Defense of Imprecise Credences in Inference and Decision Making." _Philosophical Perspectives_ 24(1): 281--323. DOI: #link("https://doi.org/10.1111/j.1520-8583.2010.00194.x")[10.1111/j.1520-8583.2010.00194.x]
 - Kaye, M. (2026). "The Catch-All Collapse: A Structural Problem for Bayesian Epistemology." Manuscript.
 - Popper, K. R. (1963). _Conjectures and Refutations: The Growth of Scientific Knowledge_. London: Routledge and Kegan Paul.
 - Royall, R. (1997). _Statistical Evidence: A Likelihood Paradigm_. London: Chapman & Hall.
 - Walley, P. (1991). _Statistical Reasoning with Imprecise Probabilities_. London: Chapman & Hall.
+
+#line(length: 100%)
+*Supplementary materials note.* Supplementary materials including additional examples (correlated datasets, LIGO, dark matter, wave-particle duality), additional computational demonstrations (news cascade, correlation sensitivity), and all verification code are available in the paper's repository.

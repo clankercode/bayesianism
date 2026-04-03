@@ -44,12 +44,14 @@ We note this possibility with the same modesty we applied in the companion paper
 
 ### References
 
-- Becker, B. J. (2000). "Multivariate Meta-analysis." In H. E. A. Tinsley and S. D. Brown (Eds.), *Handbook of Applied Multivariate Statistics and Mathematical Modeling*, pp. 499--525. Academic Press.
 - Bishop, C. M. (2013). "Model-Based Machine Learning." *Philosophical Transactions of the Royal Society A* 371(1984): 20120222. DOI: [10.1098/rsta.2012.0222](https://doi.org/10.1098/rsta.2012.0222)
-- Hurlbert, S. H. (1984). "Pseudoreplication and the Design of Ecological Field Experiments." *Ecological Monographs* 54(2): 187--211. [doi:10.2307/1942661](https://doi.org/10.2307/1942661)
 - Jaynes, E. T. (2003). *Probability Theory: The Logic of Science*. Cambridge: Cambridge University Press.
 - Joyce, J. M. (2010). "A Defense of Imprecise Credences in Inference and Decision Making." *Philosophical Perspectives* 24(1): 281--323. DOI: [10.1111/j.1520-8583.2010.00194.x](https://doi.org/10.1111/j.1520-8583.2010.00194.x)
 - Kaye, M. (2026). "The Catch-All Collapse: A Structural Problem for Bayesian Epistemology." Manuscript.
 - Popper, K. R. (1963). *Conjectures and Refutations: The Growth of Scientific Knowledge*. London: Routledge and Kegan Paul.
 - Royall, R. (1997). *Statistical Evidence: A Likelihood Paradigm*. London: Chapman & Hall.
 - Walley, P. (1991). *Statistical Reasoning with Imprecise Probabilities*. London: Chapman & Hall.
+
+---
+
+**Supplementary materials note.** Supplementary materials including additional examples (correlated datasets, LIGO, dark matter, wave-particle duality), additional computational demonstrations (news cascade, correlation sensitivity), and all verification code are available in the paper's repository.

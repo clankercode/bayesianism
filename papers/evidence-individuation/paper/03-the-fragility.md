@@ -150,7 +150,7 @@ We note that the undetectability claim is established for these five specific ch
 
 ### 3.5 Quantitative Examples
 
-The abstract model of Sections 3.1--3.4 instantiates concretely in several domains. We present three examples, each verified numerically, to show that the divergence is not an artefact of extreme parameter choices.
+The abstract model of Sections 3.1--3.4 instantiates concretely. We present a concrete example, verified numerically, to show that the divergence is not an artefact of extreme parameter choices.
 
 #### Medical Diagnosis
 
@@ -158,7 +158,7 @@ Returning to the lupus example of Section 1.2, we now instantiate it within the 
 
 <!-- Verified numerically: prior=0.05 gives Alice 21.79%, Bob 66.70%, gap 44.9pp (with p=0.80, q=0.15, delta=0.10). Prior=0.15 gives Alice 48.30%, Bob 87.04%, gap 38.7pp (same parameters). -->
 
-Further quantitative examples --- news cascades (19pp gap) and meta-analysis with overlapping cohorts (precision inflated 3.4x) --- are developed in Section 4. In every case, the divergence is large enough to change practical decisions, and Bob's beliefs are internally coherent.
+Further quantitative examples --- including news cascades (19pp gap) --- are developed in Section 4. In every case, the divergence is large enough to change practical decisions, and Bob's beliefs are internally coherent.
 
 ### 3.6 Information-Theoretic Interpretation
 
@@ -174,9 +174,7 @@ The information-theoretic perspective also clarifies why the Undetectability The
 
 - Dawid, A. P. (1982). "The Well-Calibrated Bayesian." *Journal of the American Statistical Association* 77(379): 605--613. DOI: 10.1080/01621459.1982.10477856.
 - de Finetti, B. (1937). "La prévision: ses lois logiques, ses sources subjectives." *Annales de l'Institut Henri Poincaré* 7(1): 1--68. English translation in Kyburg & Smokler (eds.), *Studies in Subjective Probability* (1964).
-- Fitelson, B. (2001). "A Bayesian Account of Independent Evidence with Applications." *Philosophy of Science* 68 (Proceedings): S123--S140.
 - Hurlbert, S. H. (1984). "Pseudoreplication and the Design of Ecological Field Experiments." *Ecological Monographs* 54(2): 187--211.
 - Lazic, S. E. (2010). "The Problem of Pseudoreplication in Neuroscientific Studies." *BMC Neuroscience* 11:5. DOI: [10.1186/1471-2202-11-5](https://doi.org/10.1186/1471-2202-11-5)
 - Ramsey, F. P. (1926). "Truth and Probability." In *The Foundations of Mathematics and Other Logical Essays*, ed. R. B. Braithwaite. London: Kegan Paul (1931), pp. 156--198.
 - Scariano, S. M. and Davenport, J. M. (1987). "The Effects of Violations of Independence Assumptions in the One-Way ANOVA." *American Statistician* 41(2): 123--129. DOI: [10.1080/00031305.1987.10475459](https://doi.org/10.1080/00031305.1987.10475459)
-- Senn, S. (2009). "Overstating the Evidence --- Double Counting in Meta-Analysis and Related Problems." *BMC Medical Research Methodology* 9:10. DOI: 10.1186/1471-2288-9-10.
