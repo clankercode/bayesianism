@@ -227,6 +227,156 @@ def plot_catch_all_threshold() -> None:
     plt.close(fig)
 
 
+def uniformly_dominated_survivors(likelihood_matrix: np.ndarray) -> list[int]:
+    """Return hypotheses not uniformly dominated across admissible carvings.
+
+    Hypothesis j uniformly dominates i iff L_j(c) > L_i(c) for every carving c.
+    Survivors are the undominated hypotheses. This yields a binary live/eliminated
+    classification without multiplying across alternative evidence carvings.
+    """
+    num_hypotheses = likelihood_matrix.shape[1]
+    survivors = []
+    for i in range(num_hypotheses):
+        dominated = False
+        for j in range(num_hypotheses):
+            if i == j:
+                continue
+            if np.all(likelihood_matrix[:, j] > likelihood_matrix[:, i]):
+                dominated = True
+                break
+        if not dominated:
+            survivors.append(i)
+    return survivors
+
+
+def plot_carving_robust_survivors() -> None:
+    """Plot an example of survivor semantics under carving ambiguity."""
+    carvings = ["Coarse", "Fine"]
+    likelihood_matrix = np.array(
+        [
+            [0.82, 0.78, 0.60],
+            [0.74, 0.80, 0.55],
+        ]
+    )
+    survivors = uniformly_dominated_survivors(likelihood_matrix)
+
+    x = np.arange(len(carvings))
+    fig, ax = plt.subplots()
+    markers = ["o", "s", "^"]
+    for idx in range(likelihood_matrix.shape[1]):
+        label = f"H{idx + 1}"
+        if idx in survivors:
+            label += " survives"
+        else:
+            label += " eliminated"
+        ax.plot(x, likelihood_matrix[:, idx], marker=markers[idx], label=label)
+
+    ax.set_title("Carving-Robust Survivor Rule Eliminates Only Uniform Losers")
+    ax.set_xlabel("Admissible evidence carving")
+    ax.set_ylabel("Likelihood of the full evidence body")
+    ax.set_xticks(x, carvings)
+    ax.set_ylim(0.45, 0.90)
+    ax.grid(True, alpha=0.3)
+    ax.legend()
+    ax.text(
+        0.49,
+        0.10,
+        "H3 loses under every carving,\nso it is safely eliminable.\nH1 and H2 remain live.",
+        transform=ax.transAxes,
+        bbox={"facecolor": "white", "alpha": 0.85, "edgecolor": "0.8"},
+    )
+
+    fig.savefig(OUTPUT_DIR / "carving_robust_survivors.png")
+    fig.savefig(OUTPUT_DIR / "carving_robust_survivors.svg")
+    plt.close(fig)
+
+
+def simulate_hypothesis_birth(
+    prior: np.ndarray,
+    likelihoods: np.ndarray,
+    birth_step: int,
+    new_mass: float,
+    new_likelihood: float,
+    total_steps: int,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Simulate repeated updates with a new hypothesis introduced midstream.
+
+    The new hypothesis is inserted with explicit mass `new_mass`, scaling the
+    existing state by `1 - new_mass`. This is schematic rather than orthodox
+    Bayesianism, but hypothesis birth is exactly the open-world move being tested.
+    """
+    if not (0.0 < new_mass < 1.0):
+        raise ValueError("new_mass must lie strictly between 0 and 1.")
+    if birth_step >= total_steps:
+        raise ValueError("birth_step must be smaller than total_steps.")
+
+    state = normalize(prior.astype(float))
+    current_likelihoods = likelihoods.astype(float)
+    history = [state.copy()]
+
+    for step in range(1, total_steps + 1):
+        state = normalize(state * current_likelihoods)
+        if step == birth_step:
+            state = np.concatenate([(1.0 - new_mass) * state, np.array([new_mass])])
+            current_likelihoods = np.concatenate(
+                [current_likelihoods, np.array([new_likelihood])]
+            )
+        history.append(state.copy())
+
+    width = max(len(row) for row in history)
+    padded = np.full((len(history), width), np.nan)
+    for idx, row in enumerate(history):
+        padded[idx, : len(row)] = row
+    return padded, current_likelihoods
+
+
+def plot_hypothesis_birth_instability() -> None:
+    """Plot how a later-conceived better hypothesis overturns the apparent limit."""
+    prior = np.array([0.10, 0.90])
+    likelihoods = np.array([0.72, 0.70])
+    birth_step = 35
+    total_steps = 420
+    new_mass = 1e-3
+    new_likelihood = 0.74
+
+    history, final_likelihoods = simulate_hypothesis_birth(
+        prior=prior,
+        likelihoods=likelihoods,
+        birth_step=birth_step,
+        new_mass=new_mass,
+        new_likelihood=new_likelihood,
+        total_steps=total_steps,
+    )
+
+    fig, ax = plt.subplots()
+    for idx in range(history.shape[1]):
+        valid = np.isfinite(history[:, idx])
+        ax.plot(
+            np.flatnonzero(valid),
+            history[valid, idx],
+            label=f"H{idx + 1} (L={final_likelihoods[idx]:.2f})",
+        )
+
+    ax.axvline(birth_step, color="0.35", linestyle="--", label="Birth step")
+    ax.set_title("Open-World Hypothesis Birth Destroys Finality")
+    ax.set_xlabel("Repeated passes over the same evidence")
+    ax.set_ylabel("Posterior mass")
+    ax.set_ylim(-0.02, 1.02)
+    ax.grid(True, alpha=0.3)
+    ax.legend()
+    ax.text(
+        0.53,
+        0.15,
+        "A later-conceived H3\nstarts at 0.001 but wins\nbecause 0.74 > 0.72.",
+        transform=ax.transAxes,
+        bbox={"facecolor": "white", "alpha": 0.85, "edgecolor": "0.8"},
+    )
+
+    fig.savefig(OUTPUT_DIR / "hypothesis_birth_instability.png")
+    fig.savefig(OUTPUT_DIR / "hypothesis_birth_instability.svg")
+    plt.close(fig)
+
+
 def print_summary() -> None:
     """Print the key numerical takeaways."""
     print("=" * 70)
@@ -270,6 +420,35 @@ def print_summary() -> None:
             f"  lambda={lam:.2f}, state@60={np.array2string(state, precision=6)}"
         )
 
+    print("\nCarving-robust survivor example:")
+    likelihood_matrix = np.array(
+        [
+            [0.82, 0.78, 0.60],
+            [0.74, 0.80, 0.55],
+        ]
+    )
+    survivors = uniformly_dominated_survivors(likelihood_matrix)
+    survivor_labels = ", ".join(f"H{idx + 1}" for idx in survivors)
+    print("  carvings = [[0.82, 0.78, 0.60], [0.74, 0.80, 0.55]]")
+    print(f"  survivors = {survivor_labels}")
+
+    print("\nOpen-world birth example:")
+    history, final_likelihoods = simulate_hypothesis_birth(
+        prior=np.array([0.10, 0.90]),
+        likelihoods=np.array([0.72, 0.70]),
+        birth_step=35,
+        new_mass=1e-3,
+        new_likelihood=0.74,
+        total_steps=420,
+    )
+    print(
+        "  final state = "
+        f"{np.array2string(history[-1, np.isfinite(history[-1])], precision=6)}"
+    )
+    print(
+        f"  final likelihoods = {np.array2string(final_likelihoods, precision=3)}"
+    )
+
     print("\nEdge cases:")
     for prior_h in [0.0, 1.0, 1e-10]:
         posterior = float(binary_closed_form(prior_h, 1.2, np.array([50]))[0])
@@ -283,6 +462,8 @@ def main() -> None:
     plot_binary_trajectories()
     plot_multihypothesis_convergence()
     plot_catch_all_threshold()
+    plot_carving_robust_survivors()
+    plot_hypothesis_birth_instability()
     print_summary()
 
 

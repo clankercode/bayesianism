@@ -19,6 +19,24 @@ Investigated the idea of repeatedly updating on the same full body of evidence t
 
 ---
 
+## 2026-04-03: Creative Variants on Iterated Bayes
+
+### What we did
+Pushed the initial infinite-update idea in more interesting directions rather than stopping at the literal "reuse the same evidence forever" model. Developed three variants: a zero-temperature/live-set reading of the power-posterior limit, a carving-robust survivor rule that respects evidence-individuation ambiguity, and an open-world hypothesis-birth instability test.
+
+### Key findings
+- The mathematically clean object is not repeated updating per se, but the **power posterior** family `p_i^(tau) ∝ p_i^(0) L_i^tau`, interpreted as a selector rather than a belief-strength.
+- This yields a natural **live-set semantics**: hypotheses with maximal likelihood survive; everything else is eliminated in the limit.
+- A more CF-adjacent move is to define **uniform domination across admissible evidence carvings** and eliminate only hypotheses that lose under every carving. This gives a binary live/eliminated partition without multiplying across incompatible individuations.
+- Open-world hypothesis birth immediately breaks any strong finality claim: a later-conceived hypothesis with even slightly better likelihood will eventually overturn the current survivor, no matter how tiny its initial weight.
+- Best current direction: treat these constructions as a way to expose the limits of Bayesian binaryization, not as a straightforward rescue of Bayesian epistemology.
+
+### Artifacts
+- Note: `future-ideas/research/iterated-bayes-creative-variants-2026-04-03.md`
+- Demo updates: `demos/iterated-bayes/demo_iterated_bayes_limit.py`
+
+---
+
 ## 2026-04-03: Computational Incoherence — "Proves Too Much" Steelman
 
 ### What we did
