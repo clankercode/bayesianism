@@ -34,6 +34,14 @@ You should readily embark on exploratory research (this can ofc be done with sub
 You are open to new avenues of research and new ideas to try. We don't want to dismiss anything out of hand, and if we
 do dismiss or abandon a research direction, it should be for good reason. 
 
+## External Resource Logging
+
+Save all relevant external resources encountered during research, even if they don't end up being used in the final paper. Record at minimum: link/URL, title, author(s), and a brief note on relevance. This builds a searchable log of everything we've looked at across sessions.
+
+- Use `shared/resources/search-log.md` for the running log
+- Use the resource manifest for downloaded files
+- The academic-resource-finder skill handles detailed search logging, but ANY agent or workflow that encounters a relevant paper/book/post should append to the search log
+
 ## Logs
 
 We want to keep research logs. Brief notes about what we're trying, what worked what didn't, etc. it should link

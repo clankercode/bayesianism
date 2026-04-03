@@ -277,7 +277,9 @@ After finding a resource, verify ALL of the following before reporting success:
 
 **Log EVERYTHING.** This is non-negotiable. Future agents and sessions will need this information.
 
-Create or append to a `resources/search-log.md` file:
+**IMPORTANT: Log all relevant resources encountered, even if they are not downloaded or used.** Every paper, book, blog post, or web page that is relevant to the project should be recorded with at minimum: link/URL, title, author(s), year, and a brief note on relevance. This builds a searchable history of what has been looked at across sessions and prevents duplicate searching. Resources that are found but not downloaded should still be logged — the log entry itself is valuable.
+
+Create or append to a `resources/search-log.md` file (or `shared/resources/search-log.md` if that's where the project keeps it):
 
 ```markdown
 ## Search Log

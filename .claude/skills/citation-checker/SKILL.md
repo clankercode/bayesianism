@@ -123,6 +123,22 @@ This project focuses on philosophy of science and Bayesian epistemology. Frequen
 
 For LessWrong/rationalist community sources: search `lesswrong.com`, `greaterwrong.com`, and the Wayback Machine. Posts have stable URLs of the form `lesswrong.com/posts/[id]/[slug]`.
 
+## Verification Cache
+
+Cache all citation resolution results for quick re-verification in future passes. After completing a check, append results to `shared/resources/verification-cache.md`:
+
+```markdown
+### [Date] — Citation resolution: "[marker or claim summary]"
+- **Original marker/claim:** [the CITATION_NEEDED text or incomplete citation]
+- **Resolved to:** Author (Year). *Title*. Publisher/Journal, Vol(Issue), pp. N-M. DOI/URL.
+- **Claim status:** Confirmed / Modified / Not found
+- **Search sources used:** [list of sources searched]
+- **Verification method:** [e.g., checked PDF p. 47, Google Books preview, DOI resolution]
+- **Notes:** [any caveats — preprint vs. published, edition differences, etc.]
+```
+
+This cache prevents duplicate search work across review rounds and sessions. Before resolving a citation, check the cache first — if a previous pass already resolved and verified it, reuse the result unless the claim text has changed. Also log resources encountered during search to `shared/resources/search-log.md` per the project's external resource logging policy.
+
 ## Common Mistakes
 
 - **Trusting memory over search:** Always search. Do not fill in citation details from recall alone.

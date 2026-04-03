@@ -92,6 +92,22 @@ For each quote or attributed claim found in the document:
 - **MODERATE:** Missing page number for a book citation (page numbers are REQUIRED for books), no DOI/URL when one exists
 - **MINOR:** Minor citation formatting issues
 
+## Verification Cache
+
+Cache all verification results for quick re-verification in future passes. After completing a check, append results to `shared/resources/verification-cache.md`:
+
+```markdown
+### [Date] — Quote verification: "[first few words...]"
+- **Source:** Author (Year), Title, p. N
+- **Status:** VERIFIED / UNVERIFIED / LIKELY_INACCURATE
+- **Verified by:** [method — e.g., checked against PDF, Google Books preview, author's website]
+- **Exact match:** Yes / No / Unable to check
+- **Context OK:** Yes / No / Possible quote-mining
+- **Notes:** [any relevant details]
+```
+
+This cache prevents duplicate verification work across review rounds and sessions. Before verifying a quote, check the cache first — if a previous pass already verified it against the source text, note "Previously verified [date]" and skip unless the surrounding text has changed.
+
 ## Special Considerations for This Project
 
 - The audience (LessWrong, Critical Fallibilism) will verify quotes — assume adversarial readers
