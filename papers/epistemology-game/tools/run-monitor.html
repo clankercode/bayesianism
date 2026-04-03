@@ -27,6 +27,21 @@
       --serif: "Literata", Georgia, serif;
     }
     * { box-sizing: border-box; margin: 0; }
+    /* Scrollbar styling */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-bright);
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover { background: var(--text-dim); }
+    ::-webkit-scrollbar-corner { background: transparent; }
+    @supports (scrollbar-width: thin) {
+      * {
+        scrollbar-width: thin;
+        scrollbar-color: var(--border-bright) transparent;
+      }
+    }
     body {
       font-family: var(--mono);
       background: var(--bg);
