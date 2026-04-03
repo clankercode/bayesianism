@@ -93,6 +93,8 @@ then any strong absolute locality principle fails. Later evidence about the newl
 
 So the old local posterior was not robust in the intuitive everyday sense. It was provisional on the neighboring domain remaining hidden inside the catch-all.
 
+The algebra reported in this section was also checked numerically in [check_b_toy_model.py](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/checks/check_b_toy_model.py), which reproduces the collapse of old local mass as the new-domain evidence becomes more diagnostic.
+
 ### 4.5 The Surviving Escape
 
 The cleanest Bayesian escape is ratio-locality. In the toy model, because the old local hypotheses receive the same likelihood for the new-domain evidence, their ratio is preserved even as their total mass collapses:

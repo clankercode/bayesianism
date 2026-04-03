@@ -12,16 +12,21 @@ That is already a substantial philosophical result. It means that the most conse
 
 ## References
 
+### Academic References
+
 - Brössel, Peter (2023). "Learning from Experience and Conditionalization." *Philosophical Studies* 180(9): 2797-2823. DOI: [10.1007/s11098-022-01995-3](https://doi.org/10.1007/s11098-022-01995-3)
 - Gelman, Andrew, and Cosma Rohilla Shalizi (2013). "Philosophy and the Practice of Bayesian Statistics." *British Journal of Mathematical and Statistical Psychology* 66(1): 8-38. DOI: [10.1111/j.2044-8317.2011.02037.x](https://doi.org/10.1111/j.2044-8317.2011.02037.x)
 - Greaves, Hilary, and David Wallace (2006). "Justifying Conditionalization: Conditionalization Maximizes Expected Epistemic Utility." *Mind* 115(459): 607-632. DOI: [10.1093/mind/fzl607](https://doi.org/10.1093/mind/fzl607)
-- Hartmann, Stephan, and Jan Sprenger (2010). "Bayesian Epistemology." In *The Routledge Companion to Epistemology*, edited by Sven Bernecker and Duncan Pritchard, 609-620. London: Routledge. Available at [University of Turin](https://iris.unito.it/bitstream/2318/1662562/2/Hartmann%20Sprenger%202010%20Bayesian%20Epistemology.pdf)
-- House Wiki (2005). "`Detox`." *House Wiki | Fandom*. Episode page first aired February 15, 2005. [https://house.fandom.com/wiki/Detox](https://house.fandom.com/wiki/Detox)
-- House Wiki (2007). "`Airborne`." *House Wiki | Fandom*. Episode page first aired April 10, 2007. [https://house.fandom.com/wiki/Airborne](https://house.fandom.com/wiki/Airborne)
+- Hartmann, Stephan, and Jan Sprenger (2010). "Bayesian Epistemology." In *The Routledge Companion to Epistemology*, edited by Sven Bernecker and Duncan Pritchard, 609-620. London: Routledge. Author-hosted version: [https://www.laeuferpaar.de/Papers/BayesianEpistemology.pdf](https://www.laeuferpaar.de/Papers/BayesianEpistemology.pdf)
 - Jones, Nicholaos (2018). "Critical Epistemology for Analysis of Competing Hypotheses." *Intelligence and National Security* 33(2): 273-289. DOI: [10.1080/02684527.2017.1395948](https://doi.org/10.1080/02684527.2017.1395948)
 - Moretti, Luca, and Ken Akiba (2007). "Probabilistic Measures of Coherence and the Problem of Belief Individuation." *Synthese* 154(1): 73-95. DOI: [10.1007/s11229-005-0193-0](https://doi.org/10.1007/s11229-005-0193-0)
-- Novack, Greg (2007). "Does Evidential Variety Depend on How the Evidence Is Described?" *Philosophy of Science* 74(5): 691-701. [Cambridge Core](https://www.cambridge.org/core/journals/philosophy-of-science/article/abs/does-evidential-variety-depend-on-how-the-evidence-is-described/5EFD8FBAB2D62F44595EFFF96888CDA9)
-- Pollock, John L. "Problems for Bayesian Epistemology." Unpublished manuscript. [PDF](https://johnpollock.us/ftp/PAPERS/Problems%20for%20Bayesian%20Epistemology.pdf)
-- Sterkenburg, Tom F., and Rianne de Heide (2022). "On the Truth-Conduciveness of Open-Minded Bayesianism." *Review of Symbolic Logic* 15(4): 1144-1172. DOI: [10.1017/S1755020321000022](https://doi.org/10.1017/S1755020321000022)
-- Strevens, Michael (2006). "Bayes's Theorem." In *The Philosophy of Science: An Encyclopedia*, edited by Sahotra Sarkar and Jessica Pfeifer, 42-47. New York: Routledge. Draft available at [strevens.org](https://strevens.org/research/simplexuality/Bayes.pdf)
-- Wenmackers, Silvia, and Jan-Willem Romeijn (2016). "New Theory About Old Evidence." *Erkenntnis* 81(6): 1225-1248. DOI: [10.1007/s10670-015-9783-3](https://doi.org/10.1007/s10670-015-9783-3)
+- Novack, Greg (2007). "Does Evidential Variety Depend on How the Evidence Is Described?" *Philosophy of Science* 74(5): 701-711. DOI: [10.1086/525615](https://doi.org/10.1086/525615)
+- Pollock, John L. "Problems for Bayesian Epistemology." Unpublished manuscript. [https://johnpollock.us/ftp/PAPERS/Problems%20for%20Bayesian%20Epistemology.pdf](https://johnpollock.us/ftp/PAPERS/Problems%20for%20Bayesian%20Epistemology.pdf)
+- Sterkenburg, Tom F., and Rianne de Heide (2022). "On the Truth-Convergence of Open-Minded Bayesianism." *Review of Symbolic Logic* 15(4): 1144-1172. DOI: [10.1017/S1755020321000022](https://doi.org/10.1017/S1755020321000022)
+- Strevens, Michael (2006). "The Bayesian Approach to the Philosophy of Science." In Donald M. Borchert (ed.), *Encyclopedia of Philosophy*, 2nd ed. Detroit: Macmillan Reference USA. Author-hosted version: [https://strevens.org/research/simplexuality/Bayes.pdf](https://strevens.org/research/simplexuality/Bayes.pdf)
+- Wenmackers, Sylvia, and Jan-Willem Romeijn (2016). "New Theory about Old Evidence: A Framework for Open-Minded Bayesianism." *Synthese* 193(4): 1225-1250. DOI: [10.1007/s11229-014-0632-x](https://doi.org/10.1007/s11229-014-0632-x). Author manuscript: [https://romeijn.web.rug.nl/paper/2015_wenmackers_romeijn_-_old_evidence_new_theory.pdf](https://romeijn.web.rug.nl/paper/2015_wenmackers_romeijn_-_old_evidence_new_theory.pdf)
+
+### Illustrative Web Sources
+
+- House Wiki (2005). "`Detox`." *House Wiki | Fandom*. Episode page first aired February 15, 2005. [https://house.fandom.com/wiki/Detox](https://house.fandom.com/wiki/Detox)
+- House Wiki (2007). "`Airborne`." *House Wiki | Fandom*. Episode page first aired April 10, 2007. [https://house.fandom.com/wiki/Airborne](https://house.fandom.com/wiki/Airborne)

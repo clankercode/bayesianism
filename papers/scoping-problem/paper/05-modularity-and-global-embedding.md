@@ -74,6 +74,8 @@ Now suppose the agent receives new evidence `h` that is strongly diagnostic for 
 
 This is not a theorem that everything updates everything else. It is a narrower non-uniqueness result. Modular local posteriors can underdetermine the global state when the local catch-alls overlap through hidden cross-domain structure.
 
+The numerical illustrations behind this toy result were checked in [check_d_overlapping_residual.py](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/checks/check_d_overlapping_residual.py).
+
 ### 5.4 The Obvious Reply
 
 The immediate Bayesian reply is that uniqueness can be restored by adding more structure. That is correct. One can:

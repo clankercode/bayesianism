@@ -28,7 +28,7 @@ Branch `D` shows that modular underdetermination is not just a sociological worr
 
 ### 7.4 Relation To Existing Work
 
-The argumentative architecture of the paper does not require every component to be equally novel. The scoping diagnosis in branch `C` is primarily a synthesis and reframing of pressures already visible in work on evidence description, evidential variety, model dependence, and open-minded Bayesian repair (Pollock unpublished manuscript; Novack 2007; Gelman and Shalizi 2013; Wenmackers and Romeijn 2016). The `B` result is the closest thing in the paper to a new formal payoff: it isolates a sharp distinction between strong locality failure and the surviving ratio-locality escape. The `D` result is presented more cautiously. Its role is to make vivid the dependence of modular sufficiency on prior coupling structure, not to carry the full burden of novelty by itself.
+The argumentative architecture of the paper does not require every component to be equally novel. The scoping diagnosis in branch `C` is primarily a synthesis and reframing of pressures already visible in work on evidence description, evidential variety, model dependence, and open-minded Bayesian repair (Pollock unpublished manuscript, p. 14; Novack 2007, pp. 701-702; Gelman and Shalizi 2013, pp. 8-10; Wenmackers and Romeijn 2016, pp. 1-3). The `B` result is the closest thing in the paper to a new formal payoff: it isolates a sharp distinction between strong locality failure and the surviving ratio-locality escape. The `D` result is presented more cautiously. Its role is to make vivid the dependence of modular sufficiency on prior coupling structure, not to carry the full burden of novelty by itself.
 
 ### 7.5 Where This Leaves Bayesianism
 
