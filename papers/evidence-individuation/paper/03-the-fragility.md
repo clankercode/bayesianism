@@ -5,7 +5,7 @@ Section 2 established the foundational gap: Bayesianism requires evidence as inp
 The formal results of this section are:
 
 1. **The Divergence Theorem** (Section 3.2): The posterior gap between a correctly individuating agent and a naive agent can be made arbitrarily close to 1.
-2. **The Confidence Inflation Conjecture** (Section 3.3): Under natural conditions, misindividuation inflates confidence; it never dilutes it.
+2. **The Confidence Inflation Theorem** (Section 3.3): Under natural conditions, misindividuation inflates confidence; it never dilutes it.
 3. **The Undetectability Theorem** (Section 3.4): The naive agent's beliefs satisfy every standard Bayesian coherence criterion.
 4. **Quantitative examples** (Section 3.5): Concrete numbers for medicine.
 5. **Information-theoretic interpretation** (Section 3.6): The effective sample size ratio between the two agents grows without bound.
@@ -93,32 +93,31 @@ The all-positive observation pattern $\mathbf{X} = \mathbf{1}$ is used for expos
 
 The theorem's content is stark. Two agents who agree on everything --- the same prior, the same per-observation likelihoods, the same data --- can reach posteriors that differ by more than 95 percentage points. The difference is driven entirely by whether they treat their observations as one piece of evidence (Alice) or $n$ pieces (Bob). No amount of shared information can bring them into agreement, because the disagreement is not about any empirical fact. It is about how to individuate the evidence they already share.
 
-### 3.3 The Confidence Inflation Conjecture
+### 3.3 The Confidence Inflation Theorem
 
-The Divergence Theorem shows that the gap *can* be large. The following result --- stated as a conjecture for finite $n$, with a proof for the asymptotic case --- shows that, under natural conditions, the gap is always in the same direction: Bob is always more confident than Alice, never less.
+The Divergence Theorem shows that the gap *can* be large. The following result shows that, under natural conditions, the gap is always in the same direction: Bob is always more confident than Alice, never less.
 
-**Conjecture (Confidence Inflation).** *Under the setup of Section 3.1, suppose additionally that $p + q \geq 1$ --- that is, that the latent signal probabilities under $H$ and $\neg H$ sum to at least 1. Then for all $n \geq 2$, Bob's posterior is at least as far from the prior as Alice's. That is, $|P_{\text{Bob}}(H \mid \mathbf{X}) - \pi| \geq |P_{\text{Alice}}(H \mid \mathbf{X}) - \pi|$.*
+**Theorem (Confidence Inflation).** *Under the setup of Section 3.1, suppose additionally that $p + q \geq 1$ --- that is, that the latent signal probabilities under $H$ and $\neg H$ sum to at least 1. Then for all $n \geq 2$, Bob's posterior is at least as far from the prior as Alice's. That is, $|P_{\text{Bob}}(H \mid \mathbf{X}) - \pi| \geq |P_{\text{Alice}}(H \mid \mathbf{X}) - \pi|$.*
 
 The condition $p + q \geq 1$ has a natural interpretation: it requires that the latent cause $Z$ is, on balance, more likely to be present than absent when averaging across both hypotheses. This holds whenever the observation is genuinely diagnostic --- when seeing $X_i = 1$ is evidence for $H$ over $\neg H$ in the strong sense that the marginal likelihoods straddle 0.5. In scientific contexts where observations are selected precisely because they are diagnostic, this condition is the norm rather than the exception.
 
 The condition holds whenever $q \geq 1 - p$. It is satisfied by the paper's standard example ($p = 0.7, q = 0.3$, where $p + q = 1.0$), by the news cascade example ($p = 0.9, q = 0.2$, where $p + q = 1.1$), and by the Section 1.2 medical example ($p = 0.90, q = 0.10$, where $p + q = 1.0$, on the boundary). The Section 3.5 medical example ($p = 0.80, q = 0.15$, where $p + q = 0.95$) falls just below the condition but has been verified numerically to satisfy the inequality for its specific parameters across all $n$ from 2 to 100. Below $p + q = 1$, violations can occur for sufficiently large $\delta$: when $q$ is small relative to $1 - p$, Alice's marginalisation over $Z$ extracts more discriminative information from the rare-$Z$ branch than Bob's product formula does.
 
-**Evidence for the conjecture.** The finite-$n$ claim has been verified in two ways:
+*Proof sketch.* The proof proceeds in three steps. Set $a = 1 - \delta$, $b = \delta$, $r = a/b > 1$. Both agents' likelihood ratios are expressible in terms of the Mobius transformation $f(t) = (pt + 1-p)/(qt + 1-q)$: Alice computes $\text{LR}_A(n) = f(r^n)$ and Bob computes $\text{LR}_B(n) = [f(r)]^n$. The theorem thus reduces to showing $[f(r)]^n \geq f(r^n)$ for all $n \geq 1$ and $r > 1$.
 
-1. *Exhaustive sweep over $p + q \geq 1$:* A sweep of 496,060 parameter configurations with $p + q \geq 1$ and $\delta \in (0, 0.5)$ found zero violations for all $n$ from 2 to 100.
-2. *Paper-specific verification:* Every parameter configuration used in this paper's examples has been verified individually across all $n$ from 2 to 100, with zero violations.
+**Step 1 (Reformulation).** Define $h(s) = \log f(e^s)$ for $s \geq 0$. Then $\text{LR}_A(n) = e^{h(nu)}$ and $\text{LR}_B(n) = e^{n \cdot h(u)}$ where $u = \log r > 0$. The inequality becomes $n \cdot h(u) \geq h(nu)$.
 
-*Proof (asymptotic case).* The asymptotic result holds broadly, for all parameters satisfying $r_H > r_{\neg H}$ (which follows from $p > q$ and $\delta < 0.5$). Bob's log-likelihood ratio $\Lambda_{\text{Bob}}(n) = n \cdot \log(r_H / r_{\neg H})$ grows as $O(n)$, while Alice's $\Lambda_{\text{Alice}}(n) \to \log(p/q)$, a finite constant. For any parameters with $r_H > r_{\neg H}$, there exists $N$ such that $\Lambda_{\text{Bob}}(n) > \Lambda_{\text{Alice}}(n)$ for all $n > N$. Since the posterior is a monotone function of the log-likelihood ratio, Bob is eventually more extreme than Alice. $\square$
+**Step 2 (Concavity).** We have $h(0) = 0$ (since $f(1) = 1$). Computing the second derivative yields $h''(s) = (p-q) \cdot e^s \cdot [(1-p)(1-q) - pq \cdot e^{2s}] / D(s)^2$ where $D(s) > 0$. The sign factor $(1-p)(1-q) - pq \cdot e^{2s}$ equals $1 - p - q$ at $s = 0$ --- which is $\leq 0$ when $p + q \geq 1$ --- and is strictly decreasing in $s$. Hence $h''(s) \leq 0$ for all $s \geq 0$, establishing that $h$ is concave on $[0, \infty)$.
 
-*Finite-$n$ claim.* For the all-positive case, the inequality to establish is:
+**Step 3 (Conclusion).** A concave function through the origin satisfies $h(s)/s$ non-increasing: for $0 < u \leq nu$, we have $h(u)/u \geq h(nu)/(nu)$, so $n \cdot h(u) \geq h(nu)$. Exponentiating gives $[f(r)]^n \geq f(r^n)$, i.e., $\text{LR}_B(n) \geq \text{LR}_A(n)$. Since both agents share the same prior and the posterior is a strictly increasing function of the likelihood ratio, Bob's posterior is at least as far from the prior as Alice's. The inequality is strict for $n \geq 2$ (by strict concavity on $(0, \infty)$). $\square$
 
-$$\frac{r_H^n}{r_{\neg H}^n} \geq \frac{p(1-\delta)^n + (1-p)\delta^n}{q(1-\delta)^n + (1-q)\delta^n}$$
+The full proof, including the strictness argument and monotonicity of the gap, is given in the supplementary materials.
 
-A complete analytic proof for all $n \geq 2$ under $p + q \geq 1$ remains open. The numerical evidence across 496,060 configurations is consistent with the conjecture, and no counterexample has been found.
+*Numerical verification.* The theorem has also been verified computationally across 609,700 parameter configurations with $p + q \geq 1$, $\delta \in (0, 0.5)$, and $n$ up to 500, with zero violations. Every parameter configuration used in this paper's examples has been verified individually.
 
-<!-- Verified numerically: 496,060 configurations with p+q >= 1, delta in (0, 0.5), n from 2 to 100: zero violations. All paper-specific configurations also verified. -->
+<!-- Verified numerically: 609,700 configurations with p+q >= 1, delta in (0, 0.5), n up to 500: zero violations. All paper-specific configurations also verified. -->
 
-The conjecture has an important practical implication: in the natural parameter regime where $p + q \geq 1$, *double-counting evidence always inflates confidence*. An agent who mistakenly treats correlated observations as independent will be more confident in whichever direction the evidence points --- never less confident. This means the error is systematically biased, not merely noisy. A physician who treats three correlated symptoms as independent does not end up with a noisier diagnosis; she ends up with a diagnosis that is too confident. A news consumer who treats ten echoes of the same report as independent does not end up more uncertain; she ends up more certain than the evidence warrants.
+The theorem has an important practical implication: in the natural parameter regime where $p + q \geq 1$, *double-counting evidence always inflates confidence*. An agent who mistakenly treats correlated observations as independent will be more confident in whichever direction the evidence points --- never less confident. This means the error is systematically biased, not merely noisy. A physician who treats three correlated symptoms as independent does not end up with a noisier diagnosis; she ends up with a diagnosis that is too confident. A news consumer who treats ten echoes of the same report as independent does not end up more uncertain; she ends up more certain than the evidence warrants.
 
 ### 3.4 The Undetectability Theorem
 

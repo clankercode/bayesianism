@@ -56,7 +56,7 @@ This case exhibits a triple failure that connects the evidence individuation pro
 
 The examples progress from cases where the dependency structure can, in principle, be learned from the data (medical diagnosis, news cascades) to cases where the dependency structure is the *content of the theory* (gravitational lensing, electromagnetism). In the first group, the individuation problem is serious but arguably practical. In the second group, the problem is foundational: the correct individuation cannot be determined without the theoretical advance that the evidence was supposed to support.
 
-Three patterns emerge. First, misindividuation inflates confidence, never dilutes it (the Confidence Inflation Conjecture of Section 3.3). Second, the error is invisible: Bob's posteriors satisfy all five self-consistency criteria of Section 3.4. Third, several examples exhibit the triple failure developed in Section 6.4: catch-all collapse, individuation failure, and hypothesis space fragmentation operating simultaneously.
+Three patterns emerge. First, misindividuation inflates confidence, never dilutes it (the Confidence Inflation Theorem of Section 3.3). Second, the error is invisible: Bob's posteriors satisfy all five self-consistency criteria of Section 3.4. Third, several examples exhibit the triple failure developed in Section 6.4: catch-all collapse, individuation failure, and hypothesis space fragmentation operating simultaneously.
 
 ### References
 
