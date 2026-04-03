@@ -18,6 +18,18 @@
 
 **Result:** The main citation bottlenecks in the scoping paper were tightened with exact locators, and the Wenmackers/Romeijn bibliographic bug was fixed. No new downloads were needed because the relevant PDFs were already present locally.
 
+## 2026-04-03 -- D literature positioning: Bruhacs local/global obstruction source
+
+**Query:** Check whether recent local/global Bayesian obstruction work already subsumes the scoping paper's `D` branch.
+
+**Sources checked:**
+
+| Source | URL | Result |
+|--------|-----|--------|
+| PhilArchive preprint | `https://philarchive.org/archive/BRULBC` | **SUCCESS** -- 19-page PDF, title `Local Bayes Charts: Descent, Obstruction and Global Non-Affine Order`, dated March 17, 2026, DOI `10.5281/zenodo.19057746`. |
+
+**Result:** The source is genuinely adjacent to the paper's `D` branch, but the accessible preprint studies gluing of local Bayesian public evidence charts into a global affine evidence space, not non-unique embedding from overlapping residual mass in modular posterior summaries. This is enough to justify citing Bruhacs as nearby local/global obstruction work while still distinguishing the current toy `D` setup.
+
 ## 2026-04-02 -- Searching for: de Finetti (1937) "Foresight: Its Logical Laws, Its Subjective Sources"
 
 **Query:** English translation of "La prevision: ses lois logiques, ses sources subjectives" by Bruno de Finetti (1937). Springer reprint DOI: 10.1007/978-1-4612-0919-5_10. Translator: Henry E. Kyburg Jr. Originally in Kyburg & Smokler (eds), *Studies in Subjective Probability*, Wiley 1964.

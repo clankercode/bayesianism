@@ -122,26 +122,25 @@ The strongest nearby literature for `D` appears to be the **local/global coheren
 
 ### Key Sources
 
-#### [LIKELY] Lorand Bruhacs (recent manuscript), *Local Bayes, Global Obstruction: A Clarification of Hierarchical Bayesian Inference in Rescorla*
+#### Lorand Bruhacs (2026), *Local Bayes Charts: Descent, Obstruction and Global Non-Affine Order*
 
-- **Work type:** Manuscript / PhilPapers entry
-- **Available at:** [PhilPapers](https://philpapers.org/rec/BRULBG-3)
-- **Relevance:** Very close in abstract shape. The abstract explicitly asks when local Bayesian charts "glue" into one global update law and when globalization fails by genuine obstruction.
-- **Confidence:** VERIFIED for the abstract-level claims, `[NEEDS_VERIFICATION]` for how close the technical setup really is to our `D` result.
+- **Work type:** Preprint
+- **Available at:** [PhilArchive PDF](https://philarchive.org/archive/BRULBC)
+- **DOI:** [10.5281/zenodo.19057746](https://doi.org/10.5281/zenodo.19057746)
+- **Relevance:** Very close in architectural shape. The preprint explicitly asks when local Bayesian charts "glue" into one global affine evidence space and when globalization fails by genuine obstruction.
+- **Confidence:** VERIFIED for the accessible preprint text and for the claim that the setup is structurally adjacent but formally different from our current `D` result.
 
-What the source actually says, from the abstract:
+What the source actually says, from the abstract and introduction:
 
-- local public Bayesian calculi may fail to yield one global affine evidence space
-- global Bayes exists exactly when local data form effective descent data
-- otherwise globalization can fail by genuine obstruction
+- local public Bayesian calculi may fail to yield one global affine evidence space,
+- global Bayes exists exactly when local data form effective descent data,
+- and inquiry can remain locally Bayesian yet globally non-affine.
 
 Why it matters for us:
 
 - This is the closest source found so far to the *shape* of `D`.
-- It may undercut novelty if its formal obstruction result already subsumes our non-unique embedding point.
-- But it may also be operating in a very different mathematical framework from our overlapping-catch-all toy model.
-
-This source needs careful follow-up before any novelty claim about `D` is made strongly.
+- It does **not** appear to subsume our exact toy result, because it studies gluing of local public evidence charts and descent obstruction rather than underdetermination from overlapping residual mass in modular posterior summaries.
+- But it does mean that `D` should not be sold as the first local/global problem for Bayesianism.
 
 #### Luc Bovens & Stephan Hartmann (2004), *Bayesian Epistemology*
 
@@ -157,12 +156,12 @@ Why it matters for us:
 
 ### Current D Novelty Assessment
 
-**Provisional assessment:** unclear, needs focused verification.
+**Provisional assessment:** adjacent and now more clearly distinguishable, but still not a branch to oversell.
 
-Why unclear:
+Why still cautious:
 
-- the Bruhacs abstract is close enough that it could partially subsume the local/global point
-- but we have not yet verified whether it addresses anything like overlapping catch-alls, modular posteriors over different partitions, or non-unique global embedding in the same sense
+- Bruhacs now gives a real local/global Bayesian obstruction source that should be acknowledged in the paper,
+- but the accessible preprint text suggests a different formal object and mechanism than our overlapping-catch-all toy result.
 
 So the honest status is:
 
@@ -180,4 +179,4 @@ So the honest status is:
 2. Read Steele & Stefánsson, Roussos, and Mahtani more carefully before making a strong novelty claim for `B`.
 3. Treat the current novelty stance as:
    - `B`: adjacent but plausibly new in this exact form
-   - `D`: adjacent and promising, but verification-sensitive
+   - `D`: adjacent, usable, and now better positioned, but best kept explicitly secondary

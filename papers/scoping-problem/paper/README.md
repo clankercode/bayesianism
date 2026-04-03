@@ -23,6 +23,7 @@ Supporting research material lives under:
 - [docs/research-notes/16-prior-art-watchlist-b-d.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/docs/research-notes/16-prior-art-watchlist-b-d.md)
 - [docs/research-notes/17-source-map-and-verification-backlog.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/docs/research-notes/17-source-map-and-verification-backlog.md)
 - [docs/research-notes/18-local-literature-leads.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/docs/research-notes/18-local-literature-leads.md)
+- [docs/research-notes/19-d-local-global-literature-pass.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/docs/research-notes/19-d-local-global-literature-pass.md)
 - [REVIEW-round1-2026-04-03.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/REVIEW-round1-2026-04-03.md)
 - [REVIEW-round2-2026-04-03.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/REVIEW-round2-2026-04-03.md)
 - [REVIEW-round3-source-pass-2026-04-03.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/REVIEW-round3-source-pass-2026-04-03.md)
@@ -32,7 +33,7 @@ Current state:
 1. the paper is argument-complete,
 2. the draft now has a dedicated source-verification pass on the main citation bottlenecks,
 3. the PDF rebuilds cleanly from the current markdown,
-4. and the remaining highest-risk issue is still literature-positioning for `D`, not basic architecture.
+4. and the remaining highest-risk issue is still literature-positioning for `D`, though that branch is now at least explicitly positioned against Bruhacs-style local/global obstruction work.
 
 Immediate priority:
 

@@ -15,6 +15,7 @@ That is already a substantial philosophical result. It means that the most conse
 ### Academic References
 
 - Brössel, Peter (2023). "Learning from Experience and Conditionalization." *Philosophical Studies* 180(9): 2797-2823. DOI: [10.1007/s11098-022-01995-3](https://doi.org/10.1007/s11098-022-01995-3)
+- Bruhacs, Lorand (2026). *Local Bayes Charts: Descent, Obstruction and Global Non-Affine Order*. Preprint. DOI: [10.5281/zenodo.19057746](https://doi.org/10.5281/zenodo.19057746). PhilArchive version: [https://philarchive.org/archive/BRULBC](https://philarchive.org/archive/BRULBC)
 - Gelman, Andrew, and Cosma Rohilla Shalizi (2013). "Philosophy and the Practice of Bayesian Statistics." *British Journal of Mathematical and Statistical Psychology* 66(1): 8-38. DOI: [10.1111/j.2044-8317.2011.02037.x](https://doi.org/10.1111/j.2044-8317.2011.02037.x)
 - Greaves, Hilary, and David Wallace (2006). "Justifying Conditionalization: Conditionalization Maximizes Expected Epistemic Utility." *Mind* 115(459): 607-632. DOI: [10.1093/mind/fzl607](https://doi.org/10.1093/mind/fzl607)
 - Hartmann, Stephan, and Jan Sprenger (2010). "Bayesian Epistemology." In *The Routledge Companion to Epistemology*, edited by Sven Bernecker and Duncan Pritchard, 609-620. London: Routledge. Author-hosted version: [https://www.laeuferpaar.de/Papers/BayesianEpistemology.pdf](https://www.laeuferpaar.de/Papers/BayesianEpistemology.pdf)

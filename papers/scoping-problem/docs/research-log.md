@@ -119,7 +119,13 @@
 - Rebuilt the assembled markdown draft, Typst source, and PDF after the source pass.
 - Added a targeted post-source-pass review:
   - `paper/REVIEW-round3-source-pass-2026-04-03.md`
+- Added a focused `D` literature-positioning note:
+  - `docs/research-notes/19-d-local-global-literature-pass.md`
+- Current `D` read after that pass:
+  - Bruhacs (2026) is genuinely adjacent local/global obstruction work,
+  - but it studies gluing of local Bayesian public evidence charts into a global affine evidence space rather than non-unique embedding from overlapping residual mass in modular posterior summaries,
+  - so `D` should still be kept secondary, but it is no longer floating unpositioned.
 - Current status after the source pass:
   - the citation bottleneck is materially smaller,
-  - the main unresolved submission-facing issue is still literature-positioning for `D`,
+  - the main unresolved submission-facing issue is still how far to push `D` rhetorically, not whether it has any adjacent literature at all,
   - and the next best move is a targeted review of the revised draft rather than more architectural rewriting.
