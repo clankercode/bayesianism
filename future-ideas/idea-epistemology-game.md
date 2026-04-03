@@ -2,20 +2,20 @@
 
 ## Status
 
-- State: future idea only
-- Paper: none yet
+- State: linked to active paper
+- Paper: papers/epistemology-game/paper
 
 ## Summary
 
 This paper would introduce a simple dialogue game for testing whether an epistemology is complete enough to account not only for ordinary beliefs but also for belief in the epistemology itself. The core requirement is not that an epistemology literally repeat the same sentence at every level, but that it be able to give the same kind of theoretical answer when asked both "on what basis do you believe p?" and "on what basis do you believe this epistemology?" If a theory can handle first-order beliefs only by appealing, at the meta-level, to a different standard, an ad hoc exemption, a vicious circle, or an endless regress, that is evidence of serious incompleteness.
 
-The paper would be neutral about which epistemologies pass. Its aim would be to formulate the game and the underlying criterion clearly, then test major schools in earnest through steelmanned dialogues and accompanying philosophical analysis. Bayesianism could be one important case, but the paper would also examine foundationalist, coherentist, infinitist, reliabilist, hinge-theoretic, critical rationalist, and critical fallibilist styles of answer.
+The paper would be neutral about which epistemologies pass. Its aim would be to formulate the game and the underlying criterion clearly, then test major schools in earnest through steelmanned dialogues and accompanying philosophical analysis. Bayesianism could be one important case, but the paper would also examine foundationalist, coherentist, infinitist, reliabilist, hinge-theoretic, critical rationalist, and critical fallibilist styles of answer, with critical rationalism and critical fallibilism treated as distinct positions rather than being collapsed together.
 
 ## Detailed Description
 
 The motivating thought is that a theory of justification should not merely tell us how beliefs about the world are to be assessed; it should also be able to account for our commitment to that very theory. Many epistemologies appear strong at the object level but become unstable when asked to explain their own credentials. Some collapse into explicit circularity. Some defer the answer upward indefinitely. Some quietly change the standard when the target becomes the epistemology itself. Some retreat into pragmatic or sociological explanation where they had earlier promised epistemic justification. The paper's central claim would be that such failures do not show that a view is not an epistemology at all, but they do show that it is incomplete in a philosophically important way.
 
-The main innovation would be to package this pressure into a simple adversarial dialogue. Player 1 states a belief. Player 2 asks, "On what basis?" Player 1 must answer in terms of the epistemology they endorse. At any point, Player 2 may turn the demand back on the epistemology itself: "On what basis do you believe that epistemology?" The requirement is that the answer at the meta-level must come from the same core theoretical resources rather than from a special rescue principle available only when the theory is under scrutiny.
+The main innovation would be to package this pressure into a simple adversarial dialogue. Player 1 states a belief. Player 2 asks, "On what basis?" Player 1 must answer in terms of the epistemology they endorse. At any point, Player 2 may turn the demand back on the epistemology itself: "On what basis do you believe that epistemology?" The requirement is that the answer at the meta-level must come from the same core theoretical resources rather than from a special rescue principle available only when the theory is under scrutiny, and that the view be assessed by its own standards rather than by a rival epistemology's standards.
 
 The paper should keep the game simple but not simplistic. The rules need to detect more than blatant circularity. They should also mark as failures: infinite regress, equivocation between different senses of "basis" or "justification," ad hoc level-shifting, question-begging appeals to intuitions that the theory itself cannot license, inconsistency between the theory's treatment of ordinary beliefs and self-endorsement, and other logical defects that let a theory look adequate only because the standards change midstream.
 
@@ -41,7 +41,8 @@ Second, develop worked dialogues for the strongest major schools. Likely candida
 - reliabilism or process externalism
 - Bayesian epistemology
 - hinge epistemology
-- critical rationalism / critical fallibilism
+- critical rationalism
+- critical fallibilism
 
 Third, accompany each dialogue with prose analysis. The analysis would ask whether the apparent answer is genuinely of the same theoretical kind as the original answer, whether the stopping point is principled, and whether the view has really resolved the pressure or merely displaced it.
 
