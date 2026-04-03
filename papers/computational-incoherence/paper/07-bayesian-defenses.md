@@ -127,9 +127,11 @@ The conclusion of this section is therefore limited but firm. The best Bayesian 
 - Bjerring, Jens Christian, and Weng Hong Tang (2023). "Fragmentation, Metalinguistic Ignorance, and Logical Omniscience." *Philosophical Studies* 180(7): 2129-2151. DOI: https://doi.org/10.1007/s11098-023-01962-2
 - Elga, Adam, and Agustín Rayo (2022). "Fragmentation and Logical Omniscience." *Nous* 56(3): 716-741. DOI: [10.1111/nous.12381](https://doi.org/10.1111/nous.12381)
 - Garber, Daniel (1983). "Old Evidence and Logical Omniscience in Bayesian Confirmation Theory." In James Earman (ed.), *Testing Scientific Theories*. Minnesota Studies in the Philosophy of Science, vol. 10, pp. 99-132. University of Minnesota Press. PDF: http://fitelson.org/probability/garber.pdf
+- de Finetti, Bruno (1937). "La Prévision: Ses Lois Logiques, Ses Sources Subjectives." *Annales de l'Institut Henri Poincaré* 7(1): 1--68. English translation in Henry E. Kyburg Jr. and Howard E. Smokler (eds.), *Studies in Subjective Probability*, 2nd ed., pp. 53--118. Huntington, NY: Robert E. Krieger, 1980.
 - Garrabrant, Scott, Tsvi Benson-Tilsen, Andrew Critch, Nate Soares, and Jessica Taylor (2016). "Logical Induction." arXiv:1609.03543. DOI: https://doi.org/10.48550/arXiv.1609.03543
 - Icard, Thomas F. (2018). "Bayes, Bounds, and Rational Analysis." *Philosophy of Science* 85(2): 171-190. DOI: [10.1086/699346](https://doi.org/10.1086/699346)
 - Lieder, Falk, and Thomas L. Griffiths (2020). "Resource-Rational Analysis: Understanding Human Cognition as the Optimal Use of Limited Computational Resources." *Behavioral and Brain Sciences* 43: e1, 1-60. DOI: https://doi.org/10.1017/S0140525X1900061X
 - Machine Intelligence Research Institute (2016). "New Paper: Logical Induction." https://intelligence.org/2016/09/12/new-paper-logical-induction/
 - Popper, Karl R. (1963). *Conjectures and Refutations: The Growth of Scientific Knowledge*. London: Routledge and Kegan Paul.
+- Savage, Leonard J. (1954). *The Foundations of Statistics*. New York: John Wiley & Sons.
 - Temple, Elliot (2024). "Introduction to Critical Fallibilism." *Critical Fallibilism*, 4 April 2024. https://criticalfallibilism.com/introduction-to-critical-fallibilism/

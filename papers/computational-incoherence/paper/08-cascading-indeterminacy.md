@@ -54,3 +54,4 @@ The right conclusion is therefore narrower than "Bayesian reasoning is impossibl
 - Kaye, Max (2026a). "The Catch-All Collapse: How the Likelihood of Unconceived Alternatives Undermines Bayesian Epistemology." Manuscript.
 - Kaye, Max (2026b). "The Evidence Individuation Problem: A Structural Objection to Bayesian Epistemology." Manuscript.
 - Kaye, Max (2026c). "Hypothesis-Space Winner Reversal: How Expanding the Hypothesis Space Can Reverse Bayesian Conclusions." Manuscript.
+- Roth, Dan (1996). "On the Hardness of Approximate Reasoning." *Artificial Intelligence* 82(1--2): 273--302. DOI: [10.1016/0004-3702(94)00092-1](https://doi.org/10.1016/0004-3702(94)00092-1)
