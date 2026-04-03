@@ -130,7 +130,21 @@
   - so the motivating chapter no longer depends solely on `House` for widened-domain vividness.
 - Added a further targeted post-revision review:
   - `paper/REVIEW-round4-post-revision-2026-04-03.md`
+- Added the missing lifecycle artifacts expected by the full paper workflow:
+  - `LIT-REVIEW.md`
+  - `BRAINSTORM.md`
+  - `STEELMAN-bayesian-core.md`
+  - `debate-trees/2026-04-03-scoping-problem-root.md`
+  - specialist review files under `paper/`
+- Added a local Typst template copy:
+  - `paper/template.typ`
+- Reran the two numerical check scripts during finalization:
+  - `checks/check_b_toy_model.py`
+  - `checks/check_d_overlapping_residual.py`
+- Added a comprehensive re-review:
+  - `paper/REVIEW-comprehensive-pass2.md`
 - Current status after the source pass:
   - the citation bottleneck is materially smaller,
-  - the main unresolved submission-facing issue is still how far to push `D` rhetorically, not whether it has any adjacent literature at all,
-  - and the draft is now close to the point where the next meaningful progress should come from either specialist re-review or submission-facing polish rather than further conceptual rebuilding.
+  - the `D` branch is now positioned carefully enough to remain secondary without distorting the contribution,
+  - the paper has gone through the full internal lifecycle and now stands as a polished project draft,
+  - and any further work is optional polish rather than needed rescue.

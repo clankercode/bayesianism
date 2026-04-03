@@ -8,6 +8,9 @@ Start here:
 - [scoping-problem.pdf](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/scoping-problem.pdf)
 - [../PLAN.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/PLAN.md)
 - [../PROGRESS.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/PROGRESS.md)
+- [../LIT-REVIEW.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/LIT-REVIEW.md)
+- [../BRAINSTORM.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/BRAINSTORM.md)
+- [../STEELMAN-bayesian-core.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/STEELMAN-bayesian-core.md)
 
 Draft architecture:
 
@@ -28,6 +31,13 @@ Supporting research material lives under:
 - [REVIEW-round2-2026-04-03.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/REVIEW-round2-2026-04-03.md)
 - [REVIEW-round3-source-pass-2026-04-03.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/REVIEW-round3-source-pass-2026-04-03.md)
 - [REVIEW-round4-post-revision-2026-04-03.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/REVIEW-round4-post-revision-2026-04-03.md)
+- [REVIEW-bayesian.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/REVIEW-bayesian.md)
+- [REVIEW-argument.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/REVIEW-argument.md)
+- [REVIEW-math.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/REVIEW-math.md)
+- [REVIEW-quotes.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/REVIEW-quotes.md)
+- [REVIEW-citations.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/REVIEW-citations.md)
+- [REVIEW-formatting.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/REVIEW-formatting.md)
+- [REVIEW-comprehensive-pass2.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/REVIEW-comprehensive-pass2.md)
 
 Current state:
 
@@ -35,14 +45,14 @@ Current state:
 2. the draft now has a dedicated source-verification pass on the main citation bottlenecks,
 3. the motivating section now includes a real documented building-related illness case in addition to the illustrative `House` cases,
 4. the PDF rebuilds cleanly from the current markdown,
-5. and the remaining highest-risk issue is still literature-positioning for `D`, though that branch is now at least explicitly positioned against Bruhacs-style local/global obstruction work.
+5. the workspace now includes the missing literature/brainstorming/steelman/review artifacts expected by the full paper pipeline,
+6. and the paper currently sits at `Accept` as a polished project draft, with only optional further polishing.
 
 Immediate priority:
 
-1. decide whether to run specialist re-review on the now-revised draft,
-2. if not, move directly into submission-facing polish,
-3. keep `D` in its current secondary role unless stronger literature results appear,
-4. and treat the `House` material as optional supplementary theatre rather than a load-bearing example.
+1. optional human visual proofread of the PDF,
+2. optional external-version trimming of the `House` material,
+3. otherwise, the paper is ready to be treated as complete at the current project-draft standard.
 
 Current draft files:
 

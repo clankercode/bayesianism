@@ -2,7 +2,7 @@
 
 ## Current Phase
 
-Phase 8: Revision
+Phase 11: Finalization
 
 ## Phase History
 
@@ -15,18 +15,26 @@ Phase 8: Revision
 - **Notes:** The project began from the future-idea note and was normalized into a paper workspace after the main thesis and section architecture had already been explored.
 
 ### Phase 2: Literature Research
-- **Status:** In progress
+- **Status:** Complete
 - **Date started:** 2026-04-03
-- **Date completed:** —
-- **Artifacts:** [17-source-map-and-verification-backlog.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/docs/research-notes/17-source-map-and-verification-backlog.md), [16-prior-art-watchlist-b-d.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/docs/research-notes/16-prior-art-watchlist-b-d.md), [18-local-literature-leads.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/docs/research-notes/18-local-literature-leads.md)
+- **Date completed:** 2026-04-03
+- **Artifacts:** [LIT-REVIEW.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/LIT-REVIEW.md), [17-source-map-and-verification-backlog.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/docs/research-notes/17-source-map-and-verification-backlog.md), [16-prior-art-watchlist-b-d.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/docs/research-notes/16-prior-art-watchlist-b-d.md), [18-local-literature-leads.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/docs/research-notes/18-local-literature-leads.md), [19-d-local-global-literature-pass.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/docs/research-notes/19-d-local-global-literature-pass.md)
 - **Gate decision:** Proceed cautiously
-- **Notes:** `B` is literature-safer than `D`; the current revision pass is tightening source precision before any stronger external-circulation claim.
+- **Notes:** `B` is literature-safer than `D`; the contribution is viable under a modest novelty claim with `D` explicitly secondary.
+
+### Phase 3: Brainstorming
+- **Status:** Complete
+- **Date started:** 2026-04-03
+- **Date completed:** 2026-04-03
+- **Artifacts:** [BRAINSTORM.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/BRAINSTORM.md)
+- **Gate decision:** N/A
+- **Notes:** The branching outcome was stable: `B` strongest, `C` backbone, `D` secondary, `A` repair-pressure map.
 
 ### Phase 4: Critical Pre-Review
 - **Status:** Complete
 - **Date started:** 2026-04-03
 - **Date completed:** 2026-04-03
-- **Artifacts:** debate-tree and memo material under [docs/research-notes/](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/docs/research-notes/)
+- **Artifacts:** [STEELMAN-bayesian-core.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/STEELMAN-bayesian-core.md), [2026-04-03-scoping-problem-root.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/debate-trees/2026-04-03-scoping-problem-root.md), debate-oriented memo material under [docs/research-notes/](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/docs/research-notes/)
 - **Gate decision:** Proceed with narrowed thesis
 - **Notes:** The project narrowed toward the thin update-centered Bayesian core and a retreat-to-modesty payoff.
 
@@ -50,17 +58,17 @@ Phase 8: Revision
 - **Status:** Complete
 - **Date started:** 2026-04-03
 - **Date completed:** 2026-04-03
-- **Artifacts:** [REVIEW-round1-2026-04-03.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/REVIEW-round1-2026-04-03.md)
+- **Artifacts:** [REVIEW-round1-2026-04-03.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/REVIEW-round1-2026-04-03.md), [REVIEW-bayesian.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/REVIEW-bayesian.md), [REVIEW-argument.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/REVIEW-argument.md), [REVIEW-math.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/REVIEW-math.md), [REVIEW-quotes.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/REVIEW-quotes.md), [REVIEW-citations.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/REVIEW-citations.md), [REVIEW-formatting.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/REVIEW-formatting.md)
 - **Gate decision:** Revise
 - **Notes:** Main issues were target ambiguity and source weakness in motivating material.
 
 ### Phase 8: Revision
-- **Status:** In progress
+- **Status:** Complete
 - **Date started:** 2026-04-03
-- **Date completed:** —
+- **Date completed:** 2026-04-03
 - **Artifacts:** current section files in [paper/](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/)
-- **Gate decision:** Pending
-- **Notes:** Current focus is source-verification and citation-tightening, especially Sections 1, 2, 6, and the references section.
+- **Gate decision:** Proceed
+- **Notes:** The paper absorbed the source-verification pass, the `D` positioning pass, the motivating-case strengthening, and the final calibration edits.
 
 ### Phase 9: Review Round 2
 - **Status:** Complete
@@ -86,14 +94,39 @@ Phase 8: Revision
 - **Gate decision:** Revise (very minor)
 - **Notes:** After the source pass, `D` positioning pass, and motivating-case strengthening, no new major structural issue was found. Remaining work is mostly calibration and polish.
 
+### Phase 9d: Comprehensive Re-Review
+- **Status:** Complete
+- **Date started:** 2026-04-03
+- **Date completed:** 2026-04-03
+- **Artifacts:** [REVIEW-comprehensive-pass2.md](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/REVIEW-comprehensive-pass2.md)
+- **Gate decision:** Accept
+- **Notes:** No remaining major issues were found. The paper is now acceptable as a polished project draft.
+
+### Phase 10: Typesetting
+- **Status:** Complete
+- **Date started:** 2026-04-03
+- **Date completed:** 2026-04-03
+- **Artifacts:** [template.typ](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/template.typ), [scoping-problem.typ](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/scoping-problem.typ), [scoping-problem.pdf](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/scoping-problem.pdf)
+- **Gate decision:** Proceed
+- **Notes:** The paper now uses a local template copy and rebuilds cleanly from markdown to Typst to PDF.
+
+### Phase 11: Finalization
+- **Status:** Complete
+- **Date started:** 2026-04-03
+- **Date completed:** 2026-04-03
+- **Artifacts:** final markdown/Typst/PDF draft set in [paper/](/home/xertrov/src/bayesian-inconsistencies/papers/scoping-problem/paper/)
+- **Gate decision:** Complete
+- **Notes:** Numerical check scripts were rerun successfully. The paper is finalized as a polished project draft. A human visual PDF proofread was not performed in this pass.
+
 ## Open Issues
 
-- Tighten remaining citations to publication-grade precision.
-- Decide whether the `House` cases remain in the final submission-facing version or are replaced by a non-fiction analogue.
-- Literature-position `D` more securely or keep it explicitly secondary.
+- Optional: trim the `House` cases for a more austere external version.
+- Optional: further deepen the `D` literature relation if the paper is later pushed as a venue-facing article rather than a strong project draft.
 
 ## Decisions Log
 
 - [2026-04-03] Narrowed the target to the thin update-centered Bayesian core and treated broader Bayesian packages as the retreat-to-modesty endpoint.
 - [2026-04-03] Treated `B` as the strongest formal result and `D` as a supporting, literature-sensitive branch.
 - [2026-04-03] Prioritized source verification over further architectural rewriting after Round 2 review.
+- [2026-04-03] Added the missing orchestrator artifacts (`LIT-REVIEW.md`, `BRAINSTORM.md`, steelman, debate tree, specialist review files) so the paper workspace now matches the intended lifecycle structure.
+- [2026-04-03] Accepted the paper as a polished project draft after a comprehensive re-review found no remaining major issues.

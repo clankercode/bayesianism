@@ -1,4 +1,4 @@
-#import "../../../shared/templates/academic-paper.typ": *
+#import "template.typ": *
 
 #show: paper-template.with(
   title: "Hypothesis Space for What?",
@@ -142,7 +142,7 @@ This is exactly the kind of case the paper needs. The point is not that every ch
 
 In `Detox`, coughing blood initially invites an ordinary differential, and the episode explicitly frames the patient as seeming to worsen even in the hospital. The eventual diagnosis is naphthalene poisoning; the recap ties the diagnosis to a dead cat, termite activity in the walls, and toxin release from the patient's fat stores as he loses weight in hospital (House Wiki, `Detox`, lines 240-243).
 
-In `Airborne`, the eventual cause is methyl bromide poisoning. The recap traces it to a neighboring house being fumigated and to an old electrical service linking the houses, which "was once joined as a single estate" (House Wiki, `Airborne`, lines 254-257). Again, the relevant update problem is not exhausted by disease taxonomy. The inquiry must widen into building structure, environmental contamination, and hidden coupling across locations. The key move is recognizing that the case is no longer solely about what disease the patient has.
+In `Airborne`, the eventual cause is methyl bromide poisoning. The recap traces it to a neighboring house being fumigated and to an old electrical service connection linking properties that had originally been part of one estate (House Wiki, `Airborne`, lines 254-257). Again, the relevant update problem is not exhausted by disease taxonomy. The inquiry must widen into building structure, environmental contamination, and hidden coupling across locations. The key move is recognizing that the case is no longer solely about what disease the patient has.
 
 These examples should not be treated as evidence in their own right for the paper's philosophical claims. They serve a different purpose. They make visible what ordinary Bayesian presentation tends to hide: the hard epistemic work often lies in deciding that the case is no longer the case you first thought it was.
 
