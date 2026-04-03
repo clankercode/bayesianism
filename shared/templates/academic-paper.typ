@@ -1,7 +1,7 @@
 // template.typ — Reusable academic paper template for philosophy papers.
 //
 // Usage:
-//   #import "template.typ": *
+//   #import "path/to/shared/templates/academic-paper.typ": *
 //   #show: paper-template.with(
 //     title: "My Paper",
 //     subtitle: "An Optional Subtitle",
@@ -27,7 +27,7 @@
 // body-font      : str     — Body typeface. Default: "New Computer Modern".
 // code-font      : str     — Monospace typeface. Default: "DejaVu Sans Mono".
 // font-size      : length  — Base font size. Default: 11pt.
-// line-spacing   : relative — Line spacing. Default: 1.4em.
+// line-spacing   : relative — Line spacing. Default: 1.5em.
 
 
 // ---------------------------------------------------------------------------
@@ -73,9 +73,14 @@
   body-font: "New Computer Modern",
   code-font: "DejaVu Sans Mono",
   font-size: 11pt,
-  line-spacing: 1.4em,
+  line-spacing: 1.5em,
   body,
 ) = {
+  let accent = rgb("#163a5f")
+  let accent-soft = rgb("#6b7d91")
+  let rule-color = rgb("#d7dee8")
+  let panel-fill = rgb("#f7f9fc")
+  let panel-stroke = rgb("#d9e1eb")
 
   // ------------------------------------------------------------------
   // Page geometry — A4, symmetric margins, page numbers in footer
@@ -96,9 +101,9 @@
         width: 100%,
         above: 8pt,
         {
-          line(length: 100%, stroke: 0.4pt + luma(180))
+          line(length: 100%, stroke: 0.5pt + rule-color)
           v(4pt)
-          align(center, text(size: 9pt, fill: luma(100), num))
+          align(center, text(size: 9pt, fill: accent-soft, num))
         },
       )
     },
@@ -133,12 +138,14 @@
     v(0.5em, weak: true)
     block(
       width: 100%,
-      below: 0.8em,
+      below: 0.9em,
       above: 1.8em,
-      {
-        set text(size: 16pt, weight: "bold")
-        it
-      },
+      [
+        #set text(size: 16pt, weight: "bold", fill: accent)
+        #it
+        #v(0.35em)
+        #line(length: 100%, stroke: 0.7pt + rule-color)
+      ],
     )
   }
 
@@ -150,7 +157,7 @@
       below: 0.6em,
       above: 1.6em,
       {
-        set text(size: 13pt, weight: "bold")
+        set text(size: 13pt, weight: "bold", fill: accent)
         it
       },
     )
@@ -163,7 +170,7 @@
       below: 0.5em,
       above: 1.2em,
       {
-        set text(size: 11.5pt, weight: "bold")
+        set text(size: 11.5pt, weight: "bold", fill: rgb("#30465f"))
         it
       },
     )
@@ -176,7 +183,7 @@
       below: 0.3em,
       above: 0.8em,
       {
-        set text(size: 11pt, weight: "bold", style: "italic")
+        set text(size: 11pt, weight: "bold", style: "italic", fill: luma(55))
         it
       },
     )
@@ -199,10 +206,10 @@
   show raw.where(block: true): it => {
     block(
       width: 100%,
-      fill: luma(248),
-      stroke: (left: 2pt + luma(180)),
+      fill: panel-fill,
+      stroke: (left: 2pt + accent-soft),
       inset: (x: 10pt, y: 8pt),
-      radius: 2pt,
+      radius: 3pt,
       {
         set text(font: code-font, size: 9pt)
         it
@@ -212,7 +219,7 @@
 
   show raw.where(block: false): it => {
     box(
-      fill: luma(245),
+      fill: panel-fill,
       inset: (x: 3pt, y: 1pt),
       radius: 2pt,
       {
@@ -220,6 +227,31 @@
         it
       },
     )
+  }
+
+  // ------------------------------------------------------------------
+  // Lists — clearer hanging indent and a bit more vertical rhythm
+  // ------------------------------------------------------------------
+  set enum(
+    indent: 1.4em,
+    body-indent: 0.55em,
+    spacing: 0.45em,
+  )
+
+  set list(
+    indent: 1.2em,
+    body-indent: 0.55em,
+    spacing: 0.35em,
+  )
+
+  show enum.item: it => {
+    set par(first-line-indent: 0em)
+    it
+  }
+
+  show list.item: it => {
+    set par(first-line-indent: 0em)
+    it
   }
 
   // ------------------------------------------------------------------
@@ -271,7 +303,8 @@
     block(
       width: 100%,
       inset: (left: 1.5em, right: 1em, top: 0.5em, bottom: 0.5em),
-      stroke: (left: 2.5pt + luma(180)),
+      fill: panel-fill,
+      stroke: (left: 2.5pt + accent-soft),
       {
         set text(size: 10pt)
         set par(first-line-indent: 0em)
@@ -285,7 +318,7 @@
   // Links — subtle blue, underlined
   // ------------------------------------------------------------------
   show link: it => {
-    set text(fill: rgb("#1a5276"))
+    set text(fill: accent)
     underline(it)
   }
 
@@ -302,21 +335,28 @@
   // ------------------------------------------------------------------
   {
     set par(first-line-indent: 0em)
-    align(center)[
-      #v(1cm)
-      #text(size: 20pt, weight: "bold", title)
+    align(center,
+      block(
+        width: 88%,
+        [
+      #v(0.6cm)
+      #line(length: 24%, stroke: 1.4pt + accent)
+      #v(0.8em)
+      #text(size: 22pt, weight: "bold", fill: accent, title)
       #if subtitle != "" {
-        v(0.3em)
-        text(size: 13pt, style: "italic", fill: luma(60), subtitle)
+        v(0.45em)
+        text(size: 12.5pt, style: "italic", fill: accent-soft, subtitle)
       }
-      #v(0.6em)
-      #text(size: 11pt, author)
+      #v(0.85em)
+      #text(size: 10.5pt, fill: luma(40), author)
       #if date != "" {
-        v(0.15em)
-        text(size: 10pt, fill: luma(80), date)
+        v(0.2em)
+        text(size: 9.5pt, fill: accent-soft, date)
       }
-      #v(1cm)
-    ]
+      #v(0.8cm)
+    ],
+      ),
+    )
   }
 
   // ------------------------------------------------------------------
@@ -327,12 +367,15 @@
     align(center,
       block(
         width: 85%,
-        inset: (x: 0pt, y: 10pt),
+        fill: panel-fill,
+        stroke: 0.6pt + panel-stroke,
+        inset: (x: 14pt, y: 12pt),
+        radius: 4pt,
         {
           align(center)[
-            #text(size: 10pt, weight: "bold", tracking: 0.5pt)[ABSTRACT]
+            #text(size: 9pt, weight: "bold", tracking: 1.2pt, fill: accent)[ABSTRACT]
           ]
-          v(0.4em)
+          v(0.55em)
           set text(size: 10pt)
           set par(justify: true, first-line-indent: 0em)
           abstract
@@ -342,7 +385,7 @@
   }
 
   v(0.6cm)
-  line(length: 100%, stroke: 0.4pt + luma(160))
+  line(length: 100%, stroke: 0.5pt + rule-color)
   v(0.4cm)
 
   // ------------------------------------------------------------------
@@ -358,14 +401,14 @@
       }
 
       outline(
-        title: [Contents],
+        title: text(size: 10pt, weight: "bold", tracking: 0.8pt, fill: accent)[CONTENTS],
         depth: toc-depth,
         indent: 1.5em,
       )
     }
 
     v(0.4cm)
-    line(length: 100%, stroke: 0.4pt + luma(160))
+    line(length: 100%, stroke: 0.5pt + rule-color)
     v(0.4cm)
   }
 
