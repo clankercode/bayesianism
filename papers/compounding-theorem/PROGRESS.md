@@ -13,7 +13,8 @@
 | 8. Review Round 1 | Complete | 2026-04-03 | 5 parallel reviews (argument, math, quotes, citations, Bayesian) |
 | 9. Revision | Complete | 2026-04-03 | All critical + most moderate issues addressed |
 | 10. Typesetting | Complete | 2026-04-03 | `paper/compounding-theorem.typ` generated and `paper/compounding-theorem.pdf` compiled; only non-blocking Typst math warnings remain |
-| 11. Finalization | Not started | | |
+| 11. Review Round 2 Fixes | Complete | 2026-04-04 | Bib errors, demo model bridge, correlation rebuttal, verification script |
+| 12. Finalization | Not started | | |
 
 ## Key Files
 
@@ -35,6 +36,7 @@
 - `checks/section3_theorem_exact.py` — Exact factored form analysis
 - `checks/section3_superadditivity.py` — 256-scenario super-additivity scan (0 violations)
 - `checks/section3_thirdorder.py` — Third-order derivative verification
+- `checks/section5_correlation.py` — Section 5.1 correlation numbers verification (6.2pp, 40.5pp, 21.4pp)
 
 ## Review Findings and Resolution
 
@@ -53,10 +55,13 @@
 - **Earman first name** (Section 2): Was "James". FIXED to "John".
 - **CITATION_NEEDED markers**: All 8 resolved via citation review (Norton 2010 confirmed, Augustin et al. 2014 confirmed, Walley Ch. 1 confirmed, Troffaes 2007 confirmed).
 
-### MODERATE — Not Yet Addressed (Low Priority)
-- **Section 3.2.3 qualitative**: Individuation × Redistribution interaction is argued qualitatively where other two interactions are formal. Could add a proposition. Low priority — the qualitative argument is sound.
-- **Drug trial baseline at decision knife-edge**: The baseline posterior 0.544 is close to the 0.50 threshold by design (makes the "spans the threshold" result possible). Could add a sentence acknowledging this is a chosen feature, not a discovered one. Very low priority.
-- **Kaye 2026a/b/c title inconsistencies**: Different sections use slightly different subtitles for the companion papers. Should standardize. Easy fix but tedious.
+### MODERATE — Resolved (Round 2)
+- **Bib errors**: Solomonoff DOI was malformed (parentheses in DOI broke the parser), Gelman & Shalizi volume was 38 (should be 66), all author fields used double-brace format preventing proper BibLaTeX name parsing. FIXED — all 22 entries corrected manually post-conversion. Added header note warning against regeneration without re-applying corrections.
+- **Demo individuation model mismatch**: The demo uses lik^k (power-law) while Section 3 uses discrete likelihood profiles. FIXED — added bridging paragraph in Section 4.2 explaining the connection (lik^k is a specific natural parameterisation of Section 3's general framework, corresponding to Kaye 2026b's double-counting scenario).
+- **Section 5.1 correlation rebuttal vulnerability**: Under favorable correlation, compound (21.4pp) is smaller than worst individual gap (24.7pp). FIXED — Section 5.1 rebuttal now explicitly acknowledges this, then explains why it doesn't save the defense (still spans threshold, correlation structure undetermined, unfavorable correlation gives 40.5pp).
+- **Section 5.1 correlation numbers lacked verification**: Numbers 6.2pp, 40.5pp, 21.4pp were inline-verified but had no standalone script. FIXED — created `checks/section5_correlation.py` which verifies all three figures.
+- **Sensitivity table saturation**: At s=1.50, Red spread matches s=1.25 (both 17.3pp) with no explanation. FIXED — added note in Section 4.5 explaining the redistribution range cap at 0.95.
+- **Kaye 2026a/b/c title inconsistencies**: Checked all sections — titles are already consistent. Issue was resolved in a prior pass.
 
 ## What a Handover Agent Needs to Know
 
@@ -83,3 +88,13 @@
 - All critical issues fixed. D7 (hierarchical Bayes) and D8 (Solomonoff) added. Absolute/relative clarification added. Composite steelman differentiated.
 - Typesetting completed: generated `paper/compounding-theorem.typ` and compiled `paper/compounding-theorem.pdf`
 - Remaining work is optional second review, title consistency cleanup, and non-blocking Typst warning cleanup
+
+### 2026-04-04
+- Review Round 2 fixes: 3 major + 5 minor issues from comprehensive 7-phase review
+- Fixed bib: Solomonoff DOI, Gelman & Shalizi volume (38→66), all author fields (double-brace → proper BibLaTeX)
+- Added individuation model bridge paragraph to Section 4.2 (lik^k ↔ discrete profiles connection)
+- Strengthened Section 5.1 correlation rebuttal: honestly acknowledges compound < worst individual gap under favorable correlation, explains why this doesn't save the defense
+- Created `checks/section5_correlation.py` verifying all Section 5.1 numbers
+- Added sensitivity saturation note in Section 4.5 (redistribution cap explains plateau)
+- Kaye titles verified consistent — no action needed
+- Recompiled Typst + PDF

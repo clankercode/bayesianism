@@ -16,13 +16,15 @@ This defense has genuine formal content. Under some correlation structures, the 
 
 The defense introduces a new free parameter --- the correlation structure itself --- and this parameter is undetermined by the Bayesian framework. The direction and magnitude of the correlation is not a fact about the world; it is a fact about the *relationship between two structural indeterminacies*, and the framework provides no guidance for determining it.
 
-Moreover, even under the most favorable pairwise correlation, the third gap restores substantial indeterminacy. When catch-all and individuation are perfectly positively correlated, adding the redistribution gap still produces a compound spread of 21.4 pp --- enough to span the drug-approval decision threshold.
+Under the most favorable pairwise correlation (positive: high catch-all likelihood tracks high effective evidence count), the pairwise catch-all $\times$ individuation spread compresses to just 6.2 pp. Adding the redistribution gap as a free parameter then produces a compound spread of 21.4 pp. This is less than the 24.7 pp from individuation varying alone (with the other two gaps fixed at reference values) --- so the favorable correlation scenario does produce a compound smaller than the worst individual gap, which the paper acknowledges.
 
-<!-- Verified numerically: with catch-all & individuation perfectly correlated and redistribution free, compound width = 0.214 (21.4 pp). -->
+<!-- Verified numerically: see checks/section5_correlation.py — positive correlation width 6.2 pp, with free redistribution 21.4 pp (range [0.442, 0.657]), individuation alone 24.7 pp. -->
+
+However, this observation does not save the defense. First, the 21.4 pp compound range $[0.442, 0.657]$ still spans the drug-approval decision threshold (0.50), so the approval decision remains underdetermined even under the most favorable correlation structure. Second, under unfavorable correlation (high catch-all likelihood tracks *low* evidence count), the pairwise spread expands to 40.5 pp --- far exceeding any individual gap. The range across correlation structures is $[6.2, 40.5]$ pp for the pairwise interaction alone. Third, and most importantly, the correlation structure is itself undetermined: the Bayesian framework provides no theorem or principle for determining whether catch-all skepticism should correlate positively or negatively with evidence individuation.
 
 The deeper problem is structural: asserting that the gaps are correlated is asserting a constraint that requires justification. If the justification comes from Bayesian principles, the defender must show which theorem determines the correlation. No such theorem exists. If the justification comes from domain expertise, the defense concedes the point of Section 5.2: the constraining work is non-Bayesian.
 
-Correlation between gaps is possible, and under some structures the compounding is reduced. But the correlation structure is itself undetermined, transforming one problem (compounding across three gaps) into a different but equally severe one (indeterminacy in the joint structure). The defense relocates the compounding rather than eliminating it.
+Correlation between gaps is possible, and under some structures the compounding is reduced --- even below the worst individual gap. But the correlation structure is itself undetermined, transforming one problem (compounding across three gaps) into a different but equally severe one (indeterminacy in the joint structure). The defense relocates the compounding rather than eliminating it.
 
 ### 5.2 Defense 2: Domain Expertise Constrains All Three Gaps Simultaneously
 
@@ -59,7 +61,7 @@ In a sense we agree with this defense: imprecise probabilities make the compound
 
 When each gap defines a credal set and both are present simultaneously, the compound credal set exceeds the sum of individual sets. In the drug trial scenario, two individual credal sets (widths 11.4 pp and 17.7 pp) produce a product credal set of width 31.8 pp --- exceeding the sum (29.1 pp) by cross-term contributions.
 
-<!-- Verified numerically: individual credal widths 0.114 and 0.177; product credal width 0.318; sum 0.291. -->
+<!-- Verified numerically: individual credal widths 0.114 and 0.177; product credal width 0.318; sum 0.291. See checks/section5_correlation.py, check_credal_sets(). -->
 
 The question is what the agent *does* with a credal set of width 48 pp spanning the decision threshold. Common decision-theoretic extensions of imprecise probability --- maximality, $\Gamma$-maximin, E-admissibility --- can preserve indecision when the credal set straddles the relevant boundary rather than resolving it into a unique recommendation (Troffaes 2007, pp. 17--29).
 
