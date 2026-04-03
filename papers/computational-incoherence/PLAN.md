@@ -11,7 +11,7 @@
 
 ## Thesis
 
-No computationally bounded agent can satisfy the core requirements of Bayesian epistemology — coherence, responsiveness to evidence, and conditionalization — because these requirements presuppose logical omniscience, which is computationally intractable; and every approximation strategy either sacrifices a core Bayesian property or introduces underdetermined parameters that reproduce the structural gaps identified in our earlier papers.
+Bayesian epistemology, understood as a *universal, self-sufficient normative theory* of rational belief, is computationally incoherent in unrestricted, logically complex domains: its core norms — coherence, responsiveness to evidence, and conditionalization — presuppose logical omniscience, which is computationally intractable; no bounded agent can satisfy, tractably approximate, or even verify compliance with these norms in general; and every defense strategy either sacrifices a core Bayesian commitment or introduces underdetermined parameters that reproduce the structural gaps identified in our earlier papers. (This critique targets Bayesianism-as-epistemology, not Bayesian statistics as a computational tool, and concedes that tractable Bayesian reasoning is possible in restricted domains.)
 
 ## Contribution
 
