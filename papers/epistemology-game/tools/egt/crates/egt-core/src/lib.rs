@@ -6,6 +6,9 @@
 pub mod config;
 pub mod error;
 pub mod glob;
+pub mod launcher;
+pub mod supervisor;
+pub mod tmux;
 pub mod transcript;
 pub mod types;
 pub mod watcher;
