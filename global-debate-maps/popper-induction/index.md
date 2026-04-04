@@ -7,7 +7,7 @@ status: in-progress
 topic: Popper's critique of induction and responses from inductivists, Bayesians, and critical rationalists
 scope: Publications directly engaging Popper's anti-inductivism, from Logik der Forschung (1934) through modern CR/CF work. Excludes general philosophy of science not specifically about induction.
 node_count: 80
-edge_count: 106
+edge_count: 103
 ---
 
 # Debate Map: Popper and the Problem of Induction
@@ -64,7 +64,7 @@ Karl Popper argued that induction is a myth — science proceeds by conjecture a
 | popper-miller-1987 | Popper, K.; Miller, D. | 1987 | "Why Probabilistic Support is Not Inductive" | paper | unverified | — | — | — |
 | musgrave-1993 | Musgrave, A. | 1993 | *Common Sense, Science and Scepticism* | book | unverified | — | https://philpapers.org/rec/MUSCSS | — |
 | musgrave-1999 | Musgrave, A. | 1999 | *Essays on Realism and Rationalism* | book | unverified | — | https://philpapers.org/rec/MUSEOR | — |
-| musgrave-2006-hd | Musgrave, A. | 2006 | "Popper and Hypothetico-deductivism" | chapter | unverified | — | https://philpapers.org/rec/MUSPAH | — |
+| musgrave-2006-hd | Musgrave, A. | 2011 | "Popper and Hypothetico-deductivism" | chapter | unverified | — | https://philpapers.org/rec/MUSPAH | — |
 | agassi-1959 | Agassi, J. | 1959 | "Corroboration versus Induction" | paper | unverified | — | https://philpapers.org/rec/AGACVI-2 | — |
 | agassi-1975 | Agassi, J. | 1975 | *Science in Flux* | book | unverified | — | — | — |
 | miller-2006 | Miller, D. | 2006 | *Out of Error: Further Essays on Critical Rationalism* | book | unverified | — | https://philpapers.org/rec/MILOOE | — |
@@ -137,7 +137,6 @@ Karl Popper argued that induction is a myth — science proceeds by conjecture a
 | miller-1994 | popper-1959 | — | extends | Restates and defends critical rationalism against inductivist objections | likely |
 | mayo-1996 | popper-1959 | — | direct-reply | Frequentist/error-statistical response to both Popper and Bayesians | likely |
 | deutsch-1997 | popper-1963 | ch.3,ch.7 | extends | Integrates Popperian epistemology with physics and computation | likely |
-| howson-2000 | popper-1959 | — | direct-reply | Bayesian treatment of induction directly engaging Popper's critique | likely |
 | musgrave-2004 | popper-1959 | — | extends | Defends CR approach to induction at Popper Centenary Conference | likely |
 | musgrave-2004 | salmon-1981 | — | direct-reply | Addresses Salmon's rational prediction challenge from CR standpoint | uncertain |
 | yudkowsky-2008 | popper-1963 | — | indirect-response | Argues recursive justification allows reflective but non-circular defense of induction | likely |
@@ -149,7 +148,6 @@ Karl Popper argued that induction is a myth — science proceeds by conjecture a
 | temple-2021-popperian | popper-1963 | — | extends | Presents Popperian alternative to induction from CF perspective | likely |
 | temple-2021-cr-debate | popper-1963 | — | extends | Maps the state of the CR debate, identifies unanswered criticisms | verified |
 | norton-2024 | popper-1959 | — | direct-reply | Argues Popper's anti-inductivism rose for good reasons but ultimately fails | likely |
-| popper-miller-1983 | popper-1959 | — | extends | Formal proof that probabilistic support is never inductive; published in Nature | likely |
 | popper-miller-1987 | popper-miller-1983 | — | extends | Fuller explanation and defense of the 1983 impossibility proof | likely |
 | musgrave-1993 | popper-1959 | — | extends | Textbook developing fallibilism/CR from historical perspective; ch. on countering Hume on induction | likely |
 | musgrave-1999 | popper-1959 | — | extends | Collected essays defending critical rationalism and realism; includes "Falsification and its Critics" and "Deductivism" | likely |
@@ -194,7 +192,6 @@ Karl Popper argued that induction is a myth — science proceeds by conjecture a
 | gillies-1986 | popper-miller-1983 | — | extends | Restates and defends the Popper-Miller argument | likely |
 | eells-1988 | popper-miller-1983 | — | direct-reply | Argues the Popper-Miller argument fails on any interesting reading | likely |
 | earman-1992 | popper-miller-1983 | — | direct-reply | Addresses the Popper-Miller impossibility theorem | uncertain |
-| earman-1992 | howson-urbach-1989 | — | direct-reply | Engages with Howson & Urbach's Bayesian approach | uncertain |
 | lakatos-1974 | popper-1959 | — | direct-reply | Critiques Popper's demarcation and induction criteria | likely |
 | bar-hillel-1974 | popper-1959 | — | direct-reply | Critiques Popper's theory of corroboration | likely |
 | settle-1974 | popper-1959 | — | direct-reply | Defends separation of induction and probability (pro-Popper) | likely |
@@ -238,7 +235,6 @@ Publications with no outgoing `direct-reply` edges — they contribute to the de
 - **musgrave-2006-hd**: "Popper and Hypothetico-deductivism" — Defends deductivism
 - **agassi-1959**: "Corroboration versus Induction" — Early Popperian paper
 - **agassi-1975**: *Science in Flux* — Develops Popperian philosophy
-- **albert-2017**: "How Bayesian Rationality Fails" — CR defense in economics
 - **temple-bayes-induction**: "Bayes and Induction" — CF/CR critique
 - **temple-2013-induction-wrong**: "Induction is Wrong. A lot" — CF on authority in epistemology
 - **temple-2015-induction-auth**: "Induction is Authoritarian" — CF critique
@@ -247,12 +243,11 @@ Publications with no outgoing `direct-reply` edges — they contribute to the de
 - **temple-2021-cr-debate**: "State of the CR Debate" — Maps the debate
 - **temple-cf-induction**: "Induction and Critical Rationalism" — CF article
 - **temple-2025-ai-popper**: "Responding to AI Summaries of Popper's Critics"
-- **masrani-2020-cr-bayes**: CR vs Bayesian debate series
 - **masrani-2021-credence**: "The Credence Assumption" — Against credences
 
 ## Leaf Nodes (Unanswered)
 
-Publications with no incoming `direct-reply` or `extends` edges targeting them (i.e., no mapped work responds to or builds on them):
+Publications with no incoming `direct-reply` edges targeting them:
 
 ### Genuinely Unanswered (in this map)
 - **salmon-1981**: "Rational Prediction" — Key leaf: Salmon's second reply to Popper on prediction

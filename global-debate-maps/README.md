@@ -22,7 +22,7 @@ Both are useful. A debate map gives the lay of the land. A debate tree drills in
 - `node`: one publication or identifiable work (book, paper, chapter, blog post, etc.).
 - `edge`: a responds-to relationship between two nodes. Directed: from the responding work to the work it responds to.
 - `root node`: a work that does not respond to any earlier node in the map. Often the founding text of a debate or an independent contribution that others later respond to. A map typically has multiple roots.
-- `leaf node`: a work that no later node in the map responds to. Leaves represent the current unanswered frontier of the debate.
+- `leaf node`: a work that no later node in the map targets with a `direct-reply` edge. Leaves represent the current unanswered frontier of the debate.
 - `stub`: a node known to exist but not yet fully verified or described. Stubs have enough information to identify the work (author, year, approximate title) but may lack complete bibliographic details.
 - `discussion graph`: the full DAG of nodes and edges for a given debate topic.
 - `DAG`: directed acyclic graph. Edges point backward in time (from response to source), and no cycles are possible because a work cannot respond to something published after it.

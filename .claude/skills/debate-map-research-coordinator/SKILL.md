@@ -406,3 +406,4 @@ The coordinator would:
 - [ ] Search logs appended to `shared/resources/search-log.md`
 - [ ] Session tracking updated in notes.md
 - [ ] Report produced with findings and next-step recommendations
+- [ ] Quality audit run via `debate-map-quality-checker` skill (or at minimum Passes 1-2)

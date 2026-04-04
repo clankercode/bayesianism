@@ -67,6 +67,10 @@ When extending an existing debate map:
 - Add a short entry to the change log in `notes.md`.
 - Re-run `tools/check_debate_map.py` after any structural changes.
 
+## Quality Assurance
+
+After creating or significantly expanding a map, invoke the `debate-map-quality-checker` skill to run the full audit battery (structural validation, edge consistency, bibliographic fact-check, resource availability). Fix any critical issues before committing.
+
 ## Deliverable
 
 Produce a saved debate map in `global-debate-maps/<slug>/index.md`, not just a chat summary. The map must pass validation and contain a current discovery frontier.
