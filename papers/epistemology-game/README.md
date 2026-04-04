@@ -280,7 +280,7 @@ Role directories contain:
 - `research/`
 - `notes/`
   - `debate-tree.md` — argument structure tracker (updated each turn)
-  - `backlog.md` — private list of untried arguments
+  - `backlog.md` — private list of untried arguments (defender and challenger only; referees do not have this)
 - `kb.md`
 - `sources.md`
 - `LAUNCH-PROMPT.md`

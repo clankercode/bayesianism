@@ -299,6 +299,17 @@ fn build_system_prompt(role: &str, school: &str, next_seq: u32, run_dir: &Path) 
             .to_string(),
         _ => String::new(),
     };
+    let notes_line = if role == "referee" {
+        format!(
+            "- Before writing your turn, update your debate tree (`{}/notes/debate-tree.md`).\n",
+            role
+        )
+    } else {
+        format!(
+            "- Before writing your turn, update your debate tree (`{}/notes/debate-tree.md`) and argument backlog (`{}/notes/backlog.md`).\n",
+            role, role
+        )
+    };
     let turn1_override = if next_seq == 1 {
         "\n\
          - This is turn 1.\n\
@@ -320,7 +331,7 @@ fn build_system_prompt(role: &str, school: &str, next_seq: u32, run_dir: &Path) 
          {role_mission}\
          - Available files if needed: `RUN-CONFIG.md`, `RULES-SNAPSHOT.md`, `{role}/kb.md`, `{role}/sources.md`, and numbered transcript files in the run root.\n\
          {methodology_line}\
-         - Before writing your turn, update your debate tree (`{role}/notes/debate-tree.md`) and argument backlog (`{role}/notes/backlog.md`).\n\
+         {notes_line}\
          - Focus on one decisive point per turn. Do not spray multiple arguments.\n\
          - Classify each opponent point: agree, minor disagreement, or major/decisive disagreement. Only the decisive ones drive the discussion.\n\
          - Do not read `{role}/LAUNCH-PROMPT.md`; this harness prompt replaces it.\n\

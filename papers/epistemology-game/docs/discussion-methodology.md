@@ -583,8 +583,8 @@ Calling a criticism "non-decisive" when what you mean is "the target has been de
 This methodology is derived from Critical Fallibilism (CF). Key sources:
 
 - [Organizing Rational Discussion](https://criticalfallibilism.com/organizing-rational-discussion/)
-- [Discussion Trees](https://www.elliottemple.com/essays/discussion-trees)
-- [Debates and Impasse Chains](https://www.elliottemple.com/essays/debates-and-impasse-chains)
+- [Discussion Trees with Example](https://curi.us/2229-discussion-trees-with-example)
+- [What Is an Impasse](https://curi.us/2339-what-is-an-impasse)
 - [Weighty Arguments or Decisive Arguments](https://criticalfallibilism.com/weighty-arguments-or-decisive-arguments/)
 - [Ideas Should Be Judged as Refuted or Non-Refuted](https://criticalfallibilism.com/ideas-should-be-judged-as-refuted-or-non-refuted/)
 - [What Nodes Go In Debate Trees](https://criticalfallibilism.com/what-nodes-go-in-debate-trees-and-other-debate-tree-questions/)
