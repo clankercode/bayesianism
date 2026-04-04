@@ -374,8 +374,8 @@ Full bibliographic references:
 - Gillies, D. (1986). "In Defence of the Popper-Miller Argument." *Philosophy of Science* 53(1): 110-113.
 - Good, I.J. (1984). "A Suspicious Feature of the Popper/Miller Argument." *Philosophy of Science* 51(3): 554-555.
 - Howson, C. (1984). "Popper's Solution to the Problem of Induction." *Philosophical Quarterly* 34(135): 143-147.
-- Howson, C. (2000). *Hume's Problem: Induction and the Justification of Belief*. Oxford: Oxford University Press.
 - Howson, C. & Urbach, P. (1989). *Scientific Reasoning: The Bayesian Approach*. La Salle, IL: Open Court.
+- Howson, C. (2000). *Hume's Problem: Induction and the Justification of Belief*. Oxford: Oxford University Press.
 - Jeffrey, R.C. (1975). "Probability and Falsification: Critique of the Popper Program." *Synthese* 30: 95-117.
 - Jeffrey, R.C. (1984). "The Impossibility of Inductive Probability." *Nature* 310: 433.
 - Keuth, H. (2005). *The Philosophy of Karl Popper*. Cambridge: Cambridge University Press.
@@ -383,9 +383,9 @@ Full bibliographic references:
 - Lakatos, I. (1970). "Falsification and the Methodology of Scientific Research Programmes." In I. Lakatos & A. Musgrave (eds.), *Criticism and the Growth of Knowledge*, pp. 91-196. Cambridge: Cambridge University Press.
 - Lakatos, I. (1974). "Popper on Demarcation and Induction." In P.A. Schilpp (ed.), *The Philosophy of Karl Popper*, pp. 241-273. La Salle, IL: Open Court.
 - Lakatos, I. & Musgrave, A. (eds.) (1970). *Criticism and the Growth of Knowledge*. Cambridge: Cambridge University Press.
+- Lipton, P. (2004). *Inference to the Best Explanation* (2nd ed.). London: Routledge.
 - Liron (2020). "Dissolving the Problem of Induction." LessWrong. https://www.lesswrong.com/posts/c89N96R7nTse2RpNz/dissolving-the-problem-of-induction
 - Liron (2024). "Is P(Doom) Meaningful? Bayesian vs. Popperian Epistemology Debate." LessWrong. https://www.lesswrong.com/posts/uaGQJPGLCgYJcnDSP/is-p-doom-meaningful-bayesian-vs-popperian-epistemology
-- Lipton, P. (2004). *Inference to the Best Explanation* (2nd ed.). London: Routledge.
 - Masrani, V. (2020). "Critical Rationalism and Bayesian Epistemology" (debate series, 7 posts). https://vmasrani.github.io/blog/2020/mauricio_first_response/
 - Masrani, V. (2021). "The Credence Assumption." https://vmasrani.github.io/blog/2021/the_credence_assumption/
 - Maxwell, N. (1972). "A Critique of Popper's Views on Scientific Method." *Philosophy of Science* 39(2): 131-152.
