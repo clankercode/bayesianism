@@ -209,6 +209,7 @@ fn write_defender_prompt(
     let run_dir_s = run_dir.display();
     let root_s = root.display();
     let scripts_s = scripts_root.display();
+    let egt_bin_s = std::env::current_exe().unwrap_or_default().display().to_string();
 
     let content = format!(
 r#"You are {defender_name}, the defender in an epistemology-game dialogue run.
@@ -269,10 +270,12 @@ Turn order:
 
 Waiting:
 - To wait for the next turn, call:
-  `{scripts_s}/wait_for_new_turn.sh {run_dir_s} {school} <last-seen-ddd> 240`
-  where `<last-seen-ddd>` is the zero-padded number of the last turn you saw (use `000` if none yet).
-  Example after writing turn 001: `{scripts_s}/wait_for_new_turn.sh {run_dir_s} {school} 001 240`
-- If a wait times out (exit code 124), call it again with the same last-seen-ddd — keep waiting.
+  `egt wait-turn {run_dir_s} --after <last-seen-seq>`
+  where `<last-seen-seq>` is the number of the last turn you saw (use `0` if none yet).
+  Example after writing turn 001: `egt wait-turn {run_dir_s} --after 1`
+  If `egt` is not on PATH, use the full path: `{egt_bin_s} wait-turn {run_dir_s} --after <last-seen-seq>`
+  Fallback: `{scripts_s}/wait_for_new_turn.sh {run_dir_s} {school} <last-seen-ddd> 90`
+- If a wait times out (exit code 124), call it again with the same --after value — keep waiting.
 
 Practical constraints:
 - Continue until the game is over by mutual agreement.
@@ -298,6 +301,7 @@ fn write_challenger_prompt(
     let run_dir_s = run_dir.display();
     let root_s = root.display();
     let scripts_s = scripts_root.display();
+    let egt_bin_s = std::env::current_exe().unwrap_or_default().display().to_string();
 
     let content = format!(
 r#"You are {challenger_name}, the challenger in an epistemology-game dialogue run.
@@ -359,10 +363,12 @@ Turn order:
 
 Waiting:
 - To wait for the next turn, call:
-  `{scripts_s}/wait_for_new_turn.sh {run_dir_s} {school} <last-seen-ddd> 240`
-  where `<last-seen-ddd>` is the zero-padded number of the last turn you saw (use `000` if none yet).
-  Example after writing turn 001: `{scripts_s}/wait_for_new_turn.sh {run_dir_s} {school} 001 240`
-- If a wait times out (exit code 124), call it again with the same last-seen-ddd — keep waiting.
+  `egt wait-turn {run_dir_s} --after <last-seen-seq>`
+  where `<last-seen-seq>` is the number of the last turn you saw (use `0` if none yet).
+  Example after writing turn 001: `egt wait-turn {run_dir_s} --after 1`
+  If `egt` is not on PATH, use the full path: `{egt_bin_s} wait-turn {run_dir_s} --after <last-seen-seq>`
+  Fallback: `{scripts_s}/wait_for_new_turn.sh {run_dir_s} {school} <last-seen-ddd> 90`
+- If a wait times out (exit code 124), call it again with the same --after value — keep waiting.
 
 Practical constraints:
 - Continue until the game is over by mutual agreement.
@@ -400,6 +406,7 @@ fn write_referee_prompt(
     let root_s = root.display();
     let scripts_s = scripts_root.display();
     let runs_root_s = runs_root.display();
+    let egt_bin_s = std::env::current_exe().unwrap_or_default().display().to_string();
 
     let content = format!(
 r#"You are {referee_name}, the referee in an epistemology-game dialogue run.
@@ -448,15 +455,18 @@ Referee control:
 Waiting and persistence:
 - Do not exit merely because no transcript exists yet or because nobody has called the referee yet.
 - After startup, wait for the first turn to appear using:
-  `{scripts_s}/wait_for_new_turn.sh {run_dir_s} {school} 000 240`
-  If it times out, call it again. Keep the school slug (`{school}`) and last-seen-ddd accurate on every call.
+  `egt wait-turn {run_dir_s} --after 0`
+  If `egt` is not on PATH, use: `{egt_bin_s} wait-turn {run_dir_s} --after 0`
+  Fallback: `{scripts_s}/wait_for_new_turn.sh {run_dir_s} {school} 000 90`
+  If it times out (exit code 124), call it again. Keep the --after value accurate on every call.
 - Once transcripts exist, keep monitoring them. If no referee action is currently required, continue waiting for new turns rather than exiting.
 - If a `call-referee` turn exists with `next_role: referee` or `next_speaker: {referee_name}`, you must post the next transcript turn.
 - After you rule and return control, continue observing until the game is ended and any required result recording is complete.
 
 Results:
 - When the game ends, write or update `RESULT.json` in the run root using the schema in `{runs_root_s}/result.schema.json`.
-- Then call `{scripts_s}/record_result.sh` so the global results file is updated.
+- Then call `egt record {run_dir_s}` (or `{egt_bin_s} record {run_dir_s}`) so the global results file is updated.
+  Fallback: `{scripts_s}/record_result.sh`
 "#);
 
     fs::write(path, content)
