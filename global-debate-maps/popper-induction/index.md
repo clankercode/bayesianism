@@ -37,7 +37,7 @@ Karl Popper argued that induction is a myth — science proceeds by conjecture a
 | ayer-1956 | Ayer, A.J. | 1956 | *The Problem of Knowledge* | book | stub | — | — | — |
 | salmon-1967 | Salmon, W. | 1967 | *The Foundations of Scientific Inference* | book | stub | — | — | — |
 | salmon-1981 | Salmon, W. | 1981 | "Rational Prediction" | paper | unverified | — | https://philpapers.org/rec/SALRP | — |
-| lakatos-1968 | Lakatos, I. | 1968 | "Changes in the Problem of Inductive Logic" | paper | stub | — | — | — |
+| lakatos-1968 | Lakatos, I. | 1968 | "Changes in the Problem of Inductive Logic" | chapter | stub | — | — | — |
 | lakatos-musgrave-1970 | Lakatos, I.; Musgrave, A. (eds.) | 1970 | *Criticism and the Growth of Knowledge* | edited-volume | stub | — | — | — |
 | lakatos-1970-ch | Lakatos, I. | 1970 | "Falsification and the Methodology of Scientific Research Programmes" | chapter | unverified | — | — | lakatos-musgrave-1970 |
 | putnam-1974 | Putnam, H. | 1974 | "The 'Corroboration' of Theories" | chapter | stub | — | — | schilpp-1974 |
@@ -52,7 +52,7 @@ Karl Popper argued that induction is a myth — science proceeds by conjecture a
 | deutsch-1997 | Deutsch, D. | 1997 | *The Fabric of Reality* | book | unverified | — | — | — |
 | howson-2000 | Howson, C. | 2000 | *Hume's Problem: Induction and the Justification of Belief* | book | stub | — | — | — |
 | maxwell-1972 | Maxwell, N. | 1972 | "A Critique of Popper's Views on Scientific Method" | paper | stub | — | — | — |
-| musgrave-2004 | Musgrave, A. | 2004 | "How Popper [might have] solved the problem of induction" | paper | unverified | — | https://philpapers.org/rec/MUSHPM | — |
+| musgrave-2004 | Musgrave, A. | 2004 | "How Popper [might have] solved the problem of induction" | chapter | unverified | — | https://philpapers.org/rec/MUSHPM | — |
 | yudkowsky-2008 | Yudkowsky, E. | 2008 | "Where Recursive Justification Hits Bottom" | blog-post | unverified | — | https://www.lesswrong.com/posts/C8nEXTcjZb9oauTCW | — |
 | cripps-2011 | Cripps, D. | 2011 | "Bayesianism versus Critical Rationalism" | blog-post | unverified | — | https://www.lesswrong.com/posts/7wzZsPdhXiAStKANw | — |
 | deutsch-2011 | Deutsch, D. | 2011 | *The Beginning of Infinity* | book | unverified | — | — | — |
@@ -80,7 +80,7 @@ Karl Popper argued that induction is a myth — science proceeds by conjecture a
 | temple-2017-certainty | Temple, E. | 2017 | "Rejecting Gradations of Certainty" | blog-post | unverified | — | https://curi.us/1917 | — |
 | temple-cf-induction | Temple, E. | 2023 | "Induction and Critical Rationalism" | web-page | unverified | — | https://criticalfallibilism.com/induction-and-critical-rationalism/ | — |
 | masrani-chugg-2023 | Masrani, V.; Chugg, B. | 2023 | "Is P(Doom) Meaningful? Bayesian vs. Popperian Epistemology Debate" | blog-post | unverified | — | https://www.lesswrong.com/posts/uaGQJPGLCgYJcnDSP | — |
-| masrani-2020-cr-bayes | Masrani, V. | 2020 | "Critical Rationalism and Bayesian Epistemology" (debate series) | blog-post | unverified | — | https://vmasrani.github.io/blog/2020/vaden_second_response/ | — |
+| masrani-2020-cr-bayes | Masrani, V. | 2020 | "Critical Rationalism and Bayesian Epistemology" (debate series, 7 posts) | blog-post | unverified | — | https://vmasrani.github.io/blog/2020/mauricio_first_response/ | — |
 | masrani-2021-credence | Masrani, V. | 2021 | "The Credence Assumption" | blog-post | unverified | — | https://vmasrani.github.io/blog/2021/the_credence_assumption/ | — |
 | lw-dissolving-induction | Ngo, R. | 2020 | "Dissolving the Problem of Induction" | blog-post | unverified | — | https://www.lesswrong.com/posts/c89N96R7nTse2RpNz | — |
 | lw-deutsch-yudkowsky | Ngo, R. | 2020 | "Deutsch and Yudkowsky on scientific explanation" | blog-post | unverified | — | https://www.lesswrong.com/posts/mHZRauLwZWhR8KWbL | — |
@@ -152,7 +152,7 @@ Karl Popper argued that induction is a myth — science proceeds by conjecture a
 | musgrave-1993 | popper-1959 | — | extends | Textbook developing fallibilism/CR from historical perspective; ch. on countering Hume on induction | likely |
 | musgrave-1999 | popper-1959 | — | extends | Collected essays defending critical rationalism and realism; includes "Falsification and its Critics" and "Deductivism" | likely |
 | musgrave-2006-hd | popper-1959 | — | extends | Defends Popper's deductivist approach to scientific method and heuristics | likely |
-| agassi-1959 | popper-1959 | — | extends | Early Popperian paper on corroboration vs. induction | likely |
+| agassi-1959 | popper-1934 | — | extends | Early Popperian paper on corroboration vs. induction; responds to Logik der Forschung | likely |
 | agassi-1975 | popper-1963 | — | extends | Collected papers developing Popperian philosophy with "footnotes to Popper" | likely |
 | miller-2006 | miller-1994 | — | extends | Further essays defending CR; includes "Induction: a problem solved" chapter | likely |
 | miller-2006 | popper-miller-1983 | — | extends | Develops themes from the impossibility proof into broader CR defense | likely |

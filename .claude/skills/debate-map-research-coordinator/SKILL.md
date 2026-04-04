@@ -171,6 +171,11 @@ The map already contains these nodes (do NOT rediscover them):
 ## Source categories to search
 [List specific sources from the categories below, tailored to this assignment]
 
+## Web-native sources
+For any web-native sources discovered (blog posts, forum posts, web pages, tweet
+threads, etc.), include the full URL and note that archiving is required. The
+coordinator will handle archiving after merge.
+
 ## Output format
 Return your results as follows:
 
@@ -225,6 +230,7 @@ Merge all agents' results into the existing map. This is the coordinator's most 
 7. **Insert new edges** into the Edge List.
 8. **Update frontmatter counts.** Recalculate `node_count` and `edge_count`.
 9. **Append search logs** to `shared/resources/search-log.md`.
+10. **Archive web-native sources.** After merging new web-native nodes (blog posts, forum posts, web pages, tweet threads, etc.), archive their content locally to `global-debate-maps/<slug>/archive/<node-id>.md`. Each archive must include three snapshots per README conventions: (1) our snapshot (fetched today), (2) Wayback Machine snapshot nearest to publication date, (3) Wayback most recent snapshot. Set `content_verified` based on whether snapshots match. Update the Resource column to point to the archive file.
 
 ### Conflict resolution hierarchy
 

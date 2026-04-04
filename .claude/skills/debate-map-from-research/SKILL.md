@@ -38,12 +38,13 @@ Save new debate maps to:
    - Dispatch `literature-researcher` for source assessment when a publication's relevance or quality is unclear
    - Dispatch `academic-resource-finder` to locate full texts of discovered publications
 4. **Add discovered publications to the node registry and edges to the edge list.** Record each responds-to relationship with its confidence level (verified, likely, uncertain).
-5. **Backward expansion.** For each node's bibliography, identify cited works that are part of the debate. Add them as prior nodes (use `stub` status if the text has not been obtained).
-6. **Forward expansion.** For each node, search "cited by" to find later responses that are not yet in the map.
-7. **Continue until the discovery frontier is exhausted or scope-bounded.** Prefer depth-first: follow one citation chain deep before broadening to new chains.
-8. **Run `tools/check_debate_map.py`** to validate the map structure, check for dangling edges, missing required fields, and formatting issues.
-9. **Optionally run `tools/render_debate_map.py`** for a Mermaid visualization to inspect the map's structure and identify gaps.
-10. **Update "Leaf Nodes" and "Discovery Frontier" sections** so the map clearly shows where further research is needed.
+5. **Archive web-native sources.** For each web-native node added (blog posts, forum posts, web pages, tweet threads, etc.), archive the content locally to `global-debate-maps/<slug>/archive/<node-id>.md` using WebFetch. Each archive must include three snapshots per the README conventions: (1) our snapshot (fetched today), (2) Wayback Machine snapshot nearest to publication date, (3) Wayback most recent snapshot. Set `content_verified` based on whether our snapshot matches a near-publication Wayback snapshot. Set the Resource column in the Node Registry to point to the archive file.
+6. **Backward expansion.** For each node's bibliography, identify cited works that are part of the debate. Add them as prior nodes (use `stub` status if the text has not been obtained).
+7. **Forward expansion.** For each node, search "cited by" to find later responses that are not yet in the map.
+8. **Continue until the discovery frontier is exhausted or scope-bounded.** Prefer depth-first: follow one citation chain deep before broadening to new chains.
+9. **Run `tools/check_debate_map.py`** to validate the map structure, check for dangling edges, missing required fields, and formatting issues.
+10. **Optionally run `tools/render_debate_map.py`** for a Mermaid visualization to inspect the map's structure and identify gaps.
+11. **Update "Leaf Nodes" and "Discovery Frontier" sections** so the map clearly shows where further research is needed.
 
 ## Rules
 
@@ -57,6 +58,7 @@ Save new debate maps to:
 - Do not fabricate citations. If a publication cannot be verified, mark the node as `stub` and note the uncertainty.
 - Every citation needs enough detail for a reader to locate it: author, year, title, publisher/journal, and page numbers where applicable.
 - Include DOIs, URLs, or other persistent links for every node where available.
+- Archive all web-native sources at the time of adding them. Do not defer archiving — URLs can go dead at any time. Always capture both our own snapshot and Wayback Machine snapshots (nearest-to-publication and most-recent). Flag content as `uncertain` if no near-publication Wayback snapshot exists.
 
 ## Update Behavior
 

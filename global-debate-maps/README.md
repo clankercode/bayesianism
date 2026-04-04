@@ -135,3 +135,53 @@ tools/check_debate_map.py global-debate-maps/<slug>/index.md
 ```
 
 This reports errors and warnings without modifying the file.
+
+## Archiving Web-Native Sources
+
+Web-native sources (blog posts, forum posts, web pages, tweet threads, etc.) are ephemeral and can disappear at any time. All web-native nodes must be archived locally when they are added to a map.
+
+- **Archive location:** `global-debate-maps/<slug>/archive/<node-id>.md`
+- **Resource column:** The Resource column in the Node Registry should point to the archive file (e.g., `archive/smith-2019.md`).
+- **Archive at add time:** Archive the content when adding the node. Do not defer archiving — URLs can go dead at any time.
+
+### Content Verification via Multiple Snapshots
+
+URLs can redirect to changed content. We cannot trust that what we see today is what was originally published. To verify, each archive file should capture up to three snapshots:
+
+1. **Our snapshot** — the content fetched today (always captured)
+2. **Wayback snapshot nearest to publication date** — the closest archived version to when the work was published. This is the ground truth for what the author originally wrote.
+3. **Wayback most recent snapshot** — the latest archived version, to detect if content has been modified since publication.
+
+If the nearest-to-publication and most-recent Wayback snapshots differ, keep both Wayback URLs — the content may have been revised. If no Wayback snapshot exists near the publication date, flag `content_verified: uncertain`.
+
+### Archive File Format
+
+```markdown
+---
+title: "Original Title of the Post"
+source_url: https://example.com/original-url
+snapshot_date: YYYY-MM-DD
+wayback_nearest: https://web.archive.org/web/YYYYMMDD/... (YYYY-MM-DD)
+wayback_recent: https://web.archive.org/web/YYYYMMDD/... (YYYY-MM-DD)
+content_verified: yes | no | uncertain
+notes: "e.g., Wayback nearest and recent snapshots match; content appears unchanged"
+---
+
+[Main text content of the source, converted to markdown]
+```
+
+**`content_verified` values:**
+- `yes` — our snapshot matches a Wayback snapshot near the publication date
+- `no` — content has detectably changed since publication (note what changed)
+- `uncertain` — no Wayback snapshot near publication date; we have today's content but can't confirm it's original
+
+## Finding Dead URLs
+
+When a URL is found to be dead:
+
+1. **Wayback Machine:** `https://web.archive.org/web/<url>`
+2. **Google Cache:** search for `cache:<url>`
+3. **archive.org direct search:** search by URL or title at archive.org
+4. **LessWrong:** posts are rarely deleted but may be renamed; search by title
+5. **curi.us:** check if URL structure changed (the site has been reorganized over time)
+6. **Academic papers:** check DOI resolution, publisher URL changes, or preprint servers (arXiv, PhilSci-Archive, SSRN)

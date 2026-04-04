@@ -83,6 +83,20 @@ Dispatch a subagent to assess which source texts are obtainable:
 3. For freely available items not yet downloaded, list URLs
 4. Prioritize: which texts should be obtained first for edge verification?
 
+5. **Web-native archive audit:** For web-native nodes (types: `blog-post`, `forum-post`, `tweet-thread`, `web-page`):
+   - Verify an archive file exists at `global-debate-maps/<slug>/archive/<node-id>.md`
+   - Check that the archive has all three snapshot references: our snapshot, Wayback nearest-to-publication, and Wayback most-recent
+   - Check `content_verified` field — flag `uncertain` or `no` entries for follow-up
+   - Flag any web-native nodes without local archives as needing immediate archiving
+
+6. **Dead URL recovery:** When URLs are found to be dead, attempt recovery before marking as lost:
+   - **Wayback Machine:** `https://web.archive.org/web/<url>`
+   - **Google Cache:** search for `cache:<url>`
+   - **archive.org direct search:** search by URL or title
+   - **LessWrong:** search by title (posts are rarely deleted but may be renamed)
+   - **curi.us:** check for URL structure changes
+   - **Academic papers:** check DOI resolution, publisher URL changes, or preprint servers
+
 The goal is to identify which edges can be verified now vs. which need text acquisition first.
 
 ### Pass 5: Render and Inspect (mechanical)
