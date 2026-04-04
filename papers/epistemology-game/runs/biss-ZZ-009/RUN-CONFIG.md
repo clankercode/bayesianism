@@ -1,0 +1,24 @@
+# Run Config
+
+- Shortcode: biss-ZZ-009
+- Short prefix: 
+- School: because-i-said-so
+- School abbreviation: biss
+- Started: 2026-04-04T19:46:12+11:00
+- First role: defender
+- Defender: Vesper
+- Defender launcher: groq
+- Defender model: groq120
+- Challenger: Wren
+- Challenger launcher: groq
+- Challenger model: groq120
+- Referee enabled: false
+- Referee: 
+- Referee launcher: 
+- Referee model: 
+- Transcript pattern: <DDD>-epistgame-because-i-said-so.md
+- Transcript is append-only: yes
+- Rewind requires acceptance: yes
+- End requires mutual agreement: yes
+- Temp directory: /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/biss-ZZ-009/tmp
+- Notes: harness smoke groq120

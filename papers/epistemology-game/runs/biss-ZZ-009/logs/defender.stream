@@ -1,0 +1,13 @@
+{"agent_name":"defender","model":"openai/gpt-oss-120b","provider":"groq","role":"defender","seq":1,"timestamp":"2026-04-04T19:46:36.208896059+11:00","type":"turn.stream.start"}
+{"command":"date --rfc-3339=seconds","ts":"2026-04-04T19:46:36.835441643+11:00","type":"tool.bash"}
+{"bytes":517,"path":"runs/biss-ZZ-009/tmp/next_turn.md","ts":"2026-04-04T19:46:37.851596377+11:00","type":"tool.file_write"}
+{"seq":1,"timestamp":"2026-04-04T19:46:38.015968413+11:00","type":"turn.stream.end"}
+{"agent_name":"defender","model":"kimi-for-coding","provider":"kimi-coding","role":"defender","seq":2,"timestamp":"2026-04-04T19:47:17.809503755+11:00","type":"turn.stream.start"}
+{"bytes":695,"path":"runs/biss-ZZ-009/RUN-CONFIG.md","ts":"2026-04-04T19:47:47.720701333+11:00","type":"tool.file_read"}
+{"bytes":19281,"path":"runs/biss-ZZ-009/RULES-SNAPSHOT.md","ts":"2026-04-04T19:47:47.721173955+11:00","type":"tool.file_read"}
+{"bytes":5546,"path":"runs/biss-ZZ-009/defender/LAUNCH-PROMPT.md","ts":"2026-04-04T19:47:47.723619684+11:00","type":"tool.file_read"}
+{"bytes":15,"path":"runs/biss-ZZ-009/defender/kb.md","ts":"2026-04-04T19:47:47.724247072+11:00","type":"tool.file_read"}
+{"bytes":20,"path":"runs/biss-ZZ-009/defender/sources.md","ts":"2026-04-04T19:47:47.724512585+11:00","type":"tool.file_read"}
+{"bytes":508,"path":"runs/biss-ZZ-009/001-epistgame-because-i-said-so.md","ts":"2026-04-04T19:47:47.724745749+11:00","type":"tool.file_read"}
+{"bytes":1908,"path":"runs/biss-ZZ-009/tmp/next_turn.md","ts":"2026-04-04T19:48:35.210319864+11:00","type":"tool.file_write"}
+{"seq":2,"timestamp":"2026-04-04T19:48:54.630020221+11:00","type":"turn.stream.end"}

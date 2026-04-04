@@ -1,0 +1,4 @@
+{"agent_name":"defender","model":"kimi-for-coding","provider":"kimi-coding","role":"defender","seq":1,"timestamp":"2026-04-04T20:12:23.715931674+11:00","type":"turn.stream.start"}
+{"bytes":1718,"path":"runs/biss-KK-004/tmp/next_turn.md","ts":"2026-04-04T20:12:41.031715335+11:00","type":"tool.file_write"}
+{"seq":1,"timestamp":"2026-04-04T20:12:43.592011272+11:00","type":"turn.stream.end"}
+{"path":"/home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/biss-KK-004/001-epistgame-because-i-said-so.md","role":"defender","seq":1,"timestamp":"2026-04-04T20:12:43.593115538+11:00","type":"turn.validation.ok"}

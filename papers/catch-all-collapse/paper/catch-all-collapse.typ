@@ -65,7 +65,7 @@ The need for $H_c$ is not optional. Without it, the sum $ sum  P(E  |  H_j) P(H_
 
 A natural response is to define the catch-all as the negation of the named hypotheses:
 
-$ H_c  equiv   not (H_1  o dot r  H_2  o dot r  dots.c  o dot r  H_n) $
+$ H_c  equiv   not (H_1  or  H_2  or  dots.c  or  H_n) $
 
 This makes ${H_1, ..., H_n, H_c}$ a partition by logical construction, and the sum becomes:
 
@@ -133,19 +133,11 @@ We have argued for three claims:
 
 + *Bayes' theorem requires a partition.* The sum $ sum  P(E  |  H_j) P(H_j) = P(E)$ holds only when the hypotheses are jointly exhaustive. This is a mathematical fact, not a philosophical position.
 
-+ *Scientific reasoning is open-world.* The historically interesting cases of theory choice involve hypothesis spaces that are not exhaustive, because the true theory may not yet have been conceived. The logical partition maneuver (defining $H_c =  not (H_1  o dot r  dots.c  o dot r  H_n)$) does not escape this --- it shifts the problem to assigning $P(E  |  H_c)$.
++ *Scientific reasoning is open-world.* The historically interesting cases of theory choice involve hypothesis spaces that are not exhaustive, because the true theory may not yet have been conceived. The logical partition maneuver (defining $H_c =  not (H_1  or  dots.c  or  H_n)$) does not escape this --- it shifts the problem to assigning $P(E  |  H_c)$.
 
 + *The mismatch is specific to Bayesianism.* Every epistemic framework faces unconceived alternatives, but only frameworks that require quantitative likelihoods for the catch-all are forced to supply a number where no number exists.
 
 We have not yet argued that $P(E  |  H_c)$ is truly unassignable --- that is the business of Section 2. Nor have we shown how much this matters quantitatively --- that is the business of Section 3. What we have done is establish the setup: the catch-all cannot be avoided, and its treatment is where Bayesian epistemology must either provide a principled answer or concede a fundamental limitation.
-
-=== References
-
-- Earman, James (1992). _Bayes or Bust? A Critical Examination of Bayesian Confirmation Theory_. MIT Press.
-- Jaynes, Edwin T. (2003). _Probability Theory: The Logic of Science_. Cambridge University Press.
-- Shimony, Abner (1970). "Scientific Inference." In R. G. Colodny (ed.), _The Nature and Function of Scientific Theories: Essays in Contemporary Science and Philosophy_. University of Pittsburgh Press, pp. 79--172.
-- Stanford, P. K. (2006). _Exceeding Our Grasp: Science, History, and the Problem of Unconceived Alternatives_. Oxford University Press.
-
 
 == 2. The Catch-All Trilemma
 
@@ -226,7 +218,7 @@ There are three versions of this move, and each deserves separate consideration.
 
 ==== C1: The Logical Partition
 
-Define $H_c =  not (H_1  o dot r  dots.c  o dot r  H_n)$. Now ${H_1, ..., H_n, H_c}$ is logically exhaustive by construction. Problem solved?
+Define $H_c =  not (H_1  or  dots.c  or  H_n)$. Now ${H_1, ..., H_n, H_c}$ is logically exhaustive by construction. Problem solved?
 
 No. As Section 1 established, this move is purely syntactic. It guarantees exhaustiveness but does nothing to eliminate the need for $P(E  |  H_c)$. The catch-all hypothesis is still present; it has merely been given a logical definition rather than a substantive one. We still need a likelihood for it, and all the problems of Horn A apply with full force. The logical partition does not dissolve the trilemma -- it restates it using a negation sign.
 
@@ -291,18 +283,6 @@ The point is not that alternatives to Bayesianism are problem-free. The point is
 === 2.5 Looking Ahead
 
 The trilemma establishes that the catch-all problem is not a minor technical inconvenience but a structural feature of Bayesian epistemology in open-world settings. The next section (Section 3) makes this concrete with formal results: the Posterior Indeterminacy Theorem shows that the range of possible posteriors, as $P(E  |  H_c)$ varies, is bounded below by a function of the catch-all prior -- and that this bound implies substantial indeterminacy for any agent with non-negligible humility about unconceived alternatives. The propagation is not small, and it does not wash out with evidence.
-
-=== References
-
-- Jaynes, E. T. (2003). _Probability Theory: The Logic of Science_. Cambridge University Press.
-- Joyce, J. M. (2010). "A Defense of Imprecise Credences in Inference and Decision Making." _Philosophical Perspectives_, 24(1), 281--323. DOI: 10.1111/j.1520-8583.2010.00194.x.
-- Levi, I. (1980). _The Enterprise of Knowledge: An Essay on Knowledge, Credal Probability, and Chance_. MIT Press. ISBN: 978-0-262-12082-1.
-- Shimony, A. (1970). "Scientific Inference." In R. G. Colodny (ed.), _The Nature and Function of Scientific Theories: Essays in Contemporary Science and Philosophy_, pp. 79--172. Pittsburgh: University of Pittsburgh Press.
-- Sober, E. (2008). _Evidence and Evolution: The Logic Behind the Science_. Cambridge University Press.
-// Sprenger (2020) reference removed: the body no longer attributes a specific claim to this paper. If a correct source for sensitivity analysis applied to catch-all likelihoods is found, add it here.
-- Stanford, P. K. (2006). _Exceeding Our Grasp: Science, History, and the Problem of Unconceived Alternatives_. Oxford University Press.
-- Walley, P. (1991). _Statistical Reasoning with Imprecise Probabilities_. London: Chapman and Hall. ISBN: 0-412-28660-5.
-
 
 == 3. Propagation: The Arbitrariness Isn't Small
 
@@ -459,7 +439,7 @@ Moreover, the divergence _increases_ over time. After the first evidence item, t
 
 This directly challenges the most common Bayesian defense of prior sensitivity: that differences in priors are swamped by sufficient evidence (Savage 1954; Edwards, Lindman, and Savage 1963, pp. 193--242). The convergence theorems apply to agents who differ in their priors but agree on the likelihood function. When agents differ in $lambda$ --- a likelihood, not a prior --- the convergence theorems do not apply. There is no theorem guaranteeing that agents with different catch-all likelihoods converge, and the demonstration shows they do not. The "priors wash out" defense is a defense against a different problem.
 
-Unlike a coin whose bias can be estimated from data, $lambda$ is not an empirical parameter. No sequence of observations constrains it, because any observation is consistent with any $lambda  i dot n  [0,1]$. The catch-all says "the true theory is something I haven't thought of," and no amount of evidence tells you what that unconceived theory would predict about the next observation. The divergence between agents with different $lambda$ values is therefore permanent and principled, not a temporary disagreement that evidence could resolve.
+Unlike a coin whose bias can be estimated from data, $lambda$ is not an empirical parameter. No sequence of observations constrains it, because any observation is consistent with any $lambda  in  [0,1]$. The catch-all says "the true theory is something I haven't thought of," and no amount of evidence tells you what that unconceived theory would predict about the next observation. The divergence between agents with different $lambda$ values is therefore permanent and principled, not a temporary disagreement that evidence could resolve.
 
 === 3.9 Honest Assessment
 
@@ -496,15 +476,6 @@ The Posterior Indeterminacy Theorem and its corollaries establish a precise pict
 The catch-all problem is not a rounding error. It produces indeterminacy that affects absolute confidence, catch-all dominance, and calibration --- while leaving relative rankings intact (Corollary 4). The things it _can_ do are sufficient to show that Bayesian inference in open-world settings does not yield the definite posteriors its proponents advertise.
 
 Section 4 examines whether the standard Bayesian defenses --- convergence theorems, subjective coherence, maximum entropy, algorithmic priors, and conditioning on the model class --- can rescue the framework from this result.
-
-=== References
-
-- Earman, J. (1992). _Bayes or Bust? A Critical Examination of Bayesian Confirmation Theory_. MIT Press.
-- Edwards, W., Lindman, H., and Savage, L. J. (1963). "Bayesian Statistical Inference for Psychological Research." _Psychological Review_, 70(3), 193--242. DOI: 10.1037/h0044139.
-- Savage, L. J. (1954). _The Foundations of Statistics_. John Wiley & Sons.
-- Shimony, A. (1970). "Scientific Inference." In R. G. Colodny (ed.), _The Nature and Function of Scientific Theories_, 79--172. Pittsburgh: University of Pittsburgh Press.
-- Stanford, P. K. (2006). _Exceeding Our Grasp: Science, History, and the Problem of Unconceived Alternatives_. Oxford University Press.
-
 
 == 4. Failed Defenses
 
@@ -722,7 +693,7 @@ We recognize that imprecise Bayesianism represents the most sophisticated and ho
 
 ==== The Defense, Steelmanned
 
-A technically sophisticated Bayesian might propose handling the unknown catch-all likelihood within the Bayesian framework itself. The move: treat $lambda = P(E  |  H_c)$ not as a fixed parameter but as a random variable with its own prior distribution --- a _hyperprior_. For instance, place a $"Beta"(alpha, beta)$ distribution on $lambda$ and compute the posterior by marginalizing:
+A technically sophisticated Bayesian might propose handling the unknown catch-all likelihood within the Bayesian framework itself. The move: treat $lambda = P(E  |  H_c)$ not as a fixed parameter but as a random variable with its own prior distribution --- a _hyperprior_. For instance, place a $"B eta"(alpha, b eta)$ distribution on $lambda$ and compute the posterior by marginalizing:
 
 $ P(H_i  |  E) =  integral _0^1 P(H_i  |  E, lambda)   pi(lambda)   d lambda $
 
@@ -734,11 +705,11 @@ Gelman et al. (2013, 3rd ed., Ch. 5) develop hierarchical models extensively; th
 
 The hierarchical Bayes defense is a more sophisticated version of Horn A (assign $P(E  |  H_c)$ a value), but the sophistication does not resolve the underlying problem. It displaces the arbitrariness rather than eliminating it.
 
-*First, the hyperprior on $lambda$ faces the same justification problem as $lambda$ itself.* Why $"Beta"(1, 1)$ (uniform)? Why not $"Beta"(0.5, 0.5)$ (Jeffreys prior)? Why not $"Beta"(2, 5)$ (encoding a mild belief that unconceived hypotheses are poor predictors of the evidence)? Different hyperpriors yield different marginalized posteriors. In standard hierarchical modeling, the hyperprior is constrained by data at the group level --- for instance, a hyperprior on treatment effects is informed by the observed distribution of effects across studies. But there is no analogous data for the catch-all likelihood. There is no population of "catch-all likelihoods from past scientific revolutions" from which to estimate the hyperprior's parameters. The hyperprior is as unconstrained by evidence as the parameter it is supposed to tame.
+*First, the hyperprior on $lambda$ faces the same justification problem as $lambda$ itself.* Why $"B eta"(1, 1)$ (uniform)? Why not $"B eta"(0.5, 0.5)$ (Jeffreys prior)? Why not $"B eta"(2, 5)$ (encoding a mild belief that unconceived hypotheses are poor predictors of the evidence)? Different hyperpriors yield different marginalized posteriors. In standard hierarchical modeling, the hyperprior is constrained by data at the group level --- for instance, a hyperprior on treatment effects is informed by the observed distribution of effects across studies. But there is no analogous data for the catch-all likelihood. There is no population of "catch-all likelihoods from past scientific revolutions" from which to estimate the hyperprior's parameters. The hyperprior is as unconstrained by evidence as the parameter it is supposed to tame.
 
-*Second, the strategy invites an infinite regress.* If the hyperprior $pi(lambda)$ is itself unjustified, the natural Bayesian response is to put a hyper-hyperprior on its parameters --- a prior on $alpha$ and $beta$ --- and marginalize again. But this hyper-hyperprior faces the same challenge. The regress must terminate somewhere in an unjustified distributional choice. At whatever level it terminates, the arbitrariness that the hierarchy was meant to absorb reappears. The regress does not resolve the problem; it postpones it.
+*Second, the strategy invites an infinite regress.* If the hyperprior $pi(lambda)$ is itself unjustified, the natural Bayesian response is to put a hyper-hyperprior on its parameters --- a prior on $alpha$ and $b eta$ --- and marginalize again. But this hyper-hyperprior faces the same challenge. The regress must terminate somewhere in an unjustified distributional choice. At whatever level it terminates, the arbitrariness that the hierarchy was meant to absorb reappears. The regress does not resolve the problem; it postpones it.
 
-*Third, marginalizing over $lambda$ with a given hyperprior produces a weighted average of posteriors --- weighted by the hyperprior.* If the hyperprior is uniform, the marginalized posterior is simply the average of $P(H_i  |  E, lambda)$ over $lambda  i dot n  [0, 1]$. This average is a definite number, but it inherits its definiteness from the hyperprior, not from the evidence or the structure of the problem. Change the hyperprior, and the average changes. The marginalization has converted the _visible_ arbitrariness of choosing $lambda$ into the _hidden_ arbitrariness of choosing $pi(lambda)$. This is a loss of transparency, not a gain of justification.
+*Third, marginalizing over $lambda$ with a given hyperprior produces a weighted average of posteriors --- weighted by the hyperprior.* If the hyperprior is uniform, the marginalized posterior is simply the average of $P(H_i  |  E, lambda)$ over $lambda  in  [0, 1]$. This average is a definite number, but it inherits its definiteness from the hyperprior, not from the evidence or the structure of the problem. Change the hyperprior, and the average changes. The marginalization has converted the _visible_ arbitrariness of choosing $lambda$ into the _hidden_ arbitrariness of choosing $pi(lambda)$. This is a loss of transparency, not a gain of justification.
 
 *Fourth, this is essentially Horn A in distributional clothing.* Horn A's core problem is that assigning a definite value to $P(E  |  H_c)$ is arbitrary because the quantity is structurally inaccessible. The hierarchical move replaces the definite value with a definite distribution --- but a definite distribution over an inaccessible quantity is no more justified than a definite value. The arbitrariness has been spread across a distribution rather than concentrated in a point. This may produce more "reasonable-looking" posteriors (by averaging over the extremes), but the reasonableness is an artifact of the averaging, not a reflection of epistemic access to what unconceived theories predict.
 
@@ -944,44 +915,6 @@ This objection has real force, and we acknowledge it without evasion: *Critical 
 
 We emphasize: the claim is not that CR has solved the decision problem. The claim is that Bayesianism has not solved it either, despite appearances. Indeterminate posteriors yield indeterminate expected utilities. The Bayesian machinery adds formalism but not genuine guidance in open-world settings. The decision problem remains open, and it remains open for everyone. What the catch-all problem uniquely establishes is that Bayesianism's _epistemological_ claims --- its claim to deliver rational degrees of belief --- fail in open-world settings. The decision problem is a separate challenge that does not rescue the epistemology.
 
-=== References
-
-- Berger, J. O. (1985). _Statistical Decision Theory and Bayesian Analysis_, 2nd ed. Springer. ISBN: 978-0-387-96098-2.
-- Bernardo, J. M. (1979). "Reference Posterior Distributions for Bayesian Inference." _Journal of the Royal Statistical Society: Series B (Methodological)_, 41(2), 113--147.
-- Blackwell, D. and Dubins, L. (1962). "Merging of Opinions with Increasing Information." _The Annals of Mathematical Statistics_, 33(3), 882--886. DOI: 10.1214/aoms/1177704456.
-- Box, G. E. P. (1976). "Science and Statistics." _Journal of the American Statistical Association_, 71(356), 791--799. DOI: 10.1080/01621459.1976.10480949.
-- Catoni, O. (2007). _PAC-Bayesian Supervised Classification: The Thermodynamics of Statistical Learning_. IMS Lecture Notes---Monograph Series, Vol. 56. Institute of Mathematical Statistics.
-- Colombo, M. and Seriès, P. (2012). "Bayes in the Brain --- On Bayesian Modelling in Neuroscience." _The British Journal for the Philosophy of Science_, 63(3), 697--723. DOI: 10.1093/bjps/axr043.
-- de Finetti, B. (1937). "La prévision: ses lois logiques, ses sources subjectives." _Annales de l'Institut Henri Poincaré_, 7(1), 1--68.
-- Doob, J. L. (1949). "Application of the Theory of Martingales." In _Le calcul des probabilités et ses applications_ (Lyon, 28 June--3 July 1948), pp. 23--27. CNRS International Colloquia 13. Paris: CNRS.
-- Earman, J. (1992). _Bayes or Bust? A Critical Examination of Bayesian Confirmation Theory_. MIT Press.
-- Ferguson, T. S. (1973). "A Bayesian Analysis of Some Nonparametric Problems." _The Annals of Statistics_, 1(2), 209--230. DOI: 10.1214/aos/1176342360.
-- Friston, K. (2010). "The Free-Energy Principle: A Unified Brain Theory?" _Nature Reviews Neuroscience_, 11(2), 127--138. DOI: 10.1038/nrn2787.
-- Edwards, W., Lindman, H., and Savage, L. J. (1963). "Bayesian Statistical Inference for Psychological Research." _Psychological Review_, 70(3), 193--242. DOI: 10.1037/h0044139.
-- Gelman, A., Carlin, J. B., Stern, H. S., Dunson, D. B., Vehtari, A., and Rubin, D. B. (2013). _Bayesian Data Analysis_, 3rd ed. CRC Press.
-- Gelman, A. and Shalizi, C. R. (2013). "Philosophy and the Practice of Bayesian Statistics." _British Journal of Mathematical and Statistical Psychology_, 66(1), 8--38. DOI: 10.1111/j.2044-8317.2011.02037.x.
-- Howson, C. and Urbach, P. (2006). _Scientific Reasoning: The Bayesian Approach_, 3rd ed. Open Court.
-- Hutter, M. (2005). _Universal Artificial Intelligence: Sequential Decisions Based on Algorithmic Probability_. Springer.
-- Jaynes, E. T. (2003). _Probability Theory: The Logic of Science_. Cambridge University Press.
-- Jeffreys, H. (1961). _Theory of Probability_, 3rd ed. Oxford: Clarendon Press.
-- Joyce, J. M. (2010). "A Defense of Imprecise Credences in Inference and Decision Making." _Philosophical Perspectives_, 24(1), 281--323. DOI: 10.1111/j.1520-8583.2010.00194.x.
-- Knill, D. C. and Pouget, A. (2004). "The Bayesian Brain: The Role of Uncertainty in Neural Coding and Computation." _Trends in Neurosciences_, 27(12), 712--719. DOI: 10.1016/j.tins.2004.10.007.
-- McAllester, D. A. (1999). "PAC-Bayesian Model Averaging." _Proceedings of the Twelfth Annual Conference on Computational Learning Theory (COLT)_, 164--170. ACM.
-- Levi, I. (1980). _The Enterprise of Knowledge: An Essay on Knowledge, Credal Probability, and Chance_. MIT Press. ISBN: 978-0-262-12082-1.
-- Li, M. and Vitányi, P. (2008). _An Introduction to Kolmogorov Complexity and Its Applications_, 3rd ed. Springer.
-- Ramsey, F. P. (1926). "Truth and Probability." Written 1926; published posthumously in R. B. Braithwaite (ed.), _The Foundations of Mathematics and Other Logical Essays_, Ch. VII, pp. 156--198. London: Kegan Paul, Trench, Trubner & Co., 1931.
-- Savage, L. J. (1954). _The Foundations of Statistics_. John Wiley & Sons.
-- Shore, J. E. and Johnson, R. W. (1980). "Axiomatic Derivation of the Principle of Maximum Entropy and the Principle of Minimum Cross-Entropy." _IEEE Transactions on Information Theory_, IT-26(1), 26--37. DOI: 10.1109/TIT.1980.1056144.
-- Royall, R. M. (1997). _Statistical Evidence: A Likelihood Paradigm_. London: Chapman and Hall.
-- Sober, E. (2008). _Evidence and Evolution: The Logic Behind the Science_. Cambridge University Press.
-- Solomonoff, R. J. (1964). "A Formal Theory of Inductive Inference." _Information and Control_, 7: Part I, 7(1), 1--22; Part II, 7(2), 224--254.
-- Szolovits, P. and Pauker, S. G. (1978). "Categorical and Probabilistic Reasoning in Medical Diagnosis." _Artificial Intelligence_, 11(1--2), 115--144.
-- Tetlock, P. E. and Gardner, D. (2015). _Superforecasting: The Art and Science of Prediction_. Crown. ISBN: 978-0-8041-3669-3.
-- van Fraassen, B. C. (1989). _Laws and Symmetry_. Oxford: Clarendon Press.
-- Walley, P. (1991). _Statistical Reasoning with Imprecise Probabilities_. London: Chapman and Hall. ISBN: 0-412-28660-5.
-- Williamson, J. (2010). _In Defence of Objective Bayesianism_. Oxford University Press.
-
-
 == 5. Connections: One Problem, Three Faces
 
 The catch-all problem, the problem of the priors, and the language-dependence of hypothesis-space reformulation are standardly treated as three separate difficulties for Bayesian epistemology. This section argues that they are structurally entangled --- not identical in a strict mathematical sense, but sharing a common structural root: Bayesian inference requires quantitative assignments over an incompletely specified hypothesis space, and there is no principled way to make them. Recognizing this entanglement clarifies the depth of the difficulty -- it is not three problems that might admit three independent solutions, but one underlying impossibility that recurs wherever the Bayesian formalism meets the open world.
@@ -1095,15 +1028,6 @@ We have argued for three claims and gestured toward a fourth:
 + *The three problems share a common structural root.* We do not claim these three problems are the same problem in a strict mathematical sense, but rather that they share a common structural root --- the impossibility of well-defined catch-all parameters --- and that resolving the catch-all problem would resolve all three. Their apparent independence in the literature is an artifact of presentation, not of structure. No solution to any one of them can succeed without simultaneously solving the others, because they all reduce to the same underlying indeterminacy: quantitative assignments over an incompletely specified hypothesis space.
 
 + *This unity has self-undermining implications* for Bayesian epistemology: if the catch-all problem makes posteriors indeterminate, and the priors problem and reformulation problem are the catch-all problem, then the entire Bayesian apparatus for open-world reasoning is indeterminate -- not at the periphery, but at its foundation. Full development of this argument is deferred to future work.
-
-=== References
-
-- Earman, J. (1992). _Bayes or Bust? A Critical Examination of Bayesian Confirmation Theory_. MIT Press.
-- Jaynes, E. T. (2003). _Probability Theory: The Logic of Science_. Cambridge University Press.
-- Popper, K. R. (1963). _Conjectures and Refutations: The Growth of Scientific Knowledge_. London: Routledge and Kegan Paul.
-- Stanford, P. K. (2006). _Exceeding Our Grasp: Science, History, and the Problem of Unconceived Alternatives_. Oxford University Press.
-- van Fraassen, B. C. (1989). _Laws and Symmetry_. Oxford: Clarendon Press. ISBN: 978-0-19-824860-6.
-
 
 == 6. Computational Demonstrations
 
@@ -1263,7 +1187,6 @@ Taken together, the four demonstrations establish:
 
 None of these demonstrations depend on adversarial parameter choices. The scenarios are representative, the code is available for inspection and modification, and the qualitative conclusions are robust across the parameter space. The formal arguments of Sections 2--5 show these results are not accidents of the particular numbers: this is what the indeterminacy looks like, at the scale of probabilities that matter.
 
-
 == 7. Conclusion
 
 === 7.1 The Argument in Summary
@@ -1312,10 +1235,5 @@ Third, the _hypothesis birth_ problem: a Bayesian agent must begin with a single
 
 The aspiration behind Bayesian epistemology is admirable: a single, mathematically precise framework for reasoning under uncertainty. But the aspiration to be "the logic of science" requires handling cases where the true theory has not yet been conceived. And in those cases, the machinery demands a number where no number exists. This is the gap between a consistency constraint and an epistemology, between a statistical tool and a theory of knowledge. Recognizing it clearly is the first step toward frameworks that can handle the open world honestly --- without requiring us to quantify our ignorance of what we have not yet imagined.
 
-=== References
-
-- Deutsch, D. (2011). _The Beginning of Infinity: Explanations That Transform the World_. New York: Viking (Penguin). ISBN: 978-0-670-02275-5.
-- Jaynes, E. T. (2003). _Probability Theory: The Logic of Science_. Cambridge University Press.
-- Popper, K. R. (1963). _Conjectures and Refutations: The Growth of Scientific Knowledge_. London: Routledge and Kegan Paul.
-- Royall, R. M. (1997). _Statistical Evidence: A Likelihood Paradigm_. London: Chapman and Hall.
-- Sober, E. (2008). _Evidence and Evolution: The Logic Behind the Science_. Cambridge University Press.
+#pagebreak(weak: true)
+#bibliography("catch-all-collapse.bib", title: [References], full: true)

@@ -1,0 +1,1 @@
+{"timestamp":"2026-04-04T19:48:27.730987686+11:00","provider":"groq","model":"openai/gpt-oss-120b","turn":1,"call_index":0,"input_tokens":5592,"output_tokens":414,"total_tokens":6006,"cached_input_tokens":0,"cache_creation_input_tokens":0,"duration_ms":1310,"tool_calls":[]}

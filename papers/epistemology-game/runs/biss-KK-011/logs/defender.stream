@@ -1,0 +1,2 @@
+{"agent_name":"defender","model":"kimi-for-coding","provider":"kimi-coding","role":"defender","seq":1,"timestamp":"2026-04-04T20:21:10.911973558+11:00","type":"turn.stream.start"}
+{"role":"defender","seq":1,"timeout_secs":20,"timestamp":"2026-04-04T20:21:30.860201993+11:00","type":"turn.timeout.failed"}

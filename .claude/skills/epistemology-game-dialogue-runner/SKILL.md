@@ -51,7 +51,10 @@ The run root contains:
 - `defender/` — private working area for defender
 - `challenger/` — private working area for challenger
 - `referee/` — private working area for referee, when enabled
-- `logs/` — launcher stdout/stderr logs and pid files
+- `logs/` — launcher stdout/stderr logs, pid files, plus:
+  - `http.port` — web monitor port (written by supervisor)
+  - `{role}.stream` — JSONL streaming events from the built-in harness
+  - `watchdog.log` — supervisor log
 
 Each role directory contains:
 
@@ -133,7 +136,7 @@ Use the `egt` CLI tool (preferred) or the legacy helper scripts:
 
 - `egt create` — create a new run directory with all scaffolding
 - `egt launch <run-dir> [-w]` — launch agents in tmux; `-w` starts a supervisor watchdog
-- `egt supervise <run-dir>` — monitor agents for stalls/crashes, auto-relaunch, trigger referee
+- `egt supervise <run-dir>` — monitor agents for stalls/crashes, auto-relaunch, trigger referee; starts a web monitor by default (URL printed to stderr, port saved to `logs/http.port`). Use `--http-port <N>` for a fixed port, `--no-http` to disable.
 - `egt kill <run-dir> [reason]` — force-end a run cleanly
 - `egt status [run-dir]` — show status of all or one run
 - `egt wait-turn <run-dir>` — wait for next turn file (90s default timeout)
@@ -243,10 +246,11 @@ Using `egt` (preferred):
 
 1. `egt create -S <school> -p opencode -m <model> [-r opencode --rm <ref-model>]`
 2. `egt launch <run-dir> -w` — launches all agents with supervisor watchdog
-3. `egt status` — monitor progress across all runs
-4. supervisor auto-detects stalls, crashes, and referee triggers
-5. `egt kill <run-dir> [reason]` — force-end if needed
-6. if a referee is enabled, ensure `RESULT.json` and `results.csv` are written
+3. open the web monitor URL printed by the supervisor (or read `logs/http.port`) for live monitoring
+4. `egt status` — check progress across all runs from the CLI
+5. supervisor auto-detects stalls, crashes, and referee triggers
+6. `egt kill <run-dir> [reason]` — force-end if needed
+7. if a referee is enabled, ensure `RESULT.json` and `results.csv` are written
 
 Using legacy bash scripts:
 

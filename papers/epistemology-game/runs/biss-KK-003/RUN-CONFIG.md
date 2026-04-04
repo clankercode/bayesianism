@@ -1,0 +1,24 @@
+# Run Config
+
+- Shortcode: biss-KK-003
+- Short prefix: 
+- School: because-i-said-so
+- School abbreviation: biss
+- Started: 2026-04-04T19:59:23+11:00
+- First role: defender
+- Defender: Kaia
+- Defender launcher: builtin:kimi-coding
+- Defender model: kimi
+- Challenger: Lysander
+- Challenger launcher: builtin:kimi-coding
+- Challenger model: kimi
+- Referee enabled: false
+- Referee: 
+- Referee launcher: 
+- Referee model: 
+- Transcript pattern: <DDD>-epistgame-because-i-said-so.md
+- Transcript is append-only: yes
+- Rewind requires acceptance: yes
+- End requires mutual agreement: yes
+- Temp directory: /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/biss-KK-003/tmp
+- Notes: kimi timeout enforcement check

@@ -137,26 +137,6 @@ The two arguments compound each other and connect to the catch-all collapse (Kay
 
 The paper proceeds as follows. Section 2 develops the Gap argument. Section 3 develops the Fragility argument with formal results. Section 4 presents worked examples. Section 5 considers Bayesian defenses. Section 6 connects to the catch-all collapse. Section 7 presents computational demonstrations. Section 8 concludes.
 
-=== References
-
-- Bovens, Luc, and Stephan Hartmann (2003). _Bayesian Epistemology_. Oxford University Press.
-- Feldman, Richard (2009). "Evidentialism, Higher-Order Evidence, and Disagreement." _Episteme_ 6(3): 294--312. DOI: #link("https://doi.org/10.3366/E1742360009000781")[10.3366/E1742360009000781]
-- Fitelson, Branden (2001). "A Bayesian Account of Independent Evidence with Applications." _Philosophy of Science_ 68 (Proceedings): S123--S140. #link("https://philpapers.org/rec/FITABA")[PhilPapers]
-- Earman, John (1992). _Bayes or Bust? A Critical Examination of Bayesian Confirmation Theory_. Cambridge, MA: MIT Press.
-- Gelman, Andrew, and Cosma Rohilla Shalizi (2013). "Philosophy and the Practice of Bayesian Statistics." _British Journal of Mathematical and Statistical Psychology_ 66(1): 8--38. DOI: #link("https://doi.org/10.1111/j.2044-8317.2011.02037.x")[10.1111/j.2044-8317.2011.02037.x]. PMC: #link("https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4476974/")[PMC4476974]
-- Howson, Colin, and Peter Urbach (2006). _Scientific Reasoning: The Bayesian Approach_ (3rd ed.). Chicago: Open Court.
-- Jaynes, E. T. (2003). _Probability Theory: The Logic of Science_. Cambridge: Cambridge University Press.
-- Jones, Nicholaos (2018). "Critical Epistemology for Analysis of Competing Hypotheses." _Intelligence and National Security_ 33(2): 273--289. DOI: #link("https://doi.org/10.1080/02684527.2017.1395948")[10.1080/02684527.2017.1395948]
-- Kelly, Thomas (2010). "Peer Disagreement and Higher Order Evidence." In R. Feldman and T. Warfield (eds.), _Disagreement_. Oxford University Press, pp. 111--174.
-- Novack, Greg (2007). "Does Evidential Variety Depend on How the Evidence Is Described?" _Philosophy of Science_ 74(5): 691--701. #link("https://www.cambridge.org/core/journals/philosophy-of-science/article/abs/does-evidential-variety-depend-on-how-the-evidence-is-described/5EFD8FBAB2D62F44595EFFF96888CDA9")[Cambridge]
-- Pearl, Judea (2009). _Causality: Models, Reasoning, and Inference_ (2nd ed.). Cambridge University Press.
-- Pollock, John L. "Problems for Bayesian Epistemology." Unpublished manuscript (Pollock died in 2009; the paper was never published). #link("https://johnpollock.us/ftp/PAPERS/Problems%20for%20Bayesian%20Epistemology.pdf")[PDF]
-- Stegenga, Jacob (2011). _Multimodal Evidence_. PhD dissertation, University of California, San Diego. #link("https://escholarship.org/uc/item/2x54p2rw")[eScholarship]
-- Stegenga, Jacob, and Tarun Menon (2017). "Robustness and Independent Evidence." _Philosophy of Science_ 84(3): 414--435. DOI: #link("https://doi.org/10.1086/692145")[10.1086/692145]
-- Strevens, Michael (2006). "The Bayesian Approach to the Philosophy of Science." In D. Borchert (ed.), _Encyclopedia of Philosophy_, 2nd ed. Detroit: Macmillan Reference USA. #link("https://strevens.org/research/simplexuality/Bayes.pdf")[PDF]
-- Yudkowsky, Eliezer (2008). "Beautiful Probability." _LessWrong_, January 14, 2008. #link("https://www.lesswrong.com/s/js6nse2CokeER8Rex/p/CwWR8gJHj8hz4HChs")[LessWrong]
-
-
 == 2. The Foundational Incompleteness
 
 The first argument is straightforward. The normative core of Bayesian epistemology --- conditionalization, coherence, Dutch book immunity --- is silent on how observations should be individuated into evidence items. This silence is uncontroversial; practicing Bayesians have always acknowledged that model specification matters. The question of what counts as evidence for Bayesian conditionalization has been raised before --- most directly by Pollock, who argues that Bayesian epistemology faces a fundamental problem about the level at which evidence should be described (Pollock, "Problems for Bayesian Epistemology"). This section develops that observation by examining the total evidence requirement, considering the standard responses, and showing why each fails --- establishing that the gap between what the normative theory prescribes and what correct belief revision requires is not a minor practical nuisance but a foundational feature whose consequences the subsequent sections will quantify.
@@ -177,7 +157,7 @@ But "total evidence" is ambiguous in a way that is rarely acknowledged. Consider
 
 *(c)* Three observations with a specified dependency structure: $E = E_("fever")  and  E_("rash")  and  E_("joint pain")$, with the joint likelihood computed by marginalising over the latent inflammatory marker:
 
-$ P(E_("fever"), E_("rash"), E_("joint pain")  |  H) =  sum _{z  i dot n  {0,1}} P(Z = z  |  H)  product _(i) P(E_i  |  Z = z) $
+$ P(E_("fever"), E_("rash"), E_("joint pain")  |  H) =  sum _{z  in  {0,1}} P(Z = z  |  H)  product _(i) P(E_i  |  Z = z) $
 
 All three approaches "condition on all available evidence" in the sense that none ignores any observation. They differ in how the evidence is _structured_ --- in what counts as a single item and how items relate to each other. The total evidence requirement, as standardly formulated, does not discriminate among them. It says "use everything" but does not say how to parse the everything.
 
@@ -264,24 +244,6 @@ We have argued that Bayesian epistemology, construed as a self-sufficient accoun
 
 We have not yet shown that _getting the individuation wrong_ is catastrophic. The next section argues that the consequences of misindividuation are not merely suboptimal but arbitrarily distorted, and invisible to every internal consistency check the Bayesian framework provides.
 
-=== References
-
-- Bovens, Luc, and Stephan Hartmann (2003). _Bayesian Epistemology_. Oxford University Press.
-- Carnap, Rudolf (1950). _Logical Foundations of Probability_. University of Chicago Press.
-- Earman, James (1992). _Bayes or Bust? A Critical Examination of Bayesian Confirmation Theory_. MIT Press.
-- Fitelson, Branden (2001). "A Bayesian Account of Independent Evidence with Applications." _Philosophy of Science_ 68 (Proceedings): S123--S140. #link("https://philpapers.org/rec/FITABA")[PhilPapers]
-- Glymour, Clark (1980). _Theory and Evidence_. Princeton University Press.
-- Jones, Nicholaos (2018). "Critical Epistemology for Analysis of Competing Hypotheses." _Intelligence and National Security_ 33(2): 273--289. DOI: #link("https://doi.org/10.1080/02684527.2017.1395948")[10.1080/02684527.2017.1395948]
-- Moretti, Luca, and Ken Akiba (2007). "Probabilistic Measures of Coherence and the Problem of Belief Individuation." _Synthese_ 154(1): 73--95. DOI: #link("https://doi.org/10.1007/s11229-005-0193-0")[10.1007/s11229-005-0193-0]
-- Novack, Greg (2007). "Does Evidential Variety Depend on How the Evidence Is Described?" _Philosophy of Science_ 74(5): 691--701. #link("https://www.cambridge.org/core/journals/philosophy-of-science/article/abs/does-evidential-variety-depend-on-how-the-evidence-is-described/5EFD8FBAB2D62F44595EFFF96888CDA9")[Cambridge]
-- Pearl, Judea (2009). _Causality: Models, Reasoning, and Inference_ (2nd ed.). Cambridge University Press.
-- Pollock, John L. "Problems for Bayesian Epistemology." Unpublished manuscript (Pollock died in 2009; the paper was never published). #link("https://johnpollock.us/ftp/PAPERS/Problems%20for%20Bayesian%20Epistemology.pdf")[PDF]
-- Royall, Richard (1997). _Statistical Evidence: A Likelihood Paradigm_. Chapman & Hall/CRC.
-- Spirtes, Peter, Clark Glymour, and Richard Scheines (2000). _Causation, Prediction, and Search_ (2nd ed.). MIT Press.
-- Titelbaum, Michael G. (2022). _Fundamentals of Bayesian Epistemology_, Vols. 1--2. Oxford University Press.
-- Walley, Peter (1991). _Statistical Reasoning with Imprecise Probabilities_. Chapman & Hall.
-
-
 == 3. Unbounded Posterior Divergence
 
 Section 2 established the foundational gap: orthodox precise Bayesian conditionalization requires evidence as input but provides no internal procedure for individuating observations into evidence items. This section makes the gap quantitatively precise. We construct a minimal model in which two agents --- identical in priors, identical in their likelihoods for the named hypothesis, differing only in whether they know the dependency structure among observations --- can diverge in their posteriors by an arbitrarily large amount. The divergence is not a rounding error. It exceeds 95 percentage points in low-base-rate regimes, it grows without bound as observations accumulate, and it is not exposed by the standard internal Bayesian self-consistency checks discussed below.
@@ -299,7 +261,7 @@ The formal results of this section are:
 Consider a binary hypothesis $H$ (true or false) and a sequence of $n$ observations $X_1, ..., X_n$. The observations are generated by a latent common cause $Z$, which is itself influenced by whether $H$ is true. Specifically:
 
 - *Latent cause*: $Z \sim "Bernoulli"(p)$ under $H$, and $Z \sim "Bernoulli"(q)$ under $ not  H$, where $p  !=  q$.
-- *Observations*: Each $X_i = Z  xor  "Bernoulli"(delta)$, where $delta  i dot n  (0, 0.5)$ is a small flip probability and $ xor $ denotes XOR (exclusive or --- the output is 1 if exactly one input is 1). Conditional on $Z$, the observations are independent.
+- *Observations*: Each $X_i = Z  xor  "Bernoulli"(delta)$, where $delta  in  (0, 0.5)$ is a small flip probability and $ xor $ denotes XOR (exclusive or --- the output is 1 if exactly one input is 1). Conditional on $Z$, the observations are independent.
 
 We use the XOR (exclusive or) noise model rather than additive noise because it preserves binary outcomes, keeps the algebra clean, and makes the key quantities (marginal likelihoods, joint likelihoods) expressible in closed form. The qualitative results --- unbounded divergence, undetectability --- do not depend on this specific noise model.
 
@@ -309,7 +271,7 @@ Two agents observe the same data $X = (X_1, ..., X_n)$ and share the same prior 
 
 *Alice* knows the generative structure. She recognises that the observations share a common cause $Z$ and computes the correct joint likelihood by marginalising over $Z$:
 
-$ P(X  |  H)_("Alice") =  sum _{z  i dot n  {0,1}} P(Z = z  |  H)  product _(i=1)^(n) P(X_i  |  Z = z) $
+$ P(X  |  H)_("Alice") =  sum _{z  in  {0,1}} P(Z = z  |  H)  product _(i=1)^(n) P(X_i  |  Z = z) $
 
 For the case where all $n$ observations equal 1 (all-positive), this simplifies to:
 
@@ -329,7 +291,7 @@ Both agents apply Bayes' theorem identically. Both condition on the same observa
 
 === 3.2 The Divergence Theorem
 
-*Theorem (Unbounded Posterior Divergence).* *Let $p > q$ (so $H$ favours $Z = 1$ more than $ not  H$ does), and let $delta  i dot n  (0, 0.5)$. For any target divergence $D  i dot n  (0, 1)$ and any signal-to-noise separation $epsilon.alt > 0$ with $p - q > epsilon.alt$, there exists $N$ such that for all $n > N$:*
+*Theorem (Unbounded Posterior Divergence).* *Let $p > q$ (so $H$ favours $Z = 1$ more than $ not  H$ does), and let $delta  in  (0, 0.5)$. For any target divergence $D  in  (0, 1)$ and any signal-to-noise separation $epsilon.alt > 0$ with $p - q > epsilon.alt$, there exists $N$ such that for all $n > N$:*
 
 $ |P_("Alice")(H  |  X) - P_("Bob")(H  |  X)| > D $
 
@@ -397,7 +359,7 @@ _Proof sketch._ The proof proceeds in three steps. Set $a = 1 - delta$, $b = del
 
 The full proof, including the strictness argument and monotonicity of the gap, is given in the supplementary materials.
 
-_Numerical verification._ The theorem has also been verified computationally across 609,700 parameter configurations with $p + q  >=  1$, $delta  i dot n  (0, 0.5)$, and $n$ up to 500, with zero violations. Every parameter configuration used in this paper's examples has been verified individually.
+_Numerical verification._ The theorem has also been verified computationally across 609,700 parameter configurations with $p + q  >=  1$, $delta  in  (0, 0.5)$, and $n$ up to 500, with zero violations. Every parameter configuration used in this paper's examples has been verified individually.
 
 // Verified numerically: 609,700 configurations with p+q >= 1, delta in (0, 0.5), n up to 500: zero violations. All paper-specific configurations also verified.
 
@@ -411,7 +373,7 @@ We emphasise that properties (i)--(iii) below --- the probability axioms, condit
 
 *Proposition (Undetectability by Standard Self-Consistency Criteria).* _Bob's beliefs at every step of his sequential updating satisfy:_
 
-+ *Probability axioms.* $P_("Bob")(H  |  X)  i dot n  [0, 1]$, and $P_("Bob")(H  |  X) + P_("Bob")( not  H  |  X) = 1$.
++ *Probability axioms.* $P_("Bob")(H  |  X)  in  [0, 1]$, and $P_("Bob")(H  |  X) + P_("Bob")( not  H  |  X) = 1$.
 
 + *Conditionalization.* Each sequential update $P_(n+1)(H) = (P_n(H)  dot  P(X_(n+1)  |  H))/(P_n(H)  dot  P(X_(n+1)  |  H) + P_n( not  H)  dot  P(X_(n+1)  |   not  H))$ is a valid application of Bayes' theorem.
 
@@ -460,16 +422,6 @@ The divergence has a clean information-theoretic characterisation. Alice's effec
 Hurlbert (1984) identified the statistical version of this problem as _pseudoreplication_: treating non-independent observations as independent. He found 27% of ecological studies committed this error. Scariano and Davenport (1987), as reported in Lazic (2010), showed that even modest correlations ($rho = 0.30$) inflated Type I error rates from 5% to 37%. Our contribution is to show that pseudoreplication is a manifestation of a foundational gap in Bayesian epistemology. The statistical fix (use the correct model) begs the epistemological question (how do you know the correct model?).
 
 The information-theoretic perspective also clarifies why the Section 3.4 diagnostic result holds. Coherence is a _synchronic_ property --- it concerns the internal consistency of a probability assignment at a single time. Whether the information content attributed to evidence matches its actual information content is a _diachronic_ and _external_ property that coherence cannot capture.
-
-=== References
-
-- Dawid, A. P. (1982). "The Well-Calibrated Bayesian." _Journal of the American Statistical Association_ 77(379): 605--613. DOI: 10.1080/01621459.1982.10477856.
-- de Finetti, B. (1937). "La prévision: ses lois logiques, ses sources subjectives." _Annales de l'Institut Henri Poincaré_ 7(1): 1--68. English translation in Kyburg & Smokler (eds.), _Studies in Subjective Probability_ (1964).
-- Hurlbert, S. H. (1984). "Pseudoreplication and the Design of Ecological Field Experiments." _Ecological Monographs_ 54(2): 187--211.
-- Lazic, S. E. (2010). "The Problem of Pseudoreplication in Neuroscientific Studies." _BMC Neuroscience_ 11:5. DOI: #link("https://doi.org/10.1186/1471-2202-11-5")[10.1186/1471-2202-11-5]
-- Ramsey, F. P. (1926). "Truth and Probability." In _The Foundations of Mathematics and Other Logical Essays_, ed. R. B. Braithwaite. London: Kegan Paul (1931), pp. 156--198.
-- Scariano, S. M. and Davenport, J. M. (1987). "The Effects of Violations of Independence Assumptions in the One-Way ANOVA." _American Statistician_ 41(2): 123--129. DOI: #link("https://doi.org/10.1080/00031305.1987.10475459")[10.1080/00031305.1987.10475459]
-
 
 == 4. Evidence Individuation in Practice
 
@@ -529,13 +481,6 @@ This case is best read as an interaction between the evidence individuation prob
 The examples progress from cases where the dependency structure can, in principle, be learned from the data (medical diagnosis, news cascades) to cases where the relevant evidential partition is itself theory-laden (gravitational lensing, electromagnetism). In the first group, the individuation problem appears in its cleanest and most directly formalised form. In the second group, the point is more exploratory: correct evidence structure depends on theoretical representation and can interact with unconceived alternatives.
 
 Three patterns emerge. First, the practical examples instantiate the confidence-inflation pattern established analytically in Section 3.3's proved regime and numerically in the examples studied here. Second, in the practical cases, the error is not exposed by the internal criteria discussed in Section 3.4. Third, the historical cases suggest that evidence individuation can interact with catch-all collapse and hypothesis-space fragmentation, a connection developed more explicitly in Section 6.
-
-=== References
-
-- Bikhchandani, S., Hirshleifer, D., and Welch, I. (1992). "A Theory of Fads, Fashion, Custom, and Cultural Change as Informational Cascades." _Journal of Political Economy_ 100(5): 992--1026. DOI: #link("https://doi.org/10.1086/261849")[10.1086/261849]
-- Kaye, Max (2026). "Catch-All Collapse." Manuscript.
-- Walsh, D., Carswell, R.F., and Weymann, R.J. (1979). "0957+561 A, B: Twin Quasistellar Objects or Gravitational Lens?" _Nature_ 279: 381--384. DOI: #link("https://doi.org/10.1038/279381a0")[10.1038/279381a0]
-
 
 == 5. Bayesian Defenses and Why They Fail
 
@@ -643,24 +588,6 @@ Each defense succeeds in a restricted domain. The joint likelihood defense (incl
 
 These restricted domains are precisely the cases where the individuation problem does not arise, or where the solution appeals to resources outside the Bayesian framework. In the cases that matter --- where the correct individuation requires theoretical knowledge the agent does not yet possess --- the defenses presuppose what they need to establish.
 
-=== References
-
-- Bovens, Luc, and Stephan Hartmann (2003). _Bayesian Epistemology_. Oxford University Press.
-- Berger, James O. (1994). "An Overview of Robust Bayesian Analysis." _TEST_ 3(1): 5--124. DOI: #link("https://doi.org/10.1007/BF02562676")[10.1007/BF02562676]
-- Edwards, Ward, Harold Lindman, and Leonard J. Savage (1963). "Bayesian Statistical Inference for Psychological Research." _Psychological Review_ 70(3): 193--242. DOI: #link("https://doi.org/10.1037/h0044139")[10.1037/h0044139]
-- Fitelson, Branden (2001). "A Bayesian Account of Independent Evidence with Applications." _Philosophy of Science_ 68 (Proceedings): S123--S140. DOI: #link("https://doi.org/10.1086/392903")[10.1086/392903]
-- Gelman, Andrew, and Cosma Rohilla Shalizi (2013). "Philosophy and the Practice of Bayesian Statistics." _British Journal of Mathematical and Statistical Psychology_ 66(1): 8--38. DOI: #link("https://doi.org/10.1111/j.2044-8317.2011.02037.x")[10.1111/j.2044-8317.2011.02037.x]. PMC: #link("https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4476974/")[PMC4476974]
-- Howson, Colin, and Peter Urbach (2006). _Scientific Reasoning: The Bayesian Approach_ (3rd ed.). Open Court.
-- Hutter, Marcus (2005). _Universal Artificial Intelligence: Sequential Decisions Based on Algorithmic Probability_. Springer.
-- Jaynes, Edwin T. (2003). _Probability Theory: The Logic of Science_. Cambridge University Press.
-- Kaye, Max (2026). "The Catch-All Collapse." Manuscript.
-- Pearl, Judea (2009). _Causality: Models, Reasoning, and Inference_ (2nd ed.). Cambridge University Press.
-- Savage, Leonard J. (1954). _The Foundations of Statistics_. New York: John Wiley & Sons.
-- Solomonoff, Ray J. (1964). "A Formal Theory of Inductive Inference." _Information and Control_ 7(1): 1--22. DOI: #link("https://doi.org/10.1016/S0019-9958(64")[10.1016/S0019-9958(64)90131-7]90131-7)
-- Stegenga, Jacob, and Tarun Menon (2017). "Robustness and Independent Evidence." _Philosophy of Science_ 84(3): 414--435. DOI: #link("https://doi.org/10.1086/692145")[10.1086/692145]
-- Wheeler, Gregory, and Richard Scheines (2013). "Coherence and Confirmation through Causation." _Mind_ 122(485): 135--170.
-
-
 == 6. Both Inputs Are Underdetermined
 
 Bayes' theorem computes a posterior from two inputs: a hypothesis space ${H_1, ..., H_n, H_c}$ and evidence $E$. The preceding sections have shown that the evidence input is underdetermined --- the posterior depends on how observations are individuated, and the framework provides no internal procedure for individuation. This section connects this result to the catch-all collapse established in Kaye (2026), shows that the two problems compound each other, and draws out the implications.
@@ -734,11 +661,6 @@ The unification interaction illustrates --- through a single but historically im
 
 A brief connection to a further result. Winner reversal --- the phenomenon where expanding the hypothesis space causes the previously leading hypothesis to lose its top position --- shows that the hypothesis-space input can reverse conclusions. Evidence individuation shows that the evidence-space input can also reverse conclusions: reinterpreting what the evidence is (e.g., recognising that ten news reports derive from a single source) can shift the posterior by 19 percentage points (Section 4.2) or 45 percentage points (Demo 2), enough to reverse a diagnostic or policy conclusion. Both sides of Bayes' theorem are subject to conclusion-reversing reinterpretations that the framework cannot adjudicate internally.
 
-=== References
-
-- Kaye, Max (2026). "The Catch-All Collapse." Manuscript.
-
-
 == 7. Computational Demonstrations
 
 The formal arguments in the preceding sections establish that Bayesian posteriors are sensitive to an input --- the individuation of evidence --- that the framework cannot determine. The two demonstrations below make the point in a different register: runnable Python programs that put specific numbers into the machinery and let the output speak. Each setup is representative rather than adversarial. The code is in `demos/` at the root of this paper's directory; running it requires only NumPy and Matplotlib.
@@ -810,7 +732,6 @@ Taken together, the demonstrations establish that the posterior divergence betwe
 
 The paper's 95-percentage-point headline comes from a less representative but still concrete low-base-rate regime rather than from these illustrative demos. With $pi = 0.02$, $p = 0.70$, $q = 0.30$, and $delta = 0.05$, ten correlated positive observations already yield Alice at 4.5% and Bob at 97.5%, a gap of 92.9 percentage points; by fifty observations the gap reaches 95.45 percentage points (Section 3.5). The demos in this section are therefore best read as representative decision-shifting cases, while Section 3.5 supplies the explicit worked instance of the theorem's extreme regime.
 
-
 == 8. Conclusion
 
 === 8.1 The Argument in Summary
@@ -855,15 +776,5 @@ We do not claim that any of these alternatives fully solves the individuation pr
 
 We note this possibility with the same modesty we applied in the companion paper. None of the alternatives mentioned above directly delivers quantitative decision guidance under uncertainty in the way that Bayesian methods do within well-specified models, and developing such guidance remains an open problem across epistemology. But the inability to assign numbers should not be counted as a disadvantage relative to a framework whose numbers are shown to be functions of underdetermined inputs. Every epistemology must face the fact that the world's causal structure is not given in advance. The question is whether a framework can proceed honestly in the face of that ignorance, or whether it papers over the ignorance with numbers that carry an appearance of precision they do not possess.
 
-=== References
-
-- Bishop, C. M. (2013). "Model-Based Machine Learning." _Philosophical Transactions of the Royal Society A_ 371(1984): 20120222. DOI: #link("https://doi.org/10.1098/rsta.2012.0222")[10.1098/rsta.2012.0222]
-- Jaynes, E. T. (2003). _Probability Theory: The Logic of Science_. Cambridge: Cambridge University Press.
-- Joyce, J. M. (2010). "A Defense of Imprecise Credences in Inference and Decision Making." _Philosophical Perspectives_ 24(1): 281--323. DOI: #link("https://doi.org/10.1111/j.1520-8583.2010.00194.x")[10.1111/j.1520-8583.2010.00194.x]
-- Kaye, M. (2026). "The Catch-All Collapse: A Structural Problem for Bayesian Epistemology." Manuscript.
-- Popper, K. R. (1963). _Conjectures and Refutations: The Growth of Scientific Knowledge_. London: Routledge and Kegan Paul.
-- Royall, R. (1997). _Statistical Evidence: A Likelihood Paradigm_. London: Chapman & Hall.
-- Walley, P. (1991). _Statistical Reasoning with Imprecise Probabilities_. London: Chapman & Hall.
-
-#line(length: 100%)
-*Supplementary materials note.* Supplementary materials including additional examples (correlated datasets, LIGO, dark matter, wave-particle duality), additional computational demonstrations (news cascade, correlation sensitivity), and all verification code are available in the paper's repository.
+#pagebreak(weak: true)
+#bibliography("evidence-individuation.bib", title: [References], full: true)

@@ -226,7 +226,10 @@ fn build_canonical_turn(
         .ok_or_else(|| anyhow!("SHORTCODE not set in RUN-CONFIG.env"))?
         .to_string();
 
-    let timestamp = normalize_timestamp(mapping.get(Value::String("timestamp".to_string())));
+    let timestamp = normalize_timestamp(
+        mapping.get(Value::String("timestamp".to_string())),
+        request.speaker_launcher,
+    );
     let replying_to = normalize_replying_to(mapping.get(Value::String("replying_to".to_string())))?;
     let type_ = normalize_type(mapping, request, replying_to)?;
     let next_role = normalize_next_role(mapping, request)?;
@@ -301,7 +304,10 @@ fn string_like(value: &Value) -> Option<String> {
     }
 }
 
-fn normalize_timestamp(value: Option<&Value>) -> String {
+fn normalize_timestamp(value: Option<&Value>, speaker_launcher: &str) -> String {
+    if speaker_launcher == "builtin" {
+        return Local::now().format("%Y-%m-%dT%H:%M:%S%:z").to_string();
+    }
     if let Some(Value::String(raw)) = value {
         if DateTime::parse_from_rfc3339(raw).is_ok() {
             return raw.clone();
@@ -759,6 +765,7 @@ Body text.
         assert!(normalized.contains("result_status: running"));
         assert!(normalized.contains("replying_to: 1"));
         assert!(normalized.contains("Body text."));
+        assert!(!normalized.contains("timestamp: 2026-04-04T04:34:00+11:00"));
     }
 
     #[test]

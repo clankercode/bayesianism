@@ -99,6 +99,6 @@ So Section 3 establishes the computational premise for the rest of the paper. Co
 - Dagum, P., & Luby, M. (1997). "An Optimal Approximation Algorithm for Bayesian Inference." *Artificial Intelligence*, 93(1-2), 1-27. https://doi.org/10.1016/S0004-3702(97)00013-1
 - Kwisthout, J., Wareham, T., & van Rooij, I. (2011). "Bayesian Intractability Is Not an Ailment That Approximation Can Cure." *Cognitive Science*, 35(5), 779-784. https://doi.org/10.1111/j.1551-6709.2011.01182.x
 - Roth, D. (1993). "On the Hardness of Approximate Reasoning." In *Proceedings of the 13th International Joint Conference on Artificial Intelligence* (pp. 613-618). URL: https://www.ijcai.org/Proceedings/93-1/Papers/086.pdf
-- Thorstad, David (2025). "The Complexity-Coherence Trade-Off in Cognition." *Mind* 134(534): 422--457. DOI: [10.1093/mind/fzae012](https://doi.org/10.1093/mind/fzae012)
 - Roth, D. (1996). "On the Hardness of Approximate Reasoning." *Artificial Intelligence*, 82(1-2), 273-302. https://doi.org/10.1016/0004-3702(94)00092-1
 - Spielman, D. A., & Teng, S.-H. (2004). "Smoothed Analysis of Algorithms: Why the Simplex Algorithm Usually Takes Polynomial Time." *Journal of the ACM*, 51(3), 385-463. https://doi.org/10.1145/990308.990310
+- Thorstad, David (2025). "The Complexity-Coherence Trade-Off in Cognition." *Mind* 134(534): 422--457. DOI: [10.1093/mind/fzae012](https://doi.org/10.1093/mind/fzae012)

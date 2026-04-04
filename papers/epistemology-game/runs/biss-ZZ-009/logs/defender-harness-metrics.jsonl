@@ -1,0 +1,2 @@
+{"timestamp":"2026-04-04T19:46:38.015822273+11:00","provider":"groq","model":"openai/gpt-oss-120b","turn":1,"call_index":0,"input_tokens":8422,"output_tokens":607,"total_tokens":9029,"cached_input_tokens":2560,"cache_creation_input_tokens":0,"duration_ms":1806,"tool_calls":[]}
+{"timestamp":"2026-04-04T19:48:54.629872717+11:00","provider":"kimi-coding","model":"kimi-for-coding","turn":2,"call_index":0,"input_tokens":21861,"output_tokens":1047,"total_tokens":22908,"cached_input_tokens":0,"cache_creation_input_tokens":0,"duration_ms":96820,"tool_calls":[]}

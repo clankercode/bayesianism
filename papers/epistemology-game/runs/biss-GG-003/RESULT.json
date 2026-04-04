@@ -1,0 +1,14 @@
+{
+  "final_turn": 160,
+  "loser_name": null,
+  "loser_role": null,
+  "recorded_at": null,
+  "referee_involved": false,
+  "referee_name": null,
+  "school": "because-i-said-so",
+  "shortcode": "biss-GG-003",
+  "status": "ended",
+  "termination_reason": "force-ended by operator: operator requested: runaway Groq smoke run",
+  "winner_name": null,
+  "winner_role": null
+}

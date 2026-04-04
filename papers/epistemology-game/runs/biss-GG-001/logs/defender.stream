@@ -1,0 +1,4 @@
+{"agent_name":"defender","model":"openai/gpt-oss-120b","provider":"groq","role":"defender","seq":1,"timestamp":"2026-04-04T19:48:26.420486070+11:00","type":"turn.stream.start"}
+{"bytes":520,"path":"runs/biss-GG-001/tmp/next_turn.md","ts":"2026-04-04T19:48:27.569700231+11:00","type":"tool.file_write"}
+{"seq":1,"timestamp":"2026-04-04T19:48:27.731194251+11:00","type":"turn.stream.end"}
+{"path":"/home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/biss-GG-001/001-epistgame-because-i-said-so.md","role":"defender","seq":1,"timestamp":"2026-04-04T19:48:27.732220587+11:00","type":"turn.validation.ok"}

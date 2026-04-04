@@ -1,0 +1,28 @@
+{"agent_name":"defender","model":"openai/gpt-oss-120b","provider":"groq","role":"defender","seq":1,"timestamp":"2026-04-04T20:58:37.520387150+11:00","type":"turn.stream.start"}
+{"bytes":2570,"path":"runs/biss-GG-005/tmp/next_turn.md","ts":"2026-04-04T20:58:39.668650109+11:00","type":"tool.file_write"}
+{"seq":1,"timestamp":"2026-04-04T20:58:39.809262854+11:00","type":"turn.stream.end"}
+{"path":"/home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/biss-GG-005/001-epistgame-because-i-said-so.md","role":"defender","seq":1,"timestamp":"2026-04-04T20:58:39.809956745+11:00","type":"turn.validation.ok"}
+{"agent_name":"defender","model":"openai/gpt-oss-120b","provider":"groq","role":"defender","seq":3,"timestamp":"2026-04-04T20:58:58.668811220+11:00","type":"turn.stream.start"}
+{"bytes":3316,"path":"runs/biss-GG-005/tmp/next_turn.md","ts":"2026-04-04T20:59:01.050617316+11:00","type":"tool.file_write"}
+{"seq":3,"timestamp":"2026-04-04T20:59:01.252027665+11:00","type":"turn.stream.end"}
+{"attempt":1,"error":"Expected turn path already exists (/home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/biss-GG-005/003-epistgame-because-i-said-so.md). Candidate quarantined to /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/biss-GG-005/invalid/20260404T205901252-next_turn.md","role":"defender","seq":3,"timestamp":"2026-04-04T20:59:01.252980754+11:00","type":"turn.validation.failed"}
+{"agent_name":"defender","model":"openai/gpt-oss-120b","provider":"groq","role":"defender","seq":4,"timestamp":"2026-04-04T20:59:01.313299611+11:00","type":"turn.stream.start"}
+{"bytes":3654,"path":"runs/biss-GG-005/tmp/next_turn.md","ts":"2026-04-04T20:59:03.660193519+11:00","type":"tool.file_write"}
+{"seq":4,"timestamp":"2026-04-04T20:59:04.168638991+11:00","type":"turn.stream.end"}
+{"attempt":2,"error":"Expected turn path already exists (/home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/biss-GG-005/003-epistgame-because-i-said-so.md). Candidate quarantined to /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/biss-GG-005/invalid/20260404T205904169-next_turn.md","role":"defender","seq":3,"timestamp":"2026-04-04T20:59:04.169378942+11:00","type":"turn.validation.failed"}
+{"agent_name":"defender","model":"openai/gpt-oss-120b","provider":"groq","role":"defender","seq":4,"timestamp":"2026-04-04T20:59:04.232564228+11:00","type":"turn.stream.start"}
+{"bytes":2859,"path":"runs/biss-GG-005/tmp/next_turn.md","ts":"2026-04-04T20:59:06.128062856+11:00","type":"tool.file_write"}
+{"seq":4,"timestamp":"2026-04-04T20:59:06.605355163+11:00","type":"turn.stream.end"}
+{"attempt":3,"error":"Expected turn path already exists (/home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/biss-GG-005/003-epistgame-because-i-said-so.md). Candidate quarantined to /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/biss-GG-005/invalid/20260404T205906606-next_turn.md","role":"defender","seq":3,"timestamp":"2026-04-04T20:59:06.606191998+11:00","type":"turn.validation.failed"}
+{"agent_name":"defender","model":"openai/gpt-oss-120b","provider":"groq","role":"defender","seq":4,"timestamp":"2026-04-04T20:59:06.671328222+11:00","type":"turn.stream.start"}
+{"bytes":2850,"path":"runs/biss-GG-005/tmp/next_turn.md","ts":"2026-04-04T20:59:08.649779043+11:00","type":"tool.file_write"}
+{"seq":4,"timestamp":"2026-04-04T20:59:08.763144632+11:00","type":"turn.stream.end"}
+{"attempt":4,"error":"Expected turn path already exists (/home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/biss-GG-005/003-epistgame-because-i-said-so.md). Candidate quarantined to /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/biss-GG-005/invalid/20260404T205908764-next_turn.md","role":"defender","seq":3,"timestamp":"2026-04-04T20:59:08.764127053+11:00","type":"turn.validation.failed"}
+{"agent_name":"defender","model":"openai/gpt-oss-120b","provider":"groq","role":"defender","seq":4,"timestamp":"2026-04-04T20:59:08.823756058+11:00","type":"turn.stream.start"}
+{"bytes":3101,"path":"runs/biss-GG-005/tmp/next_turn.md","ts":"2026-04-04T20:59:10.919321284+11:00","type":"tool.file_write"}
+{"seq":4,"timestamp":"2026-04-04T20:59:11.366401201+11:00","type":"turn.stream.end"}
+{"attempt":5,"error":"Expected turn path already exists (/home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/biss-GG-005/003-epistgame-because-i-said-so.md). Candidate quarantined to /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/biss-GG-005/invalid/20260404T205911367-next_turn.md","role":"defender","seq":3,"timestamp":"2026-04-04T20:59:11.367391883+11:00","type":"turn.validation.failed"}
+{"agent_name":"defender","model":"openai/gpt-oss-120b","provider":"groq","role":"defender","seq":4,"timestamp":"2026-04-04T20:59:18.500539362+11:00","type":"turn.stream.start"}
+{"bytes":2937,"path":"runs/biss-GG-005/tmp/next_turn.md","ts":"2026-04-04T20:59:21.004922136+11:00","type":"tool.file_write"}
+{"seq":4,"timestamp":"2026-04-04T20:59:21.106632880+11:00","type":"turn.stream.end"}
+{"path":"/home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/biss-GG-005/004-epistgame-because-i-said-so.md","role":"defender","seq":4,"timestamp":"2026-04-04T20:59:21.107316246+11:00","type":"turn.validation.ok"}

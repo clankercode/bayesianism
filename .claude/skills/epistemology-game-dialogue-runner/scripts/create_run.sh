@@ -353,6 +353,10 @@ Transcript protocol:
 
 Turn order:
 - First role: $first_role
+- If you are the first role ($first_role), write turn 001 immediately after reading the startup files.
+- If you are NOT the first role, you MUST wait for turn 001 to appear before writing anything. Call:
+  \`$scripts_root/wait_for_new_turn.sh $run_dir $school 000 240\`
+  and only write your turn after this returns successfully.
 - Start by saying hi and announcing your name in your first turn.
 
 Waiting:
@@ -426,6 +430,10 @@ Transcript protocol:
 
 Turn order:
 - First role: $first_role
+- If you are the first role ($first_role), write turn 001 immediately after reading the startup files.
+- If you are NOT the first role, you MUST wait for turn 001 to appear before writing anything. Call:
+  \`$scripts_root/wait_for_new_turn.sh $run_dir $school 000 240\`
+  and only write your turn after this returns successfully.
 - Start by saying hi and announcing your name in your first turn.
 
 Waiting:

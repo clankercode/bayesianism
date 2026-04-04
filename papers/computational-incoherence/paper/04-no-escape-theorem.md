@@ -70,11 +70,11 @@ This is a deliberately modest notion. It does not require exact computation of t
 
 **Definition 4.3 (Polynomial-time computability).** $U$ is **polynomial-time computable** iff there exists a polynomial $p$ such that, for every well-formed input $(D,E,\varphi)$, the value $U(D,E,\varphi)$ is returned in time at most $p(|D|+|E|+|\varphi|)$.
 
-Two clarifications matter here.
+Three clarifications matter here.
 
 First, the benchmark is worst-case polynomial time over an unrestricted class. That is the right benchmark for a theory advertised as a universal epistemology. A defender is free to say that real science often lives in tractable subclasses. I agree. But that is already a retreat from universality, not a refutation of the theorem.
 
-Second, Definition 4.3 specifies deterministic polynomial time, but allowing randomization (BPP computation) does not change the result. The Dagum and Luby (1993) NP-hardness result for approximate inference already covers randomized algorithms, since NP-hardness is a lower bound that applies regardless of whether the algorithm is deterministic or randomized (unless BPP = NP, which is not a standard assumption). The theorem therefore holds for randomized updaters as well.
+Second, Definition 4.3 specifies deterministic polynomial time, but allowing randomization (BPP computation) does not change the result. The Dagum and Luby (1993) NP-hardness result for approximate inference already covers randomized algorithms, since NP-hardness is a lower bound that applies regardless of whether the algorithm is deterministic or randomized (unless `BPP = NP`, which is not a standard assumption). The theorem therefore holds for randomized updaters as well.
 
 Third, responsiveness is defined in threshold form because a weaker condition such as "sometimes changes its mind" makes the theorem false, while a stronger condition such as "returns exact posteriors everywhere" would reduce the theorem to a mere restatement of the existing hardness results. The point of Definition 4.2 is to capture the minimum non-vacuous sense in which an updater tracks evidential significance.
 
@@ -214,7 +214,7 @@ This objection is correct as far as it goes, and the section should concede it o
 
 Once the defender restricts the domain to bounded treewidth, bounded hypothesis spaces, well-behaved likelihood ratios, or some other tractable subclass, the impossibility result no longer applies. But the price of that move is exactly the abandonment of universality and self-sufficiency. The Bayesian norms themselves do not tell the agent when the world is kind enough for those restrictions to hold, how to discover the relevant structure, or how to verify that she remains inside the tractable regime. Those are extra-Bayesian constraints on the environment or on the representation. They rescue Bayesian modeling, but they do not rescue Bayesianism as a universal epistemology for bounded agents.
 
-### Section Conclusion
+### 4.8 Section Conclusion
 
 The result of this section is therefore a constrained but substantial impossibility theorem. Over unrestricted logically complex inputs, no polynomial-time updater can guarantee exact global coherence while remaining substantively responsive to evidence. If one keeps coherence and computability, the surviving procedures are degenerate with respect to evidential significance. If one keeps responsiveness and computability, global coherence is lost somewhere, and with it the standard Dutch-book immunity that probabilism was supposed to secure. If one keeps coherence and responsiveness together, one has simply returned to the ideal Bayesian updater and thereby inherited the known intractability of exact and robust approximate inference.
 

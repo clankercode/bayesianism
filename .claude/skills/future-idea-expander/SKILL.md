@@ -17,6 +17,15 @@ You are a **collaborative thinking partner**, not an interrogator. Help the user
 
 ## Process
 
+### 0. Save Raw Request
+
+**Before doing anything else**, save the user's verbatim request text to a file:
+- Path: `future-ideas/raw-requests/<short-slug>-<YYYY-MM-DD>.txt`
+- Include an ISO 8601 datetime header line (with timezone), then the exact user text — no editing, no cleanup
+- Create the `future-ideas/raw-requests/` directory if it doesn't exist
+
+This preserves the original idea in the user's own words for future reference.
+
 ### 1. Understand the Seed Idea
 
 Read whatever the user has provided. Form an initial understanding. Summarize it back to the user in 2-3 sentences to confirm you have the gist.

@@ -1,0 +1,24 @@
+# Run Config
+
+- Shortcode: biss-ZZ-013
+- Short prefix: biss-ZZ
+- School: because-i-said-so
+- School abbreviation: biss
+- Started: 2026-04-04T20:19:28+11:00
+- First role: defender
+- Defender: Gregor
+- Defender launcher: builtin:zai-anthropic
+- Defender model: glm5t
+- Challenger: Hadrian
+- Challenger launcher: builtin:zai-anthropic
+- Challenger model: glm5t
+- Referee enabled: false
+- Referee: 
+- Referee launcher: 
+- Referee model: 
+- Transcript pattern: <DDD>-epistgame-because-i-said-so.md
+- Transcript is append-only: yes
+- Rewind requires acceptance: yes
+- End requires mutual agreement: yes
+- Temp directory: /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/biss-ZZ-013/tmp
+- Notes: glm5t smoke after prompt sanitize

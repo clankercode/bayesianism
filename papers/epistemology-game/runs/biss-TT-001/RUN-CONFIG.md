@@ -1,0 +1,24 @@
+# Run Config
+
+- Shortcode: biss-TT-001
+- Short prefix: biss-TT
+- School: because-i-said-so
+- School abbreviation: biss
+- Started: 2026-04-04T20:02:41+11:00
+- First role: defender
+- Defender: Nolan
+- Defender launcher: builtin:groq
+- Defender model: groq120
+- Challenger: Octavia
+- Challenger launcher: builtin:groq
+- Challenger model: groq120
+- Referee enabled: false
+- Referee: 
+- Referee launcher: 
+- Referee model: 
+- Transcript pattern: <DDD>-epistgame-because-i-said-so.md
+- Transcript is append-only: yes
+- Rewind requires acceptance: yes
+- End requires mutual agreement: yes
+- Temp directory: /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/biss-TT-001/tmp
+- Notes: shortcode prefix allocator smoke
