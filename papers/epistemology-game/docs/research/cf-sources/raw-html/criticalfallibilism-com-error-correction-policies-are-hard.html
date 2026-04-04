@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en" class="auto-color">
+<head>
+
+    <title>Error Correction Policies Are Hard</title>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <link rel="preload" as="style" href="/assets/built/screen.css?v=de26e5d546" />
+    <link rel="preload" as="script" href="/assets/built/casper.js?v=de26e5d546" />
+
+    <link rel="stylesheet" type="text/css" href="/assets/built/screen.css?v=de26e5d546" />
+    <link rel="stylesheet" type="text/css" href="/assets/css/curi.css?v=de26e5d546" />
+
+    <meta name="description" content="Not everyone should have a public debate policy now.">
+    <link rel="icon" href="https://criticalfallibilism.com/content/images/size/w256h256/2022/05/smaller-favicon.png" type="image/png">
+    <link rel="canonical" href="https://criticalfallibilism.com/error-correction-policies-are-hard/">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    
+    <meta property="og:site_name" content="Critical Fallibilism">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Error Correction Policies Are Hard">
+    <meta property="og:description" content="Not everyone should have a public debate policy now.">
+    <meta property="og:url" content="https://criticalfallibilism.com/error-correction-policies-are-hard/">
+    <meta property="og:image" content="https://static.ghost.org/v4.0.0/images/publication-cover.jpg">
+    <meta property="article:published_time" content="2025-05-06T16:07:18.000Z">
+    <meta property="article:modified_time" content="2025-05-06T16:07:18.000Z">
+    <meta property="article:tag" content="Research">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Error Correction Policies Are Hard">
+    <meta name="twitter:description" content="Not everyone should have a public debate policy now.">
+    <meta name="twitter:url" content="https://criticalfallibilism.com/error-correction-policies-are-hard/">
+    <meta name="twitter:image" content="https://static.ghost.org/v4.0.0/images/publication-cover.jpg">
+    <meta name="twitter:label1" content="Written by">
+    <meta name="twitter:data1" content="Elliot Temple">
+    <meta name="twitter:label2" content="Filed under">
+    <meta name="twitter:data2" content="Research">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="482">
+    
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Critical Fallibilism",
+        "url": "https://criticalfallibilism.com/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://criticalfallibilism.com/content/images/size/w256h256/2022/05/smaller-favicon.png",
+            "width": 60,
+            "height": 60
+        }
+    },
+    "author": {
+        "@type": "Person",
+        "name": "Elliot Temple",
+        "image": {
+            "@type": "ImageObject",
+            "url": "https://criticalfallibilism.com/content/images/2021/05/Red-Blank-Icon-512x512.png",
+            "width": 512,
+            "height": 512
+        },
+        "url": "https://criticalfallibilism.com/author/elliot/",
+        "sameAs": [
+            "https://www.elliottemple.com"
+        ]
+    },
+    "headline": "Error Correction Policies Are Hard",
+    "url": "https://criticalfallibilism.com/error-correction-policies-are-hard/",
+    "datePublished": "2025-05-06T16:07:18.000Z",
+    "dateModified": "2025-05-06T16:07:18.000Z",
+    "keywords": "Research",
+    "description": "Not everyone should have a public debate policy now.",
+    "mainEntityOfPage": "https://criticalfallibilism.com/error-correction-policies-are-hard/"
+}
+    </script>
+
+    <meta name="generator" content="Ghost 6.26">
+    <link rel="alternate" type="application/rss+xml" title="Critical Fallibilism" href="https://criticalfallibilism.com/posts/rss/">
+    <script defer src="https://cdn.jsdelivr.net/ghost/portal@~2.67/umd/portal.min.js" data-i18n="true" data-ghost="https://criticalfallibilism.com/" data-key="2269946424561b8cd17cda366c" data-api="https://criticalfallibilism.com/ghost/api/content/" data-locale="en" crossorigin="anonymous"></script><style id="gh-members-styles">.gh-post-upgrade-cta-content,
+.gh-post-upgrade-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    text-align: center;
+    width: 100%;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.gh-post-upgrade-cta-content {
+    border-radius: 8px;
+    padding: 40px 4vw;
+}
+
+.gh-post-upgrade-cta h2 {
+    color: #ffffff;
+    font-size: 28px;
+    letter-spacing: -0.2px;
+    margin: 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta p {
+    margin: 20px 0 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta small {
+    font-size: 16px;
+    letter-spacing: -0.2px;
+}
+
+.gh-post-upgrade-cta a {
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: 500;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a:hover {
+    color: #ffffff;
+    opacity: 0.8;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a.gh-btn {
+    display: block;
+    background: #ffffff;
+    text-decoration: none;
+    margin: 28px 0 0;
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.gh-post-upgrade-cta a.gh-btn:hover {
+    opacity: 0.92;
+}</style><script async src="https://js.stripe.com/v3/"></script>
+    <script defer src="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/sodo-search.min.js" data-key="2269946424561b8cd17cda366c" data-styles="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/main.css" data-sodo-search="https://criticalfallibilism.com/" data-locale="en" crossorigin="anonymous"></script>
+    
+    <link href="https://criticalfallibilism.com/webmentions/receive/" rel="webmention">
+    <script defer src="/public/cards.min.js?v=de26e5d546"></script><style>:root {--ghost-accent-color: #FF1A75;}</style>
+    <link rel="stylesheet" type="text/css" href="/public/cards.min.css?v=de26e5d546">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+</head>
+<body class="post-template tag-research tag-toc is-head-left-logo has-cover">
+<div class="viewport">
+
+    <header id="gh-head" class="gh-head outer">
+        <div class="gh-head-inner inner">
+            <div class="gh-head-brand">
+                <a class="gh-head-logo no-image" href="https://criticalfallibilism.com">
+                        Critical Fallibilism
+                </a>
+                <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                <button class="gh-burger" aria-label="Main Menu"></button>
+            </div>
+
+            <nav class="gh-head-menu">
+                <ul class="nav">
+    <li class="nav-about"><a href="https://criticalfallibilism.com/about/">About</a></li>
+    <li class="nav-discuss"><a href="https://criticalfallibilism.com/discuss/">Discuss</a></li>
+    <li class="nav-youtube"><a href="https://www.youtube.com/channel/UCboFQkqYkUW9Rdnvjbwyepg">YouTube</a></li>
+</ul>
+
+            </nav>
+
+            <div class="gh-head-actions">
+                    <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                    <div class="gh-head-members">
+                                <a class="gh-head-link" href="#/portal/signin" data-portal="signin">Sign in</a>
+                                <a class="gh-head-button" href="#/portal/signup" data-portal="signup">Subscribe</a>
+                    </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="site-content">
+        
+
+
+
+<main id="site-main" class="site-main">
+<article class="article post tag-research tag-toc no-image ">
+
+    <header class="article-header gh-canvas">
+
+        <div class="article-tag post-card-tags">
+                <span class="post-card-primary-tag">
+                    <a href="/tag/research/">Research</a>
+                </span>
+        </div>
+
+        <h1 class="article-title">Error Correction Policies Are Hard</h1>
+
+            <p class="article-excerpt">Not everyone should have a public debate policy now.</p>
+
+        <div class="article-byline">
+        <section class="article-byline-content">
+
+            <ul class="author-list instapaper_ignore">
+                <li class="author-list-item">
+                    <a href="/author/elliot/" class="author-avatar" aria-label="Read more of Elliot Temple">
+                        <img class="author-profile-image" src="/content/images/size/w100/2021/05/Red-Blank-Icon-512x512.png" alt="Elliot Temple" />
+                    </a>
+                </li>
+            </ul>
+
+            <div class="article-byline-meta">
+                <h4 class="author-name"><a href="/author/elliot/">Elliot Temple</a></h4>
+                <div class="byline-meta-content">
+                    <time class="byline-meta-date" datetime="2025-05-06">06 May 2025</time>
+                        <span class="byline-reading-time"><span class="bull">&bull;</span> 20 min read</span>
+                </div>
+            </div>
+
+        </section>
+        </div>
+
+
+    </header>
+
+    <section class="gh-content gh-canvas">
+	
+	
+	
+        <div id="toc">
+            <p class="toc-title">Table of Contents</p>
+            <aside class="toc">
+            </aside>
+        </div>
+	
+	
+	
+        <p>Public, transparent error correction policies (a.k.a. <a href="https://criticalfallibilism.com/rationality-policies/">rationality policies</a>, <a href="https://curi.us/2068-my-paths-forward-policy">paths forward policies</a> or <a href="https://www.elliottemple.com/debate-policy">debate policies</a>), involving being open to debate and critical discussion, are <em>hard</em>. The basic point of them is that if someone knows you're mistaken about something and is willing to tell you, you shouldn't ignore them and stay wrong (as people often do).</p><p>This article assumes prior familiarity with error correction and debate policies. For additional context beyond the above links, you may want to read <a href="https://criticalfallibilism.com/my-experience-with-my-debate-policy/">My Experience with My Debate Policy</a>, <a href="https://criticalfallibilism.com/paths-forward-to-correct-errors/">Paths Forward to Correct Errors</a>, <a href="https://www.elliottemple.com/essays/using-intellectual-processes-to-combat-bias">Using Intellectual Processes to Combat Bias</a>, and some articles that these articles link.</p><p>You should expect that you're wrong about a lot of issues. People are fallible and flawed, and human knowledge&nbsp;in general could advance much further.</p><p>You should expect that some people could tell you a lot of your errors if you got enough attention and they wanted to tell you. There are presumably some people out there who are smarter than you, who've read more books, who've got more education than you, and so on. And there are a lot of people who know a ton about one thing. Even some people who know much less than you overall will be able to correct you about something because they'll pick the one topic they're really good at to bring up. Even if you're right more than them&nbsp;overall, they will selectively bring up what they're best at and most confident about. And that's the expected, desired outcome, not some sort of unfair trick! And it can happen repeatedly. You'll get corrected about A by someone who has spent the last 20 years reading all the books about A, and then you'll get corrected about B by a professor who specializes in B, and then you'll get corrected about C by one of the few people in the world with work experience doing C, and then you'll get corrected about D by someone who has access to millions of dollars of laboratory equipment (or super computers) who uses it to prove you wrong.</p><p>People have leaked classified military secrets on internet forums to win debates. Your main protection against losing a lot of debates is being unpopular. If no one cares much, you can put up an error correction policy without receiving many corrections. If millions of people care a lot, and you make a lot of claims and are open to correction, then you will receive a lot of corrections where they're right and you're wrong. (You may also receive a lot more corrections where the person trying to correct you is mistaken.)</p><p>You need to <em>like</em> corrections or you shouldn't put up public, transparent error correction policy. You shouldn't rely on being unpopular. That's basically bluffing: pretending you want something that you don't really want but don't expect to get. You'd be asking for corrections but secretly hoping to be mostly ignored.</p><p>I <em>want</em> to lose a debate. I want to find out, right now, something important that I'm wrong about, and change my mind for the better. I'd prefer this shortcut over maybe figuring it out on my own after a lot of time and effort. I'd rather know now than in 10 years. I have plenty of things to figure out on my own, and I'll never get to all of them, so I would like help. Some people don't want to have a debate policy because they don't want to lose debates. The main concern with a debate policy should be that you win your debates and spend time on it without getting the chance to lose debates and be corrected.</p><p>You need to see corrections as helpful not embarrassing. You need to find corrections exciting not draining. You need to actually value corrections, handle them well, and not be inclined to shoot the messenger. You should have a positive attitude towards people who correct you and treat them well so they feel rewarded not punished for correcting you. Otherwise this kind of policy isn't for you. If you're going to have negative emotions about people who successfully correct you, please don't post a policy or you'll be mistreating those people and basically betraying people who tried to help you.</p><p>You also need to avoid being overwhelmed by corrections. Don't put up this kind of policy as a beginner. First, learn most of what humanity already knows about your field, then put up a policy when corrections and new ideas are a lot harder to come by and more valuable to you. If you could easily learn something new just by opening any book about the topic, why ask the public for help? (If you've read some books, it's fine to not know everything that could be found in at least one obscure book. You should make reasonable efforts to search for information. It's impossibly hard to search every book or paper and find every useful, relevant idea that's been published.)</p><p>If you're basically going to say "I think I'm right and I'd really like to know if anyone has a correction and will debate me.", then you should be an expert at your field. <em>If you're a beginner, you should learn at your own pace</em>, not at the pace that people contact you with corrections. By contrast, if you're an expert who is having a hard time learning more, because you believe you have to pioneer new ideas to make more progress (inventing new ideas can be slow and unreliable), then corrections and new ideas that you were unaware of would be really valuable and would significantly speed up your knowledge creation progress.</p><h2 id="who-needs-rational-debate-policies">Who Needs Rational Debate Policies?</h2><p>This particular type of rationality policy, where you're open to public debate and error correction, makes the most sense for experts who already share ideas in public. It's suitable for public intellectuals who think they have important ideas that they want to spread. It's suitable for people who have had debates and want more debates. It's irrational to try to spread ideas if you aren't open to debate and error correction. You shouldn't be a thought leader, who influences what other people believe, while ignoring criticism of your errors, because then you'll teach avoidable errors to many people. You shouldn't be a scientist in a top lab, privileged to use expensive equipment, who ignores criticism, because then you'll use the equipment on the wrong experiments, which is really wasteful and it would have been better if you had been open to criticism.</p><p>If you're a school teacher or professor and you teach standard, mainstream ideas out of a textbook, it'd be <em>nice</em> if you were open to error correction, but it's not that crucial. If you're a professor who develops <em>new</em>, original ideas and teaches those to students, it's <em>really important</em> that you be open to error correction because it's bad to teach unique, personal, idiosyncratic, non-mainstream, non-standard errors to students. It's reasonably understandable for popular errors to spread that our society considers standard knowledge, but if you're spreading errors that not many people believe, and you won't listen to criticism, then you're doing something bad.</p><p>The more you're trying to be an original or important thinker, and share ideas with others, the more you should be open to debate and error correction. I'm a great example of someone who should absolutely be open to debate given the essays I write which attempt to publicly share and teach my original, controversial ideas. I also claim my work is important and competitive with prestigious experts – I claim it's not amateur stuff – which is another reason I should be open to criticism.</p><p>A typical example of someone who should be open to error correction is Richard Dawkins. He's written books aimed at intelligent laymen not just other experts. He claims to have a lot of expertise. He claims to have some originality. He claims his ideas are very important. He makes controversial claims. He claims to know that a lot of other people are wrong about some of their beliefs. He's critical of others. He tries to get people to listen to him. He tries to be a thought leader: someone who takes a leadership role in thinking and gets others to follow along and learn form him.</p><p>There are many people where I think it'd be wonderful if they had an error correction policy enabling public debate and criticism. Dawkins is a great example of someone where it's such a perfect fit that <em>not</em> having one is actually problematic. He's actually such a great fit for that kind of policy that <em>not inventing the concept of such a policy himself</em> is questionable, given how smart he says he is and the problem situation he's in. Did he try to figure out how to be open to error corrections? I wouldn't make a very big deal out of any one individual not inventing ideas about rationality policies, but if you look at <em>thousands</em> of people like Dawkins, then I think <em>none</em> of them inventing it is really bad and indicates that many of them aren't as smart, wise and rational as they claim. A few of them could be amazing and not invent rationality policies, but if they were <em>all</em> amazing, or even half of them were amazing, then I think someone besides me would have already invented a debate policy or some other sort of solution to the same problem/need/goal.</p><p>If you get a lot of attention, and have a lot of resources, and you really want to be open to debate and receive helpful corrections, it makes sense to try to figure something out. Or if you think all the smart people are able to get past gatekeepers to contact you, and the general public is stupid and has no value to offer you, then maybe you shouldn't be making books, podcasts or essays aimed at the general public.</p><h2 id="handling-corrections">Handling Corrections</h2><p>How hard is having a policy where you're open to error correction from the public? You'll need a lot of expertise at every field you talk about or you'll be flooded with corrections (if you get attention). Even experts should expect a lot of corrections if they get a lot attention, so non-experts should expect the corrections to be overwhelming and should go learn to be an expert first (and they can have some other, more limited sort of policy in the meantime that doesn't promise open debate to a conclusion with anyone with a correction).</p><p>To avoid being overwhelmed by corrections, you'll need good organization and good reuse of ideas. And if you're really popular, you'll probably also need helpers, assistants or proxies, rather than handling everything personally.</p><p>You may also want some barriers to entry like requiring people read your book before contacting you or having a $100 price for submitting corrections. I think $100 is a reasonable amount for a famous intellectual that still leaves them decently open to corrections. It's an amount that's possible for a smart person who works a minimum wage job in the U.S. If anyone thinks some smart people who can't afford it are being ignored, they could pay the $100 for someone else who they think has something good to bring up. There are a lot of people who could pay $100 for someone else if they wanted to. There are downsides to paywalling access, like it makes it harder to get attention and will discourage people from sending you corrections, but it could really reduce the low quality correction attempts. It'd be reasonable to refund the $100 when you agree with a correction, or even to pay an error correction bounty prize, however that kind of policy could also lead to complaints from people who think they deserve a refund or prize that you didn't give them, so there's a potential hassle there.</p><p>To deal with many people trying to correct your errors, you may also need a debating style that is good at short, decisive wins. If you have rambling, friendly conversations that people enjoy, it'll encourage more corrections, including unserious ones. If you win debates in clear, fast ways, it'll discourage unserious people from wanting to talk with you. Another debating style aspect that can save a lot of time, and discourage most people from wanting to talk with you just to chat with a smart or prestigious person, is meta discussion. Examples of meta discussion that many people dislike include asking people what they did to reach the conclusion they hold and why they think that was adequate or asking if their claim is their original research or if someone else already wrote it down well. Note that any debate style that keeps some people away may also keep away some valuable corrections; there are tradeoffs.</p><h2 id="philosophical-expertise">Philosophical Expertise</h2><p>To have a rational error correction policy, you'll want expertise at <em>every field you talk about</em> or which is important to your claims. That basically means you have to be an expert at some generic, hard-to-avoid topics like rationality, logic, critical thinking, epistemology, discussion methodology, and some other parts of philosophy.</p><p>A scientist who knows nothing about philosophy will have a hard time because there's no reasonable way to avoid discussing rationality. Someone can say "You think A because B. Whether you're correct depends on <em>what is a good argument</em>. I think you're making a mistake about how you evaluate arguments." That's a philosophical issue. Scientific expertise won't tell you how to address that potential correction. You could try to argue that such a discussion is unnecessary, but that is itself a philosophy topic, not a science topic, plus I think you'd be wrong and struggle to even make a plausible case.</p><p>Similarly, someone could bring up that you claim to <em>know</em> idea A, where A is something in your field, e.g. chemistry. Whether you're correct depends on <em>what knowledge is and what the proper methods of acquiring and evaluating knowledge are</em>. So you can be drawn into a discussion of epistemology even though you're a chemist.</p><p>You basically need <em>expertise at all prerequisites</em> for your field and your claims. And when there are multiple ways to reach a conclusion, using different prerequisites, it's generally good to be familiar with many ways, including all the standard, well-known ways. You should know any line of thinking to deal with your topic that doesn't involve something really obscure or weird, plus more.</p><p>Few people have enough expertise for this. I consider this a huge practical problem for the world. Most "experts" lack the expertise to evaluate a lot of the premises they're basing their work on. Most experts are betting the productiveness of their careers on the work of other people which they don't know how to evaluate the quality of, and they often don't even know who those other people are.</p><p>A potential solution to not being an expert at the prerequisites and premises of your field is outsourcing or delegating. If a scientist uses a philosophical premise, and a critic questions it, then a philosopher could handle the debate from there. The scientist could pass the discussion on to the right kind of expert and let him defend the premise. This could work in theory but in practice it's generally not a good system today.</p><p>One of the reasons it doesn't work today is most philosophers are both bad at philosophy and closed to debate. What sometimes happens in practice is a scientist says "go debate a philosopher for that issue" and you say "which one?" and they won't answer and won't take any responsibility for the problem that they can't actually find any philosopher willing to defend their premise in debate. Or they might find a philosopher who does a bad job, and loses the debate (or quits to avoid losing), but then the scientist is unwilling to say "OK, well, that guy failed, so I need to find someone better or handle this myself." If you delegate philosophy debate to someone else, you should monitor it and make sure it's handled well. This is like&nbsp;how a manager in a business should monitor his employees and make sure they do a good job, and the manager should get things fixed when there are problems, e.g. by training the employee better, assigning someone else to the task, hiring someone better, or doing the task right himself.</p><h2 id="learners">Learners</h2><p>Students, beginners, people with little public writing or videos, and people who don't think they have much expertise shouldn't try to emulate my rational debate policy. They shouldn't try to be open to unbounded Paths Forward and any error corrections from anyone. These types of policies were designed for expert public intellectuals and highly skilled thinkers. They're suitable primarily for people who are involved in making progress in fields, not for people who are trying to catch up to existing knowledge.</p><p>What sort of policy is reasonable for beginners? One with clear limitations and boundaries. For example, you might say you'll spend up to an hour a month considering your potential biases (without necessarily replying) if people point out ways they think you're biased. Many people don't want to be told about their biases, so this policy could make a difference to what feedback you get even though it doesn't offer debate or transparency, just because it communicates that you're interested in improving regarding biases you have. But, for a beginner, simply saying you'd like it if anyone could point out any of your biases would probably work as well or better than having a policy with no hard guarantees (and you shouldn't be offering any significant hard guarantees as a beginner).</p><p>Many policies suitable for beginners, like saying you'll sometimes reply to criticism but you offer no guarantees, are kind of pointless and don't really need to be policies:&nbsp;that's the same thing people would expect if you had no policy. If you want people to know that you like criticism more than most people, just say that; no is policy needed.</p><h2 id="discouraging-inappropriate-policies">Discouraging Inappropriate Policies</h2><p>I've discussed some ways rational error correction and debate policies are hard partly because I want to discourage people from putting up rational debate policies that don't make sense for them. If there's much risk they'll break their word and not follow their policy, they shouldn't post the policy. Breaking your word about your policy is a bad experience that I don't want people to go through. And that kind of behavior harms the reputation of rationality policies and gets people to distrust them. Making changes to policies frequently, or changing your mind and taking them down, also helps defeat the purpose of the policies and teaches the public not to trust them. Policies should be pretty stable over time. So I wanted people to be more aware of difficulties. I know people can do whatever they want and I can't stop people from putting up inappropriate policies. Some people are dishonest or irresponsible, but talking about difficulties with policies can reduce mistakes from reasonable, well-meaning people.</p><p>If you put up a policy without really carefully thinking it through and knowing what you're doing and being great at logic and debate, you may end up breaking your word. Also, if you're familiar with my philosophy work but haven't requested a debate with me, for whatever reason, then an open debate policy may not be right for you, since I could use it.</p><p>Remember, a public, written policy that makes <em>promises</em> is open to unlimited word-lawyering: you have to follow it <em>exactly as written</em> or you will have broken your word. This is dangerous unless you're great at writing precise, careful statements (similar skills to being a lawyer) and you're great at word-lawyering (otherwise you'll fail to predict what kind of word-lawyering some pedantic person might do to you). Video game experts find unintended strategies and glitches; if your policy allows for those, you could end up breaking your word; and if you aren't the kind of person who finds those things, you may not know how to avoid that happening. Hackers find unexpected and unintended behaviors in software and use them to break through security protections to take control of computers; even if you put a lot of protections in your policy, a smart person may find a way through that requires you to do something you didn't intend or don't want to do, and you will have broken your word unless you do it. You can't be expected to be absolutely perfect, and it may sometimes be reasonable to reject a claim that's blatantly against the spirit of your policy and provide clarification. But you have to actually be good at skills like logic, reading comprehension, and considering untended implications or else this won't work out well for you and you won't be in a good position to judge what's reasonable to reject. What's reasonable is having a tiny bit ambiguity that should be interpreted in line with the spirit of the policy, because it's impossible to&nbsp;choose words with exactly zero ambiguity. It's not reasonable to have a lot of ambiguity or write statements that clearly, logically and literally have meanings you didn't intend.</p><p>I've had people complain that my own debate policy is too weak. Why does it have any rules, restrictions or qualifiers. Why not just offer unlimited, unrestricted debate to anyone at all? Because that could easily be abused. Because that'd be promising to spend an unlimited amount of my time on any person who asks for it in bad faith. The people making those complaints clearly don't understand the potential for abuse and wouldn't know how to write their own policy in a way they could actually follow (if they ever got much attention). I think they're used to doing what they think is reasonable rather than following written rules, so they don't really understand that committing to written rules means actually promising to follow them even when you don't really like it or think it's unreasonable. It's your job to plan ahead and write your written rules with restrictions and limitations so they don't promise you'll do things you won't want to do or will think are unreasonable. People reading your policy should know in advance what to expect from you and shouldn't find that you break your word or dislike them when they try to use your policy.</p><p>Another possibility is to put up a policy which is clearly labelled as a draft and a work in progress, which may change at any moment and may not be followed. This could make sense if you're pretty close to being ready for a policy. Maybe you think you're ready now but you're not confident about every wording. But please don't put up a draft policy if you're nowhere near ready to have a policy; that's unnecessary and misleading. You could share a draft policy as an essay for feedback, even as a beginner, but don't post it as your actual (draft) policy that someone could use, that you're trying to follow, unless there's a realistic chance that you'll follow it.</p><h2 id="the-limitations-of-rationality-policies">The Limitations of Rationality Policies</h2><p>If you have a policy and appropriately deal with all corrections people offer, does that mean you're now right about everything, or you're the smartest, or all your ideas are the best knowledge that humanity has as of today? <strong>No.</strong> Even if you're super famous and have a great policy, some corrections still won't reach you, even from people who speak the same language as you.</p><p>Even if you have a policy, you should do research and seek out good ideas and corrections instead of relying exclusively on your policy to bring them to you. Even if you're famous, don't think this sort of policy is so effective that it can fully replace all other types of error correction.</p><p>If you don't even have ten thousand fans (as I don't), then it's reasonable to try your best with a rationality policy, but it may not bring in a lot of corrections. But if you aren't getting much attention, then the policy doesn't take much work to follow, so it's fine. And the ratio of high quality correction attempts to low quality ones may be better for people with fewer fans.</p><p>I find having a policy saves time for me because I can direct people to it when they attempt unstructured or ambiguous debate with me that looks low value to me. Before I had a policy, my options were to continue the discussion just in case they had a good point or to end the discussion according to my best judgment and take some risk of missing out on a good point. As a fallibilist, I was quite persistent in discussions and didn't like to unilaterally end them. Directing people to my debate policy is a better option for me. It's a way to end the discussion while still allowing a way that I could be corrected if I'm wrong (they&nbsp;could still use my policy).</p><p>Judging that a conversation isn't worth my time to continue further has some risk. I could be wrong. I find most intellectuals are way too unconcerned with that risk. Having a debate policy is a safety mechanism to help with that risk. I can use my judgment, but my policy gives people a way to overrule my judgment and continue the conversation if it's important. But if they do that, then they have to follow the rules and restrictions in my policy, so that protects my time.</p><h2 id="the-biggest-difficulty-with-rationality-policies">The Biggest Difficulty with Rationality Policies</h2><p>Based on my experience and my philosophical analysis, there is a hard problem involved with rationality policies that I don't have a full solution for. They are still a work in progress that haven't been tested out by many people. I think I have some good ideas about rationality policies, but no one famous has used a policy with a huge audience yet. When these ideas become battle tested, they'll no doubt be improved.</p><p>The hard problem I know about is <em>dishonesty</em>. I talked about this earlier in terms of people who post a policy but then break their word. But there's another way dishonesty comes up. <em>People who use your policy may break their word.</em> If your policy puts any requirements on people who use it –&nbsp;if it has any rules at all about what happens when they use your policy –&nbsp;then people may not do what they agreed to do.</p><p>If your policy requires that someone read a book before asking for your attention, they might lie about having read it. If your policy requires someone write 20 blog posts before requesting your attention, they might lie about being a blogger. People can lie about their identity, their expertise, their debate history, and so on.</p><p>If someone agrees to any rules about how the debate or discussion will be organized, or any restrictions on how it ends, they might not follow that later. Things might start OK but then they might start breaking rules in the middle of your conversation or near the end. If they agree to participate in a post mortem after the main conversation finishes, they might not do it.</p><p>People often follow the rules they agreed to when they're happy and things are going well. But if they start losing in some way, or something doesn't go the way they hoped, then they may get upset and then start breaking their word when they're emotional. After losing a debate, they may no longer be in the mood for doing a post mortem about it because they're too emotional (and if they leave for a week to calm down, they probably won't&nbsp;come back and do the post mortem after that, because if they tried to then it'd bring the same emotions back up). Many people are emotionally fragile.</p><p>Although there is a misogynist idea that emotional fragility mostly applies to women, most of my personal experience with sore losers in debates and other emotional online behavior has been with men. Although not everyone sees it this way, anger is in fact an emotion (and is more common with men). Road rage is people, more often men, getting emotional. Lots of domestic abuse comes from the emotional fragility, not masculinity or strength, of men. Wanting to duel someone because you feel like they insulted your honor is a pretty male way of being emotional which, unfortunately, is how some people react to some intellectual criticism. I'd rather deal with a debate partner who cries like a girl than gets angry at me. I don't agree with all the gendered stereotypes about emotions, but I wanted to talk about them to emphasize that it's common for men to get emotional in arguments. Some people think of being emotional as a gendered issue but it apples to every demographic group. Some emotional men don't think of themselves as emotional, so they wouldn't think my warnings about emotions or dishonesty apply to them, and I wanted to argue with that a bit.</p><p>It's hard to design policies so there's no way for people to break their word to you that would matter. You could ask them to put $5,000 in escrow which you'll keep if they break their word (on your sole judgment, or using someone else you think is reasonable as the judge), but that has tradeoffs like dramatically reducing the amount of potential corrections you receive. And the people who most value their time are often already rich, so they'd actually need to ask for a lot more money for the money to matter much to them.</p><p>There are lots of protections against liars that you could try, but many have downsides and I don't know a great solution overall. For example, you could engage with people who get upvotes while interacting with your fan community (people with a positive community history are more trustworthy), but that might not work well because many fan communities downvote dissent or at least downvote outlier dissent, so people with particularly advanced corrections may be downvoted. Many great ideas have been rejected for decades before being accepted or still haven't been accepted to this day. For example, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9494156/">Mendelian genetic inheritance was unappreciated for more than 30 years</a> even though Mendel shared the ideas with relevant people.</p><h2 id="conclusions">Conclusions</h2><p>If public intellectuals had rational policies for receiving error corrections and being open to some debate about their claims, it could make the world significantly better. It could speed up scientific and philosophical progress. It could lead to better decision making and better allocation of billions of dollars of funding. Politicians are another important group who ought to be open to error correction and feedback, though perhaps in somewhat different ways that don't require them to have expert-level skill at multiple intellectual topics. Maybe a politician's team ought to have enough expertise that the politician can delegate debate about any relevant issue to a team member, at least if they're a successful and important enough politician to have a team of a dozen or more people.</p><p>Anyone can try to be a public intellectual on the internet and can post a rationality policy. But most people shouldn't and would just end up breaking their word. If a prestigious public intellectual breaks his word and loses reputation, that's actually useful: his fans ought to learn that he was overrated. But if unknown bloggers and YouTubers put up and then break policies, society doesn't benefit. What can you do if you aren't ready for a policy? What's actionable here? <em>Please suggest having a policy to public intellectuals that you follow.</em> You can also look for public intellectuals that deal with error correction and criticism better than most and use these kinds of issues to help inform your evaluations of thinkers.</p>
+    </section>
+
+
+</article>
+</main>
+
+    <section class="footer-cta outer">
+        <div class="inner">
+            <h2 class="footer-cta-title">Sign up for more like this.</h2>
+            <a class="footer-cta-button" href="#/portal" data-portal>
+                <div class="footer-cta-input">Enter your email</div>
+                <span>Subscribe</span>
+            </a>
+        </div>
+    </section>
+
+
+
+            <aside class="read-more-wrap outer">
+                <div class="read-more inner">
+                        
+<article class="post-card post no-image">
+
+
+    <div class="post-card-content">
+
+        <a class="post-card-content-link" href="/automatized-knowledge-can-resist-bias/">
+            <header class="post-card-header">
+                <div class="post-card-tags">
+                </div>
+                <h2 class="post-card-title">
+                    Automatized Knowledge Can Resist Bias
+                </h2>
+            </header>
+                <div class="post-card-excerpt">Habits, automatized knowledge and the subconscious can be a source of bias but can also resist bias.</div>
+        </a>
+
+        <footer class="post-card-meta">
+            <time class="post-card-meta-date" datetime="2026-04-03">03 Apr 2026</time>
+                <span class="post-card-meta-length">4 min read</span>
+        </footer>
+
+    </div>
+
+</article>
+                        
+<article class="post-card post no-image">
+
+
+    <div class="post-card-content">
+
+        <a class="post-card-content-link" href="/dennis-hackethal-falsely-implied-that-critical-fallibilism-plagiarizes-karl-popper/">
+            <header class="post-card-header">
+                <div class="post-card-tags">
+                </div>
+                <h2 class="post-card-title">
+                    Dennis Hackethal Falsely Implied That Critical Fallibilism Plagiarizes Karl Popper
+                </h2>
+            </header>
+                <div class="post-card-excerpt">Dennis Hackethal has been writing about Critical Fallibilism&#39;s (CF&#39;s) core ideas, on his Veritula website, but he doesn&#39;t name or credit CF or me. Instead, he claims the ideas were invented by Karl Popper and are part of Popper&#39;s philosophy, Critical Rationalism</div>
+        </a>
+
+        <footer class="post-card-meta">
+            <time class="post-card-meta-date" datetime="2025-11-20">20 Nov 2025</time>
+                <span class="post-card-meta-length">10 min read</span>
+        </footer>
+
+    </div>
+
+</article>
+                        
+<article class="post-card post no-image">
+
+
+    <div class="post-card-content">
+
+        <a class="post-card-content-link" href="/intellectuals-dont-debate-much/">
+            <header class="post-card-header">
+                <div class="post-card-tags">
+                </div>
+                <h2 class="post-card-title">
+                    Intellectuals Don&#x27;t Debate Much
+                </h2>
+            </header>
+                <div class="post-card-excerpt">Rational intellectuals should debate multiple times per year.</div>
+        </a>
+
+        <footer class="post-card-meta">
+            <time class="post-card-meta-date" datetime="2025-11-16">16 Nov 2025</time>
+                <span class="post-card-meta-length">7 min read</span>
+        </footer>
+
+    </div>
+
+</article>
+                </div>
+            </aside>
+
+
+    <!-- table of contents -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tocbot/4.11.1/tocbot.min.js" integrity="sha384-TnuMTlegqfBi40E9e3dO2qfmPVKDjLFCCgyZ5bR3SA/hYTJXI090bTbAr/AXO+bc" crossorigin="anonymous"></script>
+ 
+    <script>
+    tocbot.init({
+    // Where to render the table of contents.
+    tocSelector: '.toc',
+    // Where to grab the headings to build the table of contents.
+    contentSelector: 'article',
+    // Which headings to grab inside of the contentSelector element.
+    headingSelector: 'h1, h2, h3, h4, h5, h6' ,
+    // For headings inside relative or absolute positioned containers within content.
+    hasInnerContainers: true,
+    ignoreSelector: '.author-name'
+    });
+    </script>
+
+
+
+    </div>
+
+    <footer class="site-footer outer">
+        <div class="inner">
+            <section class="copyright"><a href="https://criticalfallibilism.com">Critical Fallibilism</a> &copy; 2026</section>
+            <nav class="site-footer-nav">
+                <ul class="nav">
+    <li class="nav-about"><a href="https://criticalfallibilism.com/about/">About</a></li>
+    <li class="nav-discuss"><a href="https://criticalfallibilism.com/discuss/">Discuss</a></li>
+    <li class="nav-posts-grid"><a href="https://criticalfallibilism.com/posts/">Posts Grid</a></li>
+    <li class="nav-subscribe"><a href="https://criticalfallibilism.com/#/portal/signup">Subscribe</a></li>
+</ul>
+
+            </nav>
+            <div class="gh-powered-by"><a href="https://ghost.org/" target="_blank" rel="noopener">Powered by Ghost</a></div>
+        </div>
+    </footer>
+
+</div>
+
+    <div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="pswp__bg"></div>
+
+    <div class="pswp__scroll-wrap">
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        <div class="pswp__ui pswp__ui--hidden">
+            <div class="pswp__top-bar">
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)"></button>
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)"></button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script
+    src="https://code.jquery.com/jquery-3.5.1.min.js"
+    integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0="
+    crossorigin="anonymous">
+</script>
+<script src="/assets/built/casper.js?v=de26e5d546"></script>
+<script>
+$(document).ready(function () {
+    // Mobile Menu Trigger
+    $('.gh-burger').click(function () {
+        $('body').toggleClass('gh-head-open');
+    });
+    // FitVids - Makes video embeds responsive
+    $(".gh-content").fitVids();
+});
+</script>
+
+
+
+</body>
+</html>

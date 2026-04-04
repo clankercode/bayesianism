@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en" class="auto-color">
+<head>
+
+    <title>Breaking Projects into Parts</title>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <link rel="preload" as="style" href="/assets/built/screen.css?v=de26e5d546" />
+    <link rel="preload" as="script" href="/assets/built/casper.js?v=de26e5d546" />
+
+    <link rel="stylesheet" type="text/css" href="/assets/built/screen.css?v=de26e5d546" />
+    <link rel="stylesheet" type="text/css" href="/assets/css/curi.css?v=de26e5d546" />
+
+    <meta name="description" content="Evaluate success or failure frequently.">
+    <link rel="icon" href="https://criticalfallibilism.com/content/images/size/w256h256/2022/05/smaller-favicon.png" type="image/png">
+    <link rel="canonical" href="https://criticalfallibilism.com/breaking-projects-into-parts/">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    
+    <meta property="og:site_name" content="Critical Fallibilism">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Breaking Projects into Parts">
+    <meta property="og:description" content="Evaluate success or failure frequently.">
+    <meta property="og:url" content="https://criticalfallibilism.com/breaking-projects-into-parts/">
+    <meta property="og:image" content="https://static.ghost.org/v4.0.0/images/publication-cover.jpg">
+    <meta property="article:published_time" content="2025-06-04T11:00:54.000Z">
+    <meta property="article:modified_time" content="2025-06-04T11:00:54.000Z">
+    <meta property="article:tag" content="Research">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Breaking Projects into Parts">
+    <meta name="twitter:description" content="Evaluate success or failure frequently.">
+    <meta name="twitter:url" content="https://criticalfallibilism.com/breaking-projects-into-parts/">
+    <meta name="twitter:image" content="https://static.ghost.org/v4.0.0/images/publication-cover.jpg">
+    <meta name="twitter:label1" content="Written by">
+    <meta name="twitter:data1" content="Elliot Temple">
+    <meta name="twitter:label2" content="Filed under">
+    <meta name="twitter:data2" content="Research">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="482">
+    
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Critical Fallibilism",
+        "url": "https://criticalfallibilism.com/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://criticalfallibilism.com/content/images/size/w256h256/2022/05/smaller-favicon.png",
+            "width": 60,
+            "height": 60
+        }
+    },
+    "author": {
+        "@type": "Person",
+        "name": "Elliot Temple",
+        "image": {
+            "@type": "ImageObject",
+            "url": "https://criticalfallibilism.com/content/images/2021/05/Red-Blank-Icon-512x512.png",
+            "width": 512,
+            "height": 512
+        },
+        "url": "https://criticalfallibilism.com/author/elliot/",
+        "sameAs": [
+            "https://www.elliottemple.com"
+        ]
+    },
+    "headline": "Breaking Projects into Parts",
+    "url": "https://criticalfallibilism.com/breaking-projects-into-parts/",
+    "datePublished": "2025-06-04T11:00:54.000Z",
+    "dateModified": "2025-06-04T11:00:54.000Z",
+    "keywords": "Research",
+    "description": "Evaluate success or failure frequently.",
+    "mainEntityOfPage": "https://criticalfallibilism.com/breaking-projects-into-parts/"
+}
+    </script>
+
+    <meta name="generator" content="Ghost 6.26">
+    <link rel="alternate" type="application/rss+xml" title="Critical Fallibilism" href="https://criticalfallibilism.com/posts/rss/">
+    <script defer src="https://cdn.jsdelivr.net/ghost/portal@~2.67/umd/portal.min.js" data-i18n="true" data-ghost="https://criticalfallibilism.com/" data-key="2269946424561b8cd17cda366c" data-api="https://criticalfallibilism.com/ghost/api/content/" data-locale="en" crossorigin="anonymous"></script><style id="gh-members-styles">.gh-post-upgrade-cta-content,
+.gh-post-upgrade-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    text-align: center;
+    width: 100%;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.gh-post-upgrade-cta-content {
+    border-radius: 8px;
+    padding: 40px 4vw;
+}
+
+.gh-post-upgrade-cta h2 {
+    color: #ffffff;
+    font-size: 28px;
+    letter-spacing: -0.2px;
+    margin: 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta p {
+    margin: 20px 0 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta small {
+    font-size: 16px;
+    letter-spacing: -0.2px;
+}
+
+.gh-post-upgrade-cta a {
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: 500;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a:hover {
+    color: #ffffff;
+    opacity: 0.8;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a.gh-btn {
+    display: block;
+    background: #ffffff;
+    text-decoration: none;
+    margin: 28px 0 0;
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.gh-post-upgrade-cta a.gh-btn:hover {
+    opacity: 0.92;
+}</style><script async src="https://js.stripe.com/v3/"></script>
+    <script defer src="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/sodo-search.min.js" data-key="2269946424561b8cd17cda366c" data-styles="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/main.css" data-sodo-search="https://criticalfallibilism.com/" data-locale="en" crossorigin="anonymous"></script>
+    
+    <link href="https://criticalfallibilism.com/webmentions/receive/" rel="webmention">
+    <script defer src="/public/cards.min.js?v=de26e5d546"></script><style>:root {--ghost-accent-color: #FF1A75;}</style>
+    <link rel="stylesheet" type="text/css" href="/public/cards.min.css?v=de26e5d546">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+</head>
+<body class="post-template tag-research is-head-left-logo has-cover">
+<div class="viewport">
+
+    <header id="gh-head" class="gh-head outer">
+        <div class="gh-head-inner inner">
+            <div class="gh-head-brand">
+                <a class="gh-head-logo no-image" href="https://criticalfallibilism.com">
+                        Critical Fallibilism
+                </a>
+                <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                <button class="gh-burger" aria-label="Main Menu"></button>
+            </div>
+
+            <nav class="gh-head-menu">
+                <ul class="nav">
+    <li class="nav-about"><a href="https://criticalfallibilism.com/about/">About</a></li>
+    <li class="nav-discuss"><a href="https://criticalfallibilism.com/discuss/">Discuss</a></li>
+    <li class="nav-youtube"><a href="https://www.youtube.com/channel/UCboFQkqYkUW9Rdnvjbwyepg">YouTube</a></li>
+</ul>
+
+            </nav>
+
+            <div class="gh-head-actions">
+                    <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                    <div class="gh-head-members">
+                                <a class="gh-head-link" href="#/portal/signin" data-portal="signin">Sign in</a>
+                                <a class="gh-head-button" href="#/portal/signup" data-portal="signup">Subscribe</a>
+                    </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="site-content">
+        
+
+
+
+<main id="site-main" class="site-main">
+<article class="article post tag-research no-image ">
+
+    <header class="article-header gh-canvas">
+
+        <div class="article-tag post-card-tags">
+                <span class="post-card-primary-tag">
+                    <a href="/tag/research/">Research</a>
+                </span>
+        </div>
+
+        <h1 class="article-title">Breaking Projects into Parts</h1>
+
+            <p class="article-excerpt">Evaluate success or failure frequently.</p>
+
+        <div class="article-byline">
+        <section class="article-byline-content">
+
+            <ul class="author-list instapaper_ignore">
+                <li class="author-list-item">
+                    <a href="/author/elliot/" class="author-avatar" aria-label="Read more of Elliot Temple">
+                        <img class="author-profile-image" src="/content/images/size/w100/2021/05/Red-Blank-Icon-512x512.png" alt="Elliot Temple" />
+                    </a>
+                </li>
+            </ul>
+
+            <div class="article-byline-meta">
+                <h4 class="author-name"><a href="/author/elliot/">Elliot Temple</a></h4>
+                <div class="byline-meta-content">
+                    <time class="byline-meta-date" datetime="2025-06-04">04 Jun 2025</time>
+                        <span class="byline-reading-time"><span class="bull">&bull;</span> 15 min read</span>
+                </div>
+            </div>
+
+        </section>
+        </div>
+
+
+    </header>
+
+    <section class="gh-content gh-canvas">
+	
+	
+	
+	
+	
+	
+        <p>This follows my article <a href="https://criticalfallibilism.com/learning-and-the-subconscious-bullet-points/">Learning and the Subconscious Bullet Points</a>, in which I made the following claim (paraphrasing):</p><p><strong>Learning projects should generally be broken into parts which take at most a week to complete.</strong></p><p>I’m currently reading a book which I started over a week ago. Some books are very difficult to read in under a week. How does that work?</p><p>The book-reading project can be divided into parts based on chapters, sections within chapters, pages or days of reading. It’s preferable to use natural dividing points within the book, but possible to divide it up more arbitrarily, e.g. every 100 pages.</p><p>I’m reading a non-fiction book with clear distinctions between chapters. All chapters are related to the broad theme of the book, but new chapters change topic from the previous chapter rather than directly continuing the previous line of thought. So the chapters work well as breakpoints.</p><p>I’ve read fiction books where, sometimes, two chapters in a row are about the same characters doing the same stuff. Sometimes multiple chapters even cover the same scene (e.g. a long battle). In that case, some chapter boundaries don’t work very well as breakpoints. Some new chapters do work well as breakpoints, but it’s often hard to know which those are until you reach them and read the first page of the next chapter and see that it’s about different characters or a different place, has a time gap, or at least changes scene. In these books, chapters are often short, and the text fairly easy to read, so it’s not very hard to read multiple chapters in one day.</p><p>Some novels end chapters with cliffhangers – intentionally bad breakpoints&nbsp;– to try to get you to keep reading.</p><p>What’s the point of dividing a book-reading project into parts? What difference does it make? What does it matter if you read the book and call it one big project or a bunch of small projects?</p><p><strong>You evaluate the success or failure of every project part (sub-project).</strong> A project part is a chunk that you will <em>judge</em>. And it needs to be judged mostly independently, in isolation, by itself. You can take into account some context, but the judgment should be more focused on the chunk itself than the context. If you can’t look at and evaluate a part mostly by itself, then it isn’t a valid sub-project.</p><p>So another way to view it is: <strong>when learning something, you shouldn’t go more than a week without evaluating your progress</strong>. You should be making judgments about success and failure every week at minimum. It’s common and good to make multiple judgments per day. But it’s OK if some sub-projects take longer and you try to get further along before judging. Most learning activities should be finished and judged in under a day, but a week provides a reasonable upper limit. Going near the limit should be uncommon.</p><p>In other word, for any larger learning projects, you need to find milestones along the way rather than waiting until the very end to figure out if the project is working. This is similar to how businesses have targets and deliverables within a project, and keep track of whether the project is going well during the middle of the project. They don’t wait until the end to find out of it’s on schedule and within the budget.</p><p><strong>How do you evaluate success or failure for a sub-project?</strong></p><p>Each sub-project must have a goal. If your overall goal is to learn from a book, you can evaluate whether you learned anything from each chapter (or other sub-part). If you didn’t learn anything from a chapter, you should analyze what’s going on and reconsider whether to finish the book.</p><p>If your goal is to enjoy a book, you should enjoy each sub-part. If you don’t, then investigate what’s going on and consider changing your plans. Some projects require success at all their sub-goals but other projects don't. Enjoying a book is the type of project where you could fail at a few sub-goals (there could be a few boring, unenjoyable parts) but still have a successful project overall.</p><p>Broadly, all big projects need sub-goals. Want to learn to touch type? You can divide that into sub-goals like learning the home row, top row and bottom row. Those projects can be divided into sub-sub-goals of learning each individual letter. You can also divide typing into parts by hand, by finger, or by a section of several adjacent keys. You could also divide it up by vowels and consonants. Or you could practice typing a limited set of words. Learning the numbers and symbols row might come after you learn to type letters and common punctuation marks. Each of the three rows of letters is essential to typing, but typing numbers is less common, so it could be a sub-part of your project, or you could save numbers for a second project later. It might be easier to learn to type the numbers after you’ve been typing words for a year and gotten more experience as a typist.</p><p><strong>Sub-projects can be chunks to automatize.</strong></p><p>Another way to view it is that you should automatize some skill (physical <em>or</em> mental) at least weekly when doing learning projects. Longer projects should be divided into skills that are learnable within a week. In this case, a sub-project length of several days is common, though you might do a few sub-projects at once. The reason is that spreading practice out is helpful. You can think of it in terms of spaced repetition. You may even want to do more practice after the first week (you could view that as a separate memory-reinforcement project), but you should have some skill basically learned within a week (additional practice is for better long term memory, not initial learning). If that’s too hard, break it into smaller parts like sub-skills.</p><p>Even typing a single letter can be broken into parts. Consider typing “E”. Moving your finger or hand up to the top row is a part. Positioning your finger over or on the “E” key is a part. Pressing the key is a part. Returning your hand to where you started is a part. Pressing shift is another part, which could be divided into multiple parts like pressing “E” was. And you can learn “E” and shift separately, then have another sub-project to combine the two actions into one simultaneous action.</p><p>If you’re trying to automatize finding the verbs in a sentence, you could break that into a sub-project of only finding different forms of “be” (like “is” and “are”). If you actually practice that with dozens of practice sentences, you could get good at it in under a week. If you find that hard, you could split it into sub-projects like only doing “is”, or maybe you should first do a separate project to research what a “verb” is.</p><p>Each of these sub-projects lets you evaluate success of that part. You could e.g. do worksheets which can be graded (by yourself or someone else) based on whether you missed any of the target verbs and whether you circled any of the wrong words.</p><p>You can look at each typing motion and see if it fits your goals for how you think typing should work (you might find some pictures or videos of correct typing motions and hand positions). You can record video of yourself typing and then play it in slow motion to check if you’re doing it as intended when you type quickly. When you type very slowly you can watch your hands and see if you’re doing it the way you want, but when you type quickly it’s hard to see. It’s also important to learn to type without looking at your hands or the keyboard, in which case you need other ways of evaluating your success, such as seeing what letters appear on screen, having a good feel for whether your fingers are in the right places, feeling whether you strike keys in the center not on the edges, or measuring how many words per minute you’re typing.</p><p>When reading books, if you want to use their content in your life, you need to find practicable skills. If you just read and think, you’ll end up with ideas you can use in conscious thought (if you don’t forget), but this won't translate into action well. If you figure out how to take relevant actions, then there's something there you could practice.</p><p>Novels are often read for entertainment, not for practical value. But they can provide e.g. examples of relationships between people or examples of how to talk to others. They might have examples of leadership, asking productive questions, or facing adversity without just giving up. You could take examples of social interactions from a novel, come up with some similar situations, and practice writing some dialog of your own (and include descriptions of relevant non-verbal stuff like facial expressions).</p><p>If a book is about abstract concepts, like philosophy, you can think about in what situations (including working with certain types of ideas) the concepts apply. You can practice both recognizing when they apply and applying them. Recognition of when to use an idea is really important to actually using it in your life, but practicing that is commonly neglected.</p><p>Suppose you're reading a philosophy of science book. You could create or find a list of many scientific scenarios. If you don’t know how to do that, you could base it off a biography of a scientist, a scientific textbook, or a popular science book with different topics and authors for each chapter. Doing that would be a sub-project and you could evaluate success by whether you create a scenario list. Then you could think through whether and how the philosophy of science concepts apply in those scenarios. You could also do things like read the start of a real scenario, predict what scientists will or should do, then read the rest. You could critique the actions of scientists or critique academic papers. Those are ways to get more practice and learn more, but they’re pretty advanced.</p><p><strong>Failure is OK.</strong></p><p>If you work on a project for 5 days and fail, that doesn’t mean it took more than a week. If you reach an evaluation of success <em>or</em> failure within a week, that's on time. At least you didn’t spend months before realizing you failed. Recognizing failure early is useful. The time for a sub-project is the time to evaluate whether you succeeded, <em>not</em> the time to succeed. If you fail, you can try again, though you usually should succeed at a few other related/relevant small projects before trying again. Try to keep the number of times in a row that you fail small. And before trying again, you need a new plan. Don’t just try to do the identical thing again. The new plan can be very similar to the old plan, but you should make at least one change that is designed to avoid failing in the same way again.</p><p>Having multiple failures in a row is exponentially bad. Two is much worse than one. Three is far worse than two. Four means you’re really misjudging what projects you can succeed at. Five should basically never happen. After a failure, do something easy to get some sort of success. If you accidentally get to two failures in a row, do something super easy next. If you somehow reach three failures in a row, do pretty much the easiest thing you can think of next. And to avoid successive failures, make sure to do at least one other project before you retry something you failed at. It’s best if you can have a success on the same topic as the failure, so you can avoid repeated failures on a per-topic basis too, but at least you can succeed at something else.</p><p>Put another way, if you fail at a project, you should halve the difficulty for your next project (or reduce the difficulty even more if you think you should). This is exponential backoff. If you managed to halve the difficulty four times and still fail again, you were working on a really unrealistic project to begin with. If the first project difficulty is 100 and you fail, try 50, and if you fail again try 25, then 12, then 6. And in general if you can’t&nbsp;confidently succeed at a difficulty 50 project, you shouldn’t be trying a 100 at all. The maximum difficulty project you should try is maybe 20% more than your best success, not double. And you should look at difficulty on a per-topic basis: if you succeeded at an 70 difficulty chess project and a 40 difficulty cooking project, then your next cooking project should be up to 48 difficulty, not 84.</p><p>Note: Sometimes you can quickly go through in the early stages when you have a lot of skill that carries over from other topics, and you can slow down when you start encountering some difficulty. An adult probably doesn't need to do a 2 difficulty cooking project, then a 2.4, and so on. They could just do 5, 10, 15, 20, and keep going up by 5 until their first failure. That would let them more quickly find the skill level they already have from seeing cooking on TV, learning many other skills, doing small amounts of cooking in the past, etc. Basically, if you have zero failures on a topic, you can increase project difficulty by more than 20% to try to more quickly find your current skill level, and once you have one failure then you need to slow down and start learning new things.</p><p>The important issue is failed projects not failed actions. If you’re practicing basketball shots but the ball doesn’t go through the hoop, that isn’t a failed project. If you miss five times in a row, that’s probably fine too. When doing a project you need to have a goal and evaluate the success of the project based on the goal. Your goal might be to practice until you get five successful shots in a row, and to do that within three days. Or your goal might be to raise your average success rate. Or your goal might be to change the way you move your arms when shooting the ball. Or your goal might be to practice every day for a week without missing any days. Or you might be a beginner with a goal of getting a feel for basketball to see if you like it and see how much natural talent you have.</p><p>This doesn’t mean you can’t try anything hard. It means you should set realistic goals. If your goal is “Try X to see what it’s like (to gain some information about whether you want to do some projects to work towards X)” then that’s probably an easy project which you’ll succeed at even though “Learn to do X within a week” would be a hard project that you’d fail at. Failure often comes from overconfidence, like expecting to learn something or succeed at a task when you should be doing an exploratory project. If in doubt about how difficult a project is, set a goal like “Try X and maybe succeed but maybe not and it’s fine either way”. You shouldn’t use goals like that for everything, but you should use them when they make sense. That kind of goal lets you plan around maybe not succeeding at X, rather than making plans that rely on X. Goals need to be set honestly. If you’re in genuine doubt and would be happy just to try something, then you can set a goal that way. If you’re highly confident and would be dissatisfied without success, then set your goal that way. Don’t lie to yourself and pretend to be just trying something out, or exploring, when you actually want and expect to succeed at it now.</p><p>The same actions&nbsp;and results can be success or failure depending on what your goal was. Setting good goals is a key issue that people should generally put more thought into. Spending your time on the wrong goals is inefficient and will give inaccurate feedback about how your life is going. You need goals that accurately correspond to what you want in life, so success at your goals corresponds to success at your life.</p><p><strong>Your success rate on projects and sub-projects should be well above 50%.</strong></p><p>A success rate over 80% is common but it depends on what you’re doing. If you’re doing original research, or you’re a beginner who is struggling to get started, then you might not reach 80%. (Learning how to set exploratory goals well, and avoiding arrogance, can actually keep your success rate over 95% for basically everything, whether you’re a beginner or expert.) If things are going smoothly and you have helpful educational materials to support your learning, then success rates over 90% are common. If you’re having a hard time, you should try to find easy enough sub-projects to usually succeed. They may have to be pretty unambitious. If you’re doing something extremely hard that where no one would have much success at the overall project, you should still be able to succeed at many sub-parts such as trying something to see if it works or not (so ruling it out is a success at your goal). While it’s fine to take risks and fail some, if you want to build up to a really hard goal, you should accumulate lots of small successes.</p><p>Is it cheating to pad your success rate numbers with some really easy (sub) projects? No! As long as they’re a little bit productive/useful, then that’s more like “exactly what you should be doing for the majority of your (sub) projects” rather than cheating. If your overall, average success rate is too low, you <em>should</em> try to improve your numbers by doing smaller, easier sub-projects that you can have a high success rate at. You should view that positively as a standard part of learning, not view it as anything like cheating or padding statistics.</p><p>Your success rate on whole, big projects, involving many sub-projects, should also be high. You don’t want to put a bunch of work into something and fail. You should be very careful with big, risky projects and maybe not do any. Most big projects shouldn’t have much risk. It’s possible and reasonable to go through life –&nbsp;and be ambitious and get a lot done –&nbsp;without any failures at big projects. Like an oil company might build 100 very expensive oil rigs in the ocean and have a 100% success rate of getting them built and functioning:&nbsp;none of them ever just collapse half way through construction or accidentally leave the drill out of the design and therefore fail to get any oil.</p><p>Repeated failures in a row are really bad. It’s important to experience success, see what it’s like, remember how it works, and not spend your life failing over and over. And one failure that involve a lot of resources, like dozens of sub-projects, is bad too.</p><p>One thing that reduces risk is valuing the journey more than the destination. Then if you don’t reach the destination, the project could still be a success. You might have no regrets and still think it was worth doing.</p><p>Lying to yourself when writing down a goal won’t help. If you actually really wanted the destination and are disappointed and regretful, then you’ve experience failure no matter what you said your goal was. On the other hand, if you said the destination was your goal but you’re still happy to stop short and you found the journey really valuable, then that’s success. It’s your actual, internal goals that matter most. You should put effort into making your stated goals match your real goals. Also sometimes your goals can change as the project goes along. You might start to get your hopes up and start wanting some more ambitious stuff, which leads to risk and perhaps failure. Or you might see things aren’t going well and start changing your goals to be easier, either to pretend you didn’t fail by moving the goalposts, or because you actually changed your mind about what goals to aim for.</p><p><strong>Don’t use vague, multi-year goals to avoid knowing whether your actions are productive.</strong></p><p>People sometimes choose very big, hard goals like “develop artificial general intelligence (AGI)” and then avoid having milestones or sub-projects. That lets them go years without anything to show for it but without acknowledging failure. They excuse this because the project is so hard that even trying and failing for their whole life would allegedly be reasonable. AGI is something that seems worth the entire careers of thousands of people to develop. This is a way to avoid visibly failing to fool yourself or others. You can say “I may have investigated a dead end, but people needed to explore many dead ends to help narrow down where to look –&nbsp;there was no way to know it was a dead end without trying it.” And sometimes that’s true, but sometimes it's an excuse.</p><p>The point of the big, vague goals strategy is to avoid <em>evaluating</em> yourself as failing. Even if you fail to produce any positively useful results, you can claim you made a good try at it and creativity is unpredictable and also you helped rule out some dead ends. Using overly difficult or vague goals, and not expecting success until far in the future (possibly after you’re dead when others might build on your work), are defense mechanisms that unproductive people use to hide that they aren’t actually clever, productive intellectuals. They’re usually primarily trying to fool themselves, but they may also be able to fool others and even get millions of dollars of startup or research funding.</p><p>For a comparison, imagine a department manager at a big company company said “I want a big budget to run my department, and I’m going to try doing some hard, unusual stuff that might not work out.” Then every year he did nothing to evaluate his progress, reported no metrics, tracked no statistics, spent all the money, and said “I haven’t succeeded yet but that’s OK because it’s a hard goal with a big payoff if it works”. That manager would be told to change his approach or be fired. Sometimes research and development workers get away with similar behavior, but they shouldn’t. It’s always possible to succeed at some relevant sub-goals, evaluate your success at something, explain your sub-goal success to others, etc. You don’t have to wait until the end of a big, hard project – where you succeed or fail at the overall big goal – in order to evaluate whether you’re getting anywhere. If you can’t figure out any milestones that you’re reaching and can evaluate, then you’re probably wasting your time. (Or else you don’t know how to manage big, hard projects, in which case you should learn that skill before doing one, or else work with a project manager who has that skill. Some researchers are productive despite poor project planning skills because someone else helps do that job.)</p>
+    </section>
+
+
+</article>
+</main>
+
+    <section class="footer-cta outer">
+        <div class="inner">
+            <h2 class="footer-cta-title">Sign up for more like this.</h2>
+            <a class="footer-cta-button" href="#/portal" data-portal>
+                <div class="footer-cta-input">Enter your email</div>
+                <span>Subscribe</span>
+            </a>
+        </div>
+    </section>
+
+
+
+            <aside class="read-more-wrap outer">
+                <div class="read-more inner">
+                        
+<article class="post-card post no-image">
+
+
+    <div class="post-card-content">
+
+        <a class="post-card-content-link" href="/automatized-knowledge-can-resist-bias/">
+            <header class="post-card-header">
+                <div class="post-card-tags">
+                </div>
+                <h2 class="post-card-title">
+                    Automatized Knowledge Can Resist Bias
+                </h2>
+            </header>
+                <div class="post-card-excerpt">Habits, automatized knowledge and the subconscious can be a source of bias but can also resist bias.</div>
+        </a>
+
+        <footer class="post-card-meta">
+            <time class="post-card-meta-date" datetime="2026-04-03">03 Apr 2026</time>
+                <span class="post-card-meta-length">4 min read</span>
+        </footer>
+
+    </div>
+
+</article>
+                        
+<article class="post-card post no-image">
+
+
+    <div class="post-card-content">
+
+        <a class="post-card-content-link" href="/dennis-hackethal-falsely-implied-that-critical-fallibilism-plagiarizes-karl-popper/">
+            <header class="post-card-header">
+                <div class="post-card-tags">
+                </div>
+                <h2 class="post-card-title">
+                    Dennis Hackethal Falsely Implied That Critical Fallibilism Plagiarizes Karl Popper
+                </h2>
+            </header>
+                <div class="post-card-excerpt">Dennis Hackethal has been writing about Critical Fallibilism&#39;s (CF&#39;s) core ideas, on his Veritula website, but he doesn&#39;t name or credit CF or me. Instead, he claims the ideas were invented by Karl Popper and are part of Popper&#39;s philosophy, Critical Rationalism</div>
+        </a>
+
+        <footer class="post-card-meta">
+            <time class="post-card-meta-date" datetime="2025-11-20">20 Nov 2025</time>
+                <span class="post-card-meta-length">10 min read</span>
+        </footer>
+
+    </div>
+
+</article>
+                        
+<article class="post-card post no-image">
+
+
+    <div class="post-card-content">
+
+        <a class="post-card-content-link" href="/intellectuals-dont-debate-much/">
+            <header class="post-card-header">
+                <div class="post-card-tags">
+                </div>
+                <h2 class="post-card-title">
+                    Intellectuals Don&#x27;t Debate Much
+                </h2>
+            </header>
+                <div class="post-card-excerpt">Rational intellectuals should debate multiple times per year.</div>
+        </a>
+
+        <footer class="post-card-meta">
+            <time class="post-card-meta-date" datetime="2025-11-16">16 Nov 2025</time>
+                <span class="post-card-meta-length">7 min read</span>
+        </footer>
+
+    </div>
+
+</article>
+                </div>
+            </aside>
+
+
+
+
+
+    </div>
+
+    <footer class="site-footer outer">
+        <div class="inner">
+            <section class="copyright"><a href="https://criticalfallibilism.com">Critical Fallibilism</a> &copy; 2026</section>
+            <nav class="site-footer-nav">
+                <ul class="nav">
+    <li class="nav-about"><a href="https://criticalfallibilism.com/about/">About</a></li>
+    <li class="nav-discuss"><a href="https://criticalfallibilism.com/discuss/">Discuss</a></li>
+    <li class="nav-posts-grid"><a href="https://criticalfallibilism.com/posts/">Posts Grid</a></li>
+    <li class="nav-subscribe"><a href="https://criticalfallibilism.com/#/portal/signup">Subscribe</a></li>
+</ul>
+
+            </nav>
+            <div class="gh-powered-by"><a href="https://ghost.org/" target="_blank" rel="noopener">Powered by Ghost</a></div>
+        </div>
+    </footer>
+
+</div>
+
+    <div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="pswp__bg"></div>
+
+    <div class="pswp__scroll-wrap">
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        <div class="pswp__ui pswp__ui--hidden">
+            <div class="pswp__top-bar">
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)"></button>
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)"></button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script
+    src="https://code.jquery.com/jquery-3.5.1.min.js"
+    integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0="
+    crossorigin="anonymous">
+</script>
+<script src="/assets/built/casper.js?v=de26e5d546"></script>
+<script>
+$(document).ready(function () {
+    // Mobile Menu Trigger
+    $('.gh-burger').click(function () {
+        $('body').toggleClass('gh-head-open');
+    });
+    // FitVids - Makes video embeds responsive
+    $(".gh-content").fitVids();
+});
+</script>
+
+
+
+</body>
+</html>

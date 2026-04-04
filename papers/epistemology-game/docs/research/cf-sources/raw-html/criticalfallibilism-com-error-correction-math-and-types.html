@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en" class="auto-color">
+<head>
+
+    <title>Error Correction Math and Types</title>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <link rel="preload" as="style" href="/assets/built/screen.css?v=de26e5d546" />
+    <link rel="preload" as="script" href="/assets/built/casper.js?v=de26e5d546" />
+
+    <link rel="stylesheet" type="text/css" href="/assets/built/screen.css?v=de26e5d546" />
+    <link rel="stylesheet" type="text/css" href="/assets/css/curi.css?v=de26e5d546" />
+
+    <link rel="icon" href="https://criticalfallibilism.com/content/images/size/w256h256/2022/05/smaller-favicon.png" type="image/png">
+    <link rel="canonical" href="https://criticalfallibilism.com/error-correction-math-and-types/">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    
+    <meta property="og:site_name" content="Critical Fallibilism">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Error Correction Math and Types">
+    <meta property="og:description" content="In this article, I try to better think through how error correction works and
+what types there are. I explore several ideas.
+
+There’s explanatory error correction. You explain an error and then come up with
+a different solution that no longer has that error. And there’s quantitative 
+error">
+    <meta property="og:url" content="https://criticalfallibilism.com/error-correction-math-and-types/">
+    <meta property="og:image" content="https://static.ghost.org/v4.0.0/images/publication-cover.jpg">
+    <meta property="article:published_time" content="2022-01-27T11:45:00.000Z">
+    <meta property="article:modified_time" content="2022-01-28T17:22:18.000Z">
+    <meta property="article:tag" content="Research">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Error Correction Math and Types">
+    <meta name="twitter:description" content="In this article, I try to better think through how error correction works and
+what types there are. I explore several ideas.
+
+There’s explanatory error correction. You explain an error and then come up with
+a different solution that no longer has that error. And there’s quantitative 
+error">
+    <meta name="twitter:url" content="https://criticalfallibilism.com/error-correction-math-and-types/">
+    <meta name="twitter:image" content="https://static.ghost.org/v4.0.0/images/publication-cover.jpg">
+    <meta name="twitter:label1" content="Written by">
+    <meta name="twitter:data1" content="Elliot Temple">
+    <meta name="twitter:label2" content="Filed under">
+    <meta name="twitter:data2" content="Research">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="482">
+    
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Critical Fallibilism",
+        "url": "https://criticalfallibilism.com/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://criticalfallibilism.com/content/images/size/w256h256/2022/05/smaller-favicon.png",
+            "width": 60,
+            "height": 60
+        }
+    },
+    "author": {
+        "@type": "Person",
+        "name": "Elliot Temple",
+        "image": {
+            "@type": "ImageObject",
+            "url": "https://criticalfallibilism.com/content/images/2021/05/Red-Blank-Icon-512x512.png",
+            "width": 512,
+            "height": 512
+        },
+        "url": "https://criticalfallibilism.com/author/elliot/",
+        "sameAs": [
+            "https://www.elliottemple.com"
+        ]
+    },
+    "headline": "Error Correction Math and Types",
+    "url": "https://criticalfallibilism.com/error-correction-math-and-types/",
+    "datePublished": "2022-01-27T11:45:00.000Z",
+    "dateModified": "2022-01-28T17:22:18.000Z",
+    "keywords": "Research",
+    "description": "In this article, I try to better think through how error correction works and\nwhat types there are. I explore several ideas.\n\nThere’s explanatory error correction. You explain an error and then come up with\na different solution that no longer has that error. And there’s quantitative \nerror correction – you’re off by an amount (and you can correct it, or at least\nreduce it, with techniques like measuring a quantity more times and using the\naverage measurement).\n\nError Bars\nIf measuring inches wit",
+    "mainEntityOfPage": "https://criticalfallibilism.com/error-correction-math-and-types/"
+}
+    </script>
+
+    <meta name="generator" content="Ghost 6.26">
+    <link rel="alternate" type="application/rss+xml" title="Critical Fallibilism" href="https://criticalfallibilism.com/posts/rss/">
+    <script defer src="https://cdn.jsdelivr.net/ghost/portal@~2.67/umd/portal.min.js" data-i18n="true" data-ghost="https://criticalfallibilism.com/" data-key="2269946424561b8cd17cda366c" data-api="https://criticalfallibilism.com/ghost/api/content/" data-locale="en" crossorigin="anonymous"></script><style id="gh-members-styles">.gh-post-upgrade-cta-content,
+.gh-post-upgrade-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    text-align: center;
+    width: 100%;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.gh-post-upgrade-cta-content {
+    border-radius: 8px;
+    padding: 40px 4vw;
+}
+
+.gh-post-upgrade-cta h2 {
+    color: #ffffff;
+    font-size: 28px;
+    letter-spacing: -0.2px;
+    margin: 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta p {
+    margin: 20px 0 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta small {
+    font-size: 16px;
+    letter-spacing: -0.2px;
+}
+
+.gh-post-upgrade-cta a {
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: 500;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a:hover {
+    color: #ffffff;
+    opacity: 0.8;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a.gh-btn {
+    display: block;
+    background: #ffffff;
+    text-decoration: none;
+    margin: 28px 0 0;
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.gh-post-upgrade-cta a.gh-btn:hover {
+    opacity: 0.92;
+}</style><script async src="https://js.stripe.com/v3/"></script>
+    <script defer src="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/sodo-search.min.js" data-key="2269946424561b8cd17cda366c" data-styles="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/main.css" data-sodo-search="https://criticalfallibilism.com/" data-locale="en" crossorigin="anonymous"></script>
+    
+    <link href="https://criticalfallibilism.com/webmentions/receive/" rel="webmention">
+    <script defer src="/public/cards.min.js?v=de26e5d546"></script><style>:root {--ghost-accent-color: #FF1A75;}</style>
+    <link rel="stylesheet" type="text/css" href="/public/cards.min.css?v=de26e5d546">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+</head>
+<body class="post-template tag-research tag-toc is-head-left-logo has-cover">
+<div class="viewport">
+
+    <header id="gh-head" class="gh-head outer">
+        <div class="gh-head-inner inner">
+            <div class="gh-head-brand">
+                <a class="gh-head-logo no-image" href="https://criticalfallibilism.com">
+                        Critical Fallibilism
+                </a>
+                <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                <button class="gh-burger" aria-label="Main Menu"></button>
+            </div>
+
+            <nav class="gh-head-menu">
+                <ul class="nav">
+    <li class="nav-about"><a href="https://criticalfallibilism.com/about/">About</a></li>
+    <li class="nav-discuss"><a href="https://criticalfallibilism.com/discuss/">Discuss</a></li>
+    <li class="nav-youtube"><a href="https://www.youtube.com/channel/UCboFQkqYkUW9Rdnvjbwyepg">YouTube</a></li>
+</ul>
+
+            </nav>
+
+            <div class="gh-head-actions">
+                    <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                    <div class="gh-head-members">
+                                <a class="gh-head-link" href="#/portal/signin" data-portal="signin">Sign in</a>
+                                <a class="gh-head-button" href="#/portal/signup" data-portal="signup">Subscribe</a>
+                    </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="site-content">
+        
+
+
+
+<main id="site-main" class="site-main">
+<article class="article post tag-research tag-toc no-image ">
+
+    <header class="article-header gh-canvas">
+
+        <div class="article-tag post-card-tags">
+                <span class="post-card-primary-tag">
+                    <a href="/tag/research/">Research</a>
+                </span>
+        </div>
+
+        <h1 class="article-title">Error Correction Math and Types</h1>
+
+
+        <div class="article-byline">
+        <section class="article-byline-content">
+
+            <ul class="author-list instapaper_ignore">
+                <li class="author-list-item">
+                    <a href="/author/elliot/" class="author-avatar" aria-label="Read more of Elliot Temple">
+                        <img class="author-profile-image" src="/content/images/size/w100/2021/05/Red-Blank-Icon-512x512.png" alt="Elliot Temple" />
+                    </a>
+                </li>
+            </ul>
+
+            <div class="article-byline-meta">
+                <h4 class="author-name"><a href="/author/elliot/">Elliot Temple</a></h4>
+                <div class="byline-meta-content">
+                    <time class="byline-meta-date" datetime="2022-01-27">27 Jan 2022</time>
+                        <span class="byline-reading-time"><span class="bull">&bull;</span> 15 min read</span>
+                </div>
+            </div>
+
+        </section>
+        </div>
+
+
+    </header>
+
+    <section class="gh-content gh-canvas">
+	
+	
+	
+        <div id="toc">
+            <p class="toc-title">Table of Contents</p>
+            <aside class="toc">
+            </aside>
+        </div>
+	
+	
+	
+        <p>In this article, I try to better think through how error correction works and what types there are. I explore several ideas.</p><p>There’s <em>explanatory</em> error correction. You <em>explain</em> an error and then come up with a <em>different solution</em> that no longer has that error. And there’s <em>quantitative</em> error correction – you’re off by an amount (and you can correct it, or at least reduce it, with techniques like measuring a quantity more times and using the average measurement).</p><h2 id="error-bars">Error Bars</h2><p>If measuring inches with a precision of 1 inch, <em>for objects known to have integer inch lengths</em>, then rounding to the nearest inch removes measuring errors of less than half an inch. (That’s like in computers. They measure a voltage that should be either 0 or (e.g.) 5 volts – there are only two valid options, on or off. So rounding corrects errors as long as the errors aren’t too big, e.g. 4 or 6 volts could be rounded to the expected 5 volts.)</p><p><a href="https://criticalfallibilism.com/digital-vs-analog-thinking/">If every value is valid</a>, then you’re stuck with whatever value you measure or calculate. If only some values are valid, e.g. only integers, then a real-valued measurement can be rounded and you can see the size of the error (distance from an integer). This works best if errors are almost always smaller than half the size of the gaps between valid values. If you’re often off by 100, or even just 0.8, then you can’t know that 1.23 should be 1.</p><p>There appear to be two sorts of errors, explanatory/conceptual and numerical/statistical. I don’t know if that viewpoint is good. Statistical errors happen due to <em>variance</em>. Explanatory errors happen due to <em>thinking errors</em>. That makes some sense.</p><p>The standard way to deal with statistical variance is error bars. We’re 95% sure the real value is x±y. If it’s a bell curve, y is double the standard deviation.</p><p>Error bars let you write down how much error you might have, rather than correcting it. They document the error instead of removing or solving it. Therefore errors accumulate over time/steps. If you have multiple steps with error bars, the total error bar will grow.</p><p>If you add two error bars, you get a larger range. If you multiply two error bars, it’s even worse. Adding the ranges 3-5 and 8-10 makes a range of 11-15, but if you multiply the ranges you get 24-50. Multiplication created a larger range (size 27) than addition did (size 5). And two narrow ranges (size 3) multiplied to a range that isn’t narrow. Now imagine doing 50,000 multiplications, each with an error bar! The end result would have a huge error bar.</p><p>Silicon computers can do billions of computations per second today. Also, in a human life, you do many steps; you think about many things and connect them. Errors have to be corrected somehow, sometimes, instead of just labelled.</p><p>Put it another way: 4±1 ⋅ 9±1 = 37±13. Or is it? 37 is the midpoint of the range 24-50 but 36 is the product of the prior midpoints (4 and 9). If the result is 36 then the error bars have to be asymmetric (the correct answer could be up to 12 lower or 14 higher). I’ll just do it with symmetric error bars for simplicity.</p><p>Regardless, the error bar got <em>way</em> bigger. When you add then it’s straightforward and you get 13±2 (add the main numbers and add the variance). But with multiplication I think you multiply each number by the other variance and add those to get total variance. The variance on the 9 represents additional 4’s that can be included or excluded.</p><p>4±1 ⋅ 9±3 = ? Here the variance of 3 on the 9 means you can end up 12 higher or lower. Actually it could be 15 higher though because the biggest variation is if it’s a 5 and you multiply 3 more 5’s. So maybe you multiply the variances with each other and add that to the variance in the result, twice. Twice is because we need to correct 3⋅4 with +3 and we also need to correct 9⋅1 with +3. Then for the main/base number, multiply normally and add the product of the variances to recenter. So 4±1 ⋅ 9±3 = 39±27. (That comes from 36+3 ± 12+3+9+3). Is that right? Let’s see the minimum is 3⋅6 and the max is 5⋅12 so 18 to 60. But I got 12 to 66. My variance is 6 too high, so I shouldn’t have used that correction. What’s going on? Oh, so 3⋅4 and 1⋅9 are the average variance which is what I want. It’s higher on the high end and lower on the low end, but I added 3 to the base number – moved the midpoint up – to fix that. So the correct answer is: 39±21. So variances of 1 and 3 have turned into 21 after one multiplication.</p><p>So it’s just:</p><p><strong>Addition with error bars:</strong></p><p>a±b + c±d = (a+c) ± (b+d)</p><p><strong>Multiplication with error bars:</strong></p><p>a±b ⋅ c±d = (a⋅c + b⋅d) ± (a⋅d + b⋅c)</p><p>Note how each of the 4 products is used exactly once. Each of the two parts of the first number is multiplied with each of the two parts of the second number.</p><p><strong>Subtraction with error bars:</strong></p><p>a±b - c±d = (a-c) ± (b+d)</p><p>That’s easy since it’s the same as adding the opposite. The variance still adds. Just the base number ends up different.</p><p><strong>Division with error bars:</strong></p><p>a±b / c±d = (a/c + b⋅d) ± (a⋅d + b/c)</p><p>That’s the same as multiplying by the reciprocal.</p><p>The variance on <strong>a</strong> shrinks because <strong>a</strong> is being divided (meaning scaled down proportionally, e.g. to half). Imagine you had 300±30 and you were dividing by 3 with no error bar on the 3. You can see how the error bar should end up smaller. Dividing by 3 on the base number gets us from 300 to 100. The error bar was 10% of the base value in each direction, and it should stay at 10%. The old range is 270-330. The new range should be 90-110 not 70-130.</p><p><em>With addition, variance scales linearly.</em> If we can be off by 3 twice, it makes a potential error of 6. <em>With multiplication, variance scales with our data.</em> Instead of being off by 3, now we can be off by 3 of our data, since we’re multiplying with our data. So if a data value is 20, and we could be off by 3 times our data, that makes a variance of 60 (just looking at positive numbers and positive variance). If the data is a million, then we could be off by 3 million. When you stick to addition the variance could be small relative to your data, e.g. only a 2% error, but after one multiplication (with integer error bars) now the error is large relative to your data (but the non-variance is now, after multiplying, on the order of the square of your data, so it’s still bigger). With multiplication you’ll need really small error bars, e.g. ±0.01 which would be a 1% error in either direction. The point is, addition error bars work as fixed amounts while multiplication error bars work more like a percentage of the values you’re working with, so they scale up much more.</p><p>Let’s try exponents:</p><p>a±b ^ c±d = ?</p><p>Let’s look at actual numbers. 3±1 ^ 4±2 is from 2^2 to 4^6. So from 4 to 4096. Middle is 2050 and variance is 2046. So the answer is 2050±2046. (Again I’m ignoring any kind of distribution with some errors being more common than others, and just finding the midpoint of the solution range. Quite possibly the most likely value is what you get if you assume the error bars are zero, which in this case is 3^4=81, which is not the midpoint of the possible solution range. So either you have to have unequal positive and negative error bars or change the base number to recenter it).</p><p>What’d I do to calculate the concrete case? I can take the same steps and write them out with variables:</p><p><strong>Exponentiation with error bars:</strong></p><p>((a-b)^(c-d) + (a+b)^(c+d))/2 ± ((a-b)^(c-d)+ (a+b)^(c+d))/2 - (a-b)^(c-d)</p><p>Viewed another way it’s:</p><p>mid = (min+max)/2</p><p>Answer:</p><p>mid ± mid-min.</p><p>This is generic and works for many things (not e.g. modulo). You just calculate min and max separately. But it’s inelegant. I got nicer formulas before. Is there a shortcut? I don’t know.</p><p>I’m going to try modulos. FYI, the symbol for modulo, aka mod, is % and it means basically to divide and the answer is the remainder. So 7%2 is 1 because there is 1 left over when you do 7/2.</p><p>a±b % c±d = ?</p><p>Mod is weird because it’s cyclic. Hmmm.</p><p>2-4 mod 1-3 would be 2-4 under mod 1, 1-2 under mod 2, and 1-2 under mod 3.</p><p>2-4 mod 11-13 would be 2-4</p><p>20-40 mod 11-13 would be 0-10 under mod 11, 0-11 under mod 12, and 0-12 under mod 13. It can be anything from 0 up to the one less than the modulo number.</p><p>Summary: Error scales linearly with addition, scales up to be proportional to your original data with multiplication, and scales up a lot with exponentiation.</p><p>With multiplication, now you’re at the square of your data if you multiplied two pieces of data that are similar sizes, so the error may still be manageable relative to the large product you just got. If you multiply data by something small with variance, you can get a bad result though, like variance on the same scale as the result. Example: 100±1 ⋅ 2±3 = 203±302.</p><p>Multiplication comes out best if the variance on both factors is much lower than the factors themselves. For addition, you want variance much lower than the largest number. You can add 100±1 + 2±3 = 102±4 and the large variance on the second number being added doesn’t result in a large variance relative to the final sum.</p><p>What about variance on just one part?</p><p>a±b + c = (a+c) ± b</p><p>a±b ⋅ c = (a⋅c) ± (b⋅c)</p><p>It’s harmless to add a zero-variance number if all the numbers are positive. That can actually reduce the variance is a percentage. However, if one of the numbers is negative or you’re subtracting, then the variance as a percentage of the result can go up. The variance’s absolute size doesn’t change.</p><p>Multiplying by a large number adds lots of variance as an absolute value but won’t increase the percentage variance. But the variance can now be large relative to the original number which came from your problem domain, so it may matter to you. It depends on what the multiplication means conceptually.</p><p>With 10±1 ⋅ 10±1 the variance on each is 10% and after multiplying we get 81-121 aka 101±20 so the variance is ~20%. Does the variance as a percentage add?</p><p>10±5 ⋅ 100±15 = 1075±650 which is 60.5% variance, not 65%.</p><p>Looks like the variance percentages add minus a correction. If the variance percentages are small then they approximately add. When variance is bigger, there’s a larger downward correction.</p><p>10±5 ⋅ 10±6 = 130±110 which is 85% variance (from 50% and 60% originally).</p><p>10±9 ⋅ 10±9 = 181±180 is nearly 100% variance (from 90% and 90% originally).</p><p>10±20 ⋅ 10±20 = 500±400. <strong>That is wrong.</strong> The range is -300 to 900, mid and variance are both 600. Crossing zero broke my formula! <em>When doing the formula earlier, I assumed the low point comes from the minimum variance on both numbers, but that doesn’t always work when some terms are negative.</em></p><h2 id="other-errors">Other Errors</h2><p>None of the math deals with <em>qualitative</em> errors. Variance and error bars are for <em>quantitative</em> errors. And the math I did ignores any possible unequal distribution of errors, as well as not dealing with negative numbers correctly.</p><p>Also, by the way, presumably other people have worked this stuff out before. I don’t know where to find it though (not that I looked much – working some of it out myself was a way to understand the issues more). And their goals were presumably different than mine so I wouldn’t expect to find this subject approached in the same way that I’m approaching it.</p><p>What other sorts of error exists? A basic, standard error is putting something in the wrong box/category. E.g. I say <em>some X are Y</em> and you put my statement in the universal claim box as if I’d said “all”. Or you confuse a cat with a dog. Or you confuse bigger or smaller being better.</p><p>Some errors are non sequiturs. Let’s get Taco Bell food by wanting it, without delivery, without driving there, without walking there, without any way for the food to get from the restaurant to us, like the food will just teleport. There’s a gap in my plan where the outcome (having and eating the food) doesn’t follow from the earlier steps (wanting Taco Bell food). Similarly, people make arguments kind of like “Pizza is good because beavers make dams”, though real non sequiturs are usually more subtle.</p><p>Some errors are superficial approximations that fail to take a bunch of factors into account. I want low wage workers to make more money, so I make a law to tell people to pay them more. But I forget that they might not be hired, might be fired, might have their hours per week of work reduced, etc. So my explanation for how it’ll work is basically a non sequitur because I forgot about those factors. It’s like if I forgot about the “getting there” factor for Taco Bell, but the ignored factors are less obvious in this case. And whether the real or underlying cause of the unsatisfactory wages is supply and demand of labor, or the greed of businessmen, or schools doing a bad job at educating people to be productive, or inadequate capital accumulation per capita, or whatever else, I don’t actually have a plan to improve it.</p><p>In a simplified hierarchy of knowledge model, some errors come from wrong connections between ideas or between groups of ideas – e.g. ideas A and B do <em>not</em> combine to form C. Errors can also come from wrong premises. That’s it since if your premises are right, and your connections are right, then you shouldn’t get errors later. If you have an error, you made some wrong assumptions or you combined/integrated/applied some ideas incorrectly. You have a wrong idea somewhere. Where did it come from? Either you got the idea from an invalid step to build it from prior ideas or you built it from a prior wrong idea. There is a first wrong idea (at least one; it could be a tie) and either it’s a premise or else it was built from some prior ideas that aren’t wrong (in which case the building on those correct ideas must have been done incorrectly). Warning: I’m not saying this model is correct and is a good way to think about everything; it’s just a simplified model that has some value.</p><p>Lots of errors come from being unclear and vague, including unclear about what your premises/assumptions/starting-points are, unclear about how you’re combining them, and unclear about what problem(s) you’re trying to solve (unclear goals).</p><p>Also tons of errors come from fudging things, taking shortcuts, being approximate on purpose. You have to check that your approximations are valid under the constraints of the problem. And no it shouldn’t be “probably” valid with no guarantee, unless the goal is actually a probable not guaranteed solution and you have some actual way to measure the probability of an error. “It intuitively feels unlikely to be an error” is not a reasonable way to decide a shortcut is OK. That’s not a way to objectively constrain the chance or size of error.</p><h2 id="types-of-errors">Types of Errors</h2><p>Let’s brainstorm some errors to try to identify types of errors better.</p><p>There are word, language and grammar errors.</p><p>There are math errors.</p><p>There are factual errors like getting dates wrong, giving credit for something to the wrong person, misstating a price, misstating the number of days in a month, misstating the current day of the week, misstating what the law says (typically without checking).</p><p>There are errors of trusting secondary sources and treating that information like it’s firsthand. People can make the error worse by communicating their sloppy conclusion without communicating the chain of thought that reached it and is needed to judge whether the conclusion is good. Sometimes people communicate that they got information from a solid, reliable source that readers wouldn’t doubt, when actually they got it in a way people would doubt.</p><p><em>Lying</em> is a sort of error.</p><p>There are <em>planning</em> and <em>execution</em> errors. (Based on <a href="https://en.wikipedia.org/wiki/Eliyahu_M._Goldratt">Goldratt</a>).</p><p>There are <em>systemic errors and non-systemic errors</em>. Systemic errors make it harder to fix non-systemic errors.</p><p>Some errors are part of a <em>pattern</em> and some aren’t. Some errors come from an error-factory or autopilot. Some errors are due to habit, intuition, emotion or your subconscious. Some errors are due to static memes.</p><p>There are traditional errors and your own errors when deviating from tradition.</p><p>There are errors with high reach to affect lots of your life and errors with low reach.</p><p>There are bounded and unbounded errors. Maybe there is error limited to one little concrete, to a whole field, or not limited at all so it can apply to and ruin everything.</p><p>There are autonomous and non-autonomous errors. Some errors only work in context and are reliant on other ideas. Other errors stand on their own and can be causal actors by themselves and take on a life of their own.</p><p>There are errors related to social dynamics, facts or logic. Those aren’t complete categories but they’re often notable categories.</p><p>For action: there are actions that were done but shouldn’t have been, and actions that were not done but should have been. That’s two types of errors: omissions and extras. (Based on Goldratt.)</p><p>Applying Goldratt to planning: There are incomplete ideas and actively wrong ideas. There are ideas that are a subset of the right idea, and ideas which aren’t. We can look at candidate solution elements as either being elements of the right answer, or not, and we can also look at what elements of the right answer are missing. Is this useful? A difficulty is that usually there are multiple right answers.</p><p>There are <em>intentional</em> and <em>unintentional</em> errors. A common type of intentional error is when you think something is false, but say it anyway, to try to fit into the group. People commonly think this is mostly harmless but it’s actually corrupting.</p><p>Does lying to your parents/teachers/authorities to try to avoid trouble count as an error? You’re saying something false. You’re proclaiming a version of reality disconnected from actual reality. And there’s legitimately something bad going on. You may say the fault is in the other people and this risky, dangerous strategy is the best way to defend yourself. Also sometimes it’s a reasonable or even expected lie to deal with the authority being unreasonable, but other times the authority is being reasonable and the liar is in the wrong.</p><h2 id="overreaching">Overreaching</h2><p>People’s main objection to <a href="https://criticalfallibilism.com/overreach-summary/">not overreaching</a> is that they accept error as part of life, don’t care, and won’t take error correction seriously as a goal. Although some errors aren’t important, the general attitude that errors aren’t important is a <em>rationalization</em>. If it were a serious, honest attitude, then they’d try to understand which errors are important and how to tell. They’d look for and work on some important errors. They’d try to deal with the matter appropriately instead of using unimportant errors as an excuse to avoid self-improvement. Many people want to broadly assume their errors don’t matter (since they don’t make errors they see as really unreasonable or bizarre) even as lots of negative things occur in their lives.</p><p>People don’t see it as productive to fix their little errors. They think there are too many and it’s hopeless/impossible. It’s just hair splitting. For lots of the errors, they admit it matters, but once you point it out they say “OK, oops” and maybe even “thanks for telling me” but then want to immediately move on. But then it happens again. And again. They don’t fix the underlying cause.</p><p>People need a process by which they fix errors, fix <em>patterns</em> of errors, <em>automate</em> the better ideas, and get to the point that it’s really easy to stop making those errors. The goal of problem solving and improvement is <em>ease</em> not just being able to do the right answer when trying really hard. Making the right answer natural, intuitive and habitual is the goal.</p><p>If you get there, you could <em>no longer make known errors</em> much. It could become infrequent enough to deal with every known error with conscious attention. Your errors could be <em>under control</em> enough to get individual attention. To get there, you should start with simple/basic/easy enough stuff for your errors to be under control, and work your way up. Don’t jump in the deep end, make a million errors, and create a situation that’s out of control.</p><p>Besides known errors you can also be making unknown errors. Discovering those is reasonably uncommon, so it won’t be overwhelming to deal with. You won’t find out about too many too quickly. People already discovered most of the errors that are easy (for people in our society) to discover. Figuring out new and better criticism is kind of like making a new scientific discovery, which doesn’t happen every day.</p><h2 id="solution-spaces">Solution Spaces</h2><p>Restrictions on a solution space are error detection mechanisms. Like “The answer can’t be between 5 and 50” means any value in that range is an error, so it helps you detect some errors.</p><p>When the answer must be a whole number, then any number with a decimal or fraction on the end can be immediately detected as an error. And in that scenario you can do simple error correction by rounding. Rounding to the nearest whole number at every step will prevent small errors from compounding into big errors. But rounding would <em>not</em> prevent compounding error if fractions could be correct answers; in that scenario, rounding would actually make things worse.</p><p>Restricting/constraining to a small solution space, e.g. just yes or no, makes detection of most answers as errors really trivial. This lets you focus on analyzing the small number of remaining answers instead of having a million things to analyze. It helps you focus. So yes or no questions are generally easier to answer, reason about and get right. They’re also generally a bit smaller, less ambitious, and less valuable to answer. But using small steps is broadly good. It’s better to add up to big value with ten easy steps than one hard, risky step that you’re much more likely to get wrong. People often get stuck because they fail to break problems down into more manageable parts and instead try to do the whole thing at once.</p>
+    </section>
+
+
+</article>
+</main>
+
+    <section class="footer-cta outer">
+        <div class="inner">
+            <h2 class="footer-cta-title">Sign up for more like this.</h2>
+            <a class="footer-cta-button" href="#/portal" data-portal>
+                <div class="footer-cta-input">Enter your email</div>
+                <span>Subscribe</span>
+            </a>
+        </div>
+    </section>
+
+
+
+            <aside class="read-more-wrap outer">
+                <div class="read-more inner">
+                        
+<article class="post-card post no-image">
+
+
+    <div class="post-card-content">
+
+        <a class="post-card-content-link" href="/automatized-knowledge-can-resist-bias/">
+            <header class="post-card-header">
+                <div class="post-card-tags">
+                </div>
+                <h2 class="post-card-title">
+                    Automatized Knowledge Can Resist Bias
+                </h2>
+            </header>
+                <div class="post-card-excerpt">Habits, automatized knowledge and the subconscious can be a source of bias but can also resist bias.</div>
+        </a>
+
+        <footer class="post-card-meta">
+            <time class="post-card-meta-date" datetime="2026-04-03">03 Apr 2026</time>
+                <span class="post-card-meta-length">4 min read</span>
+        </footer>
+
+    </div>
+
+</article>
+                        
+<article class="post-card post no-image">
+
+
+    <div class="post-card-content">
+
+        <a class="post-card-content-link" href="/dennis-hackethal-falsely-implied-that-critical-fallibilism-plagiarizes-karl-popper/">
+            <header class="post-card-header">
+                <div class="post-card-tags">
+                </div>
+                <h2 class="post-card-title">
+                    Dennis Hackethal Falsely Implied That Critical Fallibilism Plagiarizes Karl Popper
+                </h2>
+            </header>
+                <div class="post-card-excerpt">Dennis Hackethal has been writing about Critical Fallibilism&#39;s (CF&#39;s) core ideas, on his Veritula website, but he doesn&#39;t name or credit CF or me. Instead, he claims the ideas were invented by Karl Popper and are part of Popper&#39;s philosophy, Critical Rationalism</div>
+        </a>
+
+        <footer class="post-card-meta">
+            <time class="post-card-meta-date" datetime="2025-11-20">20 Nov 2025</time>
+                <span class="post-card-meta-length">10 min read</span>
+        </footer>
+
+    </div>
+
+</article>
+                        
+<article class="post-card post no-image">
+
+
+    <div class="post-card-content">
+
+        <a class="post-card-content-link" href="/intellectuals-dont-debate-much/">
+            <header class="post-card-header">
+                <div class="post-card-tags">
+                </div>
+                <h2 class="post-card-title">
+                    Intellectuals Don&#x27;t Debate Much
+                </h2>
+            </header>
+                <div class="post-card-excerpt">Rational intellectuals should debate multiple times per year.</div>
+        </a>
+
+        <footer class="post-card-meta">
+            <time class="post-card-meta-date" datetime="2025-11-16">16 Nov 2025</time>
+                <span class="post-card-meta-length">7 min read</span>
+        </footer>
+
+    </div>
+
+</article>
+                </div>
+            </aside>
+
+
+    <!-- table of contents -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tocbot/4.11.1/tocbot.min.js" integrity="sha384-TnuMTlegqfBi40E9e3dO2qfmPVKDjLFCCgyZ5bR3SA/hYTJXI090bTbAr/AXO+bc" crossorigin="anonymous"></script>
+ 
+    <script>
+    tocbot.init({
+    // Where to render the table of contents.
+    tocSelector: '.toc',
+    // Where to grab the headings to build the table of contents.
+    contentSelector: 'article',
+    // Which headings to grab inside of the contentSelector element.
+    headingSelector: 'h1, h2, h3, h4, h5, h6' ,
+    // For headings inside relative or absolute positioned containers within content.
+    hasInnerContainers: true,
+    ignoreSelector: '.author-name'
+    });
+    </script>
+
+
+
+    </div>
+
+    <footer class="site-footer outer">
+        <div class="inner">
+            <section class="copyright"><a href="https://criticalfallibilism.com">Critical Fallibilism</a> &copy; 2026</section>
+            <nav class="site-footer-nav">
+                <ul class="nav">
+    <li class="nav-about"><a href="https://criticalfallibilism.com/about/">About</a></li>
+    <li class="nav-discuss"><a href="https://criticalfallibilism.com/discuss/">Discuss</a></li>
+    <li class="nav-posts-grid"><a href="https://criticalfallibilism.com/posts/">Posts Grid</a></li>
+    <li class="nav-subscribe"><a href="https://criticalfallibilism.com/#/portal/signup">Subscribe</a></li>
+</ul>
+
+            </nav>
+            <div class="gh-powered-by"><a href="https://ghost.org/" target="_blank" rel="noopener">Powered by Ghost</a></div>
+        </div>
+    </footer>
+
+</div>
+
+    <div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="pswp__bg"></div>
+
+    <div class="pswp__scroll-wrap">
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        <div class="pswp__ui pswp__ui--hidden">
+            <div class="pswp__top-bar">
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)"></button>
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)"></button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script
+    src="https://code.jquery.com/jquery-3.5.1.min.js"
+    integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0="
+    crossorigin="anonymous">
+</script>
+<script src="/assets/built/casper.js?v=de26e5d546"></script>
+<script>
+$(document).ready(function () {
+    // Mobile Menu Trigger
+    $('.gh-burger').click(function () {
+        $('body').toggleClass('gh-head-open');
+    });
+    // FitVids - Makes video embeds responsive
+    $(".gh-content").fitVids();
+});
+</script>
+
+
+
+</body>
+</html>

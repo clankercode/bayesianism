@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<!-- by Elliot Temple, curi@curi.us, www.curi.us -->
+<html lang="en">
+<head>
+  <meta http-equiv="Content-type" content="text/html; charset=utf-8">
+  <title>Curiosity – Discussion Trees With Example</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=1">
+  <meta name="author" content="Elliot Temple">
+  <meta name="csrf-param" content="authenticity_token" />
+<meta name="csrf-token" content="1tkJkWv3ILVN1lN3mKCPOX7B8sCSrJUkKGspS2bpJrS8XKSJujIla1kl8nVTV6LBq9kV_GbTQu2TcqwLHgSc3Q" />
+  <meta name="csp-nonce" content="2eMW+Bh6ypWs7WcAvpDjlQ==" />
+  <link rel="icon" type="image/x-icon" href="/assets/curi-65685d3a.ico" />
+<meta name="description" content="When you have a discussion, it’s important to understand what is a reply to what, and what didn’t receive a reply (especially direct questions that aren’t answered). To track this, draw a tree diagram.">
+<link rel="canonical" href="https://curi.us/2229-discussion-trees-with-example">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://curi.us/2229-discussion-trees-with-example">
+<meta property="og:title" content="Curiosity – Discussion Trees With Example">
+<meta property="og:description" content="When you have a discussion, it’s important to understand what is a reply to what, and what didn’t receive a reply (especially direct questions that aren’t answered). To track this, draw a tree diagram.">
+<meta property="og:image" content="https://curi.us/files/logo.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:url" content="https://curi.us/2229-discussion-trees-with-example">
+<meta name="twitter:title" content="Curiosity – Discussion Trees With Example">
+<meta name="twitter:description" content="When you have a discussion, it’s important to understand what is a reply to what, and what didn’t receive a reply (especially direct questions that aren’t answered). To track this, draw a tree diagram.">
+<meta name="twitter:image" content="https://curi.us/files/logo.jpg">
+<meta name="twitter:site" content="@curi42">
+<meta name="twitter:creator" content="@curi42">
+<meta property="og:article:author" content="https://elliottemple.com/">
+<meta property="og:article:published_time" content="2019-10-31T17:55:22-07:00">
+<meta property="og:article:modified_time" content="2026-03-22T10:25:39-07:00">
+  <link rel="stylesheet" href="/assets/reset-7ff7127e.css" media="all" />
+  <link rel="stylesheet" href="/assets/structure-e2ed94df.css" media="all" />
+  <link rel="stylesheet" href="/assets/banner-83cdc915.css" media="all" />
+  <link rel="stylesheet" href="/assets/curi-3c55500c.css" media="all" />
+  <link rel="stylesheet" href="/assets/sidebar-ecab21d1.css" media="all" />
+  <link rel="stylesheet" href="/assets/blog-f1bbafb4.css" media="all" />
+  <link rel="stylesheet" href="/assets/markdown-f2c82d94.css" media="all" />
+  <link rel="stylesheet" href="/assets/mobile-52277138.css" media="all" />
+    <link rel="alternate" type="application/rss+xml" title="Curiosity RSS" href="/rss" />
+  <link rel="alternate" type="application/atom+xml" title="Curiosity Atom" href="/blog/feed.atom" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": &quot;Discussion Trees With Example&quot;,
+  "datePublished": &quot;2019-10-31T17:55:22-07:00&quot;,
+  "dateModified": &quot;2026-03-22T10:25:39-07:00&quot;,
+  "author": {"@type": "Person", "name": "Elliot Temple", "url": "https://elliottemple.com/"},
+  "publisher": {"@type": "Organization", "name": "Curiosity", "url": "https://curi.us"},
+  "url": &quot;https://curi.us/2229-discussion-trees-with-example&quot;,
+  "description": &quot;When you have a discussion, it’s important to understand what is a reply to what, and what didn’t receive a reply (especially direct questions that aren’t answered). To track this, draw a tree diagram.&quot;
+}
+  </script>
+
+  <script type="importmap" data-turbo-track="reload" nonce="2eMW+Bh6ypWs7WcAvpDjlQ==">{
+  "imports": {
+    "application": "/assets/application-35ca1017.js",
+    "comments": "/assets/comments-afaac87f.js"
+  }
+}</script>
+<link rel="modulepreload" href="/assets/application-35ca1017.js" nonce="2eMW+Bh6ypWs7WcAvpDjlQ==">
+<link rel="modulepreload" href="/assets/comments-afaac87f.js" nonce="2eMW+Bh6ypWs7WcAvpDjlQ==">
+<script type="module" nonce="2eMW+Bh6ypWs7WcAvpDjlQ==">import "application"</script>
+</head>
+
+<body>
+  <div id="top">
+    <a id="banner-link" href="/"><div id="banner-surround"><div id="banner" class="apple-chancery">Curiosity Blog</div></div></a>
+  </div>
+
+  <div id="wrapper">
+    <div id="left">
+      <div class="sidebar">
+  <ul class="bio">
+    <li>Elliot Temple</li>
+    <li class="extra-space-after">Email: <a href="mailto:curi@curi.us">curi@curi.us</a></li>
+    <li><a href="https://criticalfallibilism.com">Critical Fallibilism</a></li>
+    <li><a href="https://curi.us/2430-critical-fallibilism-forum">Discussion Forum</a></li>
+    <li><a href="https://elliottemple.com/">My Homepage</a></li>
+    <li><a href="https://www.youtube.com/user/curi42">curi YouTube</a></li>
+    <li><a href="https://www.youtube.com/channel/UCboFQkqYkUW9Rdnvjbwyepg">CF YouTube</a></li>
+  </ul>
+</div>
+
+<div class="sidebar bio2">
+  <p>New philosophy articles are at <a href="https://criticalfallibilism.com">Critical Fallibilism</a>. Since 2021, Curiosity is my personal site for informal or off-topic articles. I <a href="https://curi.us/2509-archives-non-endorsement-policy">don't endorse</a> all old articles here.</p>
+</div>
+
+<div class="sidebar bio2 hideonmobile">
+  <p>Philosopher. Fan of Ayn <a href="https://fallibleliving.justinmallone.com/thinkers/rand">Rand</a>, Karl <a href="https://fallibleliving.justinmallone.com/thinkers/popper">Popper</a> &amp; Eli <a href="https://www.amazon.com/dp/B002LHRM2O?tag=curi04-20">Goldratt</a>.</p>
+</div>
+
+
+
+<div class="sidebar">
+  <h3><a href="/archives">Categories</a></h3>
+</div>
+
+<div class="sidebar">
+  <h3><a href="/post-list">List All Posts</a></h3>
+</div>
+
+<div class="sidebar">
+  <h3><a href="/more">Information/Links</a></h3>
+</div>
+
+<div class="sidebar">
+  
+<form class="blog-search-form" action="/search" accept-charset="UTF-8" method="get">
+  <input minlength="2" data-search-query-input="true" type="search" name="q" id="q" />
+  <div class="search-form-actions">
+    <input type="submit" name="commit" value="Search" data-disable-with="Search" />
+  </div>
+</form>
+</div>
+
+<div class="sidebar hideonmobile">
+  <h3>Recent Posts</h3>
+  <ul id="recent_posts">
+      <li><a href="/2612-good-debate-is-hard-to-get">Good Debate Is Hard to Get</a></li>
+      <li><a href="/2611-i-changed-my-mind-about-error-correcting-debate-misogyny-and-more">I Changed My Mind about Error-Correcting Debate, Misogyny and More</a></li>
+      <li><a href="/2610-dennis-hackethal-explains-that-he-didnt-ddos-my-website">Dennis Hackethal Explains That He Didn't DDoS My Website</a></li>
+      <li><a href="/2609-how-i-write-a-lot">How I Write a Lot</a></li>
+      <li><a href="/2608-dennis-hackethals-defense-for-plagiarism">Dennis Hackethal's Defense for Plagiarism</a></li>
+      <li><a href="/2607-kpop-demon-hunters">KPop Demon Hunters</a></li>
+      <li><a href="/2606-assignable-curiosity">Assignable Curiosity</a></li>
+      <li><a href="/2605-dennis-hackethal-is-a-bully">Dennis Hackethal Is a Bully</a></li>
+      <li><a href="/2604-dennis-hackethals-website-veritula-is-worse-than-plagiarism">Dennis Hackethal's Website, Veritula, Is Worse than Plagiarism</a></li>
+      <li><a href="/2603-timeline-of-dennis-hackethal-using-my-ideas-without-crediting-me">Timeline of Dennis Hackethal Using My Ideas without Crediting Me</a></li>
+      <li><a href="/2602-the-historicism-of-david-deutsch">The Historicism of David Deutsch</a></li>
+      <li><a href="/2601-a-plan-for-making-progress-debate-policies">A Plan for Making Progress: Debate Policies</a></li>
+      <li><a href="/2600--the-sovereign-child-contradicts-taking-children-seriously">The Sovereign Child Contradicts Taking Children Seriously</a></li>
+      <li><a href="/2599-comments-on-the-boyfriends-introduction-to-feminism">Comments on The Boyfriend's Introduction to Feminism</a></li>
+      <li><a href="/2598-conflict-resolution-including-for-parenting">Conflict Resolution, Including for Parenting</a></li>
+      <li><a href="/2597-the-injustice-of-strictly-and-literally-making-victims-whole-such-as-all-children">The Injustice of Strictly and Literally Making Victims Whole, Such as All Children</a></li>
+      <li><a href="/2596-fundamental-philosophical-errors-in-taking-children-seriously">Fundamental Philosophical Errors in Taking Children Seriously</a></li>
+      <li><a href="/2583-your-top-five-goals-a-productivity-method">Your Top Five Goals: A Productivity Method</a></li>
+      <li><a href="/2595-small-talk-low-talk-and-social-status">Small Talk, Low Talk and Social Status</a></li>
+      <li><a href="/2594-learning-philosophy-and-tutoring">Learning Philosophy and Tutoring</a></li>
+      <li><a href="/2593-rootclaim-bets-on-debates-and-dislikes-logic">Rootclaim Bets on Debates and Dislikes Logic</a></li>
+      <li><a href="/2592-what-is-a-philosopher">What Is a Philosopher?</a></li>
+      <li><a href="/2591-getting-stuck-in-discussions-meta-discussion">Getting Stuck in Discussions; Meta Discussion</a></li>
+      <li><a href="/2590-prices-decision-factors-and-time-will-run-back">Prices, Decision Factors and Time Will Run Back</a></li>
+      <li><a href="/2589-no-evidence">"No" Evidence</a></li>
+      <li><a href="/2588-chess-time-loop">Chess Time Loop</a></li>
+      <li><a href="/2587-toxic-attitudes-about-greatness">Toxic Attitudes about Greatness</a></li>
+      <li><a href="/2586-responding-to-ai-summaries-of-poppers-critics">Responding to AI Summaries of Popper's Critics</a></li>
+      <li><a href="/2585-hilary-putnam-misquoted-karl-popper">Hilary Putnam Misquoted Karl Popper</a></li>
+      <li><a href="/2584-philosophy-is-important-but-underserved">Philosophy Is Important But Underserved</a></li>
+  </ul>
+</div>
+
+      
+    </div>
+
+    <div id="center">
+      
+
+
+
+<div id="post_page">
+  <div id="prev_next_home_post_page">
+      <a href="/2226-getting-elliots-attention">[Previous] Getting Elliot’s Attention</a> |
+    <a href="/">Home</a>
+      | <a href="/2230-tracking-discussions">[Next] Tracking Discussions</a>
+  </div>
+
+  <div id="posts">
+      
+<div class="post soft-wrap markdown">
+
+  <article>
+      <h1 class="post-title">
+        <a href="/2229-discussion-trees-with-example">Discussion Trees With Example</a>
+      </h1>
+    <div class="post-body">
+      <p>When you have a discussion, it’s important to understand what is a reply to what, and what didn’t receive a reply (especially direct questions that aren’t answered).</p>
+
+<p>To track this, draw a <em>tree diagram</em>. Put the initial thing someone said on top, then connect replies below it. Then for the each reply, put replies to it below it and connect them. And so on. It looks like this (<a href="http://curi.us/2197-politics-discussion#14022">real discussion</a>, then tree):</p>
+
+<p><img src="https://curi.us/files/imgs/twitter-no-political-ads-discussion.png" alt=""></p>
+
+<p><img src="https://curi.us/files/imgs/twitter-politics-tree.svg" alt=""></p>
+
+<p>Use abbreviated versions of what was said. Treat this like an overview, outline or notes. Make it condensed so it’s easier to see the whole discussion at once. Notes (text that doesn’t represent what someone said) can be put in square brackets. The tree helps show the <em>structure</em> of the discussion while having only short notes about what was said.</p>
+
+<p>If it gets too complicated, you can split it into multiple diagrams. Write “subtree [name]” as a reply, then make a second diagram with that name which represents that part of the tree. It’s just the same as if you had one giant diagram except you took a part of it and moved it to a separate piece of paper or computer document. You can make documents that zoom in on specific parts of the overall discussion tree. You can also make an extra-abbreviated summary tree which leaves a lot out, then make some more detailed trees for some parts.</p>
+
+<p>You should do something to indicate who said what, e.g. put their initials or use different colors.</p>
+
+<p>It’s good to mark what didn’t get a reply and non sequiturs (comments that aren’t responsive, don’t engage with what they reply to). You could also mark direct questions, or at least direction questions that weren’t answered.</p>
+
+<p>In my example, a green outline is Jack Dorsey, red is me, and black is an anonymous poster named A. Bold indicates a direct question (I paraphrased some things as questions but only bolded if it was a question in the original text). Dotted lines are non sequiturs. Ovals are statements that were replied to and rectangles are statements that were not replied to.</p>
+
+<p>You can keep a tree in chronological order if you extend the lines between replies. Each row can be a message someone sent. If someone replies to an old point, draw a long line from it down to the current row. You can draw horizontal lines the show the rows. This will help with complicated discussions. Look at how my example tree is organized in rows. You never see claims from the same person in the same row, and every row corresponds to a specific message (I wrote three messages in the discussion and I have three rows, same for A).</p>
+
+<p>Trees help you understand the discussions you have. Practice making trees for many of your discussions until it’s easy. Also practice doing it with other people&#39;s discussions. (If other people&#39;s discussions are easier because you&#39;re less emotionally involved or biased, start there; if it&#39;s harder because you understand what&#39;s being said less, start with your own.) Mentally keeping track of trees like this is what people who are good at discussions do (except when they actually write notes). If you write them down a bunch of times, you’ll get way better at remembering them.</p>
+
+<p>When you have a difficult discussion with someone, if you <em>both</em> share your tree diagrams, you can compare and see where you view the discussion differently. This helps clear up misunderstandings and other problems.</p>
+
+<h2>Tree Analysis</h2>
+
+<p>The tree diagram makes it easy to see that A wasn’t responding to most of what I said (look for the red rectangles and the dotted lines). You can also see the two things from A that I didn’t reply to. And you can see what happened with direct questions: first, no real answer, just a vaguely implied answer that doesn’t make sense (I asked the point of what he was saying and he implied no point) and then a non sequitur reply, that does not answer the question, to my followup question trying to ask the same thing again.</p>
+
+<p>It’s hard to perfectly represent discussions as summary trees but you can represent a lot of information this way. It’s useful even if it’s not 100% complete. In this case, the tree leaves out an issue that helps explain why I didn’t reply to the claim that debates are irrational.</p>
+
+<p>I said:</p>
+
+<blockquote>
+<p>You haven&#39;t given reasons nor any way for me to learn that you&#39;re right and change my mind.</p>
+</blockquote>
+
+<p>And A replied criticizing me for mentioning debate, saying:</p>
+
+<blockquote>
+<p>learning from each other is what matters.</p>
+</blockquote>
+
+<p>I had just complained about the lack of any opportunity to learn from him, and then he criticized me because, allegedly, I wanted to debate in a non-learning way. That’s unreasonable and it’s part of a pattern where he didn’t engage with any substantive thing I said (look at all the square rectangles, plus what happened with my direct questions).</p>
+
+<p>Discussion trees are literally and technically equivalent to bullet point outlines with nesting (indenting). You nest/indent replies under what they reply to. That represents the identical information as a tree with lines indicating what is a reply to what. If you don’t understand this, practice creating both the tree and the outline until you do understand.</p>
+
+<h2>Making Trees</h2>
+
+<p>You can make tree diagrams with pencil and paper, art apps (FYI vector art apps like Affinity Designer make more sense than pixel or photo based apps like Photoshop, and more basic tools can work too, and there are mind mapping and diagramming apps), OmniGraffle, or Graphviz. For info on generating tree diagrams from s-expressions, see my <a href="https://groups.google.com/forum/#!msg/fallible-ideas/P8NUcR0zytk/Y-lYaxOCCQAJ">email reply</a> to Justin (who found a website which does it), sharing my Ruby script which converts s-expressions to Graphviz files. Here’s the s-expression I used to create the example tree:</p>
+
+<pre>("No political ads on Twitter"
+    ("social status, favors, friends, pull"
+        ("money shouldn't buy influence"
+            "no info that could change my mind")
+        (disagree
+            "no reasons"
+            ("debate?"
+                "debates are irrational, aren't you a Popperian?")
+            ("point?"
+                ("[implied] there is no point"
+                    ("purpose of contradicting me?"
+                        "opinions are allowed here")))))
+    "Less upward mobility"
+    "Can't put money where mouth is"
+    "Read Atlas Shrugged")</pre>
+
+<p>It’s worth learning to write trees as s-expressions. s-expressions are a general purpose intellectual tool. They’re a way of representing structured information/data.</p>
+
+<hr>
+
+<p><strong>Update:</strong></p>
+
+<p>See the <a href="https://curi.us/archives/list_category/117">Discussion Trees blog category</a> for more tree examples.</p>
+
+<p>See <a href="https://curi.us/2239-mind-map-software-review">Mind Map software review</a> for software choices.</p>
+
+    </div>
+  </article>
+
+  <div class="posted-by">
+    <hr class="end_post">
+    <div class="post-attribution">
+      Elliot Temple
+
+        on <a href="/2229-discussion-trees-with-example">October 31, 2019</a>
+
+    </div>
+  </div>
+
+</div>
+
+
+  </div>
+
+  <a name="comments"></a>
+  <div id="comments">
+
+  </div>
+
+
+  <a name="post-comment"></a>
+  <div id="post-comment">
+      <div style="background-color:#FCECCA;border:1px solid #EBD8B0;border-radius:4px;padding:6px 10px;display:inline-block;margin-top:6px;margin-bottom:12px;">Want to discuss this? Join my <a href="https://curi.us/2430-critical-fallibilism-forum">forum</a>.</div>
+  </div>
+</div>
+
+    </div>
+  </div>
+</body>
+</html>

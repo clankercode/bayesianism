@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en" class="auto-color">
+<head>
+
+    <title>Postmortems Help Address Causes of Errors</title>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <link rel="preload" as="style" href="/assets/built/screen.css?v=de26e5d546" />
+    <link rel="preload" as="script" href="/assets/built/casper.js?v=de26e5d546" />
+
+    <link rel="stylesheet" type="text/css" href="/assets/built/screen.css?v=de26e5d546" />
+    <link rel="stylesheet" type="text/css" href="/assets/css/curi.css?v=de26e5d546" />
+
+    <link rel="icon" href="https://criticalfallibilism.com/content/images/size/w256h256/2022/05/smaller-favicon.png" type="image/png">
+    <link rel="canonical" href="https://criticalfallibilism.com/postmortems-help-address-causes-of-errors/">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    
+    <meta property="og:site_name" content="Critical Fallibilism">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Postmortems Help Address Causes of Errors">
+    <meta property="og:description" content="After you make an error, you should investigate what caused the error, and what changes you should make to prevent other errors due to the same underlying cause. This is called a postmortem (the root words mean “after death”).
+
+Sometimes postmortems are quick and easy. That’s fine. They don’">
+    <meta property="og:url" content="https://criticalfallibilism.com/postmortems-help-address-causes-of-errors/">
+    <meta property="og:image" content="https://static.ghost.org/v4.0.0/images/publication-cover.jpg">
+    <meta property="article:published_time" content="2022-12-08T12:25:25.000Z">
+    <meta property="article:modified_time" content="2022-12-08T12:25:25.000Z">
+    <meta property="article:tag" content="Research">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Postmortems Help Address Causes of Errors">
+    <meta name="twitter:description" content="After you make an error, you should investigate what caused the error, and what changes you should make to prevent other errors due to the same underlying cause. This is called a postmortem (the root words mean “after death”).
+
+Sometimes postmortems are quick and easy. That’s fine. They don’">
+    <meta name="twitter:url" content="https://criticalfallibilism.com/postmortems-help-address-causes-of-errors/">
+    <meta name="twitter:image" content="https://static.ghost.org/v4.0.0/images/publication-cover.jpg">
+    <meta name="twitter:label1" content="Written by">
+    <meta name="twitter:data1" content="Elliot Temple">
+    <meta name="twitter:label2" content="Filed under">
+    <meta name="twitter:data2" content="Research">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="482">
+    
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Critical Fallibilism",
+        "url": "https://criticalfallibilism.com/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://criticalfallibilism.com/content/images/size/w256h256/2022/05/smaller-favicon.png",
+            "width": 60,
+            "height": 60
+        }
+    },
+    "author": {
+        "@type": "Person",
+        "name": "Elliot Temple",
+        "image": {
+            "@type": "ImageObject",
+            "url": "https://criticalfallibilism.com/content/images/2021/05/Red-Blank-Icon-512x512.png",
+            "width": 512,
+            "height": 512
+        },
+        "url": "https://criticalfallibilism.com/author/elliot/",
+        "sameAs": [
+            "https://www.elliottemple.com"
+        ]
+    },
+    "headline": "Postmortems Help Address Causes of Errors",
+    "url": "https://criticalfallibilism.com/postmortems-help-address-causes-of-errors/",
+    "datePublished": "2022-12-08T12:25:25.000Z",
+    "dateModified": "2022-12-08T12:25:25.000Z",
+    "keywords": "Research",
+    "description": "After you make an error, you should investigate what caused the error, and what changes you should make to prevent other errors due to the same underlying cause. This is called a postmortem (the root words mean “after death”).\n\nSometimes postmortems are quick and easy. That’s fine. They don’t have to be a big deal. Other times, the cause of an error is hard to understand or fix.\n\nThe errors we find out about are evidence about the problems in our heads. We all have important thinking problems th",
+    "mainEntityOfPage": "https://criticalfallibilism.com/postmortems-help-address-causes-of-errors/"
+}
+    </script>
+
+    <meta name="generator" content="Ghost 6.26">
+    <link rel="alternate" type="application/rss+xml" title="Critical Fallibilism" href="https://criticalfallibilism.com/posts/rss/">
+    <script defer src="https://cdn.jsdelivr.net/ghost/portal@~2.67/umd/portal.min.js" data-i18n="true" data-ghost="https://criticalfallibilism.com/" data-key="2269946424561b8cd17cda366c" data-api="https://criticalfallibilism.com/ghost/api/content/" data-locale="en" crossorigin="anonymous"></script><style id="gh-members-styles">.gh-post-upgrade-cta-content,
+.gh-post-upgrade-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    text-align: center;
+    width: 100%;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.gh-post-upgrade-cta-content {
+    border-radius: 8px;
+    padding: 40px 4vw;
+}
+
+.gh-post-upgrade-cta h2 {
+    color: #ffffff;
+    font-size: 28px;
+    letter-spacing: -0.2px;
+    margin: 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta p {
+    margin: 20px 0 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta small {
+    font-size: 16px;
+    letter-spacing: -0.2px;
+}
+
+.gh-post-upgrade-cta a {
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: 500;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a:hover {
+    color: #ffffff;
+    opacity: 0.8;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a.gh-btn {
+    display: block;
+    background: #ffffff;
+    text-decoration: none;
+    margin: 28px 0 0;
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.gh-post-upgrade-cta a.gh-btn:hover {
+    opacity: 0.92;
+}</style><script async src="https://js.stripe.com/v3/"></script>
+    <script defer src="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/sodo-search.min.js" data-key="2269946424561b8cd17cda366c" data-styles="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/main.css" data-sodo-search="https://criticalfallibilism.com/" data-locale="en" crossorigin="anonymous"></script>
+    
+    <link href="https://criticalfallibilism.com/webmentions/receive/" rel="webmention">
+    <script defer src="/public/cards.min.js?v=de26e5d546"></script><style>:root {--ghost-accent-color: #FF1A75;}</style>
+    <link rel="stylesheet" type="text/css" href="/public/cards.min.css?v=de26e5d546">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+</head>
+<body class="post-template tag-research is-head-left-logo has-cover">
+<div class="viewport">
+
+    <header id="gh-head" class="gh-head outer">
+        <div class="gh-head-inner inner">
+            <div class="gh-head-brand">
+                <a class="gh-head-logo no-image" href="https://criticalfallibilism.com">
+                        Critical Fallibilism
+                </a>
+                <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                <button class="gh-burger" aria-label="Main Menu"></button>
+            </div>
+
+            <nav class="gh-head-menu">
+                <ul class="nav">
+    <li class="nav-about"><a href="https://criticalfallibilism.com/about/">About</a></li>
+    <li class="nav-discuss"><a href="https://criticalfallibilism.com/discuss/">Discuss</a></li>
+    <li class="nav-youtube"><a href="https://www.youtube.com/channel/UCboFQkqYkUW9Rdnvjbwyepg">YouTube</a></li>
+</ul>
+
+            </nav>
+
+            <div class="gh-head-actions">
+                    <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                    <div class="gh-head-members">
+                                <a class="gh-head-link" href="#/portal/signin" data-portal="signin">Sign in</a>
+                                <a class="gh-head-button" href="#/portal/signup" data-portal="signup">Subscribe</a>
+                    </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="site-content">
+        
+
+
+
+<main id="site-main" class="site-main">
+<article class="article post tag-research no-image ">
+
+    <header class="article-header gh-canvas">
+
+        <div class="article-tag post-card-tags">
+                <span class="post-card-primary-tag">
+                    <a href="/tag/research/">Research</a>
+                </span>
+        </div>
+
+        <h1 class="article-title">Postmortems Help Address Causes of Errors</h1>
+
+
+        <div class="article-byline">
+        <section class="article-byline-content">
+
+            <ul class="author-list instapaper_ignore">
+                <li class="author-list-item">
+                    <a href="/author/elliot/" class="author-avatar" aria-label="Read more of Elliot Temple">
+                        <img class="author-profile-image" src="/content/images/size/w100/2021/05/Red-Blank-Icon-512x512.png" alt="Elliot Temple" />
+                    </a>
+                </li>
+            </ul>
+
+            <div class="article-byline-meta">
+                <h4 class="author-name"><a href="/author/elliot/">Elliot Temple</a></h4>
+                <div class="byline-meta-content">
+                    <time class="byline-meta-date" datetime="2022-12-08">08 Dec 2022</time>
+                        <span class="byline-reading-time"><span class="bull">&bull;</span> 6 min read</span>
+                </div>
+            </div>
+
+        </section>
+        </div>
+
+
+    </header>
+
+    <section class="gh-content gh-canvas">
+	
+	
+	
+	
+	
+	
+        <p>After you make an error, you should investigate what caused the error, and what changes you should make to prevent other errors due to the same underlying cause. This is called a postmortem (the root words mean “after death”).</p><p>Sometimes postmortems are quick and easy. That’s fine. They don’t have to be a big deal. Other times, the cause of an error is hard to understand or fix.</p><p>The errors we find out about are evidence about the problems in our heads. We all have important thinking problems that we aren’t aware of. Every time we discover an error, there’s a chance that investigating it will help us understand an important thinking error.</p><p>If you just make a straightforward correction – correct the error you made in this one case, but not in any broader category or pattern of cases – then you’re missing out on a potential opportunity for significant improvement. If you rarely or never postmortem your errors, then you shouldn’t expect to make much intellectual progress. Investigating the causes of errors is one of the main ways to become a better thinker.</p><p>Many errors come from some kind of thinking process, method, policy, habit or pattern which you reuse repeatedly. And we’re unaware of the majority of our errors. We get a limited amount of data – in the form of known errors where we actually learn we were wrong – to help us figure out underlying errors in how we think which cause many mistakes. These data points are valuable. We should give them attention instead of trying to deal with the error and move on as fast as possible.</p><p><strong>What if you find out about few errors?</strong> What if you don’t get many chances to do postmortems? Then you should put extra effort into the postmortem opportunities you do get. You should also consider spending more time critically reviewing your ideas and seeking out more criticism. What could you do to expose your ideas to criticism more? There are options that can help, like writing a blog or participating at a discussion forum. You could also reconsider some of the things you spend time on that don’t provide good critical feedback.</p><p><strong>What if you find out about many errors and don’t have time to postmortem them all?</strong> That is a sign that you have some flawed underlying thought processes that keep producing an ongoing stream of errors. You don’t need to postmortem everything. For example, it’d be reasonable to work on one postmortem at a time, and start a new one as soon as it ended. In this case, you should get involved in fewer discussions and share fewer ideas for feedback – you don’t need more criticism, so don’t ask for it. Sharing ideas from your postmortem investigation for critical feedback could be useful, but you don’t really need other criticism if you already have plenty of errors to investigate.</p><p>It helps to avoid having a large recency bias. If you find out about five errors and only investigate one, you could go back to one of the other errors afterwards. You don’t have to focus only on new or recent errors. You don’t really need more criticism if you set aside some criticism from a week or month ago. Even criticism from years ago can still be relevant if you haven’t made a bunch of relevant changes since then.</p><p>If you make improvements due to your postmortem investigations, that will often address multiple pieces of criticism. When you fix an underlying issue that was causing many errors, then you’re dealing with many past criticisms. Reviewing past criticisms that you hadn’t gotten to can help you determine if you’re making effective changes. If you recognize them as part of a pattern of errors that you were making, but have fixed, then that’s a good sign. When this is working well, you should see errors fitting the pattern in your past but not in your present.</p><p>Biases are one type of example. Suppose you make a mistake due to a bias, and then you fix that one mistake while making no changes to the bias. That’s not very good, is it? The same bias will keep creating more mistakes. If you keep fixing them one by one, you’re never going to win. The bias can cause an unlimited number of mistakes. People also have other underlying problems, besides biases, such as conceptual misconceptions, that can cause many mistakes over time.</p><p>A more specific example would be having a political bias, then reading news stories from your side and believing them even when they’re incorrect. Both main US political sides have information sources that put out many incorrect pieces of information. Suppose you keep doing this and then being corrected on each piece of misinformation individually (or more realistically, on fewer than ten percent of them – you should only expect partial visibility into the pattern of errors). Is that good? Are you correcting your errors since, when someone links you to a persuasive fact check, you change your mind about that specific case? Or is it important to look into the underlying issue?</p><p>Most important error patterns are much more subtle than this, so data points about them have higher value. When you can’t quickly guess what kind of underlying cause is behind an error, it has a better potential to be caused by something important that isn’t so well known.</p><p>It’s also important to have high standards. People often do a superficial postmortem investigation and then come up with some kind of explanation of the error, and then want to move on. Their explanation is usually either a well known idea or else a denial that there’s anything important going on – a claim that they made a random error that isn’t due to some meaningful pattern. You should aim to actually understand what’s going on in more depth and fix it in a lasting, effective way. This can be hard and take a long time, but it’s efficient overall. Keep doing it and you’ll be better at thinking – it’ll save time and make you more successful in the long run. Not fixing your errors in a serious way means you keep making them, which takes up a lot of time and energy, in addition to causing failures at goals you have.</p><p>Some people are too eager to update and move on without substantial investigation or discussion of their error. They just “fix” it in one minute and then are done. These fixes are usually errors too.</p><p>Mainstream culture is pretty hostile to errors. Making a mistake is seen as weak and bad. Admitting you made a mistake is seen as extra weak and bad. Admissions are fairly uncommon and indicate your mistake was so bad that you couldn’t keep hiding or denying it (as people usually do with most of their errors). These attitudes are irrational.</p><p>Some rationality-oriented groups, like Effective Altruism, have a better attitude to errors. Admitting you were wrong is sometimes OK and isn’t punished so much on average. Sometimes it’s praised and people who concede errors actually come out ahead socially. Similarly, Karl Popper fans talk about letting your ideas die in your place. Don’t be too attached to your ideas or make them part of your identity. You can decide they’re wrong without feeling personally threatened. Ideas can be rejected without rejecting your core self. You can focus more on being good at error correction than on believing you’re already right about other issues.</p><p>These attitudes help push back against irrational, anti-fallibilist mainstream hostility to mistakes. But they don’t encourage postmorteming. They don’t say that many mistakes are part of an underlying pattern of mistakes, and we should be trying to figure out and fix those underlying patterns, and each data point we get can help us identify a pattern.</p><p>If you deal with criticism by wanting to close the issue and move on fast – if you aren’t comfortable knowing about a mistake you made and not yet considering it fixed – then you have some hostility to criticism which is getting in the way of making progress. Mistakes aren’t something we should need to try to get rid of immediately in order to feel better. We shouldn’t find them too upsetting to investigate. We shouldn’t get caught up in unproductive, negative thoughts that keep us from productively investigating our mistakes for longer amounts of time. We shouldn’t mind having open investigations or rush to close our investigations. We shouldn’t be bothered by mistakes in a way that makes us need immediate resolution (and therefore prevents more substantive investigations).</p><p>Saying mistakes are fine, without strongly encouraging postmortems, can be harmful. Mistakes are not exactly fine. They shouldn’t be shameful but they shouldn’t just be accepted without fixing the problem. Something is going when a mistake is made. Being mean about mistakes is bad, but being nice about mistakes without fixing the underlying problems is problematic too. Mistakes should generally be seen as a fairly big deal, usually requiring substantial introspection and changes to fix, rather than as superficial, individual, small issues that aren’t part of patterns. Most mistakes come from underlying causes which cause many other mistakes. And when something causes 100 mistakes, we often only know about 0-5 of those mistakes, and are ignorant of the rest, so it’s important to use the evidence we have instead of being dismissive of it.</p><p>Fixing mistakes in the right way usually involves coming up with some kind of new policy, method or habit and then practicing it until it becomes intuitive and replaces the old, faulty mental processes you had before. If you just change your mind about the specific issue you were mistaken about, and nothing else, you and others should be skeptical that you’ve actually dealt with the mistake effectively. Mistakes usually involve your subconscious mind, so correcting mistakes requires taking actions that affect your subconscious mind, so just consciously changing your mind isn’t enough. The most typical strategy for changing your subconscious mind is <a href="https://criticalfallibilism.com/practice-and-mastery/">practice</a>.</p>
+    </section>
+
+
+</article>
+</main>
+
+    <section class="footer-cta outer">
+        <div class="inner">
+            <h2 class="footer-cta-title">Sign up for more like this.</h2>
+            <a class="footer-cta-button" href="#/portal" data-portal>
+                <div class="footer-cta-input">Enter your email</div>
+                <span>Subscribe</span>
+            </a>
+        </div>
+    </section>
+
+
+
+            <aside class="read-more-wrap outer">
+                <div class="read-more inner">
+                        
+<article class="post-card post no-image">
+
+
+    <div class="post-card-content">
+
+        <a class="post-card-content-link" href="/automatized-knowledge-can-resist-bias/">
+            <header class="post-card-header">
+                <div class="post-card-tags">
+                </div>
+                <h2 class="post-card-title">
+                    Automatized Knowledge Can Resist Bias
+                </h2>
+            </header>
+                <div class="post-card-excerpt">Habits, automatized knowledge and the subconscious can be a source of bias but can also resist bias.</div>
+        </a>
+
+        <footer class="post-card-meta">
+            <time class="post-card-meta-date" datetime="2026-04-03">03 Apr 2026</time>
+                <span class="post-card-meta-length">4 min read</span>
+        </footer>
+
+    </div>
+
+</article>
+                        
+<article class="post-card post no-image">
+
+
+    <div class="post-card-content">
+
+        <a class="post-card-content-link" href="/dennis-hackethal-falsely-implied-that-critical-fallibilism-plagiarizes-karl-popper/">
+            <header class="post-card-header">
+                <div class="post-card-tags">
+                </div>
+                <h2 class="post-card-title">
+                    Dennis Hackethal Falsely Implied That Critical Fallibilism Plagiarizes Karl Popper
+                </h2>
+            </header>
+                <div class="post-card-excerpt">Dennis Hackethal has been writing about Critical Fallibilism&#39;s (CF&#39;s) core ideas, on his Veritula website, but he doesn&#39;t name or credit CF or me. Instead, he claims the ideas were invented by Karl Popper and are part of Popper&#39;s philosophy, Critical Rationalism</div>
+        </a>
+
+        <footer class="post-card-meta">
+            <time class="post-card-meta-date" datetime="2025-11-20">20 Nov 2025</time>
+                <span class="post-card-meta-length">10 min read</span>
+        </footer>
+
+    </div>
+
+</article>
+                        
+<article class="post-card post no-image">
+
+
+    <div class="post-card-content">
+
+        <a class="post-card-content-link" href="/intellectuals-dont-debate-much/">
+            <header class="post-card-header">
+                <div class="post-card-tags">
+                </div>
+                <h2 class="post-card-title">
+                    Intellectuals Don&#x27;t Debate Much
+                </h2>
+            </header>
+                <div class="post-card-excerpt">Rational intellectuals should debate multiple times per year.</div>
+        </a>
+
+        <footer class="post-card-meta">
+            <time class="post-card-meta-date" datetime="2025-11-16">16 Nov 2025</time>
+                <span class="post-card-meta-length">7 min read</span>
+        </footer>
+
+    </div>
+
+</article>
+                </div>
+            </aside>
+
+
+
+
+
+    </div>
+
+    <footer class="site-footer outer">
+        <div class="inner">
+            <section class="copyright"><a href="https://criticalfallibilism.com">Critical Fallibilism</a> &copy; 2026</section>
+            <nav class="site-footer-nav">
+                <ul class="nav">
+    <li class="nav-about"><a href="https://criticalfallibilism.com/about/">About</a></li>
+    <li class="nav-discuss"><a href="https://criticalfallibilism.com/discuss/">Discuss</a></li>
+    <li class="nav-posts-grid"><a href="https://criticalfallibilism.com/posts/">Posts Grid</a></li>
+    <li class="nav-subscribe"><a href="https://criticalfallibilism.com/#/portal/signup">Subscribe</a></li>
+</ul>
+
+            </nav>
+            <div class="gh-powered-by"><a href="https://ghost.org/" target="_blank" rel="noopener">Powered by Ghost</a></div>
+        </div>
+    </footer>
+
+</div>
+
+    <div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="pswp__bg"></div>
+
+    <div class="pswp__scroll-wrap">
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        <div class="pswp__ui pswp__ui--hidden">
+            <div class="pswp__top-bar">
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)"></button>
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)"></button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script
+    src="https://code.jquery.com/jquery-3.5.1.min.js"
+    integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0="
+    crossorigin="anonymous">
+</script>
+<script src="/assets/built/casper.js?v=de26e5d546"></script>
+<script>
+$(document).ready(function () {
+    // Mobile Menu Trigger
+    $('.gh-burger').click(function () {
+        $('body').toggleClass('gh-head-open');
+    });
+    // FitVids - Makes video embeds responsive
+    $(".gh-content").fitVids();
+});
+</script>
+
+
+
+</body>
+</html>

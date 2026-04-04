@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en" class="auto-color">
+<head>
+
+    <title>Grammar as Functions</title>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <link rel="preload" as="style" href="/assets/built/screen.css?v=de26e5d546" />
+    <link rel="preload" as="script" href="/assets/built/casper.js?v=de26e5d546" />
+
+    <link rel="stylesheet" type="text/css" href="/assets/built/screen.css?v=de26e5d546" />
+    <link rel="stylesheet" type="text/css" href="/assets/css/curi.css?v=de26e5d546" />
+
+    <meta name="description" content="Grammar concepts can be thought of like mathematical functions.">
+    <link rel="icon" href="https://criticalfallibilism.com/content/images/size/w256h256/2022/05/smaller-favicon.png" type="image/png">
+    <link rel="canonical" href="https://criticalfallibilism.com/grammar-as-functions/">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    
+    <meta property="og:site_name" content="Critical Fallibilism">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Grammar as Functions">
+    <meta property="og:description" content="Grammar concepts can be thought of like mathematical functions.">
+    <meta property="og:url" content="https://criticalfallibilism.com/grammar-as-functions/">
+    <meta property="og:image" content="https://static.ghost.org/v4.0.0/images/publication-cover.jpg">
+    <meta property="article:published_time" content="2022-09-08T11:00:03.000Z">
+    <meta property="article:modified_time" content="2022-09-08T11:00:03.000Z">
+    <meta property="article:tag" content="Research">
+    <meta property="article:tag" content="Grammar">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Grammar as Functions">
+    <meta name="twitter:description" content="Grammar concepts can be thought of like mathematical functions.">
+    <meta name="twitter:url" content="https://criticalfallibilism.com/grammar-as-functions/">
+    <meta name="twitter:image" content="https://static.ghost.org/v4.0.0/images/publication-cover.jpg">
+    <meta name="twitter:label1" content="Written by">
+    <meta name="twitter:data1" content="Elliot Temple">
+    <meta name="twitter:label2" content="Filed under">
+    <meta name="twitter:data2" content="Research, Grammar">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="482">
+    
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Critical Fallibilism",
+        "url": "https://criticalfallibilism.com/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://criticalfallibilism.com/content/images/size/w256h256/2022/05/smaller-favicon.png",
+            "width": 60,
+            "height": 60
+        }
+    },
+    "author": {
+        "@type": "Person",
+        "name": "Elliot Temple",
+        "image": {
+            "@type": "ImageObject",
+            "url": "https://criticalfallibilism.com/content/images/2021/05/Red-Blank-Icon-512x512.png",
+            "width": 512,
+            "height": 512
+        },
+        "url": "https://criticalfallibilism.com/author/elliot/",
+        "sameAs": [
+            "https://www.elliottemple.com"
+        ]
+    },
+    "headline": "Grammar as Functions",
+    "url": "https://criticalfallibilism.com/grammar-as-functions/",
+    "datePublished": "2022-09-08T11:00:03.000Z",
+    "dateModified": "2022-09-08T11:00:03.000Z",
+    "keywords": "Research, Grammar",
+    "description": "Grammar concepts can be thought of like mathematical functions.",
+    "mainEntityOfPage": "https://criticalfallibilism.com/grammar-as-functions/"
+}
+    </script>
+
+    <meta name="generator" content="Ghost 6.26">
+    <link rel="alternate" type="application/rss+xml" title="Critical Fallibilism" href="https://criticalfallibilism.com/posts/rss/">
+    <script defer src="https://cdn.jsdelivr.net/ghost/portal@~2.67/umd/portal.min.js" data-i18n="true" data-ghost="https://criticalfallibilism.com/" data-key="2269946424561b8cd17cda366c" data-api="https://criticalfallibilism.com/ghost/api/content/" data-locale="en" crossorigin="anonymous"></script><style id="gh-members-styles">.gh-post-upgrade-cta-content,
+.gh-post-upgrade-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    text-align: center;
+    width: 100%;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.gh-post-upgrade-cta-content {
+    border-radius: 8px;
+    padding: 40px 4vw;
+}
+
+.gh-post-upgrade-cta h2 {
+    color: #ffffff;
+    font-size: 28px;
+    letter-spacing: -0.2px;
+    margin: 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta p {
+    margin: 20px 0 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta small {
+    font-size: 16px;
+    letter-spacing: -0.2px;
+}
+
+.gh-post-upgrade-cta a {
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: 500;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a:hover {
+    color: #ffffff;
+    opacity: 0.8;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a.gh-btn {
+    display: block;
+    background: #ffffff;
+    text-decoration: none;
+    margin: 28px 0 0;
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.gh-post-upgrade-cta a.gh-btn:hover {
+    opacity: 0.92;
+}</style><script async src="https://js.stripe.com/v3/"></script>
+    <script defer src="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/sodo-search.min.js" data-key="2269946424561b8cd17cda366c" data-styles="https://cdn.jsdelivr.net/ghost/sodo-search@~1.8/umd/main.css" data-sodo-search="https://criticalfallibilism.com/" data-locale="en" crossorigin="anonymous"></script>
+    
+    <link href="https://criticalfallibilism.com/webmentions/receive/" rel="webmention">
+    <script defer src="/public/cards.min.js?v=de26e5d546"></script><style>:root {--ghost-accent-color: #FF1A75;}</style>
+    <link rel="stylesheet" type="text/css" href="/public/cards.min.css?v=de26e5d546">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+</head>
+<body class="post-template tag-research tag-grammar tag-toc is-head-left-logo has-cover">
+<div class="viewport">
+
+    <header id="gh-head" class="gh-head outer">
+        <div class="gh-head-inner inner">
+            <div class="gh-head-brand">
+                <a class="gh-head-logo no-image" href="https://criticalfallibilism.com">
+                        Critical Fallibilism
+                </a>
+                <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                <button class="gh-burger" aria-label="Main Menu"></button>
+            </div>
+
+            <nav class="gh-head-menu">
+                <ul class="nav">
+    <li class="nav-about"><a href="https://criticalfallibilism.com/about/">About</a></li>
+    <li class="nav-discuss"><a href="https://criticalfallibilism.com/discuss/">Discuss</a></li>
+    <li class="nav-youtube"><a href="https://www.youtube.com/channel/UCboFQkqYkUW9Rdnvjbwyepg">YouTube</a></li>
+</ul>
+
+            </nav>
+
+            <div class="gh-head-actions">
+                    <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></button>
+                    <div class="gh-head-members">
+                                <a class="gh-head-link" href="#/portal/signin" data-portal="signin">Sign in</a>
+                                <a class="gh-head-button" href="#/portal/signup" data-portal="signup">Subscribe</a>
+                    </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="site-content">
+        
+
+
+
+<main id="site-main" class="site-main">
+<article class="article post tag-research tag-grammar tag-toc no-image ">
+
+    <header class="article-header gh-canvas">
+
+        <div class="article-tag post-card-tags">
+                <span class="post-card-primary-tag">
+                    <a href="/tag/research/">Research</a>
+                </span>
+        </div>
+
+        <h1 class="article-title">Grammar as Functions</h1>
+
+            <p class="article-excerpt">Grammar concepts can be thought of like mathematical functions.</p>
+
+        <div class="article-byline">
+        <section class="article-byline-content">
+
+            <ul class="author-list instapaper_ignore">
+                <li class="author-list-item">
+                    <a href="/author/elliot/" class="author-avatar" aria-label="Read more of Elliot Temple">
+                        <img class="author-profile-image" src="/content/images/size/w100/2021/05/Red-Blank-Icon-512x512.png" alt="Elliot Temple" />
+                    </a>
+                </li>
+            </ul>
+
+            <div class="article-byline-meta">
+                <h4 class="author-name"><a href="/author/elliot/">Elliot Temple</a></h4>
+                <div class="byline-meta-content">
+                    <time class="byline-meta-date" datetime="2022-09-08">08 Sep 2022</time>
+                        <span class="byline-reading-time"><span class="bull">&bull;</span> 8 min read</span>
+                </div>
+            </div>
+
+        </section>
+        </div>
+
+
+    </header>
+
+    <section class="gh-content gh-canvas">
+	
+	
+	
+        <div id="toc">
+            <p class="toc-title">Table of Contents</p>
+            <aside class="toc">
+            </aside>
+        </div>
+	
+	
+	
+        <p>Grammar concepts can be viewed in terms of <em>functions</em>. This provides another valid way to look at and understand them. It’s useful for people who are good at math or programming, so they can use knowledge they already have to make learning grammar easier. And it’s useful for people who want to understand grammar in depth by analyzing it from multiple angles.</p><p>I’ll give a brief explanation of functions, but if you don’t already know about functions, then this article will probably be hard. You’ll also need familiarity with parts of speech in English (like nouns and prepositions).</p><h2 id="what%E2%80%99s-a-function">What’s a Function?</h2><p>A function maps a set of inputs to a set of outputs using a defined set of rules.</p><p>A map tells you correspondences between things. You can think of the possible inputs written as a vertical list and the possible outputs as a second list. Then a map is just a bunch of arrows pointing from things on the first list to things on the second list. If a function takes multiple inputs, then the list of inputs should have groups. E.g. if we’re dealing with a function to divide two numbers, then (1, 2) is a valid input. So is (25, 777) or (2, 1). Every unique ordering of every unique group is a different input.</p><figure class="kg-card kg-image-card"><img src="https://criticalfallibilism.com/content/images/2022/08/function-mapping-diagram.png" class="kg-image" alt loading="lazy"></figure><p>If the function in the diagram is used with a 1 as input, then the output is 3. If it has two inputs (a 2 and a 1 in that order), then the output is 4.</p><p>Inputs to a function are usually any number in a category, e.g. positive integers, though functions with only five valid inputs are possible. Function outputs normally follow a clear pattern based on the inputs, but any arbitrary mapping is a valid function.</p><p>We’ll only consider functions with exactly one output which is deterministic. Deterministic means a function always gives the same output for the same inputs. Other functions can be indeterministic by e.g. including a dice roll step.</p><p>Outputs are also called return values.</p><p>An example function is <em>plus-three</em>. It takes a single number as input, and returns a single number as output which is 3 larger than the input. If the input is 10, then the output is always 13. We can write it many ways including like this:</p><p><code>define-function plus-three(x): x+3</code></p><p>The important things here are the name of the function (plus-three), the list of inputs (x) and the output (x+3). Inputs are given names so we can conveniently refer to them when writing the output. In this case, the input is named “x”. Here’s the general format:</p><p><code>define-function name(inputs): output</code></p><p>You can view a function as a procedure, method, or list of steps. This function says to take the input named x, then add 3 to it, then return that value.</p><p>Functions can be complex and have a lot of steps, but for our grammar analysis we won’t even specify the steps to get from the inputs to the output. We’ll just talk about what functions give what final outputs.</p><h2 id="words-as-grammatical-functions">Words as Grammatical Functions</h2><p>A preposition is an English function which takes a noun as input and returns a modifier. For example:</p><p><code>define-function with(noun): modifier</code></p><p><code>define-function on(noun): modifier</code></p><p><code>define-function at(noun): modifier</code></p><p>So a whole group of words – a preposition and its noun (and its noun’s modifiers) – functions as a modifier for something else.</p><p>All prepositions follow the same pattern. They all map one noun to one modifier. Going forward, I’ll write about grammar functions in terms of general patterns like:</p><p><code>define-function preposition(noun): modifier</code></p><p>But we’re not really talking about a single function named “preposition”. Each preposition has its own function. But they all fit a pattern which is what I want to point out.</p><p>I’ll go through the function patterns for the other parts of speech.</p><p><code>define-function noun(modifiers…): noun</code></p><p>A noun takes an unlimited number of modifiers and returns a noun (a thing). Zero modifiers is fine too. The modifiers change the meaning of the thing some, so the returned noun is different than the original noun. Like before you had a box, and now you have a purple box. The box gained a trait.</p><p><code>define-function modifier(modifiers…): modifier</code></p><p>Modifiers can be modified too, e.g. “hot” can be modified with “very”. They return a modifier which is different than the original one, e.g. by being more or less intense.</p><p><code>define-function action-verb(subject, object, indirect-object, modifiers…): finite-clause</code></p><p>The objects and modifiers are optional but the subject is mandatory.</p><p>This is saying that an action-verb, such as “swim”, takes some inputs (a subject, and possibly an object, indirect object or modifiers) and returns a finite-clause as its output. The valid inputs can depend on the specific verb. Some verbs can’t take an object. “Swim” usually doesn’t take an object but it can. “Swim” can’t take an indirect object.</p><p><code>define-function linking-verb(subject, complement, modifiers…): finite-clause</code></p><p>For linking verbs, the complement is mandatory while the modifiers are optional.</p><p>There are two different ways to look at conjunctions. I’ll call the one a “conjunction” and the other a “subordinator”. Sometimes one is more appropriate, but there’s often some flexibility or ambiguity so neither way is wrong. When there are multiple valid options, it’s helpful to understand all of them.</p><p><code>define-function conjunction(things…): thing</code></p><p>The things in the input have to all be the same type, e.g. modifiers, nouns, or finite-clauses. A minimum of two things is required, though sometimes people start a sentence with a conjunction like “and” so you’d have to look in another sentence to find the second thing. Some conjunctions take two or more inputs, while others take exactly two. The output from a conjunction is a thing of the same type as the inputs. E.g. if you conjoin some nouns, the output is a noun too.</p><p><code>define-function subordinator(finite-clause): modifier</code></p><p>A subordinator takes one finite clause and returns a modifier. How is this like a conjunction? It joins two things. The clause becomes a modifier, so it’s joined to whatever it modifies.</p><p>If the subordinator is a “subordinating conjunction”, then the modifier it returns must modify a clause. For example, the phrase “because I like reading” can’t modify a noun. It has to modify a clause like “I read a book”.</p><p>Relative pronouns like “who” are a type of subordinator that can create other types of modifiers, e.g. modifiers for nouns. For example, “I met a person who was tall.” uses the clause “who was tall” to modify the noun “person”.</p><p>Since subordinating conjunctions take one clause as input and their output modifies another clause, they join two finite clauses together. They tell you a relationship between two clauses. At least that’s one viewpoint. I usually prefer to treat subordinating conjunctions as conjunctions rather than as subordinators.</p><p>For more completeness, here are the non-finite verbs:</p><p><code>define-function gerund(subject, object, modifiers…): noun</code></p><p><code>define-function participle(subject, object, modifiers…): modifier</code></p><p><code>define-function infinitive(subject, object, modifiers…): noun or modifier</code></p><p>For non-finite verbs, all the inputs are optional. I didn’t specify indirect objects or complements but they could be present too. If you wanted, you could define action- and linking- versions separately or list more optional inputs. This stuff is somewhat approximate anyway – it doesn’t have the same precision as math or software - so I’m not concerned with trying to make the details perfect.</p><p>That covers a lot of English up to the sentence level. You could define more functions, e.g. a paragraph function that takes sentences and returns a big thought. An essay function would take multiple paragraphs and return a complete argument.</p><p>The point is to give you a conceptual model of grammar which is sometimes useful.</p><h2 id="nested-functions">Nested Functions</h2><p>A sentence involves functions nested within other functions. In other words, the output of one function may be the input of another function. Consider the sentence “I ate juicy steak.” We’ll treat words as functions only when they have one or more inputs. Then we get:</p><p><code>ate(I, steak(juicy))</code></p><p>One of the inputs to the “ate” function is the output of another function (“steak”).</p><p>To evaluate nested functions in steps, start by evaluating the most nested functions which have no functions in their inputs. After you replace them with their output, there are now additional functions with no functions in their inputs. Here, we evaluate steak(juicy) first to get the concept of a juicy steak. That gives us:</p><p><code>ate(I, juicy-steak)</code></p><p>Now the “ate” can be evaluated because it has only simple inputs, not functions as inputs. That gives us our final understanding of the sentence. An eating action happened in the past, the eater was me, and the thing eaten was juicy-steak.</p><h2 id="grammar-trees">Grammar Trees</h2><p>Grammar functions are related to <a href="https://www.youtube.com/playlist?list=PLLclPWdf77QVRc0Pgn-ZvbJS2Fj2QyPj9">grammar trees</a> (read about trees in general <a href="https://criticalfallibilism.com/idea-trees-links/">here</a>). Child nodes are the inputs for their parent node. The output of a function provides the input to its parent node (the functions are nested).</p><p>To evaluate a tree, start by looking at nodes with no grandchildren. You can evaluate those. (Nodes with no children are simple and don’t need attention. They have no inputs. Nothing happens there.) When you evaluate those, you remove them plus their children and replace that whole subtree with their output. Now you’ve removed one level from that part of the tree. As you do this, you’ll find that now some higher nodes have no grandchildren and can be evaluated. Repeating this process will let you evaluate the entire tree. This is basically the same process as evaluating computer code execution or nested math functions. If you see f(g(x)) you first figure out what g(x) is. Let’s say it’s z. Then you have f(z) which you can evaluate. You don’t evaluate f first because there’s an unevaluated function in its inputs. My video <a href="https://www.youtube.com/watch?v=6cPIvOce_4w">How to do arithmetic with tree diagrams</a> may be helpful.</p><p>Grammar gives you nested functions like:</p><p><code>verb(noun(modifiers), noun(modifiers), modifiers)</code></p><p>So you have to evaluate the noun(modifiers) parts before the verb part. More concretely, it could be:</p><p><code>threw(John(tall), ball(the, small), quickly(very), vigorously)</code></p><p>That corresponds to the sentence “Tall John vigorously threw the small ball very quickly.”</p><p>English has flexible word order in some cases, so there’s sometimes more than one valid sentence that grammar functions may correspond to. Modifiers for verbs, like “quickly”, actually have four typical places they may go (before or after the verb they modify, or at the start or end of their verb’s clause).</p><p>And English is often ambiguous. An ambiguous sentence can be converted to functions in more than one way. Treating a subordinating conjunction as a conjunction or subordinator is a way to get two valid function representations for one sentence. That highlights a common ambiguity in English. Sentences are routinely unclear about whether they intend a subordinating conjunction to function as a conjunction or subordinator. I think that ambiguity is ignored because it’s reasonably harmless because it doesn’t make much difference to the meaning of sentences.</p><p>If you’re familiar with <a href="https://en.wikipedia.org/wiki/S-expression">s-expressions</a>, you may prefer them over regular function notation. Going back and forth between s-expressions and trees is convenient.</p><h2 id="grammar-functions-list">Grammar Functions List</h2><p>For reference, here’s a list of the grammar function patterns from this article with “define-function” omitted for readability:</p><p><code>action-verb(subject, object, indirect-object, modifiers…): finite-clause</code></p><p><code>linking-verb(subject, complement, modifiers…): finite-clause</code></p><p><code>noun(modifiers…): noun</code></p><p><code>modifier(modifiers…): modifier</code></p><p><code>preposition(noun): modifier</code></p><p><code>gerund(subject, object, modifiers…): noun</code></p><p><code>participle(subject, object, modifiers…): modifier</code></p><p><code>infinitive(subject, object, modifiers…): noun or modifier</code></p><p><code>conjunction(things…): thing</code></p><p><code>subordinator(finite-clause): modifier</code></p>
+    </section>
+
+
+</article>
+</main>
+
+    <section class="footer-cta outer">
+        <div class="inner">
+            <h2 class="footer-cta-title">Sign up for more like this.</h2>
+            <a class="footer-cta-button" href="#/portal" data-portal>
+                <div class="footer-cta-input">Enter your email</div>
+                <span>Subscribe</span>
+            </a>
+        </div>
+    </section>
+
+
+
+            <aside class="read-more-wrap outer">
+                <div class="read-more inner">
+                        
+<article class="post-card post no-image">
+
+
+    <div class="post-card-content">
+
+        <a class="post-card-content-link" href="/automatized-knowledge-can-resist-bias/">
+            <header class="post-card-header">
+                <div class="post-card-tags">
+                </div>
+                <h2 class="post-card-title">
+                    Automatized Knowledge Can Resist Bias
+                </h2>
+            </header>
+                <div class="post-card-excerpt">Habits, automatized knowledge and the subconscious can be a source of bias but can also resist bias.</div>
+        </a>
+
+        <footer class="post-card-meta">
+            <time class="post-card-meta-date" datetime="2026-04-03">03 Apr 2026</time>
+                <span class="post-card-meta-length">4 min read</span>
+        </footer>
+
+    </div>
+
+</article>
+                        
+<article class="post-card post no-image">
+
+
+    <div class="post-card-content">
+
+        <a class="post-card-content-link" href="/dennis-hackethal-falsely-implied-that-critical-fallibilism-plagiarizes-karl-popper/">
+            <header class="post-card-header">
+                <div class="post-card-tags">
+                </div>
+                <h2 class="post-card-title">
+                    Dennis Hackethal Falsely Implied That Critical Fallibilism Plagiarizes Karl Popper
+                </h2>
+            </header>
+                <div class="post-card-excerpt">Dennis Hackethal has been writing about Critical Fallibilism&#39;s (CF&#39;s) core ideas, on his Veritula website, but he doesn&#39;t name or credit CF or me. Instead, he claims the ideas were invented by Karl Popper and are part of Popper&#39;s philosophy, Critical Rationalism</div>
+        </a>
+
+        <footer class="post-card-meta">
+            <time class="post-card-meta-date" datetime="2025-11-20">20 Nov 2025</time>
+                <span class="post-card-meta-length">10 min read</span>
+        </footer>
+
+    </div>
+
+</article>
+                        
+<article class="post-card post no-image">
+
+
+    <div class="post-card-content">
+
+        <a class="post-card-content-link" href="/intellectuals-dont-debate-much/">
+            <header class="post-card-header">
+                <div class="post-card-tags">
+                </div>
+                <h2 class="post-card-title">
+                    Intellectuals Don&#x27;t Debate Much
+                </h2>
+            </header>
+                <div class="post-card-excerpt">Rational intellectuals should debate multiple times per year.</div>
+        </a>
+
+        <footer class="post-card-meta">
+            <time class="post-card-meta-date" datetime="2025-11-16">16 Nov 2025</time>
+                <span class="post-card-meta-length">7 min read</span>
+        </footer>
+
+    </div>
+
+</article>
+                </div>
+            </aside>
+
+
+    <!-- table of contents -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tocbot/4.11.1/tocbot.min.js" integrity="sha384-TnuMTlegqfBi40E9e3dO2qfmPVKDjLFCCgyZ5bR3SA/hYTJXI090bTbAr/AXO+bc" crossorigin="anonymous"></script>
+ 
+    <script>
+    tocbot.init({
+    // Where to render the table of contents.
+    tocSelector: '.toc',
+    // Where to grab the headings to build the table of contents.
+    contentSelector: 'article',
+    // Which headings to grab inside of the contentSelector element.
+    headingSelector: 'h1, h2, h3, h4, h5, h6' ,
+    // For headings inside relative or absolute positioned containers within content.
+    hasInnerContainers: true,
+    ignoreSelector: '.author-name'
+    });
+    </script>
+
+
+
+    </div>
+
+    <footer class="site-footer outer">
+        <div class="inner">
+            <section class="copyright"><a href="https://criticalfallibilism.com">Critical Fallibilism</a> &copy; 2026</section>
+            <nav class="site-footer-nav">
+                <ul class="nav">
+    <li class="nav-about"><a href="https://criticalfallibilism.com/about/">About</a></li>
+    <li class="nav-discuss"><a href="https://criticalfallibilism.com/discuss/">Discuss</a></li>
+    <li class="nav-posts-grid"><a href="https://criticalfallibilism.com/posts/">Posts Grid</a></li>
+    <li class="nav-subscribe"><a href="https://criticalfallibilism.com/#/portal/signup">Subscribe</a></li>
+</ul>
+
+            </nav>
+            <div class="gh-powered-by"><a href="https://ghost.org/" target="_blank" rel="noopener">Powered by Ghost</a></div>
+        </div>
+    </footer>
+
+</div>
+
+    <div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="pswp__bg"></div>
+
+    <div class="pswp__scroll-wrap">
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        <div class="pswp__ui pswp__ui--hidden">
+            <div class="pswp__top-bar">
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)"></button>
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)"></button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script
+    src="https://code.jquery.com/jquery-3.5.1.min.js"
+    integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0="
+    crossorigin="anonymous">
+</script>
+<script src="/assets/built/casper.js?v=de26e5d546"></script>
+<script>
+$(document).ready(function () {
+    // Mobile Menu Trigger
+    $('.gh-burger').click(function () {
+        $('body').toggleClass('gh-head-open');
+    });
+    // FitVids - Makes video embeds responsive
+    $(".gh-content").fitVids();
+});
+</script>
+
+
+
+</body>
+</html>
