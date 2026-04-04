@@ -185,6 +185,21 @@ impl AppState {
                                     let err = event.get("error").and_then(|v| v.as_str()).unwrap_or("validation failed");
                                     format!("[turn {}] validation failed on attempt {}: {}", seq, attempt, err)
                                 }
+                                "turn.timeout.salvaged" => {
+                                    let seq = event.get("seq").and_then(|v| v.as_u64()).unwrap_or(0);
+                                    let path = event.get("path").and_then(|v| v.as_str()).unwrap_or("?");
+                                    format!("[turn {}] timeout salvaged {}", seq, path.rsplit('/').next().unwrap_or(path))
+                                }
+                                "turn.timeout.failed" => {
+                                    let seq = event.get("seq").and_then(|v| v.as_u64()).unwrap_or(0);
+                                    let secs = event.get("timeout_secs").and_then(|v| v.as_u64()).unwrap_or(0);
+                                    format!("[turn {}] timed out after {}s", seq, secs)
+                                }
+                                "turn.execution.failed" => {
+                                    let seq = event.get("seq").and_then(|v| v.as_u64()).unwrap_or(0);
+                                    let err = event.get("error").and_then(|v| v.as_str()).unwrap_or("execution failed");
+                                    format!("[turn {}] execution failed: {}", seq, err)
+                                }
                                 "tool.file_read" => {
                                     let p = event.get("path").and_then(|v| v.as_str()).unwrap_or("?");
                                     let bytes = event.get("bytes").and_then(|v| v.as_u64()).unwrap_or(0);
@@ -196,6 +211,12 @@ impl AppState {
                                     let bytes = event.get("bytes").and_then(|v| v.as_u64()).unwrap_or(0);
                                     let short_path = p.rsplit('/').next().unwrap_or(p);
                                     format!("write {} ({} bytes)", short_path, bytes)
+                                }
+                                "tool.file_write_rejected" => {
+                                    let p = event.get("path").and_then(|v| v.as_str()).unwrap_or("?");
+                                    let reason = event.get("reason").and_then(|v| v.as_str()).unwrap_or("rejected");
+                                    let short_path = p.rsplit('/').next().unwrap_or(p);
+                                    format!("write rejected for {}: {}", short_path, reason)
                                 }
                                 "tool.file_append" => {
                                     let p = event.get("path").and_then(|v| v.as_str()).unwrap_or("?");

@@ -336,7 +336,24 @@ fn run_builtin_step(
             )
             .await
         }) {
-            Ok(result) => result?,
+            Ok(result) => match result {
+                Ok(path) => path,
+                Err(err) => {
+                    append_step_stream_event(
+                        run_dir,
+                        role,
+                        &json!({
+                            "type": "turn.execution.failed",
+                            "role": role,
+                            "seq": current_max_seq + 1,
+                            "attempt": attempt + 1,
+                            "error": err.to_string(),
+                            "timestamp": Local::now().to_rfc3339(),
+                        }),
+                    );
+                    return Err(err);
+                }
+            },
             Err(_) => {
                 let candidate_ready = candidate_path.exists()
                     && std::fs::metadata(&candidate_path)
@@ -362,6 +379,17 @@ fn run_builtin_step(
                     );
                     candidate_path.clone()
                 } else {
+                    append_step_stream_event(
+                        run_dir,
+                        role,
+                        &json!({
+                            "type": "turn.timeout.failed",
+                            "role": role,
+                            "seq": current_max_seq + 1,
+                            "timeout_secs": args.timeout,
+                            "timestamp": Local::now().to_rfc3339(),
+                        }),
+                    );
                     anyhow::bail!(
                         "egt step: builtin harness timed out after {}s for role '{}'",
                         args.timeout,
