@@ -560,6 +560,78 @@ def main() -> int:
         status_counts[s] = status_counts.get(s, 0) + 1
 
     # ------------------------------------------------------------------
+    # 10. Sources ordering
+    # ------------------------------------------------------------------
+    source_lines = sections.get("sources", [])
+    if source_lines:
+        # Collect entry lines (bullet items only).
+        source_entries: list[str] = []
+        for line in source_lines:
+            stripped = line.strip()
+            if stripped.startswith("- "):
+                source_entries.append(stripped)
+
+        def _normalize_surname(entry: str) -> str:
+            """Extract and normalize the first author's surname from a Sources entry.
+
+            Handles:
+              - "Surname, I. (Year)..."       → surname
+              - "Surname, I. & Other, J. ..." → surname (before first comma)
+              - "SingleName (Year)..."        → singlename
+            Normalization: lowercase, strip hyphens and apostrophes.
+            """
+            # Strip the leading "- ".
+            text = entry[2:].strip()
+            # Take the part before the first "(" to get author string.
+            before_paren = text.split("(")[0].strip() if "(" in text else text
+            # If there's a comma, the surname is before the first comma.
+            if "," in before_paren:
+                surname = before_paren.split(",")[0].strip()
+            else:
+                # Single name or "FirstName LastName" — take the whole thing
+                # (most sources here use "Surname, I." format; single-name
+                # entries like "Liron" are treated as the full surname).
+                surname = before_paren.strip()
+            # Normalize: lowercase, remove hyphens and apostrophes.
+            surname = surname.lower().replace("-", "").replace("'", "")
+            return surname
+
+        # Check 1: Alphabetical order by normalised surname.
+        prev_surname: str | None = None
+        prev_entry_short: str = ""
+        for entry in source_entries:
+            surname = _normalize_surname(entry)
+            if prev_surname is not None and surname < prev_surname:
+                # Truncate entry text for readable warning.
+                short = entry[:80] + ("..." if len(entry) > 80 else "")
+                warnings.append(
+                    f"Sources alphabetical order: '{surname}' sorts before "
+                    f"'{prev_surname}' — entry out of order: {short}"
+                )
+            prev_surname = surname
+            prev_entry_short = entry
+
+        # Check 2: Chronological order within the same first author.
+        prev_alpha_surname: str | None = None
+        prev_year: int | None = None
+        for entry in source_entries:
+            surname = _normalize_surname(entry)
+            year = parse_year(entry)
+            if (
+                surname == prev_alpha_surname
+                and year is not None
+                and prev_year is not None
+                and year < prev_year
+            ):
+                short = entry[:80] + ("..." if len(entry) > 80 else "")
+                warnings.append(
+                    f"Sources chronological order within author '{surname}': "
+                    f"year {year} follows year {prev_year} — entry out of order: {short}"
+                )
+            prev_alpha_surname = surname
+            prev_year = year
+
+    # ------------------------------------------------------------------
     # Output
     # ------------------------------------------------------------------
     print(f"Checked {source_path}")

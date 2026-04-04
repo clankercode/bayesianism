@@ -381,8 +381,8 @@ Full bibliographic references:
 - Keuth, H. (2005). *The Philosophy of Karl Popper*. Cambridge: Cambridge University Press.
 - Lakatos, I. (1968). "Changes in the Problem of Inductive Logic." In I. Lakatos (ed.), *The Problem of Inductive Logic*. Amsterdam: North-Holland.
 - Lakatos, I. (1970). "Falsification and the Methodology of Scientific Research Programmes." In I. Lakatos & A. Musgrave (eds.), *Criticism and the Growth of Knowledge*, pp. 91-196. Cambridge: Cambridge University Press.
-- Lakatos, I. (1974). "Popper on Demarcation and Induction." In P.A. Schilpp (ed.), *The Philosophy of Karl Popper*, pp. 241-273. La Salle, IL: Open Court.
 - Lakatos, I. & Musgrave, A. (eds.) (1970). *Criticism and the Growth of Knowledge*. Cambridge: Cambridge University Press.
+- Lakatos, I. (1974). "Popper on Demarcation and Induction." In P.A. Schilpp (ed.), *The Philosophy of Karl Popper*, pp. 241-273. La Salle, IL: Open Court.
 - Lipton, P. (2004). *Inference to the Best Explanation* (2nd ed.). London: Routledge.
 - Liron (2020). "Dissolving the Problem of Induction." LessWrong. https://www.lesswrong.com/posts/c89N96R7nTse2RpNz/dissolving-the-problem-of-induction
 - Liron (2024). "Is P(Doom) Meaningful? Bayesian vs. Popperian Epistemology Debate." LessWrong. https://www.lesswrong.com/posts/uaGQJPGLCgYJcnDSP/is-p-doom-meaningful-bayesian-vs-popperian-epistemology
