@@ -69,3 +69,37 @@ Popper's anti-inductivism begins with *Logik der Forschung* (1934) and its Engli
 - Created seed map with 20 nodes from known publications
 - Most edges marked `likely` — need source verification
 - Identified key research questions above
+
+### Session 2 (2026-04-04) — Citation-chain expansion
+Expanded from 20 to 36 nodes and 19 to 38 edges.
+
+**Major discovery:** Salmon 1981 "Rational Prediction" (BJPS 32: 115-125) directly responds to Popper's corroboration account. This means popper-1972-ch1 is NOT a leaf — Salmon continued the exchange. The chain is now:
+```
+Popper 1934 → Salmon 1967 → Popper 1972 ch.1 → Salmon 1981 → ?
+```
+
+**New nodes added:**
+- salmon-1981: "Rational Prediction" — critiques Popper on prediction/corroboration
+- earman-1992: *Bayes or Bust?* — major Bayesian treatment engaging Popper
+- popper-1983: *Realism and the Aim of Science* — Popper's later work on induction
+- mayo-1996: *Error and the Growth of Experimental Knowledge* — frequentist response
+- howson-2000: *Hume's Problem* — later Bayesian treatment
+- worrall-1989: "Why Both Popper and Watkins Fail" — Lakatos-school critique
+- musgrave-2004: "How Popper [might have] solved the problem of induction" — CR defense
+- rowbottom-2011: *Popper's Critical Rationalism* — philosophical investigation
+- norton-2024: "The Rise and Fall of Karl Popper's Anti-inductivism" — recent critique
+- schilpp-1974: *The Philosophy of Karl Popper* — parent volume for Putnam/Popper chapters
+- lakatos-1970-ch: "Falsification and MSRP" — chapter in the Lakatos-Musgrave volume
+- yudkowsky-2008: "Where Recursive Justification Hits Bottom" — LessWrong
+- cripps-2011: "Bayesianism versus Critical Rationalism" — LessWrong
+- temple-bayes-induction: "Bayes and Induction" — curi.us
+- temple-2021-popperian: "Popperian Alternative to Induction" — curi.us
+- temple-2025-ai-popper: "Responding to AI Summaries of Popper's Critics" — curi.us
+
+**Key remaining questions:**
+1. Did anyone respond to Salmon 1981? This is now the most critical leaf to investigate.
+2. Did Putnam publish a follow-up after Popper's 1974 "Replies to My Critics"?
+3. What are the academic responses to Deutsch 1997/2011?
+4. Are there CR responses to Norton 2024?
+
+**Sources used:** WebSearch via Google, PhilPapers, PhilSci-Archive, LessWrong, curi.us

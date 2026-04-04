@@ -72,83 +72,143 @@ graph TD
         popper_1972["Popper (1972)"]
         popper_1972_ch1["Popper (1972): Conjectural Knowledge: My Solution of th..."]
     end
+    popper_1983["Popper (1983)"]
+    subgraph schilpp_1974_group["Schilpp (1974)"]
+        schilpp_1974["Schilpp (1974)"]
+        popper_1974_replies["Popper (1974): Replies to My Critics"]
+        putnam_1974["Putnam (1974): The 'Corroboration' of Theories"]
+    end
     ayer_1956["Ayer (1956)"]
     salmon_1967["Salmon (1967)"]
+    salmon_1981["Salmon (1981)"]
     lakatos_1968["Lakatos (1968)"]
-    lakatos_musgrave_1970["Lakatos (1970)"]
-    putnam_1974["Putnam (1974)"]
-    miller_1994["Miller (1994)"]
+    subgraph lakatos_musgrave_1970_group["Lakatos (1970)"]
+        lakatos_musgrave_1970["Lakatos (1970)"]
+        lakatos_1970_ch["Lakatos (1970): Falsification and the Methodology of Sci..."]
+    end
+    stove_1982["Stove (1982)"]
     watkins_1984["Watkins (1984)"]
     bartley_1984["Bartley (1984)"]
+    worrall_1989["Worrall (1989): Why Both Popper and Watkins Fail to Solv..."]
     howson_urbach_1989["Howson (1989)"]
+    earman_1992["Earman (1992)"]
+    miller_1994["Miller (1994)"]
+    mayo_1996["Mayo (1996)"]
     deutsch_1997["Deutsch (1997)"]
-    deutsch_2011["Deutsch (2011)"]
-    stove_1982["Stove (1982)"]
+    howson_2000["Howson (2000)"]
     maxwell_1972["Maxwell (1972)"]
+    musgrave_2004["Musgrave (2004)"]
+    yudkowsky_2008["Yudkowsky (2008)"]
+    cripps_2011["Cripps (2011)"]
+    deutsch_2011["Deutsch (2011)"]
+    rowbottom_2011["Rowbottom (2011)"]
+    temple_bayes_induction["Temple (2013)"]
+    temple_2021_popperian["Temple (2021)"]
     temple_2021_cr_debate["Temple (2021)"]
-    popper_1974_replies["Popper (1974): Replies to My Critics"]
+    norton_2024["Norton (2024)"]
+    temple_2025_ai_popper["Temple (2025)"]
 
     popper_1959 ==>|revision| popper_1934
     popper_1963 -.->|extends| popper_1934
     popper_1972 -.->|extends| popper_1934
+    popper_1983 -.->|extends| popper_1959
     ayer_1956 -->|direct-reply (ch.2)| popper_1934
     salmon_1967 -->|direct-reply (ch.1)| popper_1934
     lakatos_1968 -.->|extends| popper_1959
     lakatos_musgrave_1970 -->|direct-reply| popper_1963
+    lakatos_1970_ch -->|direct-reply| popper_1959
     putnam_1974 -->|direct-reply| popper_1959
     popper_1972_ch1 -->|direct-reply| salmon_1967
     popper_1974_replies -->|direct-reply| putnam_1974
     popper_1974_replies -->|direct-reply| lakatos_musgrave_1970
-    miller_1994 -.->|extends| popper_1959
+    salmon_1981 -->|direct-reply| popper_1972_ch1
+    salmon_1981 -->|direct-reply| popper_1959
+    stove_1982 -->|direct-reply| popper_1959
     watkins_1984 -.->|extends| popper_1959
     bartley_1984 -.->|extends| popper_1963
+    worrall_1989 -->|direct-reply| popper_1959
+    worrall_1989 -->|direct-reply| watkins_1984
     howson_urbach_1989 -->|direct-reply| popper_1959
-    stove_1982 -->|direct-reply| popper_1959
+    earman_1992 -->|direct-reply| popper_1959
+    earman_1992 -->|direct-reply| howson_urbach_1989
+    miller_1994 -.->|extends| popper_1959
+    mayo_1996 -->|direct-reply| popper_1959
     deutsch_1997 -.->|extends (ch.3,ch.7)| popper_1963
+    howson_2000 -->|direct-reply| popper_1959
+    musgrave_2004 -.->|extends| popper_1959
+    musgrave_2004 -->|direct-reply| salmon_1981
+    yudkowsky_2008 -..->|indirect-response| popper_1963
+    cripps_2011 -->|direct-reply| popper_1963
+    cripps_2011 -.->|extends| yudkowsky_2008
     deutsch_2011 -.->|extends| popper_1972
+    rowbottom_2011 -->|direct-reply| popper_1959
+    temple_bayes_induction -.->|extends| popper_1963
+    temple_2021_popperian -.->|extends| popper_1963
     temple_2021_cr_debate -.->|extends| popper_1963
+    norton_2024 -->|direct-reply| popper_1959
 
     %% Style: leaf nodes (unanswered) get red border
     style popper_1972 stroke:#a63b24,stroke-width:3px
-    style popper_1972_ch1 stroke:#a63b24,stroke-width:3px
+    style popper_1983 stroke:#a63b24,stroke-width:3px
+    style schilpp_1974 stroke:#a63b24,stroke-width:3px
+    style popper_1974_replies stroke:#a63b24,stroke-width:3px
     style ayer_1956 stroke:#a63b24,stroke-width:3px
     style lakatos_1968 stroke:#a63b24,stroke-width:3px
-    style miller_1994 stroke:#a63b24,stroke-width:3px
-    style watkins_1984 stroke:#a63b24,stroke-width:3px
-    style bartley_1984 stroke:#a63b24,stroke-width:3px
-    style howson_urbach_1989 stroke:#a63b24,stroke-width:3px
-    style deutsch_1997 stroke:#a63b24,stroke-width:3px
-    style deutsch_2011 stroke:#a63b24,stroke-width:3px
+    style lakatos_1970_ch stroke:#a63b24,stroke-width:3px
     style stove_1982 stroke:#a63b24,stroke-width:3px
+    style bartley_1984 stroke:#a63b24,stroke-width:3px
+    style worrall_1989 stroke:#a63b24,stroke-width:3px
+    style earman_1992 stroke:#a63b24,stroke-width:3px
+    style miller_1994 stroke:#a63b24,stroke-width:3px
+    style mayo_1996 stroke:#a63b24,stroke-width:3px
+    style deutsch_1997 stroke:#a63b24,stroke-width:3px
+    style howson_2000 stroke:#a63b24,stroke-width:3px
     style maxwell_1972 stroke:#a63b24,stroke-width:3px
+    style musgrave_2004 stroke:#a63b24,stroke-width:3px
+    style yudkowsky_2008 stroke:#a63b24,stroke-width:3px
+    style cripps_2011 stroke:#a63b24,stroke-width:3px
+    style deutsch_2011 stroke:#a63b24,stroke-width:3px
+    style rowbottom_2011 stroke:#a63b24,stroke-width:3px
+    style temple_bayes_induction stroke:#a63b24,stroke-width:3px
+    style temple_2021_popperian stroke:#a63b24,stroke-width:3px
     style temple_2021_cr_debate stroke:#a63b24,stroke-width:3px
-    style popper_1974_replies stroke:#a63b24,stroke-width:3px
+    style norton_2024 stroke:#a63b24,stroke-width:3px
+    style temple_2025_ai_popper stroke:#a63b24,stroke-width:3px
     %% Style: stub nodes get dashed border
+    style schilpp_1974 stroke-dasharray: 5 5
+    style popper_1974_replies stroke-dasharray: 5 5
     style ayer_1956 stroke-dasharray: 5 5
     style salmon_1967 stroke-dasharray: 5 5
     style lakatos_1968 stroke-dasharray: 5 5
     style lakatos_musgrave_1970 stroke-dasharray: 5 5
     style putnam_1974 stroke-dasharray: 5 5
-    style miller_1994 stroke-dasharray: 5 5
+    style stove_1982 stroke-dasharray: 5 5
     style watkins_1984 stroke-dasharray: 5 5
     style bartley_1984 stroke-dasharray: 5 5
     style howson_urbach_1989 stroke-dasharray: 5 5
-    style stove_1982 stroke-dasharray: 5 5
+    style miller_1994 stroke-dasharray: 5 5
+    style mayo_1996 stroke-dasharray: 5 5
+    style howson_2000 stroke-dasharray: 5 5
     style maxwell_1972 stroke-dasharray: 5 5
-    style popper_1974_replies stroke-dasharray: 5 5
     %% Style: root nodes get bold blue border
     style popper_1934 stroke:#0f766e,stroke-width:3px
     style popper_1959 stroke:#0f766e,stroke-width:3px
     style popper_1963 stroke:#0f766e,stroke-width:3px
     style popper_1972 stroke:#0f766e,stroke-width:3px
+    style popper_1983 stroke:#0f766e,stroke-width:3px
+    style schilpp_1974 stroke:#0f766e,stroke-width:3px
     style lakatos_1968 stroke:#0f766e,stroke-width:3px
-    style miller_1994 stroke:#0f766e,stroke-width:3px
     style watkins_1984 stroke:#0f766e,stroke-width:3px
     style bartley_1984 stroke:#0f766e,stroke-width:3px
+    style miller_1994 stroke:#0f766e,stroke-width:3px
     style deutsch_1997 stroke:#0f766e,stroke-width:3px
-    style deutsch_2011 stroke:#0f766e,stroke-width:3px
     style maxwell_1972 stroke:#0f766e,stroke-width:3px
+    style yudkowsky_2008 stroke:#0f766e,stroke-width:3px
+    style deutsch_2011 stroke:#0f766e,stroke-width:3px
+    style temple_bayes_induction stroke:#0f766e,stroke-width:3px
+    style temple_2021_popperian stroke:#0f766e,stroke-width:3px
     style temple_2021_cr_debate stroke:#0f766e,stroke-width:3px
+    style temple_2025_ai_popper stroke:#0f766e,stroke-width:3px
     </pre>
   </div>
   <script type="module">
