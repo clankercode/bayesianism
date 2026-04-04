@@ -321,15 +321,74 @@ def render_html(mermaid_source: str, title: str) -> str:
     .swatch-stub {{ border-color: #888; background: #eee; border-style: dashed; }}
     .swatch-reply {{ border-color: #333; background: #fff; }}
     .swatch-extends {{ border-color: #333; background: #fff; border-style: dashed; }}
-    .diagram-container {{
+    .diagram-shell {{
       background: #fffdf8;
       border: 1px solid #d8d0c2;
       border-radius: 12px;
-      padding: 2rem;
-      overflow-x: auto;
+      padding: 1rem;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    }}
+    .diagram-toolbar {{
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      padding: 0.25rem 0 1rem;
+      font-size: 0.95rem;
+    }}
+    .diagram-toolbar button {{
+      appearance: none;
+      border: 1px solid #c6bba9;
+      background: #fff;
+      color: #1f2a33;
+      border-radius: 999px;
+      padding: 0.45rem 0.8rem;
+      font: inherit;
+      cursor: pointer;
+    }}
+    .diagram-toolbar button:hover {{
+      background: #f7f2ea;
+    }}
+    .zoom-value {{
+      min-width: 4.5rem;
+      font-variant-numeric: tabular-nums;
+    }}
+    .diagram-hint {{
+      color: #5d5b57;
+    }}
+    .diagram-viewport {{
+      overflow: auto;
+      max-height: 75vh;
+      border-radius: 10px;
+      border: 1px solid #e5ddd0;
+      background:
+        linear-gradient(90deg, rgba(0, 0, 0, 0.03) 1px, transparent 1px) 0 0 / 24px 24px,
+        linear-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 1px) 0 0 / 24px 24px,
+        #fff;
+    }}
+    .diagram-stage {{
+      min-width: fit-content;
+      min-height: fit-content;
+      padding: 1.5rem;
     }}
     .mermaid {{
-      text-align: center;
+      text-align: left;
+    }}
+    .mermaid svg {{
+      display: block;
+      max-width: none !important;
+      height: auto;
+    }}
+    @media (max-width: 900px) {{
+      body {{
+        padding: 1rem;
+      }}
+      h1 {{
+        font-size: 1.35rem;
+      }}
+      .diagram-viewport {{
+        max-height: 68vh;
+      }}
     }}
   </style>
 </head>
@@ -342,14 +401,73 @@ def render_html(mermaid_source: str, title: str) -> str:
     <div class="legend-item"><div class="legend-swatch swatch-reply"></div> &#8594; direct-reply</div>
     <div class="legend-item"><div class="legend-swatch swatch-extends"></div> &#8674; extends</div>
   </div>
-  <div class="diagram-container">
-    <pre class="mermaid">
+  <div class="diagram-shell">
+    <div class="diagram-toolbar">
+      <button type="button" data-zoom-out>Zoom out</button>
+      <button type="button" data-zoom-in>Zoom in</button>
+      <button type="button" data-zoom-reset>Reset</button>
+      <span class="zoom-value" data-zoom-value>100%</span>
+      <span class="diagram-hint">Scroll to pan. Shift+wheel scrolls sideways.</span>
+    </div>
+    <div class="diagram-viewport" data-diagram-viewport>
+      <div class="diagram-stage">
+        <pre class="mermaid">
 {mermaid_source}
-    </pre>
+        </pre>
+      </div>
+    </div>
   </div>
   <script type="module">
     import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-    mermaid.initialize({{ startOnLoad: true, theme: 'neutral', flowchart: {{ curve: 'basis' }} }});
+    mermaid.initialize({{ startOnLoad: false, theme: 'neutral', flowchart: {{ curve: 'basis' }} }});
+
+    const viewport = document.querySelector('[data-diagram-viewport]');
+    const zoomValue = document.querySelector('[data-zoom-value]');
+    const zoomInButton = document.querySelector('[data-zoom-in]');
+    const zoomOutButton = document.querySelector('[data-zoom-out]');
+    const zoomResetButton = document.querySelector('[data-zoom-reset]');
+
+    await mermaid.run({{ querySelector: '.mermaid' }});
+
+    const svg = document.querySelector('.mermaid svg');
+    if (!svg) {{
+      throw new Error('Mermaid did not render an SVG.');
+    }}
+
+    const viewBox = svg.viewBox.baseVal;
+    const intrinsicWidth = viewBox && viewBox.width ? viewBox.width : 1600;
+    const intrinsicHeight = viewBox && viewBox.height ? viewBox.height : 900;
+    let scale = 1;
+    let defaultScale = 1;
+
+    const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+
+    function setScale(nextScale) {{
+      const bounded = clamp(nextScale, 0.15, 2);
+      const prevWidth = intrinsicWidth * scale;
+      const prevHeight = intrinsicHeight * scale;
+      const centerX = (viewport.scrollLeft + viewport.clientWidth / 2) / prevWidth;
+      const centerY = (viewport.scrollTop + viewport.clientHeight / 2) / prevHeight;
+
+      scale = bounded;
+      svg.style.width = `${{intrinsicWidth * scale}}px`;
+      svg.style.height = `${{intrinsicHeight * scale}}px`;
+      zoomValue.textContent = `${{Math.round(scale * 100)}}%`;
+
+      const nextWidth = intrinsicWidth * scale;
+      const nextHeight = intrinsicHeight * scale;
+      viewport.scrollLeft = centerX * nextWidth - viewport.clientWidth / 2;
+      viewport.scrollTop = centerY * nextHeight - viewport.clientHeight / 2;
+    }}
+
+    defaultScale = clamp((viewport.clientWidth / intrinsicWidth) * 3, 0.35, 1);
+    setScale(defaultScale);
+    viewport.scrollLeft = 0;
+    viewport.scrollTop = 0;
+
+    zoomInButton.addEventListener('click', () => setScale(scale * 1.2));
+    zoomOutButton.addEventListener('click', () => setScale(scale / 1.2));
+    zoomResetButton.addEventListener('click', () => setScale(defaultScale));
   </script>
 </body>
 </html>
