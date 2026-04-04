@@ -57,7 +57,7 @@ Karl Popper argued that induction is a myth — science proceeds by conjecture a
 | virissimo-2011 | Virissimo, J. | 2011 | "Bayesianism versus Critical Rationalism" | blog-post | unverified | archive/virissimo-2011.md | https://www.lesswrong.com/posts/7wzZsPdhXiAStKANw/bayesianism-versus-critical-rationalism | — |
 | deutsch-2011 | Deutsch, D. | 2011 | *The Beginning of Infinity* | book | unverified | — | — | — |
 | rowbottom-2011 | Rowbottom, D. | 2011 | *Popper's Critical Rationalism: A Philosophical Investigation* | book | unverified | — | — | — |
-| temple-bayes-induction | Temple, E. | 2009 | "Bayes and Induction" | blog-post | unverified | archive/temple-bayes-induction.md | https://curi.us/1417 | — |
+| temple-2009-bayes-induction | Temple, E. | 2009 | "Bayes and Induction" | blog-post | unverified | archive/temple-2009-bayes-induction.md | https://curi.us/1417 | — |
 | temple-2021-popperian | Temple, E. | 2021 | "Popperian Alternative to Induction" | blog-post | unverified | archive/temple-2021-popperian.md | https://curi.us/2470 | — |
 | temple-2021-cr-debate | Temple, E. | 2021 | "Tree: State of the CR Debate" | blog-post | verified | archive/temple-2021-cr-debate.md | https://curi.us/2441 | — |
 | popper-miller-1983 | Popper, K.; Miller, D. | 1983 | "A proof of the impossibility of inductive probability" | paper | unverified | — | https://www.nature.com/articles/302687a0 | — |
@@ -78,7 +78,7 @@ Karl Popper argued that induction is a myth — science proceeds by conjecture a
 | temple-2015-induction-auth | Temple, E. | 2015 | "Induction is Authoritarian" | blog-post | unverified | archive/temple-2015-induction-auth.md | https://curi.us/1774 | — |
 | temple-2017-miri | Temple, E. | 2017 | "Open Letter to Machine Intelligence Research Institute" | blog-post | unverified | archive/temple-2017-miri.md | https://curi.us/2065 | — |
 | temple-2016-certainty | Temple, E. | 2016 | "Rejecting Gradations of Certainty" | blog-post | unverified | archive/temple-2016-certainty.md | https://curi.us/1917 | — |
-| temple-cf-induction | Temple, E. | 2023 | "Induction and Critical Rationalism" | web-page | unverified | archive/temple-cf-induction.md | https://criticalfallibilism.com/induction-and-critical-rationalism/ | — |
+| temple-2023-cf-induction | Temple, E. | 2023 | "Induction and Critical Rationalism" | web-page | unverified | archive/temple-2023-cf-induction.md | https://criticalfallibilism.com/induction-and-critical-rationalism/ | — |
 | liron-2024-pdoom | Liron | 2024 | "Is P(Doom) Meaningful? Bayesian vs. Popperian Epistemology Debate (hosted by Liron, featuring Masrani & Chugg)" | blog-post | unverified | archive/liron-2024-pdoom.md | https://www.lesswrong.com/posts/uaGQJPGLCgYJcnDSP/is-p-doom-meaningful-bayesian-vs-popperian-epistemology | — |
 | masrani-2020-cr-bayes | Masrani, V. | 2020 | "Critical Rationalism and Bayesian Epistemology" (debate series, 7 posts) | blog-post | unverified | archive/masrani-2020-cr-bayes.md | https://vmasrani.github.io/blog/2020/mauricio_first_response/ | — |
 | masrani-2021-credence | Masrani, V. | 2021 | "The Credence Assumption" | blog-post | unverified | archive/masrani-2021-credence.md | https://vmasrani.github.io/blog/2021/the_credence_assumption/ | — |
@@ -144,7 +144,7 @@ Karl Popper argued that induction is a myth — science proceeds by conjecture a
 | virissimo-2011 | yudkowsky-2008 | — | extends | Builds on LessWrong Bayesian epistemology discussions | uncertain |
 | deutsch-2011 | popper-1972 | — | extends | Develops explanationist epistemology building on Popper | likely |
 | rowbottom-2011 | popper-1959 | — | direct-reply | Philosophical investigation revising and developing CR | likely |
-| temple-bayes-induction | popper-1963 | — | extends | CF/CR critique of Bayesian induction | likely |
+| temple-2009-bayes-induction | popper-1963 | — | extends | CF/CR critique of Bayesian induction | likely |
 | temple-2021-popperian | popper-1963 | — | extends | Presents Popperian alternative to induction from CF perspective | likely |
 | temple-2021-cr-debate | popper-1963 | — | extends | Maps the state of the CR debate, identifies unanswered criticisms | verified |
 | norton-2024 | popper-1959 | — | direct-reply | Argues Popper's anti-inductivism rose for good reasons but ultimately fails | likely |
@@ -170,8 +170,8 @@ Karl Popper argued that induction is a myth — science proceeds by conjecture a
 | temple-2017-miri | yudkowsky-2008 | — | direct-reply | Open letter arguing MIRI's Bayesian approach rests on refuted inductivism; proposes "Paths Forward" methodology | verified |
 | temple-2017-miri | popper-1963 | — | extends | Applies Popperian epistemology to critique AI alignment research methodology | likely |
 | temple-2016-certainty | popper-1963 | — | extends | Rejects gradations of certainty and probability-based epistemology from CR/CF perspective | likely |
-| temple-cf-induction | popper-1963 | — | extends | CF article summarizing CR position on induction: knowledge created by evolution, not induction | likely |
-| temple-cf-induction | deutsch-2011 | — | extends | Builds on Deutsch's evolutionary epistemology to present CF position on induction | likely |
+| temple-2023-cf-induction | popper-1963 | — | extends | CF article summarizing CR position on induction: knowledge created by evolution, not induction | likely |
+| temple-2023-cf-induction | deutsch-2011 | — | extends | Builds on Deutsch's evolutionary epistemology to present CF position on induction | likely |
 | liron-2024-pdoom | deutsch-2011 | — | extends | Debate applying Popperian/CR epistemology to challenge meaningfulness of P(doom) | likely |
 | liron-2024-pdoom | yudkowsky-2008 | — | direct-reply | Challenges Bayesian foundations of AI doom estimates from CR perspective | likely |
 | masrani-2020-cr-bayes | popper-1963 | — | extends | Multi-part blog debate defending CR against Bayesian epistemology | likely |
@@ -216,11 +216,11 @@ Karl Popper argued that induction is a myth — science proceeds by conjecture a
 | sprenger-hartmann-2019 | earman-1992 | — | extends | Builds on Earman's Bayesian confirmation program | uncertain |
 | maxwell-1972 | popper-1959 | — | direct-reply | Critiques Popper's views on scientific method | likely |
 | temple-2025-ai-popper | popper-1963 | — | extends | Responds to AI-generated summaries of Popper's critics from CF perspective | likely |
-| schilpp-1974 | popper-1959 | — | direct-reply | Multi-author volume responding to Popper's philosophy | likely |
+| schilpp-1974 | popper-1959 | — | extends | Multi-author volume engaging with Popper's philosophy; individual chapters have direct-reply edges | likely |
 
 ## Root Nodes
 
-Publications with no outgoing `direct-reply` edges — they contribute to the debate without directly replying to another mapped work.
+Selected publications with no outgoing `direct-reply` edges — they contribute to the debate without directly replying to another mapped work. This is a curated subset of the most significant roots; run `tools/check_debate_map.py` for the complete computed list.
 
 - **popper-1934**: *Logik der Forschung* — Popper's founding anti-inductivist work
 - **popper-1959**: *The Logic of Scientific Discovery* — English revision (revision edge, not direct-reply)
@@ -236,19 +236,19 @@ Publications with no outgoing `direct-reply` edges — they contribute to the de
 - **musgrave-2011-hd**: "Popper and Hypothetico-deductivism" — Defends deductivism
 - **agassi-1959**: "Corroboration versus Induction" — Early Popperian paper
 - **agassi-1975**: *Science in Flux* — Develops Popperian philosophy
-- **temple-bayes-induction**: "Bayes and Induction" — CF/CR critique
+- **temple-2009-bayes-induction**: "Bayes and Induction" — CF/CR critique
 - **temple-2013-induction-wrong**: "Induction is Wrong. A lot" — CF on authority in epistemology
 - **temple-2015-induction-auth**: "Induction is Authoritarian" — CF critique
 - **temple-2016-certainty**: "Rejecting Gradations of Certainty" — CF on probability
 - **temple-2021-popperian**: "Popperian Alternative to Induction" — CF perspective
 - **temple-2021-cr-debate**: "State of the CR Debate" — Maps the debate
-- **temple-cf-induction**: "Induction and Critical Rationalism" — CF article
+- **temple-2023-cf-induction**: "Induction and Critical Rationalism" — CF article
 - **temple-2025-ai-popper**: "Responding to AI Summaries of Popper's Critics"
 - **masrani-2021-credence**: "The Credence Assumption" — Against credences
 
 ## Leaf Nodes (Unanswered)
 
-Publications with no incoming `direct-reply` edges targeting them:
+Selected publications with no incoming `direct-reply` edges targeting them. This is a curated analytical subset; run `tools/check_debate_map.py` for the complete computed list.
 
 ### Genuinely Unanswered (in this map)
 - **popper-miller-1987**: "Why Probabilistic Support is Not Inductive" — Sequel to impossibility proof
@@ -271,18 +271,18 @@ Publications with no incoming `direct-reply` edges targeting them:
 - **temple-2017-stove**: Reply to Stove on Popper
 - **temple-2017-miri**: Open letter to MIRI (no substantive response mapped)
 - **temple-2016-certainty**: Rejecting Gradations of Certainty
-- **temple-cf-induction**: CF article on induction
+- **temple-2023-cf-induction**: CF article on induction
 - **temple-2025-ai-popper**: Responding to AI Summaries of Popper's Critics
 - **liron-2024-pdoom**: P(doom) Bayesian vs. Popperian debate
 - **masrani-2021-credence**: The Credence Assumption
 - **lw-dissolving-induction**: Dissolving the Problem of Induction
 - **lw-deutsch-yudkowsky**: Deutsch and Yudkowsky on scientific explanation
 
-### Stub/Context Nodes (Not Expected to Have Replies)
-- **schilpp-1974**: Container volume
-- **ayer-1956**: Context node
-- **lakatos-1968**: Extends falsificationism (not a reply target)
-- **lakatos-1970-ch**: "Falsification and MSRP"
+### Nodes That Are Leaves But Not Expected to Receive Direct Replies
+- **schilpp-1974**: Container volume (responses go to individual chapters, not the volume)
+- **ayer-1956**: Pre-dates the main exchange; argues for induction but is not primarily a response to Popper
+- **lakatos-1968**: Extends falsificationism rather than defending induction
+- **lakatos-1970-ch**: Proposes MSRP as alternative to naive falsificationism — an internal CR revision
 
 ### Leaf Analysis
 
@@ -292,7 +292,7 @@ Publications with no incoming `direct-reply` edges targeting them:
 Popper 1934 → Salmon 1967 → Popper 1972 ch.1 → Salmon 1978 + Salmon 1981 → Miller 1994 + Musgrave 2004
 ```
 
-Both Salmon 1978 ("Unfinished Business") and Salmon 1981 ("Rational Prediction") responded to Popper's 1972 chapter. Miller 1994 replies to Salmon 1981, and Musgrave 2004 addresses Salmon's rational prediction challenge from a CR standpoint. Putnam 1978 replies to Popper's 1974 "Replies to My Critics," and Miller 1994 replies to Worrall 1989.
+Both Salmon 1978 ("Unfinished Business") and Salmon 1981 ("Rational Prediction") responded to Popper's 1972 chapter. Miller 1994 replies to Salmon 1981, and Musgrave 2004 addresses Salmon's rational prediction challenge from a CR standpoint. Putnam 1979 replies to Popper's 1974 "Replies to My Critics," and Miller 1994 replies to Worrall 1989.
 
 **Key question now:** Are Miller 1994 and Musgrave 2004 the final leaves of the Salmon exchange? Did anyone reply to them? Both are currently unanswered in this map.
 
@@ -300,7 +300,7 @@ Both Salmon 1978 ("Unfinished Business") and Salmon 1981 ("Rational Prediction")
 
 **Temple's unanswered challenges:** Temple's 2009 criticism of Yudkowsky received no reply from Yudkowsky. The 2017 open letter to MIRI similarly received no substantive engagement on the philosophical substance. This pattern of non-response from the Bayesian/LessWrong community is itself a data point.
 
-**Masrani-Chugg: New CR voices:** Vaden Masrani and Ben Chugg represent a new generation of CR advocates who engage directly with the Bayesian/EA community. Their P(doom) debate (2023) and credence critique (2021) are notable for bringing CR arguments into AI safety discourse.
+**Masrani-Chugg: New CR voices:** Vaden Masrani and Ben Chugg represent a new generation of CR advocates who engage directly with the Bayesian/EA community. Their P(doom) debate (2024) and credence critique (2021) are notable for bringing CR arguments into AI safety discourse.
 
 **Norton 2024 is the sharpest recent attack:** Norton's "Rise and Fall" paper is the most recent and most direct academic argument that Popper's anti-inductivism fails. It claims falsificationism cannot account for science's evidential practices. No CR response has been mapped.
 
@@ -317,7 +317,7 @@ Both Salmon 1978 ("Unfinished Business") and Salmon 1981 ("Rational Prediction")
 Sources not yet examined that might contain relevant responses:
 
 - [TODO] Did Popper or CR philosophers respond to Salmon 1981 "Rational Prediction"?
-- [TODO] Did Putnam respond to Popper's 1974 "Replies to My Critics"?
+- [DONE] Did Putnam respond to Popper's 1974 "Replies to My Critics"? — Yes: putnam-1979 "Retrospective Note: A Critic Replies to His Philosopher" (1979)
 - [TODO] Academic responses to Deutsch 1997 and 2011 (reviews in BJPS, Mind, etc.)
 - [TODO] Responses to Norton 2024 "Rise and Fall" from CR side
 - [TODO] Responses to the Popper-Miller theorem (1983) — substantial literature exists (Eells 1988, Howson & Franklin 1994, etc.)
@@ -339,17 +339,17 @@ Sources not yet examined that might contain relevant responses:
 - [DONE] Worrall 1989 — found, added
 - [DONE] Musgrave 2004 — found, added
 - [DONE] Norton 2024 — found, added
-- [DONE] LessWrong posts — Yudkowsky 2008, Cripps 2011 added
+- [DONE] LessWrong posts — Yudkowsky 2008, Virissimo 2011 added
 - [DONE] curi.us posts — Temple's induction posts added
 - [DONE] Popper-Miller 1983/1987 — impossibility of inductive probability
-- [DONE] Musgrave 1993, 1999, 2006 — broader CR defense corpus
+- [DONE] Musgrave 1993, 1999, 2011 — broader CR defense corpus
 - [DONE] Agassi 1959, 1975 — early Popperian work
 - [DONE] Miller 2006, 2009 — further CR essays and self-critique
 - [DONE] Norton 2003 — material theory of induction
 - [DONE] Albert 2017 — CR vs. Bayesian decision-making
 - [DONE] Catton & MacDonald 2004 — Popper critical appraisals volume
-- [DONE] Temple: criticism of Yudkowsky (2009), reply to Stove (2017), MIRI letter (2017), certainty (2017), induction posts (2013, 2015), CF induction article (2023)
-- [DONE] Masrani-Chugg: P(doom) debate (2023), CR vs. Bayesian debate series (2020), credence assumption (2021)
+- [DONE] Temple: criticism of Yudkowsky (2009), reply to Stove (2017), MIRI letter (2017), certainty (2016), induction posts (2009, 2015), CF induction article (2023)
+- [DONE] Masrani/Liron: P(doom) debate (2024), CR vs. Bayesian debate series (2020), credence assumption (2021)
 - [DONE] LessWrong: Dissolving the Problem of Induction (2020), Deutsch and Yudkowsky on explanation (2020)
 - [DONE] Shan 2024 — latest edited volume on Popper
 
@@ -441,7 +441,7 @@ Full bibliographic references:
 ## Change Log
 
 - 2026-04-04: Created seed map with 20 nodes and 19 edges covering core Popper-induction exchange
-- 2026-04-04: Expanded to 36 nodes and 38 edges via citation-chain research. Key additions: Salmon 1981 (critical -- shows Salmon replied to Popper's 1972 chapter), Earman 1992, Mayo 1996, Howson 2000, Worrall 1989, Norton 2024, Musgrave 2004, Rowbottom 2011, Popper 1983, Schilpp 1974 volume, LessWrong posts (Yudkowsky 2008, Cripps 2011), curi.us posts (Temple on Bayes/induction)
+- 2026-04-04: Expanded to 36 nodes and 38 edges via citation-chain research. Key additions: Salmon 1981 (critical -- shows Salmon replied to Popper's 1972 chapter), Earman 1992, Mayo 1996, Howson 2000, Worrall 1989, Norton 2024, Musgrave 2004, Rowbottom 2011, Popper 1983, Schilpp 1974 volume, LessWrong posts (Yudkowsky 2008, Virissimo 2011), curi.us posts (Temple on Bayes/induction)
 - 2026-04-04: CR/CF expansion to 62 nodes and 73 edges via targeted web research. Major additions: Popper-Miller theorem, Musgrave corpus, Agassi, Miller's later work, Albert 2017, Norton 2003, Temple's curi.us/CF posts, Masrani CR advocacy, LessWrong posts, Catton-MacDonald 2004, Shan 2024
-- 2026-04-04: Merged Bayesian-agent findings to 80 nodes and 106 edges. Added Schilpp volume contributors (Lakatos 1974, Bar-Hillel 1974, Settle 1974), Putnam 1978 retrospective, Salmon 1978, Feyerabend 1975, Jeffrey 1975, Rosenkrantz 1977, O'Hear 1980, Howson 1984, Popper-Miller 1984 reply, Redhead 1985, Gillies 1986, Eells 1988, Keuth 2005, Lipton 2004, Sprenger-Hartmann 2019
+- 2026-04-04: Merged Bayesian-agent findings to 80 nodes and 106 edges. Added Schilpp volume contributors (Lakatos 1974, Bar-Hillel 1974, Settle 1974), Putnam 1979 retrospective, Salmon 1978, Feyerabend 1975, Jeffrey 1975, Rosenkrantz 1977, O'Hear 1980, Howson 1984, Popper-Miller 1984 reply, Redhead 1985, Gillies 1986, Eells 1988, Keuth 2005, Lipton 2004, Sprenger-Hartmann 2019
 - 2026-04-04: Quality audit and corrections. Fixed bibliographic errors (author/year corrections for 6 nodes verified against archive content), edge type corrections, Leaf Analysis rewrite, Sources section completeness, renderer bug fixes

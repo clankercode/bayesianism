@@ -3,7 +3,7 @@
 - Our snapshot date: 2026-04-04
 - Wayback (nearest to publication): uncertain — web.archive.org not accessible for direct URL lookup; try https://web.archive.org/web/2011*/https://www.lesswrong.com/posts/7wzZsPdhXiAStKANw/bayesianism-versus-critical-rationalism
 - Wayback (most recent): uncertain — same limitation
-- Content verified: uncertain — LessWrong uses client-side rendering; fetched via GreaterWrong mirror (greaterwrong.com). Note: the post author is Jayson_Virissimo, not "Cripps" — map entry may have incorrect attribution. Post is about Max Albert's paper comparing Bayesianism and Critical Rationalism.
+- Content verified: uncertain — LessWrong uses client-side rendering; fetched via GreaterWrong mirror (greaterwrong.com). Note: the post author is Jayson_Virissimo (map registry correctly shows Virissimo, J.). Post is about Max Albert's paper comparing Bayesianism and Critical Rationalism.
 - Also available at: https://www.greaterwrong.com/posts/7wzZsPdhXiAStKANw/bayesianism-versus-critical-rationalism
 
 ---

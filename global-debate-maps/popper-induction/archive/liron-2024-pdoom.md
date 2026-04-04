@@ -5,7 +5,7 @@
 - Wayback (most recent): uncertain — same limitation
 - Content verified: uncertain — LessWrong uses client-side rendering; fetched via GreaterWrong mirror (greaterwrong.com).
 - Also available at: https://www.greaterwrong.com/posts/uaGQJPGLCgYJcnDSP/is-p-doom-meaningful-bayesian-vs-popperian-epistemology
-- Note: Post date on LessWrong is 9 Nov 2024 (not 2023 as in map title). Map entry may have incorrect year.
+- Note: Post date on LessWrong is 9 Nov 2024. Map registry Year=2024 is correct.
 
 ---
 

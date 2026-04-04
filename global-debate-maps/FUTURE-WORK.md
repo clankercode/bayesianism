@@ -2,6 +2,13 @@
 
 Tracked ideas for future development of the debate map system. These are out of scope for the initial implementation but should not be forgotten.
 
+## Map Management Tools
+Python scripts to automate common map maintenance tasks:
+- **ID rename tool:** Rename a node ID across the entire map (registry, edges, Root/Leaf sections, Sources, archive filenames, Resource paths, notes.md) with a single command. E.g., `python tools/rename_node.py <map-path> <old-id> <new-id>`.
+- **Sources generator:** Auto-generate the Sources section from the Node Registry, so it never drifts out of sync.
+- **Orphan detector:** Find nodes with zero edges (beyond what check_debate_map.py already warns about).
+- **Archive format normalizer:** Convert all archive files to the standard YAML frontmatter format.
+
 ## Interactive Web Visualization
 Force-directed or hierarchical graph visualization for the project website (site/). Would allow clicking nodes to see bibliographic details, filtering by date range or edge type, and zooming into sub-debates. Could use D3.js, Cytoscape.js, or similar.
 

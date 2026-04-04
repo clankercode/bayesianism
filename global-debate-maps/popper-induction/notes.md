@@ -92,7 +92,7 @@ Popper 1934 → Salmon 1967 → Popper 1972 ch.1 → Salmon 1981 → ?
 - lakatos-1970-ch: "Falsification and MSRP" — chapter in the Lakatos-Musgrave volume
 - yudkowsky-2008: "Where Recursive Justification Hits Bottom" — LessWrong
 - virissimo-2011: "Bayesianism versus Critical Rationalism" — LessWrong
-- temple-bayes-induction: "Bayes and Induction" — curi.us
+- temple-2009-bayes-induction: "Bayes and Induction" — curi.us
 - temple-2021-popperian: "Popperian Alternative to Induction" — curi.us
 - temple-2025-ai-popper: "Responding to AI Summaries of Popper's Critics" — curi.us
 

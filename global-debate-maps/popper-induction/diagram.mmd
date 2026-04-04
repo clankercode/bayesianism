@@ -41,7 +41,7 @@ graph TD
     virissimo_2011["Virissimo (2011)"]
     deutsch_2011["Deutsch (2011)"]
     rowbottom_2011["Rowbottom (2011)"]
-    temple_bayes_induction["Temple (2009): Bayes and Induction"]
+    temple_2009_bayes_induction["Temple (2009): Bayes and Induction"]
     temple_2021_popperian["Temple (2021): Popperian Alternative to Induc..."]
     temple_2021_cr_debate["Temple (2021): Tree: State of the CR Debate"]
     popper_miller_1983["Popper (1983): A proof of the impossibility o..."]
@@ -62,7 +62,7 @@ graph TD
     temple_2015_induction_auth["Temple (2015)"]
     temple_2017_miri["Temple (2017): Open Letter to Machine Intelli..."]
     temple_2016_certainty["Temple (2016)"]
-    temple_cf_induction["Temple (2023)"]
+    temple_2023_cf_induction["Temple (2023)"]
     liron_2024_pdoom["Liron (2024)"]
     masrani_2020_cr_bayes["Masrani (2020)"]
     masrani_2021_credence["Masrani (2021)"]
@@ -121,7 +121,7 @@ graph TD
     virissimo_2011 -.->|extends| yudkowsky_2008
     deutsch_2011 -.->|extends| popper_1972
     rowbottom_2011 -->|direct-reply| popper_1959
-    temple_bayes_induction -.->|extends| popper_1963
+    temple_2009_bayes_induction -.->|extends| popper_1963
     temple_2021_popperian -.->|extends| popper_1963
     temple_2021_cr_debate -.->|extends| popper_1963
     norton_2024 -->|direct-reply| popper_1959
@@ -147,8 +147,8 @@ graph TD
     temple_2017_miri -->|direct-reply| yudkowsky_2008
     temple_2017_miri -.->|extends| popper_1963
     temple_2016_certainty -.->|extends| popper_1963
-    temple_cf_induction -.->|extends| popper_1963
-    temple_cf_induction -.->|extends| deutsch_2011
+    temple_2023_cf_induction -.->|extends| popper_1963
+    temple_2023_cf_induction -.->|extends| deutsch_2011
     liron_2024_pdoom -.->|extends| deutsch_2011
     liron_2024_pdoom -->|direct-reply| yudkowsky_2008
     masrani_2020_cr_bayes -.->|extends| popper_1963
@@ -193,7 +193,7 @@ graph TD
     sprenger_hartmann_2019 -.->|extends| earman_1992
     maxwell_1972 -->|direct-reply| popper_1959
     temple_2025_ai_popper -.->|extends| popper_1963
-    schilpp_1974 -->|direct-reply| popper_1959
+    schilpp_1974 -.->|extends| popper_1959
 
     style agassi_1959 stroke:#0f766e,stroke-width:3px
     style agassi_1975 stroke:#0f766e,stroke-width:3px
@@ -251,10 +251,11 @@ graph TD
     style rowbottom_2011 stroke:#a63b24,stroke-width:3px
     style salmon_1967 stroke-dasharray:5 5
     style salmon_1978 stroke:#a63b24,stroke-width:3px
-    style schilpp_1974 stroke:#a63b24,stroke-width:3px,stroke-dasharray:5 5
+    style schilpp_1974 stroke:#0f766e,stroke-width:3px,stroke-dasharray:5 5
     style shan_2024 stroke:#a63b24,stroke-width:3px
     style sprenger_hartmann_2019 stroke:#a63b24,stroke-width:3px,stroke-dasharray:5 5
     style stove_1982 stroke-dasharray:5 5
+    style temple_2009_bayes_induction stroke:#0f766e,stroke-width:3px
     style temple_2009_yudkowsky stroke:#a63b24,stroke-width:3px
     style temple_2013_induction_wrong stroke:#0f766e,stroke-width:3px
     style temple_2015_induction_auth stroke:#0f766e,stroke-width:3px
@@ -263,9 +264,8 @@ graph TD
     style temple_2017_stove stroke:#a63b24,stroke-width:3px
     style temple_2021_cr_debate stroke:#0f766e,stroke-width:3px
     style temple_2021_popperian stroke:#0f766e,stroke-width:3px
+    style temple_2023_cf_induction stroke:#0f766e,stroke-width:3px
     style temple_2025_ai_popper stroke:#0f766e,stroke-width:3px
-    style temple_bayes_induction stroke:#0f766e,stroke-width:3px
-    style temple_cf_induction stroke:#0f766e,stroke-width:3px
     style virissimo_2011 stroke:#a63b24,stroke-width:3px
     style watkins_1984 stroke-dasharray:5 5,stroke:#0f766e,stroke-width:3px
     style yudkowsky_2008 stroke:#0f766e,stroke-width:3px
