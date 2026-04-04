@@ -48,7 +48,7 @@ graph TD
     popper_miller_1987["Popper (1987)"]
     musgrave_1993["Musgrave (1993)"]
     musgrave_1999["Musgrave (1999)"]
-    musgrave_2011_hd["Musgrave (2011)"]
+    musgrave_2011_hd["Musgrave (2011): Popper and Hypothetico-deductivism"]
     agassi_1959["Agassi (1959)"]
     agassi_1975["Agassi (1975)"]
     miller_2006["Miller (2006)"]
@@ -62,12 +62,12 @@ graph TD
     temple_2015_induction_auth["Temple (2015)"]
     temple_2017_miri["Temple (2017): Open Letter to Machine Intelli..."]
     temple_2016_certainty["Temple (2016)"]
-    temple_2023_cf_induction["Temple (2023)"]
+    temple_2025_cf_induction["Temple (2025): Induction and Critical Rationa..."]
     liron_2024_pdoom["Liron (2024)"]
     masrani_2020_cr_bayes["Masrani (2020)"]
     masrani_2021_credence["Masrani (2021)"]
-    lw_dissolving_induction["Liron (2020)"]
-    lw_deutsch_yudkowsky["Ngo (2021)"]
+    liron_2020_dissolving["Liron (2020)"]
+    ngo_2021_deutsch_yudkowsky["Ngo (2021)"]
     popper_miller_1984["Popper (1984)"]
     putnam_1979["Putnam (1979)"]
     salmon_1978["Salmon (1978)"]
@@ -86,121 +86,120 @@ graph TD
     sprenger_hartmann_2019["Sprenger (2019)"]
     shan_2024["Shan (2024)"]
     norton_2024["Norton (2024)"]
-    temple_2025_ai_popper["Temple (2025)"]
+    temple_2025_ai_popper["Temple (2025): Responding to AI Summaries of ..."]
 
-    popper_1959 ==>|revision| popper_1934
-    popper_1963 -.->|extends| popper_1934
-    popper_1972 -.->|extends| popper_1934
-    popper_1983 -.->|extends| popper_1959
-    ayer_1956 -->|direct-reply (ch.2)| popper_1934
-    salmon_1967 -->|direct-reply (ch.1)| popper_1934
-    lakatos_1968 -.->|extends| popper_1959
-    lakatos_musgrave_1970 -.->|extends| popper_1963
-    lakatos_1970_ch -->|direct-reply| popper_1959
-    putnam_1974 -->|direct-reply| popper_1959
-    popper_1972_ch1 -->|direct-reply| salmon_1967
-    popper_1974_replies -->|direct-reply| putnam_1974
-    popper_1974_replies -->|direct-reply| lakatos_musgrave_1970
-    salmon_1981 -->|direct-reply| popper_1972_ch1
-    salmon_1981 -->|direct-reply| popper_1959
-    stove_1982 -->|direct-reply| popper_1959
-    watkins_1984 -.->|extends| popper_1959
-    bartley_1984 -.->|extends| popper_1963
-    worrall_1989 -->|direct-reply| popper_1959
-    worrall_1989 -->|direct-reply| watkins_1984
-    howson_urbach_1989 -->|direct-reply| popper_1959
-    earman_1992 -->|direct-reply| popper_1959
-    earman_1992 -->|direct-reply| howson_urbach_1989
-    miller_1994 -.->|extends| popper_1959
-    mayo_1996 -->|direct-reply| popper_1959
-    deutsch_1997 -.->|extends (ch.3,ch.7)| popper_1963
-    musgrave_2004 -.->|extends| popper_1959
-    musgrave_2004 -->|direct-reply| salmon_1981
-    yudkowsky_2008 -.->|extends| popper_1963
-    virissimo_2011 -->|direct-reply| popper_1963
-    virissimo_2011 -.->|extends| yudkowsky_2008
-    deutsch_2011 -.->|extends| popper_1972
-    rowbottom_2011 -->|direct-reply| popper_1959
-    temple_2009_bayes_induction -.->|extends| popper_1963
-    temple_2021_popperian -.->|extends| popper_1963
-    temple_2021_cr_debate -.->|extends| popper_1963
-    norton_2024 -->|direct-reply| popper_1959
-    popper_miller_1987 -.->|extends| popper_miller_1983
-    musgrave_1993 -.->|extends| popper_1959
-    musgrave_1999 -.->|extends| popper_1959
-    musgrave_2011_hd -.->|extends| popper_1959
-    agassi_1959 -.->|extends| popper_1934
-    agassi_1975 -.->|extends| popper_1963
-    miller_2006 -.->|extends| miller_1994
-    miller_2006 -.->|extends| popper_miller_1983
-    miller_2009 -.->|extends| miller_1994
-    catton_macdonald_2004 -->|direct-reply| popper_1959
-    norton_2003 -->|direct-reply| popper_1959
-    norton_2024 -.->|extends| norton_2003
-    albert_2017 -.->|extends| popper_1959
-    albert_2017 -->|direct-reply| howson_urbach_1989
-    temple_2009_yudkowsky -->|direct-reply| yudkowsky_2008
-    temple_2009_yudkowsky -.->|extends| popper_1972
-    temple_2017_stove -->|direct-reply| stove_1982
-    temple_2013_induction_wrong -.->|extends| popper_1963
-    temple_2015_induction_auth -.->|extends| popper_1963
-    temple_2017_miri -->|direct-reply| yudkowsky_2008
-    temple_2017_miri -.->|extends| popper_1963
-    temple_2016_certainty -.->|extends| popper_1963
-    temple_2023_cf_induction -.->|extends| popper_1963
-    temple_2023_cf_induction -.->|extends| deutsch_2011
-    liron_2024_pdoom -.->|extends| deutsch_2011
-    liron_2024_pdoom -->|direct-reply| yudkowsky_2008
-    masrani_2020_cr_bayes -.->|extends| popper_1963
-    masrani_2020_cr_bayes -->|direct-reply| howson_urbach_1989
-    masrani_2021_credence -.->|extends| popper_1963
-    lw_dissolving_induction -.->|extends| deutsch_2011
-    lw_dissolving_induction -.->|extends| popper_1963
-    lw_deutsch_yudkowsky -->|direct-reply| deutsch_2011
-    lw_deutsch_yudkowsky -->|direct-reply| yudkowsky_2008
-    shan_2024 -->|direct-reply| popper_1959
-    popper_miller_1983 -.->|extends| popper_1959
-    popper_miller_1984 -->|direct-reply| jeffrey_1984
-    popper_miller_1984 -->|direct-reply| good_1984
-    jeffrey_1984 -->|direct-reply| popper_miller_1983
-    good_1984 -->|direct-reply| popper_miller_1983
-    redhead_1985 -->|direct-reply| popper_miller_1983
-    gillies_1986 -->|direct-reply| redhead_1985
-    gillies_1986 -.->|extends| popper_miller_1983
-    eells_1988 -->|direct-reply| popper_miller_1983
-    earman_1992 -->|direct-reply| popper_miller_1983
-    lakatos_1974 -->|direct-reply| popper_1959
-    bar_hillel_1974 -->|direct-reply| popper_1959
-    settle_1974 -->|direct-reply| popper_1959
-    popper_1974_replies -->|direct-reply| lakatos_1974
-    popper_1974_replies -->|direct-reply| bar_hillel_1974
-    popper_1974_replies -->|direct-reply| settle_1974
-    putnam_1979 -->|direct-reply| popper_1974_replies
-    salmon_1978 -->|direct-reply| popper_1972_ch1
-    feyerabend_1975 -->|direct-reply| popper_1963
-    jeffrey_1975 -->|direct-reply| popper_1959
-    rosenkrantz_1977 -->|direct-reply (ch.6)| popper_1959
-    ohear_1980 -->|direct-reply| popper_1959
-    howson_1984 -->|direct-reply| popper_1972_ch1
-    howson_1984 -->|direct-reply| popper_1959
-    howson_2000 -->|direct-reply (ch.5)| popper_1959
-    howson_2000 -.->|extends| howson_urbach_1989
-    miller_1994 -->|direct-reply| salmon_1981
-    miller_1994 -->|direct-reply| worrall_1989
-    lipton_2004 -->|direct-reply| popper_1959
-    keuth_2005 -.->|extends| popper_1959
-    sprenger_hartmann_2019 -->|direct-reply (ch.9)| popper_1959
-    sprenger_hartmann_2019 -.->|extends| earman_1992
-    maxwell_1972 -->|direct-reply| popper_1959
-    temple_2025_ai_popper -.->|extends| popper_1963
-    schilpp_1974 -.->|extends| popper_1959
+    popper_1959 ==>|"revision"| popper_1934
+    popper_1963 -.->|"extends"| popper_1934
+    popper_1972 -.->|"extends"| popper_1934
+    popper_1983 -.->|"extends"| popper_1959
+    ayer_1956 -->|"direct-reply (ch.2)"| popper_1934
+    salmon_1967 -->|"direct-reply (ch.1)"| popper_1934
+    lakatos_1968 -.->|"extends"| popper_1959
+    lakatos_musgrave_1970 -.->|"extends"| popper_1963
+    lakatos_1970_ch -->|"direct-reply"| popper_1959
+    putnam_1974 -->|"direct-reply"| popper_1959
+    popper_1972_ch1 -->|"direct-reply"| salmon_1967
+    popper_1974_replies -->|"direct-reply"| putnam_1974
+    salmon_1981 -->|"direct-reply"| popper_1972_ch1
+    salmon_1981 -->|"direct-reply"| popper_1959
+    stove_1982 -->|"direct-reply"| popper_1959
+    watkins_1984 -.->|"extends"| popper_1959
+    bartley_1984 -.->|"extends"| popper_1963
+    worrall_1989 -->|"direct-reply"| popper_1959
+    worrall_1989 -->|"direct-reply"| watkins_1984
+    howson_urbach_1989 -->|"direct-reply"| popper_1959
+    earman_1992 -->|"direct-reply"| popper_1959
+    earman_1992 -->|"direct-reply"| howson_urbach_1989
+    miller_1994 -.->|"extends"| popper_1959
+    mayo_1996 -->|"direct-reply"| popper_1959
+    deutsch_1997 -.->|"extends (ch.3,ch.7)"| popper_1963
+    musgrave_2004 -.->|"extends"| popper_1959
+    musgrave_2004 -->|"direct-reply"| salmon_1981
+    yudkowsky_2008 -..->|"indirect-response"| popper_1963
+    virissimo_2011 -..->|"indirect-response"| popper_1963
+    virissimo_2011 -..->|"indirect-response"| yudkowsky_2008
+    deutsch_2011 -.->|"extends"| popper_1972
+    rowbottom_2011 -.->|"extends"| popper_1959
+    temple_2009_bayes_induction -.->|"extends"| popper_1963
+    temple_2021_popperian -.->|"extends"| popper_1963
+    temple_2021_cr_debate -.->|"extends"| popper_1963
+    norton_2024 -->|"direct-reply"| popper_1959
+    popper_miller_1987 -.->|"extends"| popper_miller_1983
+    musgrave_1993 -.->|"extends"| popper_1959
+    musgrave_1999 -.->|"extends"| popper_1959
+    musgrave_2011_hd -.->|"extends"| popper_1959
+    agassi_1959 -.->|"extends"| popper_1934
+    agassi_1975 -.->|"extends"| popper_1963
+    miller_2006 -.->|"extends"| miller_1994
+    miller_2006 -.->|"extends"| popper_miller_1983
+    miller_2009 -.->|"extends"| miller_1994
+    catton_macdonald_2004 -.->|"extends"| popper_1959
+    norton_2003 -->|"direct-reply"| popper_1959
+    norton_2024 -.->|"extends"| norton_2003
+    albert_2017 -.->|"extends"| popper_1959
+    albert_2017 -->|"direct-reply"| howson_urbach_1989
+    temple_2009_yudkowsky -->|"direct-reply"| yudkowsky_2008
+    temple_2009_yudkowsky -.->|"extends"| popper_1972
+    temple_2017_stove -->|"direct-reply"| stove_1982
+    temple_2013_induction_wrong -.->|"extends"| popper_1963
+    temple_2015_induction_auth -.->|"extends"| popper_1963
+    temple_2017_miri -->|"direct-reply"| yudkowsky_2008
+    temple_2017_miri -.->|"extends"| popper_1963
+    temple_2016_certainty -.->|"extends"| popper_1963
+    temple_2025_cf_induction -.->|"extends"| popper_1963
+    temple_2025_cf_induction -.->|"extends"| deutsch_2011
+    liron_2024_pdoom -.->|"extends"| deutsch_2011
+    liron_2024_pdoom -..->|"indirect-response"| yudkowsky_2008
+    masrani_2020_cr_bayes -.->|"extends"| popper_1963
+    masrani_2020_cr_bayes -..->|"indirect-response"| howson_urbach_1989
+    masrani_2021_credence -.->|"extends"| popper_1963
+    liron_2020_dissolving -.->|"extends"| deutsch_2011
+    liron_2020_dissolving -.->|"extends"| popper_1963
+    ngo_2021_deutsch_yudkowsky -->|"direct-reply"| deutsch_2011
+    ngo_2021_deutsch_yudkowsky -->|"direct-reply"| yudkowsky_2008
+    shan_2024 -.->|"extends"| popper_1959
+    popper_miller_1983 -.->|"extends"| popper_1959
+    popper_miller_1984 -->|"direct-reply"| jeffrey_1984
+    popper_miller_1984 -->|"direct-reply"| good_1984
+    jeffrey_1984 -->|"direct-reply"| popper_miller_1983
+    good_1984 -->|"direct-reply"| popper_miller_1983
+    redhead_1985 -->|"direct-reply"| popper_miller_1983
+    gillies_1986 -->|"direct-reply"| redhead_1985
+    gillies_1986 -.->|"extends"| popper_miller_1983
+    eells_1988 -->|"direct-reply"| popper_miller_1983
+    earman_1992 -->|"direct-reply"| popper_miller_1983
+    lakatos_1974 -->|"direct-reply"| popper_1959
+    bar_hillel_1974 -->|"direct-reply"| popper_1959
+    settle_1974 -->|"direct-reply"| popper_1959
+    popper_1974_replies -->|"direct-reply"| lakatos_1974
+    popper_1974_replies -->|"direct-reply"| bar_hillel_1974
+    popper_1974_replies -->|"direct-reply"| settle_1974
+    putnam_1979 -->|"direct-reply"| popper_1974_replies
+    salmon_1978 -->|"direct-reply"| popper_1972_ch1
+    feyerabend_1975 -->|"direct-reply"| popper_1963
+    jeffrey_1975 -->|"direct-reply"| popper_1959
+    rosenkrantz_1977 -->|"direct-reply (ch.6)"| popper_1959
+    ohear_1980 -->|"direct-reply"| popper_1959
+    howson_1984 -->|"direct-reply"| popper_1972_ch1
+    howson_1984 -->|"direct-reply"| popper_1959
+    howson_2000 -->|"direct-reply (ch.5)"| popper_1959
+    howson_2000 -.->|"extends"| howson_urbach_1989
+    miller_1994 -->|"direct-reply"| salmon_1981
+    miller_1994 -->|"direct-reply"| worrall_1989
+    lipton_2004 -->|"direct-reply"| popper_1959
+    keuth_2005 -.->|"extends"| popper_1959
+    sprenger_hartmann_2019 -->|"direct-reply (ch.9)"| popper_1959
+    sprenger_hartmann_2019 -.->|"extends"| earman_1992
+    maxwell_1972 -->|"direct-reply"| popper_1959
+    temple_2025_ai_popper -.->|"extends"| popper_1963
+    schilpp_1974 -.->|"extends"| popper_1959
 
     style agassi_1959 stroke:#0f766e,stroke-width:3px
     style agassi_1975 stroke:#0f766e,stroke-width:3px
     style albert_2017 stroke:#a63b24,stroke-width:3px
     style ayer_1956 stroke:#a63b24,stroke-width:3px,stroke-dasharray:5 5
     style bartley_1984 stroke:#0f766e,stroke-width:3px,stroke-dasharray:5 5
-    style catton_macdonald_2004 stroke:#a63b24,stroke-width:3px
+    style catton_macdonald_2004 stroke:#0f766e,stroke-width:3px
     style deutsch_1997 stroke:#0f766e,stroke-width:3px
     style deutsch_2011 stroke:#0f766e,stroke-width:3px
     style earman_1992 stroke:#a63b24,stroke-width:3px
@@ -216,12 +215,11 @@ graph TD
     style keuth_2005 stroke:#0f766e,stroke-width:3px
     style lakatos_1968 stroke:#0f766e,stroke-width:3px,stroke-dasharray:5 5
     style lakatos_1970_ch stroke:#a63b24,stroke-width:3px
-    style lakatos_musgrave_1970 stroke-dasharray:5 5,stroke:#0f766e,stroke-width:3px
+    style lakatos_musgrave_1970 stroke:#0f766e,stroke-width:3px,stroke-dasharray:5 5
     style lipton_2004 stroke:#a63b24,stroke-width:3px,stroke-dasharray:5 5
-    style liron_2024_pdoom stroke:#a63b24,stroke-width:3px
-    style lw_deutsch_yudkowsky stroke:#a63b24,stroke-width:3px
-    style lw_dissolving_induction stroke:#0f766e,stroke-width:3px
-    style masrani_2020_cr_bayes stroke:#a63b24,stroke-width:3px
+    style liron_2020_dissolving stroke:#0f766e,stroke-width:3px
+    style liron_2024_pdoom stroke:#0f766e,stroke-width:3px
+    style masrani_2020_cr_bayes stroke:#0f766e,stroke-width:3px
     style masrani_2021_credence stroke:#0f766e,stroke-width:3px
     style maxwell_1972 stroke:#a63b24,stroke-width:3px,stroke-dasharray:5 5
     style mayo_1996 stroke:#a63b24,stroke-width:3px,stroke-dasharray:5 5
@@ -232,6 +230,7 @@ graph TD
     style musgrave_1999 stroke:#0f766e,stroke-width:3px
     style musgrave_2004 stroke:#a63b24,stroke-width:3px
     style musgrave_2011_hd stroke:#0f766e,stroke-width:3px
+    style ngo_2021_deutsch_yudkowsky stroke:#a63b24,stroke-width:3px
     style norton_2003 stroke:#a63b24,stroke-width:3px
     style norton_2024 stroke:#a63b24,stroke-width:3px
     style ohear_1980 stroke:#a63b24,stroke-width:3px
@@ -248,11 +247,11 @@ graph TD
     style putnam_1979 stroke:#a63b24,stroke-width:3px
     style redhead_1985 stroke-dasharray:5 5
     style rosenkrantz_1977 stroke:#a63b24,stroke-width:3px,stroke-dasharray:5 5
-    style rowbottom_2011 stroke:#a63b24,stroke-width:3px
+    style rowbottom_2011 stroke:#0f766e,stroke-width:3px
     style salmon_1967 stroke-dasharray:5 5
     style salmon_1978 stroke:#a63b24,stroke-width:3px
     style schilpp_1974 stroke:#0f766e,stroke-width:3px,stroke-dasharray:5 5
-    style shan_2024 stroke:#a63b24,stroke-width:3px
+    style shan_2024 stroke:#0f766e,stroke-width:3px
     style sprenger_hartmann_2019 stroke:#a63b24,stroke-width:3px,stroke-dasharray:5 5
     style stove_1982 stroke-dasharray:5 5
     style temple_2009_bayes_induction stroke:#0f766e,stroke-width:3px
@@ -264,8 +263,8 @@ graph TD
     style temple_2017_stove stroke:#a63b24,stroke-width:3px
     style temple_2021_cr_debate stroke:#0f766e,stroke-width:3px
     style temple_2021_popperian stroke:#0f766e,stroke-width:3px
-    style temple_2023_cf_induction stroke:#0f766e,stroke-width:3px
     style temple_2025_ai_popper stroke:#0f766e,stroke-width:3px
-    style virissimo_2011 stroke:#a63b24,stroke-width:3px
+    style temple_2025_cf_induction stroke:#0f766e,stroke-width:3px
+    style virissimo_2011 stroke:#0f766e,stroke-width:3px
     style watkins_1984 stroke-dasharray:5 5,stroke:#0f766e,stroke-width:3px
     style yudkowsky_2008 stroke:#0f766e,stroke-width:3px
