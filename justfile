@@ -262,3 +262,13 @@ site: copy-papers-to-site
 # Serve the site locally for development
 serve-site: copy-papers-to-site
     cd site && zola serve
+
+# --- Debate Maps ---
+
+# Check a debate map for consistency
+check-debate-map path="":
+    {{python}} tools/check_debate_map.py {{path}}
+
+# Render a debate map to Mermaid + HTML
+render-debate-map path="" output="":
+    {{python}} tools/render_debate_map.py {{path}} --output {{output}} --html
