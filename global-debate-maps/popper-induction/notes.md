@@ -91,7 +91,7 @@ Popper 1934 → Salmon 1967 → Popper 1972 ch.1 → Salmon 1981 → ?
 - schilpp-1974: *The Philosophy of Karl Popper* — parent volume for Putnam/Popper chapters
 - lakatos-1970-ch: "Falsification and MSRP" — chapter in the Lakatos-Musgrave volume
 - yudkowsky-2008: "Where Recursive Justification Hits Bottom" — LessWrong
-- cripps-2011: "Bayesianism versus Critical Rationalism" — LessWrong
+- virissimo-2011: "Bayesianism versus Critical Rationalism" — LessWrong
 - temple-bayes-induction: "Bayes and Induction" — curi.us
 - temple-2021-popperian: "Popperian Alternative to Induction" — curi.us
 - temple-2025-ai-popper: "Responding to AI Summaries of Popper's Critics" — curi.us
