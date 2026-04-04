@@ -4,14 +4,13 @@
 //! runs a rig agent with tools, and writes the resulting transcript atomically.
 
 use anyhow::{bail, Context, Result};
-use rig::client::CompletionClient;
-use rig::completion::Chat;
 use rig::completion::message::Message;
+use rig::tool::ToolDyn;
 use std::path::PathBuf;
 
 use egt_core::transcript::scan_turns;
 
-use crate::provider::{self, ProviderPreset};
+use crate::provider::{AnyClient, ProviderPreset};
 use crate::tools::{Bash, FileAppend, FileRead, FileWrite, ListFiles, Sandbox};
 
 /// Configuration for a single agent turn.
@@ -41,7 +40,7 @@ pub struct TurnConfig {
 pub async fn execute_turn(config: &TurnConfig) -> Result<PathBuf> {
     // 1. Set up provider
     let preset = ProviderPreset::from_str(&config.provider)?;
-    let client = provider::create_client(&preset, config.api_key.as_deref())?;
+    let client = AnyClient::from_preset(&preset, config.api_key.as_deref())?;
 
     // 2. Read existing transcripts to build context
     let turns = scan_turns(&config.run_dir, &config.school);
@@ -54,7 +53,6 @@ pub async fn execute_turn(config: &TurnConfig) -> Result<PathBuf> {
         .with_context(|| format!("Failed to read launch prompt: {}", prompt_path.display()))?;
 
     // 4. Read all existing transcript content for chat history
-    // Each transcript becomes a user message so the agent sees the full dialogue
     let mut chat_history: Vec<Message> = Vec::new();
     for (_seq, path) in &turns {
         let content = std::fs::read_to_string(path)
@@ -64,33 +62,28 @@ pub async fn execute_turn(config: &TurnConfig) -> Result<PathBuf> {
             path.file_name().unwrap_or_default().to_string_lossy(),
             content
         );
-        // From<&str> creates a User message
         chat_history.push(Message::from(msg_text.as_str()));
     }
 
-    // 5. Build the agent with tools
+    // 5. Build tools
     let sandbox = Sandbox::for_run(&config.run_dir, &config.role);
-
-    let agent = client
-        .agent(&config.model)
-        .preamble(&system_prompt)
-        .max_tokens(4096)
-        .tool(FileRead {
+    let tools: Vec<Box<dyn ToolDyn>> = vec![
+        Box::new(FileRead {
             sandbox: sandbox.clone(),
-        })
-        .tool(FileWrite {
+        }),
+        Box::new(FileWrite {
             sandbox: sandbox.clone(),
-        })
-        .tool(FileAppend {
+        }),
+        Box::new(FileAppend {
             sandbox: sandbox.clone(),
-        })
-        .tool(ListFiles {
+        }),
+        Box::new(ListFiles {
             sandbox: sandbox.clone(),
-        })
-        .tool(Bash {
+        }),
+        Box::new(Bash {
             default_cwd: config.run_dir.clone(),
-        })
-        .build();
+        }),
+    ];
 
     // 6. Build the user prompt for this turn
     let filename = format!("{:03}-epistgame-{}.md", next_seq, config.school);
@@ -122,10 +115,15 @@ pub async fn execute_turn(config: &TurnConfig) -> Result<PathBuf> {
         config.role, next_seq, config.provider, config.model
     );
 
-    let response: String = agent
-        .chat(&user_prompt, chat_history)
-        .await
-        .map_err(|e| anyhow::anyhow!("Agent execution failed: {}", e))?;
+    let response = client
+        .chat(
+            &config.model,
+            &system_prompt,
+            tools,
+            &user_prompt,
+            chat_history,
+        )
+        .await?;
 
     eprintln!(
         "egt harness: agent response: {}",
@@ -143,7 +141,6 @@ pub async fn execute_turn(config: &TurnConfig) -> Result<PathBuf> {
         );
         Ok(expected_path)
     } else {
-        // Check if the agent wrote to a slightly different name
         let new_turns = scan_turns(&config.run_dir, &config.school);
         if let Some((new_seq, new_path)) = new_turns.last() {
             if *new_seq > current_max_seq {

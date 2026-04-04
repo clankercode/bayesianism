@@ -2,15 +2,16 @@
 //!
 //! Configures rig-core providers from CLI flags and environment variables.
 //! Supports named presets for custom endpoints:
-//! - `openai` — standard OpenAI API
+//! - `openai` — standard OpenAI API (Chat Completions)
 //! - `anthropic` — standard Anthropic API
-//! - `groq` — Groq API (fast inference)
-//! - `zai-coding` — ZAI Coding Plan (https://api.z.ai/api/coding/paas/v4)
-//! - `kimi-coding` — Kimi Coding Plan (https://api.kimi.com/coding/v1)
+//! - `groq` — Groq API (fast inference, OpenAI-compatible)
+//! - `zai-coding` — ZAI Coding Plan, OpenAI-compatible (api.z.ai/api/coding/paas/v4)
+//! - `zai-anthropic` — ZAI Coding Plan, Anthropic-compatible (api.z.ai/api/anthropic)
+//! - `kimi-coding` — Kimi Coding Plan (api.kimi.com/coding/v1)
 //! - `custom` — arbitrary OpenAI-compatible endpoint via base URL
 
 use anyhow::{bail, Result};
-use rig::providers::openai;
+use rig::providers::{anthropic, openai};
 
 /// Known provider presets with their base URLs and env var names.
 #[derive(Debug, Clone)]
@@ -19,8 +20,16 @@ pub enum ProviderPreset {
     Anthropic,
     Groq,
     ZaiCoding,
+    ZaiAnthropic,
     KimiCoding,
     Custom { base_url: String },
+}
+
+/// Whether the preset speaks the OpenAI or Anthropic wire protocol.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum WireProtocol {
+    OpenAI,
+    Anthropic,
 }
 
 impl ProviderPreset {
@@ -30,13 +39,17 @@ impl ProviderPreset {
             "openai" => Ok(Self::OpenAI),
             "anthropic" => Ok(Self::Anthropic),
             "groq" => Ok(Self::Groq),
-            "zai" | "zai-coding" | "zhipu" => Ok(Self::ZaiCoding),
+            "zai" | "zai-coding" | "zai-openai" | "zhipu" => Ok(Self::ZaiCoding),
+            "zai-anthropic" | "zai-claude" => Ok(Self::ZaiAnthropic),
             "kimi" | "kimi-coding" | "moonshot" => Ok(Self::KimiCoding),
             _ if s.starts_with("http://") || s.starts_with("https://") => {
-                Ok(Self::Custom { base_url: s.to_string() })
+                Ok(Self::Custom {
+                    base_url: s.to_string(),
+                })
             }
             _ => bail!(
-                "Unknown provider '{}'. Expected: openai, anthropic, groq, zai-coding, kimi-coding, or a URL",
+                "Unknown provider '{}'. Expected: openai, anthropic, groq, \
+                 zai-coding, zai-anthropic, kimi-coding, or a URL",
                 s
             ),
         }
@@ -46,9 +59,10 @@ impl ProviderPreset {
     pub fn base_url(&self) -> Option<&str> {
         match self {
             Self::OpenAI => None, // uses default
-            Self::Anthropic => None, // uses native provider
+            Self::Anthropic => None, // uses default (api.anthropic.com)
             Self::Groq => Some("https://api.groq.com/openai/v1"),
             Self::ZaiCoding => Some("https://api.z.ai/api/coding/paas/v4"),
+            Self::ZaiAnthropic => Some("https://api.z.ai/api/anthropic"),
             Self::KimiCoding => Some("https://api.kimi.com/coding/v1"),
             Self::Custom { base_url } => Some(base_url),
         }
@@ -60,45 +74,127 @@ impl ProviderPreset {
             Self::OpenAI => "OPENAI_API_KEY",
             Self::Anthropic => "ANTHROPIC_API_KEY",
             Self::Groq => "GROQ_API_KEY",
-            Self::ZaiCoding => "ZAI_API_KEY",
+            Self::ZaiCoding | Self::ZaiAnthropic => "ZAI_API_KEY",
             Self::KimiCoding => "KIMI_API_KEY",
             Self::Custom { .. } => "OPENAI_API_KEY",
         }
     }
+
+    /// Which wire protocol this provider uses.
+    pub fn wire_protocol(&self) -> WireProtocol {
+        match self {
+            Self::Anthropic | Self::ZaiAnthropic => WireProtocol::Anthropic,
+            _ => WireProtocol::OpenAI,
+        }
+    }
 }
 
-/// Create an OpenAI-compatible completions client for any provider preset.
-///
-/// Uses the Chat Completions API (not the newer Responses API) since
-/// non-OpenAI endpoints only support the chat completions format.
-/// For standard OpenAI, the completions API also works fine.
-pub fn create_client(
-    preset: &ProviderPreset,
-    api_key: Option<&str>,
-) -> Result<openai::CompletionsClient> {
-    let key = match api_key {
-        Some(k) => k.to_string(),
+/// Resolve the API key from the argument or environment.
+pub fn resolve_api_key(preset: &ProviderPreset, api_key: Option<&str>) -> Result<String> {
+    match api_key {
+        Some(k) => Ok(k.to_string()),
         None => std::env::var(preset.api_key_env()).map_err(|_| {
             anyhow::anyhow!(
                 "API key not provided and {} not set in environment",
                 preset.api_key_env()
             )
-        })?,
-    };
+        }),
+    }
+}
 
-    match preset {
-        ProviderPreset::Anthropic => {
-            bail!(
-                "Anthropic native provider not yet supported in harness. \
-                 Use an OpenAI-compatible proxy or a different provider."
-            )
-        }
-        preset => {
-            let mut builder = openai::CompletionsClient::builder().api_key(&key);
-            if let Some(url) = preset.base_url() {
-                builder = builder.base_url(url);
+/// Create an OpenAI-compatible completions client.
+///
+/// Uses the Chat Completions API (not the newer Responses API) since
+/// non-OpenAI endpoints only support the chat completions format.
+pub fn create_openai_client(
+    preset: &ProviderPreset,
+    api_key: &str,
+) -> Result<openai::CompletionsClient> {
+    let mut builder = openai::CompletionsClient::builder().api_key(api_key);
+    if let Some(url) = preset.base_url() {
+        builder = builder.base_url(url);
+    }
+    Ok(builder.build()?)
+}
+
+/// Create an Anthropic-compatible client.
+///
+/// Works for both standard Anthropic API and ZAI's Anthropic-compatible
+/// endpoint (api.z.ai/api/anthropic).
+pub fn create_anthropic_client(
+    preset: &ProviderPreset,
+    api_key: &str,
+) -> Result<anthropic::Client> {
+    let mut builder = anthropic::Client::builder().api_key(api_key);
+    if let Some(url) = preset.base_url() {
+        builder = builder.base_url(url);
+    }
+    Ok(builder.build()?)
+}
+
+/// Wrapper that erases the concrete client type.
+///
+/// This allows agent_loop to work with any provider without being
+/// generic over the client type.
+pub enum AnyClient {
+    OpenAI(openai::CompletionsClient),
+    Anthropic(anthropic::Client),
+}
+
+impl AnyClient {
+    /// Create from a preset and optional API key.
+    pub fn from_preset(preset: &ProviderPreset, api_key: Option<&str>) -> Result<Self> {
+        let key = resolve_api_key(preset, api_key)?;
+        match preset.wire_protocol() {
+            WireProtocol::OpenAI => Ok(Self::OpenAI(create_openai_client(preset, &key)?)),
+            WireProtocol::Anthropic => {
+                Ok(Self::Anthropic(create_anthropic_client(preset, &key)?))
             }
-            Ok(builder.build()?)
+        }
+    }
+
+    /// Build an agent and run a chat completion.
+    ///
+    /// Since rig's `Chat` trait is not object-safe, we dispatch to the
+    /// concrete agent type here rather than returning a trait object.
+    pub async fn chat(
+        &self,
+        model: &str,
+        preamble: &str,
+        tools: Vec<Box<dyn rig::tool::ToolDyn>>,
+        prompt: &str,
+        history: Vec<rig::completion::message::Message>,
+    ) -> Result<String> {
+        use rig::client::CompletionClient;
+        use rig::completion::Chat;
+
+        match self {
+            Self::OpenAI(client) => {
+                let agent = client
+                    .agent(model)
+                    .preamble(preamble)
+                    .max_tokens(4096)
+                    .default_max_turns(60)
+                    .tools(tools)
+                    .build();
+                agent
+                    .chat(prompt, history)
+                    .await
+                    .map_err(|e| anyhow::anyhow!("Agent execution failed: {}", e))
+            }
+            Self::Anthropic(client) => {
+                let agent = client
+                    .agent(model)
+                    .preamble(preamble)
+                    .max_tokens(4096)
+                    .default_max_turns(60)
+                    .tools(tools)
+                    .build();
+                agent
+                    .chat(prompt, history)
+                    .await
+                    .map_err(|e| anyhow::anyhow!("Agent execution failed: {}", e))
+            }
         }
     }
 }
@@ -109,11 +205,34 @@ mod tests {
 
     #[test]
     fn test_preset_parsing() {
-        assert!(matches!(ProviderPreset::from_str("openai").unwrap(), ProviderPreset::OpenAI));
-        assert!(matches!(ProviderPreset::from_str("groq").unwrap(), ProviderPreset::Groq));
-        assert!(matches!(ProviderPreset::from_str("zai-coding").unwrap(), ProviderPreset::ZaiCoding));
-        assert!(matches!(ProviderPreset::from_str("zai").unwrap(), ProviderPreset::ZaiCoding));
-        assert!(matches!(ProviderPreset::from_str("kimi").unwrap(), ProviderPreset::KimiCoding));
+        assert!(matches!(
+            ProviderPreset::from_str("openai").unwrap(),
+            ProviderPreset::OpenAI
+        ));
+        assert!(matches!(
+            ProviderPreset::from_str("anthropic").unwrap(),
+            ProviderPreset::Anthropic
+        ));
+        assert!(matches!(
+            ProviderPreset::from_str("groq").unwrap(),
+            ProviderPreset::Groq
+        ));
+        assert!(matches!(
+            ProviderPreset::from_str("zai-coding").unwrap(),
+            ProviderPreset::ZaiCoding
+        ));
+        assert!(matches!(
+            ProviderPreset::from_str("zai").unwrap(),
+            ProviderPreset::ZaiCoding
+        ));
+        assert!(matches!(
+            ProviderPreset::from_str("zai-anthropic").unwrap(),
+            ProviderPreset::ZaiAnthropic
+        ));
+        assert!(matches!(
+            ProviderPreset::from_str("kimi").unwrap(),
+            ProviderPreset::KimiCoding
+        ));
         assert!(matches!(
             ProviderPreset::from_str("https://custom.api/v1").unwrap(),
             ProviderPreset::Custom { .. }
@@ -124,9 +243,14 @@ mod tests {
     #[test]
     fn test_base_urls() {
         assert_eq!(ProviderPreset::OpenAI.base_url(), None);
+        assert_eq!(ProviderPreset::Anthropic.base_url(), None);
         assert_eq!(
             ProviderPreset::ZaiCoding.base_url(),
             Some("https://api.z.ai/api/coding/paas/v4")
+        );
+        assert_eq!(
+            ProviderPreset::ZaiAnthropic.base_url(),
+            Some("https://api.z.ai/api/anthropic")
         );
         assert_eq!(
             ProviderPreset::KimiCoding.base_url(),
@@ -141,8 +265,28 @@ mod tests {
     #[test]
     fn test_api_key_env_vars() {
         assert_eq!(ProviderPreset::OpenAI.api_key_env(), "OPENAI_API_KEY");
+        assert_eq!(ProviderPreset::Anthropic.api_key_env(), "ANTHROPIC_API_KEY");
         assert_eq!(ProviderPreset::Groq.api_key_env(), "GROQ_API_KEY");
         assert_eq!(ProviderPreset::ZaiCoding.api_key_env(), "ZAI_API_KEY");
+        assert_eq!(ProviderPreset::ZaiAnthropic.api_key_env(), "ZAI_API_KEY");
         assert_eq!(ProviderPreset::KimiCoding.api_key_env(), "KIMI_API_KEY");
+    }
+
+    #[test]
+    fn test_wire_protocol() {
+        assert_eq!(ProviderPreset::OpenAI.wire_protocol(), WireProtocol::OpenAI);
+        assert_eq!(
+            ProviderPreset::Anthropic.wire_protocol(),
+            WireProtocol::Anthropic
+        );
+        assert_eq!(
+            ProviderPreset::ZaiAnthropic.wire_protocol(),
+            WireProtocol::Anthropic
+        );
+        assert_eq!(ProviderPreset::Groq.wire_protocol(), WireProtocol::OpenAI);
+        assert_eq!(
+            ProviderPreset::ZaiCoding.wire_protocol(),
+            WireProtocol::OpenAI
+        );
     }
 }

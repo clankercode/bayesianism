@@ -19,5 +19,5 @@ egt-harness = { path = "../egt-harness", optional = true }
 tokio = { version = "1", features = ["full"], optional = true }
 
 [features]
-default = []
+default = ["harness"]
 harness = ["dep:egt-harness", "dep:tokio"]

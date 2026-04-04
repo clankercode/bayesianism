@@ -30,7 +30,7 @@ pub struct HarnessArgs {
     pub api_key: Option<String>,
 
     /// Maximum tool-call rounds before giving up.
-    #[arg(long = "max-rounds", default_value = "20")]
+    #[arg(long = "max-rounds", default_value = "60")]
     pub max_rounds: usize,
 }
 

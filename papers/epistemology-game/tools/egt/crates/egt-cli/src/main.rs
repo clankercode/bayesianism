@@ -54,7 +54,38 @@ enum Commands {
     Harness(cmd::harness::HarnessArgs),
 }
 
+/// Load .env file from the repo root if it exists.
+/// Sets env vars only if not already set (doesn't override).
+fn load_dotenv() {
+    // Walk up from cwd to find .env in the repo root
+    let mut dir = std::env::current_dir().ok();
+    while let Some(d) = dir {
+        let env_path = d.join(".env");
+        if env_path.exists() {
+            if let Ok(contents) = std::fs::read_to_string(&env_path) {
+                for line in contents.lines() {
+                    let line = line.trim();
+                    if line.is_empty() || line.starts_with('#') {
+                        continue;
+                    }
+                    if let Some((key, value)) = line.split_once('=') {
+                        let key = key.trim();
+                        let value = value.trim();
+                        // Only set if not already in environment
+                        if std::env::var(key).is_err() {
+                            std::env::set_var(key, value);
+                        }
+                    }
+                }
+            }
+            break;
+        }
+        dir = d.parent().map(|p| p.to_path_buf());
+    }
+}
+
 fn main() -> Result<()> {
+    load_dotenv();
     let cli = Cli::parse();
 
     match cli.command {

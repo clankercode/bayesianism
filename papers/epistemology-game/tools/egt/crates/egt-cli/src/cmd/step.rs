@@ -32,8 +32,8 @@ pub struct StepArgs {
     #[arg(short = 'm', long = "model")]
     pub model: Option<String>,
 
-    /// Maximum time in seconds for this turn.
-    #[arg(short = 't', long = "timeout", default_value = "1800")]
+    /// Maximum time in seconds for this turn (default: 3 hours).
+    #[arg(short = 't', long = "timeout", default_value = "10800")]
     pub timeout: u64,
 
     /// Show what would be done without executing.
@@ -294,7 +294,7 @@ fn run_builtin_step(
         provider,
         model: actual_model,
         api_key: None,
-        max_rounds: 20,
+        max_rounds: 60,
     };
 
     let rt = tokio::runtime::Runtime::new().context("Failed to create tokio runtime")?;
