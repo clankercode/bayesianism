@@ -49,6 +49,24 @@ enum Commands {
     /// Advance a run by one turn.
     Step(cmd::step::StepArgs),
 
+    /// Show aggregate statistics across all runs.
+    Summary(cmd::summary::SummaryArgs),
+
+    /// Deep analysis of a single run.
+    Analyze(cmd::analyze::AnalyzeArgs),
+
+    /// Export run data in various formats.
+    Export(cmd::export::ExportArgs),
+
+    /// Compare runs, schools, or models.
+    Compare(cmd::compare::CompareArgs),
+
+    /// Watch for referee triggers and invoke the referee automatically.
+    WatchReferee(cmd::watch_referee::WatchRefereeArgs),
+
+    /// Clean up stale or hung runs.
+    Clean(cmd::clean::CleanArgs),
+
     /// Run the built-in LLM agent for one turn (requires --features harness).
     #[cfg(feature = "harness")]
     Harness(cmd::harness::HarnessArgs),
@@ -104,6 +122,12 @@ fn main() -> Result<()> {
         Commands::Batch(args) => cmd::batch::run(&args),
         Commands::Record(args) => cmd::record::run(&args),
         Commands::Step(args) => cmd::step::run(&args),
+        Commands::Summary(args) => cmd::summary::run(&args),
+        Commands::Analyze(args) => cmd::analyze::run(&args),
+        Commands::Export(args) => cmd::export::run(&args),
+        Commands::Compare(args) => cmd::compare::run(&args),
+        Commands::WatchReferee(args) => cmd::watch_referee::run(&args),
+        Commands::Clean(args) => cmd::clean::run(&args),
         #[cfg(feature = "harness")]
         Commands::Harness(args) => cmd::harness::run(&args),
     }

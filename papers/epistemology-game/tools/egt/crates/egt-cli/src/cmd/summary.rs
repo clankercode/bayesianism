@@ -1,7 +1,7 @@
 use std::collections::{BTreeMap, HashMap};
 use std::fmt::Write as _;
 use std::fs;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 use anyhow::{Context, Result};
 use clap::Args;
@@ -216,8 +216,8 @@ pub fn run(args: &SummaryArgs) -> Result<()> {
 /// registry. Returns `None` if the index file is not found.
 fn find_untested_schools(runs_dir: &Path, tested_schools: &[&str]) -> Option<Vec<String>> {
     // Look in runs_dir itself, its parent, or sibling locations
-    let candidates = [
-        runs_dir.join("epistemology-index.csv"),
+    let candidates: [Option<PathBuf>; 3] = [
+        Some(runs_dir.join("epistemology-index.csv")),
         runs_dir.parent().map(|p| p.join("epistemology-index.csv")),
         runs_dir
             .parent()
@@ -227,8 +227,8 @@ fn find_untested_schools(runs_dir: &Path, tested_schools: &[&str]) -> Option<Vec
 
     let index_path = candidates
         .iter()
-        .filter_map(|c| c.as_ref())
-        .find(|p| p.exists())?;
+        .filter_map(|c: &Option<PathBuf>| c.as_ref())
+        .find(|p: &&PathBuf| p.exists())?;
 
     let content = fs::read_to_string(index_path).ok()?;
     let mut index_schools: Vec<String> = Vec::new();
