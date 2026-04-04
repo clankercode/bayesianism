@@ -67,12 +67,15 @@ impl ProviderPreset {
     }
 }
 
-/// Create an OpenAI-compatible client for any provider preset.
+/// Create an OpenAI-compatible completions client for any provider preset.
 ///
-/// All presets except Anthropic use the OpenAI-compatible client
-/// with a custom base URL. Anthropic uses its native provider but
-/// we wrap it in an OpenAI-compatible shim for uniformity.
-pub fn create_client(preset: &ProviderPreset, api_key: Option<&str>) -> Result<openai::Client> {
+/// Uses the Chat Completions API (not the newer Responses API) since
+/// non-OpenAI endpoints only support the chat completions format.
+/// For standard OpenAI, the completions API also works fine.
+pub fn create_client(
+    preset: &ProviderPreset,
+    api_key: Option<&str>,
+) -> Result<openai::CompletionsClient> {
     let key = match api_key {
         Some(k) => k.to_string(),
         None => std::env::var(preset.api_key_env()).map_err(|_| {
@@ -85,17 +88,13 @@ pub fn create_client(preset: &ProviderPreset, api_key: Option<&str>) -> Result<o
 
     match preset {
         ProviderPreset::Anthropic => {
-            // For now, use Anthropic through OpenAI-compatible proxy
-            // or bail — rig has a native Anthropic provider but it returns
-            // a different client type. For simplicity, require an
-            // OpenAI-compatible proxy for Anthropic in the harness.
             bail!(
                 "Anthropic native provider not yet supported in harness. \
                  Use an OpenAI-compatible proxy or a different provider."
             )
         }
         preset => {
-            let mut builder = openai::Client::builder().api_key(&key);
+            let mut builder = openai::CompletionsClient::builder().api_key(&key);
             if let Some(url) = preset.base_url() {
                 builder = builder.base_url(url);
             }
