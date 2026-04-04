@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import html
 import re
 from pathlib import Path
 
@@ -78,7 +79,7 @@ def parse_table(text: str, section_name: str) -> list[dict[str, str]]:
 
         if not stripped.startswith("|"):
             if header and rows:
-                break
+                continue
             continue
 
         cells = [c.strip() for c in stripped.split("|")[1:-1]]
@@ -217,42 +218,52 @@ def render_mermaid(
 
     lines.append("")
 
-    # Style leaf nodes (unanswered) with red border
-    lines.append("    %% Style: leaf nodes (unanswered) get red border")
-    leaf_count = 0
+    # Collect styles per node
+    node_styles: dict[str, list[str]] = {}
+
+    # Leaf nodes (unanswered) get red border
     for node in nodes:
         nid = node.get("id", "")
         if nid not in targets_of_replies:
             sid = sanitize_id(nid)
-            lines.append(f"    style {sid} stroke:#a63b24,stroke-width:3px")
-            leaf_count += 1
+            node_styles.setdefault(sid, []).append("stroke:#a63b24")
+            node_styles.setdefault(sid, []).append("stroke-width:3px")
 
-    # Style stub nodes with dashed border
-    lines.append("    %% Style: stub nodes get dashed border")
+    # Stub nodes get dashed border
     for node in nodes:
         if node.get("status", "") == "stub":
             sid = sanitize_id(node.get("id", ""))
-            lines.append(f"    style {sid} stroke-dasharray: 5 5")
+            node_styles.setdefault(sid, []).append("stroke-dasharray:5 5")
 
-    # Style root nodes (don't respond to anything) with bold border
-    lines.append("    %% Style: root nodes get bold blue border")
+    # Root nodes get bold blue border
     for node in nodes:
         nid = node.get("id", "")
         if nid not in sources_of_replies:
             sid = sanitize_id(nid)
-            lines.append(f"    style {sid} stroke:#0f766e,stroke-width:3px")
+            node_styles.setdefault(sid, []).append("stroke:#0f766e")
+            node_styles.setdefault(sid, []).append("stroke-width:3px")
+
+    # Emit one style line per node
+    for sid, props in sorted(node_styles.items()):
+        # Deduplicate properties (last wins for same property name)
+        seen = {}
+        for prop in props:
+            key = prop.split(":")[0]
+            seen[key] = prop
+        lines.append(f"    style {sid} {','.join(seen.values())}")
 
     return "\n".join(lines)
 
 
 def render_html(mermaid_source: str, title: str) -> str:
     """Wrap Mermaid source in a standalone HTML page."""
+    safe_title = html.escape(title)
     return f"""<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{title}</title>
+  <title>{safe_title}</title>
   <style>
     body {{
       margin: 0;
@@ -301,7 +312,7 @@ def render_html(mermaid_source: str, title: str) -> str:
   </style>
 </head>
 <body>
-  <h1>{title}</h1>
+  <h1>{safe_title}</h1>
   <div class="legend">
     <div class="legend-item"><div class="legend-swatch swatch-leaf"></div> Leaf (unanswered)</div>
     <div class="legend-item"><div class="legend-swatch swatch-root"></div> Root node</div>

@@ -142,6 +142,9 @@ Each worker agent receives a prompt with these sections:
 You are a research agent expanding a debate map. Your task is narrowly scoped:
 do exactly what is described below and return structured results.
 
+Before producing any results, read `global-debate-maps/README.md` for map conventions,
+data format, and edge type definitions.
+
 ## Your assignment
 [Specific scope: "Research all responses to [node X]" or "Expand backward
 from [node Y]'s bibliography" or "Search [platform] for works on [topic]"]
@@ -247,7 +250,7 @@ Merge all agents' results into the existing map. This is the coordinator's most 
 Run the map validator after merging:
 
 ```bash
-tools/check_debate_map.py global-debate-maps/<slug>/index.md
+.venv/bin/python tools/check_debate_map.py global-debate-maps/<slug>/index.md
 ```
 
 If the validator reports errors:
@@ -406,7 +409,7 @@ The coordinator would:
 - [ ] Duplicates and conflicts resolved with documented reasoning
 - [ ] New nodes and edges merged into the map
 - [ ] Frontmatter counts updated
-- [ ] Validation passes (`tools/check_debate_map.py`)
+- [ ] Validation passes (`.venv/bin/python tools/check_debate_map.py global-debate-maps/<slug>/index.md`)
 - [ ] Leaf Nodes section updated
 - [ ] Discovery Frontier updated (completed items removed, new leads added)
 - [ ] Search logs appended to `shared/resources/search-log.md`

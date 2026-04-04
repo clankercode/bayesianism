@@ -266,9 +266,9 @@ serve-site: copy-papers-to-site
 # --- Debate Maps ---
 
 # Check a debate map for consistency
-check-debate-map path="":
+check-debate-map path:
     {{python}} tools/check_debate_map.py {{path}}
 
 # Render a debate map to Mermaid + HTML
-render-debate-map path="" output="":
+render-debate-map path output:
     {{python}} tools/render_debate_map.py {{path}} --output {{output}} --html

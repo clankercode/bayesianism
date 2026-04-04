@@ -7,7 +7,7 @@ status: in-progress
 topic: Popper's critique of induction and responses from inductivists, Bayesians, and critical rationalists
 scope: Publications directly engaging Popper's anti-inductivism, from Logik der Forschung (1934) through modern CR/CF work. Excludes general philosophy of science not specifically about induction.
 node_count: 80
-edge_count: 104
+edge_count: 105
 ---
 
 # Debate Map: Popper and the Problem of Induction
@@ -37,14 +37,14 @@ Karl Popper argued that induction is a myth — science proceeds by conjecture a
 | ayer-1956 | Ayer, A.J. | 1956 | *The Problem of Knowledge* | book | stub | — | — | — |
 | salmon-1967 | Salmon, W. | 1967 | *The Foundations of Scientific Inference* | book | stub | — | — | — |
 | salmon-1981 | Salmon, W. | 1981 | "Rational Prediction" | paper | unverified | — | https://philpapers.org/rec/SALRP | — |
-| lakatos-1968 | Lakatos, I. | 1968 | "Changes in the Problem of Inductive Logic" | chapter | stub | — | — | — |
+| lakatos-1968 | Lakatos, I. | 1968 | "Changes in the Problem of Inductive Logic" | paper | stub | — | — | — |
 | lakatos-musgrave-1970 | Lakatos, I.; Musgrave, A. (eds.) | 1970 | *Criticism and the Growth of Knowledge* | edited-volume | stub | — | — | — |
 | lakatos-1970-ch | Lakatos, I. | 1970 | "Falsification and the Methodology of Scientific Research Programmes" | chapter | unverified | — | — | lakatos-musgrave-1970 |
 | putnam-1974 | Putnam, H. | 1974 | "The 'Corroboration' of Theories" | chapter | stub | — | — | schilpp-1974 |
 | stove-1982 | Stove, D. | 1982 | *Popper and After: Four Modern Irrationalists* | book | stub | — | — | — |
 | watkins-1984 | Watkins, J. | 1984 | *Science and Scepticism* | book | stub | — | — | — |
 | bartley-1984 | Bartley, W.W. III | 1984 | *The Retreat to Commitment* (2nd ed.) | book | stub | — | — | — |
-| worrall-1989 | Worrall, J. | 1989 | "Why Both Popper and Watkins Fail to Solve the Problem of Induction" | chapter | unverified | — | — | — |
+| worrall-1989 | Worrall, J. | 1989 | "Why Both Popper and Watkins Fail to Solve the Problem of Induction" | paper | unverified | — | — | — |
 | howson-urbach-1989 | Howson, C.; Urbach, P. | 1989 | *Scientific Reasoning: The Bayesian Approach* | book | stub | — | — | — |
 | earman-1992 | Earman, J. | 1992 | *Bayes or Bust? A Critical Examination of Bayesian Confirmation Theory* | book | unverified | — | https://philpapers.org/rec/EARBOB-2 | — |
 | miller-1994 | Miller, D. | 1994 | *Critical Rationalism: A Restatement and Defence* | book | stub | — | — | — |
@@ -88,7 +88,7 @@ Karl Popper argued that induction is a myth — science proceeds by conjecture a
 | lakatos-1974 | Lakatos, I. | 1974 | "Popper on Demarcation and Induction" | chapter | unverified | — | — | schilpp-1974 |
 | bar-hillel-1974 | Bar-Hillel, Y. | 1974 | "Popper's Theory of Corroboration" | chapter | unverified | — | — | schilpp-1974 |
 | settle-1974 | Settle, T.W. | 1974 | "Induction and Probability Unfused" | chapter | unverified | — | — | schilpp-1974 |
-| putnam-1978 | Putnam, H. | 1979 | "Retrospective Note: A Critic Replies to His Philosopher" | chapter | unverified | — | — | — |
+| putnam-1978 | Putnam, H. | 1979 | "Retrospective Note: A Critic Replies to His Philosopher" | paper | unverified | — | — | — |
 | salmon-1978 | Salmon, W. | 1978 | "Unfinished Business: The Problem of Induction" | paper | unverified | — | — | — |
 | feyerabend-1975 | Feyerabend, P. | 1975 | *Against Method* | book | stub | — | — | — |
 | jeffrey-1975 | Jeffrey, R.C. | 1975 | "Probability and Falsification: Critique of the Popper Program" | paper | unverified | — | https://philpapers.org/rec/JEFPAF | — |
@@ -118,7 +118,7 @@ Karl Popper argued that induction is a myth — science proceeds by conjecture a
 | ayer-1956 | popper-1934 | ch.2 | direct-reply | Defends inductive inference against Popper's critique | likely |
 | salmon-1967 | popper-1934 | ch.1 | direct-reply | Critiques Popper's anti-inductivism, defends probabilistic induction | likely |
 | lakatos-1968 | popper-1959 | — | extends | Develops sophisticated falsificationism, modifies Popper's program | likely |
-| lakatos-musgrave-1970 | popper-1963 | — | direct-reply | Conference volume with multiple responses to Popper | likely |
+| lakatos-musgrave-1970 | popper-1963 | — | extends | Conference volume with multiple responses to Popper | likely |
 | lakatos-1970-ch | popper-1959 | — | direct-reply | Argues naive falsificationism fails, proposes MSRP as revision | likely |
 | putnam-1974 | popper-1959 | — | direct-reply | Argues corroboration is covert induction | likely |
 | popper-1972-ch1 | salmon-1967 | — | direct-reply | Directly addresses Salmon's defense of induction | likely |
@@ -139,7 +139,7 @@ Karl Popper argued that induction is a myth — science proceeds by conjecture a
 | deutsch-1997 | popper-1963 | ch.3,ch.7 | extends | Integrates Popperian epistemology with physics and computation | likely |
 | musgrave-2004 | popper-1959 | — | extends | Defends CR approach to induction at Popper Centenary Conference | likely |
 | musgrave-2004 | salmon-1981 | — | direct-reply | Addresses Salmon's rational prediction challenge from CR standpoint | uncertain |
-| yudkowsky-2008 | popper-1963 | — | indirect-response | Argues recursive justification allows reflective but non-circular defense of induction | likely |
+| yudkowsky-2008 | popper-1963 | — | extends | Argues recursive justification allows reflective but non-circular defense of induction | likely |
 | cripps-2011 | popper-1963 | — | direct-reply | LessWrong post directly comparing Bayesianism and Critical Rationalism | likely |
 | cripps-2011 | yudkowsky-2008 | — | extends | Builds on LessWrong Bayesian epistemology discussions | uncertain |
 | deutsch-2011 | popper-1972 | — | extends | Develops explanationist epistemology building on Popper | likely |
@@ -178,7 +178,7 @@ Karl Popper argued that induction is a myth — science proceeds by conjecture a
 | masrani-2020-cr-bayes | howson-urbach-1989 | — | direct-reply | Argues Bayesian focus on belief updating misses the centrality of criticism | uncertain |
 | masrani-2021-credence | popper-1963 | — | extends | Argues credence assumption is unnecessary and leads to paradox; instrumentalist alternative | likely |
 | lw-dissolving-induction | deutsch-2011 | — | extends | Acknowledges Deutsch dissolved the problem of induction by showing induction plays no role in science | likely |
-| lw-dissolving-induction | popper-1963 | — | direct-reply | Synthesizes Popperian and Solomonoff approaches to dissolving the problem of induction | likely |
+| lw-dissolving-induction | popper-1963 | — | extends | Synthesizes Popperian and Solomonoff approaches to dissolving the problem of induction | likely |
 | lw-deutsch-yudkowsky | deutsch-2011 | — | direct-reply | Compares Deutsch's "hard to vary" criterion with Bayesian/Solomonoff approaches; agrees Solomonoff lacks explanatory properties | likely |
 | lw-deutsch-yudkowsky | yudkowsky-2008 | — | direct-reply | Contrasts Yudkowsky's Bayesian epistemology with Deutsch's explanationism | likely |
 | shan-2024 | popper-1959 | — | direct-reply | Edited volume examining Popper's legacy for contemporary philosophy of science | likely |
@@ -215,6 +215,7 @@ Karl Popper argued that induction is a myth — science proceeds by conjecture a
 | sprenger-hartmann-2019 | popper-1959 | ch.9 | direct-reply | Proves impossibility results for corroboration, develops Bayesian alternative | likely |
 | sprenger-hartmann-2019 | earman-1992 | — | extends | Builds on Earman's Bayesian confirmation program | uncertain |
 | maxwell-1972 | popper-1959 | — | direct-reply | Critiques Popper's views on scientific method | likely |
+| temple-2025-ai-popper | popper-1963 | — | extends | Responds to AI-generated summaries of Popper's critics from CF perspective | likely |
 
 ## Root Nodes
 
@@ -229,7 +230,6 @@ Publications with no outgoing `direct-reply` edges — they contribute to the de
 - **watkins-1984**: *Science and Scepticism* — Develops Popperian epistemology
 - **bartley-1984**: *The Retreat to Commitment* — Extends non-justificationism
 - **deutsch-1997**: *The Fabric of Reality* — Integrates Popper with physics
-- **maxwell-1972**: "A Critique of Popper's Views on Scientific Method"
 - **schilpp-1974**: *The Philosophy of Karl Popper* — Edited volume (container)
 - **musgrave-1993**: *Common Sense, Science and Scepticism* — CR textbook
 - **musgrave-1999**: *Essays on Realism and Rationalism* — Collected CR essays
@@ -251,10 +251,7 @@ Publications with no outgoing `direct-reply` edges — they contribute to the de
 Publications with no incoming `direct-reply` edges targeting them:
 
 ### Genuinely Unanswered (in this map)
-- **salmon-1981**: "Rational Prediction" — Key leaf: Salmon's second reply to Popper on prediction
-- **popper-1974-replies**: "Replies to My Critics" — Popper's Schilpp volume responses
 - **popper-miller-1987**: "Why Probabilistic Support is Not Inductive" — Sequel to impossibility proof
-- **worrall-1989**: "Why Both Popper and Watkins Fail" — Lakatos-school critique
 - **mayo-1996**: *Error and the Growth of Experimental Knowledge* — Frequentist response
 - **howson-2000**: *Hume's Problem* — Later Bayesian treatment
 - **norton-2024**: "The Rise and Fall of Karl Popper's Anti-inductivism" — Recent critique
@@ -289,13 +286,15 @@ Publications with no incoming `direct-reply` edges targeting them:
 
 ### Leaf Analysis
 
-**Critical finding — Salmon 1981 changes the picture:** The seed map treated `popper-1972-ch1` as a potential genuine leaf node — Popper's reply to Salmon that went unanswered. We now know Salmon published "Rational Prediction" (1981) directly responding to Popper's corroboration account. So the Popper-Salmon exchange has at least one more round:
+**The Popper-Salmon exchange is now fully mapped.** The seed map treated `popper-1972-ch1` as a potential genuine leaf node. We now know the full exchange:
 
 ```
-Popper 1934 → Salmon 1967 → Popper 1972 ch.1 → Salmon 1981 → ?
+Popper 1934 → Salmon 1967 → Popper 1972 ch.1 → Salmon 1978 + Salmon 1981 → Miller 1994 + Musgrave 2004
 ```
 
-**Key question remains:** Did Popper (or a CR philosopher) respond to Salmon 1981? Salmon died in 2001. Musgrave 2004 may address this (edge marked uncertain). If Salmon 1981 is a genuine leaf, it means the inductivist "rational prediction" challenge to Popper went unanswered.
+Both Salmon 1978 ("Unfinished Business") and Salmon 1981 ("Rational Prediction") responded to Popper's 1972 chapter. Miller 1994 replies to Salmon 1981, and Musgrave 2004 addresses Salmon's rational prediction challenge from a CR standpoint. Putnam 1978 replies to Popper's 1974 "Replies to My Critics," and Miller 1994 replies to Worrall 1989.
+
+**Key question now:** Are Miller 1994 and Musgrave 2004 the final leaves of the Salmon exchange? Did anyone reply to them? Both are currently unanswered in this map.
 
 **Popper-Miller theorem (1983):** The Popper-Miller impossibility proof is a significant CR contribution — a formal proof published in *Nature* that probabilistic support is never inductive. It generated extensive debate but was "almost uniformly rejected" by Bayesians. The responses to this theorem need mapping.
 
@@ -324,7 +323,7 @@ Sources not yet examined that might contain relevant responses:
 - [TODO] Responses to the Popper-Miller theorem (1983) — substantial literature exists (Eells 1988, Howson & Franklin 1994, etc.)
 - [TODO] Responses to Rowbottom 2011 in review journals
 - [TODO] Strevens on Bayesian confirmation (2004, 2006) — engagement with Popper?
-- [TODO] Sprenger & Hartmann 2019 *Bayesian Philosophy of Science* — engagement with Popper?
+- [DONE] Sprenger & Hartmann 2019 *Bayesian Philosophy of Science* — engagement with Popper?
 - [TODO] Corfield 2001 and other 2000s Bayesian responses
 - [TODO] Additional Miller journal papers from Warwick publications list (https://warwick.ac.uk/fac/soc/philosophy/people/miller/opera.pdf)
 - [TODO] Wettersten 1992 *The Roots of Critical Rationalism* and other CR sociological work
@@ -395,7 +394,7 @@ Full bibliographic references:
 - Musgrave, A. (1993). *Common Sense, Science and Scepticism: A Historical Introduction to the Theory of Knowledge*. Cambridge: Cambridge University Press.
 - Musgrave, A. (1999). *Essays on Realism and Rationalism*. Amsterdam: Rodopi.
 - Musgrave, A. (2004). "How Popper [might have] solved the problem of induction." In I.C. Jarvie, K. Milford & D.W. Miller (eds.), *Karl Popper: A Centenary Assessment*, Vol. 2. Aldershot: Ashgate.
-- Musgrave, A. (2006). "Popper and Hypothetico-deductivism." In D.M. Gabbay, S. Hartmann & J. Woods (eds.), *Handbook of the History of Logic*, Vol. 10. Amsterdam: Elsevier.
+- Musgrave, A. (2011). "Popper and Hypothetico-deductivism." In D.M. Gabbay, S. Hartmann & J. Woods (eds.), *Handbook of the History of Logic*, Vol. 10. Amsterdam: Elsevier.
 - Ngo, R. (2020). "Dissolving the Problem of Induction." LessWrong. https://www.lesswrong.com/posts/c89N96R7nTse2RpNz/dissolving-the-problem-of-induction
 - Ngo, R. (2020). "Deutsch and Yudkowsky on scientific explanation." LessWrong. https://www.lesswrong.com/posts/mHZRauLwZWhR8KWbL/deutsch-and-yudkowsky-on-scientific-explanation
 - O'Hear, A. (1980). *Karl Popper*. London: Routledge & Kegan Paul.
@@ -412,7 +411,7 @@ Full bibliographic references:
 - Popper, K. & Miller, D. (1984). "The impossibility of inductive probability (reply)." *Nature* 310: 434.
 - Popper, K. & Miller, D. (1987). "Why Probabilistic Support is Not Inductive." *Philosophical Transactions of the Royal Society A* 321(1562): 569-591.
 - Putnam, H. (1974). "The 'Corroboration' of Theories."
-- Putnam, H. (1979). "Retrospective Note: A Critic Replies to His Philosopher." In T. Honderich & M. Burnyeat (eds.), *Philosophy as It Is*, pp. 377-380. Harmondsworth: Penguin. In P.A. Schilpp (ed.), *The Philosophy of Karl Popper*. La Salle, IL: Open Court.
+- Putnam, H. (1979). "Retrospective Note: A Critic Replies to His Philosopher." In T. Honderich & M. Burnyeat (eds.), *Philosophy as It Is*, pp. 377-380. Harmondsworth: Penguin.
 - Redhead, M. (1985). "On the Impossibility of Inductive Probability." *British Journal for the Philosophy of Science* 36(2): 185-191.
 - Rosenkrantz, R.D. (1977). *Inference, Method and Decision: Towards a Bayesian Philosophy of Science*. Dordrecht: Reidel.
 - Rowbottom, D. (2011). *Popper's Critical Rationalism: A Philosophical Investigation*. London: Routledge.

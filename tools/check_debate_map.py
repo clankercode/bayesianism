@@ -179,8 +179,8 @@ def parse_markdown_table(lines: list[str]) -> list[dict[str, str]]:
     for line in lines[header_idx + 1 :]:
         stripped = line.strip()
         if not stripped.startswith("|"):
-            # End of table.
-            break
+            # Skip blank lines within table.
+            continue
         cells = [_cell_value(c) for c in stripped.strip("|").split("|")]
         if _is_separator_row(cells):
             continue
@@ -487,10 +487,6 @@ def main() -> int:
 
     # Parse listed root / leaf sections.
     root_section_ids = extract_section_ids(sections.get("root nodes", []))
-    leaf_section_ids = extract_section_ids(
-        sections.get("leaf nodes", sections.get("leaf nodes (unanswered)", []))
-    )
-
     if root_section_ids or "root nodes" in sections:
         missing_roots = computed_roots - root_section_ids
         extra_roots = root_section_ids - computed_roots

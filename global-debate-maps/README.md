@@ -121,7 +121,7 @@ When a debate tree is created to analyze arguments from a specific publication, 
 To render a debate map as an interactive or static graph:
 
 ```bash
-tools/render_debate_map.py global-debate-maps/<slug>/index.md
+.venv/bin/python tools/render_debate_map.py global-debate-maps/<slug>/index.md --output global-debate-maps/<slug>/diagram.mmd --html
 ```
 
 This produces an SVG or HTML visualization of the DAG. Nodes are labeled with author-year and colored by type. Edges are styled by confidence level.
@@ -131,7 +131,7 @@ This produces an SVG or HTML visualization of the DAG. Nodes are labeled with au
 To check a debate map for structural problems (dangling edges, missing IDs, duplicate nodes, malformed rows):
 
 ```bash
-tools/check_debate_map.py global-debate-maps/<slug>/index.md
+.venv/bin/python tools/check_debate_map.py global-debate-maps/<slug>/index.md
 ```
 
 This reports errors and warnings without modifying the file.

@@ -14,11 +14,11 @@ Read these files first:
 
 After editing a map, validate it with:
 
-- `tools/check_debate_map.py <map-directory>`
+- `.venv/bin/python tools/check_debate_map.py global-debate-maps/<slug>/index.md`
 
 To render a Mermaid visualization:
 
-- `tools/render_debate_map.py <map-directory>`
+- `.venv/bin/python tools/render_debate_map.py global-debate-maps/<slug>/index.md --output global-debate-maps/<slug>/diagram.mmd --html`
 
 ## Output Location
 
@@ -42,9 +42,10 @@ Save new debate maps to:
 6. **Backward expansion.** For each node's bibliography, identify cited works that are part of the debate. Add them as prior nodes (use `stub` status if the text has not been obtained).
 7. **Forward expansion.** For each node, search "cited by" to find later responses that are not yet in the map.
 8. **Continue until the discovery frontier is exhausted or scope-bounded.** Prefer depth-first: follow one citation chain deep before broadening to new chains.
-9. **Run `tools/check_debate_map.py`** to validate the map structure, check for dangling edges, missing required fields, and formatting issues.
-10. **Optionally run `tools/render_debate_map.py`** for a Mermaid visualization to inspect the map's structure and identify gaps.
+9. **Run `.venv/bin/python tools/check_debate_map.py global-debate-maps/<slug>/index.md`** to validate the map structure, check for dangling edges, missing required fields, and formatting issues.
+10. **Run `.venv/bin/python tools/render_debate_map.py global-debate-maps/<slug>/index.md --output global-debate-maps/<slug>/diagram.mmd --html`** for a Mermaid visualization to inspect the map's structure and identify gaps.
 11. **Update "Leaf Nodes" and "Discovery Frontier" sections** so the map clearly shows where further research is needed.
+12. **Run the `debate-map-quality-checker` skill** to perform a full audit (structural validation, edge consistency, bibliographic fact-check, resource availability). Fix any critical issues before committing.
 
 ## Rules
 
@@ -67,7 +68,7 @@ When extending an existing debate map:
 - Preserve existing node IDs; do not renumber or reassign them.
 - Keep prior edges unless new evidence shows they are incorrect.
 - Add a short entry to the change log in `notes.md`.
-- Re-run `tools/check_debate_map.py` after any structural changes.
+- Re-run `.venv/bin/python tools/check_debate_map.py global-debate-maps/<slug>/index.md` after any structural changes.
 
 ## Quality Assurance
 

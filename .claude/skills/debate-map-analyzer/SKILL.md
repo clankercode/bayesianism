@@ -11,7 +11,7 @@ Analyze an existing debate map to produce insights about the state of a scholarl
 
 - A debate map must already exist (with at least an `index.md` and some nodes/edges)
 - Read `global-debate-maps/README.md` for map conventions before analyzing
-- Run the validation script first: `tools/check_debate_map.py <path>` to ensure the map is well-formed
+- Run the validation script first: `.venv/bin/python tools/check_debate_map.py global-debate-maps/<slug>/index.md` to ensure the map is well-formed
 
 ## Invocation
 
@@ -19,7 +19,7 @@ When invoked, the analyst should:
 
 1. Read the map's `index.md` to understand its scope and structure
 2. Read `global-debate-maps/README.md` for conventions
-3. Run `tools/check_debate_map.py <path>` and resolve or note any structural issues
+3. Run `.venv/bin/python tools/check_debate_map.py global-debate-maps/<slug>/index.md` and resolve or note any structural issues
 4. Perform each of the analysis passes below
 5. Present findings in structured markdown sections
 

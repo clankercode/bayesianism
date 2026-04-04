@@ -92,7 +92,7 @@ graph TD
     stove_1982["Stove (1982)"]
     watkins_1984["Watkins (1984)"]
     bartley_1984["Bartley (1984)"]
-    worrall_1989["Worrall (1989): Why Both Popper and Watkins Fail to Solv..."]
+    worrall_1989["Worrall (1989)"]
     howson_urbach_1989["Howson (1989)"]
     earman_1992["Earman (1992)"]
     miller_1994["Miller (1994)"]
@@ -100,7 +100,7 @@ graph TD
     deutsch_1997["Deutsch (1997)"]
     howson_2000["Howson (2000)"]
     maxwell_1972["Maxwell (1972)"]
-    musgrave_2004["Musgrave (2004)"]
+    musgrave_2004["Musgrave (2004): How Popper [might have] solved the probl..."]
     yudkowsky_2008["Yudkowsky (2008)"]
     cripps_2011["Cripps (2011)"]
     deutsch_2011["Deutsch (2011)"]
@@ -133,7 +133,7 @@ graph TD
     lw_dissolving_induction["Ngo (2020)"]
     lw_deutsch_yudkowsky["Ngo (2020)"]
     popper_miller_1984["Popper (1984)"]
-    putnam_1978["Putnam (1979): Retrospective Note: A Critic Replies to ..."]
+    putnam_1978["Putnam (1979)"]
     salmon_1978["Salmon (1978)"]
     feyerabend_1975["Feyerabend (1975)"]
     jeffrey_1975["Jeffrey (1975)"]
@@ -159,7 +159,7 @@ graph TD
     ayer_1956 -->|direct-reply (ch.2)| popper_1934
     salmon_1967 -->|direct-reply (ch.1)| popper_1934
     lakatos_1968 -.->|extends| popper_1959
-    lakatos_musgrave_1970 -->|direct-reply| popper_1963
+    lakatos_musgrave_1970 -.->|extends| popper_1963
     lakatos_1970_ch -->|direct-reply| popper_1959
     putnam_1974 -->|direct-reply| popper_1959
     popper_1972_ch1 -->|direct-reply| salmon_1967
@@ -180,7 +180,7 @@ graph TD
     deutsch_1997 -.->|extends (ch.3,ch.7)| popper_1963
     musgrave_2004 -.->|extends| popper_1959
     musgrave_2004 -->|direct-reply| salmon_1981
-    yudkowsky_2008 -..->|indirect-response| popper_1963
+    yudkowsky_2008 -.->|extends| popper_1963
     cripps_2011 -->|direct-reply| popper_1963
     cripps_2011 -.->|extends| yudkowsky_2008
     deutsch_2011 -.->|extends| popper_1972
@@ -193,7 +193,7 @@ graph TD
     musgrave_1993 -.->|extends| popper_1959
     musgrave_1999 -.->|extends| popper_1959
     musgrave_2006_hd -.->|extends| popper_1959
-    agassi_1959 -.->|extends| popper_1959
+    agassi_1959 -.->|extends| popper_1934
     agassi_1975 -.->|extends| popper_1963
     miller_2006 -.->|extends| miller_1994
     miller_2006 -.->|extends| popper_miller_1983
@@ -219,7 +219,7 @@ graph TD
     masrani_2020_cr_bayes -->|direct-reply| howson_urbach_1989
     masrani_2021_credence -.->|extends| popper_1963
     lw_dissolving_induction -.->|extends| deutsch_2011
-    lw_dissolving_induction -->|direct-reply| popper_1963
+    lw_dissolving_induction -.->|extends| popper_1963
     lw_deutsch_yudkowsky -->|direct-reply| deutsch_2011
     lw_deutsch_yudkowsky -->|direct-reply| yudkowsky_2008
     shan_2024 -->|direct-reply| popper_1959
@@ -256,123 +256,82 @@ graph TD
     sprenger_hartmann_2019 -->|direct-reply (ch.9)| popper_1959
     sprenger_hartmann_2019 -.->|extends| earman_1992
     maxwell_1972 -->|direct-reply| popper_1959
+    temple_2025_ai_popper -.->|extends| popper_1963
 
-    %% Style: leaf nodes (unanswered) get red border
-    style popper_1972 stroke:#a63b24,stroke-width:3px
-    style popper_1983 stroke:#a63b24,stroke-width:3px
-    style schilpp_1974 stroke:#a63b24,stroke-width:3px
-    style ayer_1956 stroke:#a63b24,stroke-width:3px
-    style lakatos_1968 stroke:#a63b24,stroke-width:3px
-    style lakatos_1970_ch stroke:#a63b24,stroke-width:3px
-    style bartley_1984 stroke:#a63b24,stroke-width:3px
-    style earman_1992 stroke:#a63b24,stroke-width:3px
-    style miller_1994 stroke:#a63b24,stroke-width:3px
-    style mayo_1996 stroke:#a63b24,stroke-width:3px
-    style deutsch_1997 stroke:#a63b24,stroke-width:3px
-    style howson_2000 stroke:#a63b24,stroke-width:3px
-    style maxwell_1972 stroke:#a63b24,stroke-width:3px
-    style musgrave_2004 stroke:#a63b24,stroke-width:3px
-    style cripps_2011 stroke:#a63b24,stroke-width:3px
-    style rowbottom_2011 stroke:#a63b24,stroke-width:3px
-    style temple_bayes_induction stroke:#a63b24,stroke-width:3px
-    style temple_2021_popperian stroke:#a63b24,stroke-width:3px
-    style temple_2021_cr_debate stroke:#a63b24,stroke-width:3px
-    style popper_miller_1987 stroke:#a63b24,stroke-width:3px
-    style musgrave_1993 stroke:#a63b24,stroke-width:3px
-    style musgrave_1999 stroke:#a63b24,stroke-width:3px
-    style musgrave_2006_hd stroke:#a63b24,stroke-width:3px
-    style agassi_1959 stroke:#a63b24,stroke-width:3px
-    style agassi_1975 stroke:#a63b24,stroke-width:3px
-    style miller_2006 stroke:#a63b24,stroke-width:3px
-    style miller_2009 stroke:#a63b24,stroke-width:3px
-    style catton_macdonald_2004 stroke:#a63b24,stroke-width:3px
-    style norton_2003 stroke:#a63b24,stroke-width:3px
+    style agassi_1959 stroke:#0f766e,stroke-width:3px
+    style agassi_1975 stroke:#0f766e,stroke-width:3px
     style albert_2017 stroke:#a63b24,stroke-width:3px
-    style temple_2009_yudkowsky stroke:#a63b24,stroke-width:3px
-    style temple_2017_stove stroke:#a63b24,stroke-width:3px
-    style temple_2013_induction_wrong stroke:#a63b24,stroke-width:3px
-    style temple_2015_induction_auth stroke:#a63b24,stroke-width:3px
-    style temple_2017_miri stroke:#a63b24,stroke-width:3px
-    style temple_2017_certainty stroke:#a63b24,stroke-width:3px
-    style temple_cf_induction stroke:#a63b24,stroke-width:3px
-    style masrani_chugg_2023 stroke:#a63b24,stroke-width:3px
-    style masrani_2020_cr_bayes stroke:#a63b24,stroke-width:3px
-    style masrani_2021_credence stroke:#a63b24,stroke-width:3px
-    style lw_dissolving_induction stroke:#a63b24,stroke-width:3px
-    style lw_deutsch_yudkowsky stroke:#a63b24,stroke-width:3px
-    style popper_miller_1984 stroke:#a63b24,stroke-width:3px
-    style putnam_1978 stroke:#a63b24,stroke-width:3px
-    style salmon_1978 stroke:#a63b24,stroke-width:3px
-    style feyerabend_1975 stroke:#a63b24,stroke-width:3px
-    style jeffrey_1975 stroke:#a63b24,stroke-width:3px
-    style rosenkrantz_1977 stroke:#a63b24,stroke-width:3px
-    style ohear_1980 stroke:#a63b24,stroke-width:3px
+    style ayer_1956 stroke:#a63b24,stroke-width:3px,stroke-dasharray:5 5
+    style bartley_1984 stroke:#0f766e,stroke-width:3px,stroke-dasharray:5 5
+    style catton_macdonald_2004 stroke:#a63b24,stroke-width:3px
+    style cripps_2011 stroke:#a63b24,stroke-width:3px
+    style deutsch_1997 stroke:#0f766e,stroke-width:3px
+    style deutsch_2011 stroke:#0f766e,stroke-width:3px
+    style earman_1992 stroke:#a63b24,stroke-width:3px
+    style eells_1988 stroke:#a63b24,stroke-width:3px,stroke-dasharray:5 5
+    style feyerabend_1975 stroke:#a63b24,stroke-width:3px,stroke-dasharray:5 5
+    style gillies_1986 stroke:#a63b24,stroke-width:3px,stroke-dasharray:5 5
+    style good_1984 stroke-dasharray:5 5
     style howson_1984 stroke:#a63b24,stroke-width:3px
-    style gillies_1986 stroke:#a63b24,stroke-width:3px
-    style eells_1988 stroke:#a63b24,stroke-width:3px
-    style keuth_2005 stroke:#a63b24,stroke-width:3px
-    style lipton_2004 stroke:#a63b24,stroke-width:3px
-    style sprenger_hartmann_2019 stroke:#a63b24,stroke-width:3px
-    style shan_2024 stroke:#a63b24,stroke-width:3px
+    style howson_2000 stroke:#a63b24,stroke-width:3px,stroke-dasharray:5 5
+    style howson_urbach_1989 stroke-dasharray:5 5
+    style jeffrey_1975 stroke:#a63b24,stroke-width:3px
+    style jeffrey_1984 stroke-dasharray:5 5
+    style keuth_2005 stroke:#0f766e,stroke-width:3px
+    style lakatos_1968 stroke:#0f766e,stroke-width:3px,stroke-dasharray:5 5
+    style lakatos_1970_ch stroke:#a63b24,stroke-width:3px
+    style lakatos_musgrave_1970 stroke-dasharray:5 5,stroke:#0f766e,stroke-width:3px
+    style lipton_2004 stroke:#a63b24,stroke-width:3px,stroke-dasharray:5 5
+    style lw_deutsch_yudkowsky stroke:#a63b24,stroke-width:3px
+    style lw_dissolving_induction stroke:#0f766e,stroke-width:3px
+    style masrani_2020_cr_bayes stroke:#a63b24,stroke-width:3px
+    style masrani_2021_credence stroke:#0f766e,stroke-width:3px
+    style masrani_chugg_2023 stroke:#a63b24,stroke-width:3px
+    style maxwell_1972 stroke:#a63b24,stroke-width:3px,stroke-dasharray:5 5
+    style mayo_1996 stroke:#a63b24,stroke-width:3px,stroke-dasharray:5 5
+    style miller_1994 stroke:#a63b24,stroke-width:3px,stroke-dasharray:5 5
+    style miller_2006 stroke:#0f766e,stroke-width:3px
+    style miller_2009 stroke:#0f766e,stroke-width:3px
+    style musgrave_1993 stroke:#0f766e,stroke-width:3px
+    style musgrave_1999 stroke:#0f766e,stroke-width:3px
+    style musgrave_2004 stroke:#a63b24,stroke-width:3px
+    style musgrave_2006_hd stroke:#0f766e,stroke-width:3px
+    style norton_2003 stroke:#a63b24,stroke-width:3px
     style norton_2024 stroke:#a63b24,stroke-width:3px
-    style temple_2025_ai_popper stroke:#a63b24,stroke-width:3px
-    %% Style: stub nodes get dashed border
-    style schilpp_1974 stroke-dasharray: 5 5
-    style popper_1974_replies stroke-dasharray: 5 5
-    style ayer_1956 stroke-dasharray: 5 5
-    style salmon_1967 stroke-dasharray: 5 5
-    style lakatos_1968 stroke-dasharray: 5 5
-    style lakatos_musgrave_1970 stroke-dasharray: 5 5
-    style putnam_1974 stroke-dasharray: 5 5
-    style stove_1982 stroke-dasharray: 5 5
-    style watkins_1984 stroke-dasharray: 5 5
-    style bartley_1984 stroke-dasharray: 5 5
-    style howson_urbach_1989 stroke-dasharray: 5 5
-    style miller_1994 stroke-dasharray: 5 5
-    style mayo_1996 stroke-dasharray: 5 5
-    style howson_2000 stroke-dasharray: 5 5
-    style maxwell_1972 stroke-dasharray: 5 5
-    style feyerabend_1975 stroke-dasharray: 5 5
-    style rosenkrantz_1977 stroke-dasharray: 5 5
-    style jeffrey_1984 stroke-dasharray: 5 5
-    style good_1984 stroke-dasharray: 5 5
-    style redhead_1985 stroke-dasharray: 5 5
-    style gillies_1986 stroke-dasharray: 5 5
-    style eells_1988 stroke-dasharray: 5 5
-    style lipton_2004 stroke-dasharray: 5 5
-    style sprenger_hartmann_2019 stroke-dasharray: 5 5
-    %% Style: root nodes get bold blue border
+    style ohear_1980 stroke:#a63b24,stroke-width:3px
     style popper_1934 stroke:#0f766e,stroke-width:3px
     style popper_1959 stroke:#0f766e,stroke-width:3px
     style popper_1963 stroke:#0f766e,stroke-width:3px
     style popper_1972 stroke:#0f766e,stroke-width:3px
+    style popper_1974_replies stroke-dasharray:5 5
     style popper_1983 stroke:#0f766e,stroke-width:3px
-    style schilpp_1974 stroke:#0f766e,stroke-width:3px
-    style lakatos_1968 stroke:#0f766e,stroke-width:3px
-    style watkins_1984 stroke:#0f766e,stroke-width:3px
-    style bartley_1984 stroke:#0f766e,stroke-width:3px
-    style deutsch_1997 stroke:#0f766e,stroke-width:3px
-    style yudkowsky_2008 stroke:#0f766e,stroke-width:3px
-    style deutsch_2011 stroke:#0f766e,stroke-width:3px
-    style temple_bayes_induction stroke:#0f766e,stroke-width:3px
-    style temple_2021_popperian stroke:#0f766e,stroke-width:3px
-    style temple_2021_cr_debate stroke:#0f766e,stroke-width:3px
     style popper_miller_1983 stroke:#0f766e,stroke-width:3px
+    style popper_miller_1984 stroke:#a63b24,stroke-width:3px
     style popper_miller_1987 stroke:#0f766e,stroke-width:3px
-    style musgrave_1993 stroke:#0f766e,stroke-width:3px
-    style musgrave_1999 stroke:#0f766e,stroke-width:3px
-    style musgrave_2006_hd stroke:#0f766e,stroke-width:3px
-    style agassi_1959 stroke:#0f766e,stroke-width:3px
-    style agassi_1975 stroke:#0f766e,stroke-width:3px
-    style miller_2006 stroke:#0f766e,stroke-width:3px
-    style miller_2009 stroke:#0f766e,stroke-width:3px
+    style putnam_1974 stroke-dasharray:5 5
+    style putnam_1978 stroke:#a63b24,stroke-width:3px
+    style redhead_1985 stroke-dasharray:5 5
+    style rosenkrantz_1977 stroke:#a63b24,stroke-width:3px,stroke-dasharray:5 5
+    style rowbottom_2011 stroke:#a63b24,stroke-width:3px
+    style salmon_1967 stroke-dasharray:5 5
+    style salmon_1978 stroke:#a63b24,stroke-width:3px
+    style schilpp_1974 stroke:#0f766e,stroke-width:3px,stroke-dasharray:5 5
+    style shan_2024 stroke:#a63b24,stroke-width:3px
+    style sprenger_hartmann_2019 stroke:#a63b24,stroke-width:3px,stroke-dasharray:5 5
+    style stove_1982 stroke-dasharray:5 5
+    style temple_2009_yudkowsky stroke:#a63b24,stroke-width:3px
     style temple_2013_induction_wrong stroke:#0f766e,stroke-width:3px
     style temple_2015_induction_auth stroke:#0f766e,stroke-width:3px
     style temple_2017_certainty stroke:#0f766e,stroke-width:3px
-    style temple_cf_induction stroke:#0f766e,stroke-width:3px
-    style masrani_2021_credence stroke:#0f766e,stroke-width:3px
-    style keuth_2005 stroke:#0f766e,stroke-width:3px
+    style temple_2017_miri stroke:#a63b24,stroke-width:3px
+    style temple_2017_stove stroke:#a63b24,stroke-width:3px
+    style temple_2021_cr_debate stroke:#0f766e,stroke-width:3px
+    style temple_2021_popperian stroke:#0f766e,stroke-width:3px
     style temple_2025_ai_popper stroke:#0f766e,stroke-width:3px
+    style temple_bayes_induction stroke:#0f766e,stroke-width:3px
+    style temple_cf_induction stroke:#0f766e,stroke-width:3px
+    style watkins_1984 stroke-dasharray:5 5,stroke:#0f766e,stroke-width:3px
+    style yudkowsky_2008 stroke:#0f766e,stroke-width:3px
     </pre>
   </div>
   <script type="module">
