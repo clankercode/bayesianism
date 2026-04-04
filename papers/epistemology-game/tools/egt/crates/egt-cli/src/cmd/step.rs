@@ -314,6 +314,7 @@ fn run_builtin_step(
 
     let max_inner_retries = 4u32;
     let mut error_context: Option<String> = None;
+    let candidate_path = run_dir.join("tmp").join("next_turn.md");
 
     for attempt in 0..=max_inner_retries {
         let turn_config = egt_harness::agent_loop::TurnConfig {
@@ -328,7 +329,47 @@ fn run_builtin_step(
             error_context: error_context.clone(),
         };
 
-        let result_path = rt.block_on(egt_harness::agent_loop::execute_turn(&turn_config, vec![]))?;
+        let result_path = match rt.block_on(async {
+            tokio::time::timeout(
+                Duration::from_secs(args.timeout),
+                egt_harness::agent_loop::execute_turn(&turn_config, vec![]),
+            )
+            .await
+        }) {
+            Ok(result) => result?,
+            Err(_) => {
+                let candidate_ready = candidate_path.exists()
+                    && std::fs::metadata(&candidate_path)
+                        .map(|m| m.len() > 0)
+                        .unwrap_or(false);
+                if candidate_ready {
+                    append_step_stream_event(
+                        run_dir,
+                        role,
+                        &json!({
+                            "type": "turn.timeout.salvaged",
+                            "role": role,
+                            "seq": current_max_seq + 1,
+                            "path": candidate_path.display().to_string(),
+                            "timestamp": Local::now().to_rfc3339(),
+                        }),
+                    );
+                    eprintln!(
+                        "egt step: builtin harness timed out after {}s for role '{}', salvaging written candidate {}",
+                        args.timeout,
+                        role,
+                        candidate_path.display()
+                    );
+                    candidate_path.clone()
+                } else {
+                    anyhow::bail!(
+                        "egt step: builtin harness timed out after {}s for role '{}'",
+                        args.timeout,
+                        role
+                    );
+                }
+            }
+        };
 
         match finalize_role_turn(
             run_dir,

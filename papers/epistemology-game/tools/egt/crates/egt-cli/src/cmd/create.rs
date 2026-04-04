@@ -159,20 +159,46 @@ fn school_tag_from_slug(slug: &str) -> String {
     }
 }
 
-/// Read a counter file, return its current value, and write back value+1.
-fn bump_counter(path: &Path, initial: u32) -> Result<u32> {
-    let val = if path.exists() {
-        let s = fs::read_to_string(path)
-            .with_context(|| format!("Cannot read counter file: {}", path.display()))?;
-        s.trim()
-            .parse::<u32>()
-            .with_context(|| format!("Bad counter value in {}", path.display()))?
+fn split_numbered_shortcode(shortcode: &str) -> Option<(&str, u32)> {
+    let (prefix, suffix) = shortcode.rsplit_once('-')?;
+    if suffix.len() == 3 && suffix.chars().all(|c| c.is_ascii_digit()) {
+        let seq = suffix.parse().ok()?;
+        Some((prefix, seq))
     } else {
-        initial
-    };
-    fs::write(path, format!("{}\n", val + 1))
-        .with_context(|| format!("Cannot write counter file: {}", path.display()))?;
-    Ok(val)
+        None
+    }
+}
+
+fn next_available_shortcode(
+    runs_root: &Path,
+    counters_dir: &Path,
+    short_prefix: &str,
+) -> Result<String> {
+    let mut seq = 1u32;
+    loop {
+        let candidate = format!("{}-{:03}", short_prefix, seq);
+        if !runs_root.join(&candidate).exists() {
+            let counter_file = counters_dir.join(format!("{}.txt", short_prefix));
+            let next_seq_to_store = if counter_file.exists() {
+                let current = fs::read_to_string(&counter_file)
+                    .with_context(|| {
+                        format!("Cannot read counter file: {}", counter_file.display())
+                    })?
+                    .trim()
+                    .parse::<u32>()
+                    .with_context(|| {
+                        format!("Bad counter value in {}", counter_file.display())
+                    })?;
+                current.max(seq + 1)
+            } else {
+                seq + 1
+            };
+            fs::write(&counter_file, format!("{}\n", next_seq_to_store))
+                .with_context(|| format!("Cannot write counter file: {}", counter_file.display()))?;
+            return Ok(candidate);
+        }
+        seq += 1;
+    }
 }
 
 /// Launcher tag char (matches `LauncherKind::tag()`, with 'u' for unknown).
@@ -583,8 +609,17 @@ pub fn run(args: &CreateArgs) -> Result<()> {
     let shortcode: String;
 
     if let Some(sc) = &args.shortcode {
-        shortcode = sc.clone();
-        short_prefix = String::new(); // unused when shortcode is overridden
+        if let Some((prefix, _seq)) = split_numbered_shortcode(sc) {
+            shortcode = sc.clone();
+            short_prefix = prefix.to_string();
+        } else {
+            short_prefix = sc.clone();
+            shortcode = next_available_shortcode(&runs_root, &counters_dir, &short_prefix)?;
+            eprintln!(
+                "egt create: resolved shortcode prefix '{}' -> '{}'",
+                short_prefix, shortcode
+            );
+        }
     } else {
         short_prefix = if let Some(p) = &args.prefix {
             p.clone()
@@ -598,9 +633,7 @@ pub fn run(args: &CreateArgs) -> Result<()> {
             format!("{}-{}", school_abbrev, sig)
         };
 
-        let counter_file = counters_dir.join(format!("{}.txt", short_prefix));
-        let seq = bump_counter(&counter_file, 1)?;
-        shortcode = format!("{}-{:03}", short_prefix, seq);
+        shortcode = next_available_shortcode(&runs_root, &counters_dir, &short_prefix)?;
     };
 
     // Check for collision
@@ -830,4 +863,48 @@ NOTES={notes_escaped}
     println!("{}", run_dir.display());
 
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::time::SystemTime;
+
+    fn temp_dir(prefix: &str) -> PathBuf {
+        let nanos = SystemTime::now()
+            .duration_since(SystemTime::UNIX_EPOCH)
+            .unwrap()
+            .as_nanos();
+        let dir = std::env::temp_dir().join(format!("{}-{}", prefix, nanos));
+        fs::create_dir_all(&dir).unwrap();
+        dir
+    }
+
+    #[test]
+    fn split_numbered_shortcode_parses_three_digit_suffix() {
+        assert_eq!(split_numbered_shortcode("biss-KK-003"), Some(("biss-KK", 3)));
+        assert_eq!(split_numbered_shortcode("biss-KK"), None);
+        assert_eq!(split_numbered_shortcode("biss-KK-3"), None);
+    }
+
+    #[test]
+    fn next_available_shortcode_fills_first_gap_and_advances_counter() {
+        let root = temp_dir("egt-create-shortcode");
+        let runs_root = root.join("runs");
+        let counters_dir = root.join("counters");
+        fs::create_dir_all(&runs_root).unwrap();
+        fs::create_dir_all(&counters_dir).unwrap();
+        fs::create_dir_all(runs_root.join("biss-KK-001")).unwrap();
+        fs::create_dir_all(runs_root.join("biss-KK-003")).unwrap();
+        fs::write(counters_dir.join("biss-KK.txt"), "5\n").unwrap();
+
+        let shortcode = next_available_shortcode(&runs_root, &counters_dir, "biss-KK").unwrap();
+        assert_eq!(shortcode, "biss-KK-002");
+        assert_eq!(
+            fs::read_to_string(counters_dir.join("biss-KK.txt")).unwrap(),
+            "5\n"
+        );
+
+        fs::remove_dir_all(root).ok();
+    }
 }
