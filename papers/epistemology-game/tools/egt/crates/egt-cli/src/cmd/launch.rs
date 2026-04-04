@@ -216,9 +216,12 @@ fn launch_watchdog(
     let session = format!("{}-watchdog", shortcode);
     let log_path = logs_dir.join("watchdog.log");
 
-    // Build the egt supervise command
+    // Build the egt supervise command using our own binary path
+    let self_bin = std::env::current_exe()
+        .context("cannot determine own binary path")?;
+    let self_bin_str = self_bin.display();
     let run_dir_str = run_dir.display();
-    let cmd_str = format!("egt supervise \"{run_dir_str}\"");
+    let cmd_str = format!("\"{self_bin_str}\" supervise \"{run_dir_str}\"");
 
     eprintln!("egt launch: starting supervisor watchdog");
 
