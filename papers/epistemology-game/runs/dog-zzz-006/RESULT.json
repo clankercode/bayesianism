@@ -1,0 +1,14 @@
+{
+  "shortcode": "dog-zzz-006",
+  "school": "dogmatism",
+  "status": "ended",
+  "winner_role": null,
+  "winner_name": null,
+  "loser_role": null,
+  "loser_name": null,
+  "termination_reason": "force-ended after stale zero-turn launch with no live agents or transcript progress",
+  "final_turn": 1,
+  "referee_involved": true,
+  "referee_name": "Leander",
+  "recorded_at": null
+}

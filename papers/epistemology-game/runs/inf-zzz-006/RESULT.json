@@ -1,0 +1,14 @@
+{
+  "shortcode": "inf-zzz-006",
+  "school": "infinitism",
+  "status": "ended",
+  "winner_role": null,
+  "winner_name": null,
+  "loser_role": null,
+  "loser_name": null,
+  "termination_reason": "force-ended after ~11.1h stalled in disputed state with no semantic progress; superseded by step-driven egt migration",
+  "final_turn": 28,
+  "referee_involved": true,
+  "referee_name": "Isolde",
+  "recorded_at": null
+}

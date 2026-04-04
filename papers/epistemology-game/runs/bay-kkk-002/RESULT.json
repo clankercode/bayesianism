@@ -1,13 +1,13 @@
 {
   "shortcode": "bay-kkk-002",
   "school": "bayesianism",
-  "status": "running",
+  "status": "ended",
   "winner_role": null,
   "winner_name": null,
   "loser_role": null,
   "loser_name": null,
-  "termination_reason": null,
-  "final_turn": null,
+  "termination_reason": "force-ended after stale zero-turn launch with no live agents or transcript progress",
+  "final_turn": 1,
   "referee_involved": true,
   "referee_name": "Tristan",
   "recorded_at": null

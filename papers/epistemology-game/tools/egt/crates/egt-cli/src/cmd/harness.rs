@@ -4,6 +4,7 @@ use anyhow::{Context, Result};
 use clap::Args;
 
 use egt_core::config::read_run_config;
+use egt_core::transcript::{agent_name_for_role, finalize_turn_file, FinalizeTurnRequest};
 
 /// Run the built-in LLM agent to execute one game turn.
 ///
@@ -33,7 +34,7 @@ pub struct HarnessArgs {
     pub api_key: Option<String>,
 
     /// Maximum tool-call rounds before giving up.
-    #[arg(long = "max-rounds", default_value = "60")]
+    #[arg(long = "max-rounds", default_value = "24")]
     pub max_rounds: usize,
 
     /// Enable MCP servers (web search + web reader via ZAI).
@@ -58,6 +59,10 @@ pub fn run(args: &HarnessArgs) -> Result<()> {
         .school()
         .context("SCHOOL not set in RUN-CONFIG.env")?
         .to_string();
+    let expected_seq = egt_core::transcript::scan_turns(&run_dir, &school)
+        .last()
+        .map(|(seq, _)| *seq + 1)
+        .unwrap_or(1);
 
     // Resolve model shorthands (e.g., "glm5t" -> provider="zai-anthropic", model="glm-5-turbo")
     let (provider, model) = if let Some(resolved) = egt_harness::models::resolve_model(&args.model)
@@ -90,12 +95,13 @@ pub fn run(args: &HarnessArgs) -> Result<()> {
     let turn_config = egt_harness::agent_loop::TurnConfig {
         run_dir,
         role: args.role.to_ascii_lowercase(),
-        school,
+        school: school.clone(),
         shortcode,
         provider,
-        model,
+        model: model.clone(),
         api_key: args.api_key.clone(),
         max_rounds: args.max_rounds,
+        error_context: None,
     };
 
     // Run the async agent loop
@@ -120,6 +126,20 @@ pub fn run(args: &HarnessArgs) -> Result<()> {
         egt_harness::agent_loop::execute_turn(&turn_config, extra_tools).await
     })?;
 
-    println!("{}", result_path.display());
+    let agent = agent_name_for_role(&cfg, &args.role.to_ascii_lowercase())
+        .with_context(|| format!("No configured agent name for role '{}'", args.role))?;
+    let request = FinalizeTurnRequest {
+        run_dir: &turn_config.run_dir,
+        school: &school,
+        expected_seq,
+        role: &turn_config.role,
+        agent: &agent,
+        speaker_launcher: "builtin",
+        speaker_model: &model,
+        candidate_path: &result_path,
+    };
+    let finalized = finalize_turn_file(&request, &cfg)?;
+
+    println!("{}", finalized.display());
     Ok(())
 }

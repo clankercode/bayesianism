@@ -1,14 +1,14 @@
 {
   "shortcode": "pf-zzz-001",
   "school": "proper-functionalism",
-  "status": "running",
-  "winner_role": null,
-  "winner_name": null,
-  "loser_role": null,
-  "loser_name": null,
-  "termination_reason": null,
-  "final_turn": null,
+  "status": "ended",
+  "winner_role": "challenger",
+  "winner_name": "Peregrine",
+  "loser_role": "defender",
+  "loser_name": "Oona",
+  "termination_reason": "Mutual agreement. Losses under Rules 7.11, 4A/7.7, 7.12. Protocol gap on propose-end type; referee declared end.",
+  "final_turn": 25,
   "referee_involved": true,
   "referee_name": "Rhea",
-  "recorded_at": null
+  "recorded_at": "2026-04-04T05:54:44+11:00"
 }

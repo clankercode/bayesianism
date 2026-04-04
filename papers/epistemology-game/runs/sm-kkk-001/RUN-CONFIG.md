@@ -1,0 +1,24 @@
+# Run Config
+
+- Shortcode: sm-kkk-001
+- Short prefix: sm-kkk
+- School: socratic-method
+- School abbreviation: sm
+- Started: 2026-04-04T05:36:41+11:00
+- First role: defender
+- Defender: Socrates
+- Defender launcher: kimi
+- Defender model: kimi
+- Challenger: Protagoras
+- Challenger launcher: kimi
+- Challenger model: kimi
+- Referee enabled: true
+- Referee: Brynn
+- Referee launcher: kimi
+- Referee model: kimi
+- Transcript pattern: <DDD>-epistgame-socratic-method.md
+- Transcript is append-only: yes
+- Rewind requires acceptance: yes
+- End requires mutual agreement: yes
+- Temp directory: /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/sm-kkk-001/tmp
+- Notes: 

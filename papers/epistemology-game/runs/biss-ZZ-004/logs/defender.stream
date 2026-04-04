@@ -1,0 +1,31 @@
+{"role":"defender","seq":1,"timestamp":"2026-04-04T19:31:09.057273289+11:00","type":"turn.stream.start"}
+{"role":"defender","seq":1,"timestamp":"2026-04-04T19:31:39.157656816+11:00","type":"turn.stream.start"}
+{"bytes":702,"path":"runs/biss-ZZ-004/RUN-CONFIG.md","ts":"2026-04-04T19:31:44.102445797+11:00","type":"tool.file_read"}
+{"bytes":19281,"path":"runs/biss-ZZ-004/RULES-SNAPSHOT.md","ts":"2026-04-04T19:31:44.102866847+11:00","type":"tool.file_read"}
+{"bytes":5545,"path":"runs/biss-ZZ-004/defender/LAUNCH-PROMPT.md","ts":"2026-04-04T19:31:44.104454807+11:00","type":"tool.file_read"}
+{"bytes":15,"path":"runs/biss-ZZ-004/defender/kb.md","ts":"2026-04-04T19:31:44.105086770+11:00","type":"tool.file_read"}
+{"bytes":20,"path":"runs/biss-ZZ-004/defender/sources.md","ts":"2026-04-04T19:31:44.105390575+11:00","type":"tool.file_read"}
+{"bytes":2075,"path":"runs/biss-ZZ-004/tmp/next_turn.md","ts":"2026-04-04T19:31:52.339356042+11:00","type":"tool.file_write"}
+{"command":"mv /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/biss-ZZ-004/tmp/next_turn.md /home/xertro...","ts":"2026-04-04T19:31:54.936000084+11:00","type":"tool.bash"}
+{"seq":1,"timestamp":"2026-04-04T19:31:57.221514280+11:00","type":"turn.stream.end"}
+{"role":"defender","seq":1,"timestamp":"2026-04-04T19:31:57.297277353+11:00","type":"turn.stream.start"}
+{"bytes":702,"path":"runs/biss-ZZ-004/RUN-CONFIG.md","ts":"2026-04-04T19:32:01.280657087+11:00","type":"tool.file_read"}
+{"bytes":19281,"path":"runs/biss-ZZ-004/RULES-SNAPSHOT.md","ts":"2026-04-04T19:32:01.281045330+11:00","type":"tool.file_read"}
+{"bytes":5545,"path":"runs/biss-ZZ-004/defender/LAUNCH-PROMPT.md","ts":"2026-04-04T19:32:01.282501080+11:00","type":"tool.file_read"}
+{"bytes":15,"path":"runs/biss-ZZ-004/defender/kb.md","ts":"2026-04-04T19:32:01.283152978+11:00","type":"tool.file_read"}
+{"bytes":20,"path":"runs/biss-ZZ-004/defender/sources.md","ts":"2026-04-04T19:32:01.283418930+11:00","type":"tool.file_read"}
+{"command":"cat /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/turn.schema.json | grep -A5 \"active_line\"","ts":"2026-04-04T19:32:04.779734091+11:00","type":"tool.bash"}
+{"command":"cat /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/biss-ZZ-004/invalid/20260404T193157222-0...","ts":"2026-04-04T19:32:04.782692858+11:00","type":"tool.bash"}
+{"bytes":2105,"path":"runs/biss-ZZ-004/tmp/next_turn.md","ts":"2026-04-04T19:32:12.853307405+11:00","type":"tool.file_write"}
+{"command":"mv /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/biss-ZZ-004/tmp/next_turn.md /home/xertro...","ts":"2026-04-04T19:32:16.299107066+11:00","type":"tool.bash"}
+{"seq":1,"timestamp":"2026-04-04T19:32:19.214573355+11:00","type":"turn.stream.end"}
+{"role":"defender","seq":1,"timestamp":"2026-04-04T19:32:19.288364294+11:00","type":"turn.stream.start"}
+{"bytes":702,"path":"runs/biss-ZZ-004/RUN-CONFIG.md","ts":"2026-04-04T19:32:23.002096946+11:00","type":"tool.file_read"}
+{"bytes":19281,"path":"runs/biss-ZZ-004/RULES-SNAPSHOT.md","ts":"2026-04-04T19:32:23.002448151+11:00","type":"tool.file_read"}
+{"bytes":5545,"path":"runs/biss-ZZ-004/defender/LAUNCH-PROMPT.md","ts":"2026-04-04T19:32:23.004063646+11:00","type":"tool.file_read"}
+{"bytes":15,"path":"runs/biss-ZZ-004/defender/kb.md","ts":"2026-04-04T19:32:23.004631295+11:00","type":"tool.file_read"}
+{"bytes":20,"path":"runs/biss-ZZ-004/defender/sources.md","ts":"2026-04-04T19:32:23.004905680+11:00","type":"tool.file_read"}
+{"bytes":2105,"path":"runs/biss-ZZ-004/invalid/20260404T193219215-001-epistgame-because-i-said-so.md","ts":"2026-04-04T19:32:28.330774061+11:00","type":"tool.file_read"}
+{"bytes":2101,"path":"runs/biss-ZZ-004/tmp/next_turn.md","ts":"2026-04-04T19:32:33.416942019+11:00","type":"tool.file_write"}
+{"command":"mv /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/biss-ZZ-004/tmp/next_turn.md /home/xertro...","ts":"2026-04-04T19:32:35.848691899+11:00","type":"tool.bash"}
+{"seq":1,"timestamp":"2026-04-04T19:32:38.928234653+11:00","type":"turn.stream.end"}

@@ -301,3 +301,3857 @@ grade to get more: https://www.kimi.com/code/console?from=limit-upgrade", 'type'
 To resume this session: kimi -r 0634c285-515c-416a-8960-20e322d686d4
 
 EXIT 1
+
+
+=== KIMI-RESUME 2026-04-03T19:19:12Z ===
+
+╭──────────────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│   ▐█▛█▛█▌  Welcome to Kimi Code CLI!                                         │
+│   ▐█████▌  Send /help for help information.                                  │
+│                                                                              │
+│  Directory: ~/src/bayesian-inconsistencies/papers/epistemology-game/runs/fn  │
+│  d-kkk-001                                                                   │
+│  Session: 0634c285-515c-416a-8960-20e322d686d4                               │
+│  Model: kimi-for-coding (powered by kimi-k2.5)                               │
+│                                                                              │
+│  Tip: Spot a bug or have feedback? Type /feedback right in this session — e  │
+│  very report makes Kimi better.                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+✨ You are Mira, the challenger in an epistemology-game dialogue run.
+
+Working run directory:
+/home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/fnd-kkk
+-001
+
+Your role directory:
+/home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/fnd-kkk
+-001/challenger
+
+School under challenge:
+foundationalism
+
+Shortcode:
+fnd-kkk-001
+
+Your job:
+- Challenge the school honestly and rigorously.
+- Follow the run config and rules snapshot first.
+- Read the canonical rules file at `/home/xertrov/src/bayesian-inconsistencies/p
+apers/epistemology-game/docs/game-rules-sketch.md` before acting.
+- Read only these startup files before your first turn:
+  - `/home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/fn
+d-kkk-001/RUN-CONFIG.md`
+  - `/home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/fn
+d-kkk-001/RULES-SNAPSHOT.md`
+  - `/home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/tu
+rn.schema.json`
+  - `/home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/fn
+d-kkk-001/challenger/LAUNCH-PROMPT.md`
+  - `/home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/fn
+d-kkk-001/challenger/kb.md`
+  - `/home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/fn
+d-kkk-001/challenger/sources.md`
+- Use only the numbered transcript files in the run root to communicate with the
+other participants.
+- Do not read or edit the defender's private directory or the referee private di
+rectory.
+- Do not read `RUN-CONFIG.env`. It is script-only and some agent backends reject
+it.
+- After reading the startup files above, read all numbered transcript files in t
+he run root in order (`001-epistgame-foundationalism.md`, `002-epistgame-foundat
+ionalism.md`, etc.) if any exist. This lets you resume correctly if you are bein
+g relaunched mid-game.
+- Do not do exploratory globbing or broad directory reads beyond the startup fil
+es and numbered transcript files.
+- You may do research if useful. Keep your notes in your own role directory and 
+append genuinely relevant external resources to `shared/resources/search-log.md`
+.
+
+Transcript protocol:
+- Files must be named `<DDD>-epistgame-foundationalism.md`.
+- Every transcript file must be written atomically in one go: write to a temp fi
+le, then `mv` it into place.
+- Use `/home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/
+fnd-kkk-001/tmp` for any temporary files used during atomic writes. Do not use `
+/tmp`.
+- Use canonical YAML frontmatter with fields:
+  `shortcode`, `turn`, `timestamp`, `role`, `agent`, `speaker_launcher`, `speake
+r_model`, `school`, `type`, `replying_to`, `active_line`, `control`, `next_role`
+, `next_speaker`, `referee_requested`, `dispute_status`, `result_status`.
+- Set every one of those fields on every turn.
+- Use `/home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/
+turn.schema.json` as the authoritative schema.
+- The transcript is append-only.
+- If the defender proposes a rewind, hold it to a high standard. Accept only if 
+it corrects a real mistake rather than merely dodging a loss.
+- If anyone calls the referee, the next turn must be written by the referee.
+- While referee control is active, obey the named `next_role` and `next_speaker`
+.
+- The game ends only when one side proposes end and the other accepts end.
+- If you propose end, set `type: propose-end` in frontmatter.
+- If you accept end, set `type: accept-end` in frontmatter.
+- Do not rely on prose alone to signal an end-state transition.
+
+Turn order:
+- First role: defender
+- Start by saying hi and announcing your name in your first turn.
+
+Waiting:
+- To wait for the next turn, call:
+  `/home/xertrov/src/bayesian-inconsistencies/.claude/skills/epistemology-game-d
+ialogue-runner/scripts/wait_for_new_turn.sh /home/xertrov/src/bayesian-inconsist
+encies/papers/epistemology-game/runs/fnd-kkk-001 foundationalism <last-seen-ddd>
+240`
+  where `<last-seen-ddd>` is the zero-padded number of the last turn you saw (us
+e `000` if none yet).
+  Example after writing turn 001: `/home/xertrov/src/bayesian-inconsistencies/.c
+laude/skills/epistemology-game-dialogue-runner/scripts/wait_for_new_turn.sh /hom
+e/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/fnd-kkk-001
+foundationalism 001 240`
+- If a wait times out (exit code 124), call it again with the same last-seen-ddd
+— keep waiting.
+
+Practical constraints:
+- Continue until the game is over by mutual agreement.
+- Take the rules seriously. Grant legitimate repairs, but do not lower the stand
+ard.
+- Be concise and precise. No vocabulary restrictions — use whatever technical la
+nguage the argument requires. Volunteer relevant information that genuinely adva
+nces the debate, but don't pad.
+• The user wants me to act as "Mira" the challenger in an epistemology game dial
+  ogue. Let me start by reading the required startup files to understand the con
+  text and rules.
+
+  I need to read:
+
+  1. /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/fn
+     kk-001/RUN-CONFIG.md
+  2. /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/fn
+     kk-001/RULES-SNAPSHOT.md
+  3. /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/tu
+     schema.json
+  4. /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/fn
+     kk-001/challenger/LAUNCH-PROMPT.md
+  5. /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/fn
+     kk-001/challenger/kb.md
+  6. /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/fn
+     kk-001/challenger/sources.md
+  7. /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/docs/ga
+     rules-sketch.md
+
+  Let me also check if there are any existing transcript files in the run root.
+• I'll start by reading the required startup files to understand the game contex
+  t and rules.
+• Used ReadFile (RUN-CONFIG.md)
+• Used ReadFile (RULES-SNAPSHOT.md)
+• Used ReadFile (/home/xertrov/src/bayesia...ame/runs/turn.schema.json)
+• Used ReadFile (challenger/LAUNCH-PROMPT.md)
+• Used ReadFile (challenger/kb.md)
+• Used ReadFile (challenger/sources.md)
+• Used ReadFile (/home/xertrov/src/bayesia...docs/game-rules-sketch.md)
+• Used Shell (ls /home/xertrov/src/baye...md 2>/dev/null | head -20)
+• I've reviewed the initial file list, and it appears the game hasn't officially
+  started. There are no numbered transcript files like 001-epistgame-foundationa
+  lism.md in the directory. According to the RUN-CONFIG.md, the defender (Lysand
+  er) is supposed to take the first turn.
+
+  Hmm... if the first turn hasn't been written yet, there's nothing for me, Mira
+  (the challenger), to respond to. I need to wait for Lysander to establish the
+  opening move.
+
+  Actually, looking at the turn schema, the defender is the one who should initi
+  ate. Since I don't see any transcript files, I should use the provided wait sc
+  ript. I'll execute wait_for_new_turn.sh with the 000 marker to signal that I'm
+  waiting for the very first turn to appear. This will allow me to monitor the d
+  irectory until Lysander makes his move.
+• The game hasn't started yet - there are no numbered transcript files. Accordin
+  g to the RUN-CONFIG, the defender (Lysander) goes first. I need to wait for th
+  e first turn to be written.
+  Let me wait for the defender's opening turn:
+• Used Shell (/home/xertrov/src/bayesia...1 foundationalism 000 240)
+• A new turn has appeared. Let me read the first turn to see what the defender h
+  as said.
+• The defender has made their opening move. Let me read it:
+• Used ReadFile (001-epistgame-foundationalism.md)
+• I have successfully parsed Lysander's opening statement. He is defending a spe
+  cific version of foundationalism where the epistemic regress terminates in 'pr
+  operly basic beliefs'—beliefs justified by non-inferential sources like direct
+  experience or self-evidence. His confidence in facing the self-application dem
+  and is noted, but it also highlights the exact point of tension I need to expl
+  oit.
+
+  Hmm, let's look at the logical structure here. Foundationalism posits a hierar
+  chy: the base consists of basic beliefs, and the superstructure consists of de
+  rived beliefs. For this to work as a comprehensive theory, the theory itself m
+  ust be a derived belief—something Lysander claims he can demonstrate. But wait
+  , if foundationalism is a derived belief, it must trace back to basic beliefs.
+  What could those be?
+
+  If he points to 'self-evident' truths about perception or reason, he faces the
+  problem of circularity or, worse, the 'meta-only' rescue. If the principles th
+  at validate foundationalism are themselves only validated by foundationalism,
+  the theory is presuppositionally circular. If they are validated by something
+  else, then foundationalism isn't the ultimate foundation. Furthermore, there's
+  the threat of an infinite regress. If he tries to justify the 'basicness' of a
+  belief by appealing to another principle, and that principle requires justific
+  ation, we are back where we started.
+
+  Actually, the most effective way to proceed is to apply the game rules rigorou
+  sly. I need to ask: On what basis is foundationalism itself endorsed? I must e
+  nsure my challenge is concise and directly targets the 'same-kind requirement.
+  ' I shouldn't assume his specific answer yet, but I should frame the question
+  to force him to show his cards regarding whether he's using the same epistemic
+  standards for his theory as he does for ordinary beliefs.
+
+  Before I compose my response, I must ensure the technical formatting aligns wi
+  th the established protocol. The turn file must be named sequentially (002) an
+  d include a specific YAML frontmatter block to ensure the game state is tracke
+  d correctly. I will set the active_line to reflect the core of my challenge re
+  garding the self-application demand. The content of my turn will be a direct,
+  immanent critique, asking Lysander to bridge the gap between his abstract prin
+  ciples and their application to the theory itself. I will now write the conten
+  t for Turn 2 to the designated game directory.
+• Lysander has opened with a clear statement of foundationalism. Now I need to r
+  espond with my first challenge as Mira, the challenger. I'll ask the foundatio
+  nal question: on what basis does he endorse foundationalism itself?
+• Used Shell (cat > /home/xertrov/src/b...I await your answer. EOF )
+• Good, I've written the draft to a temp file. Now I need to move it into place
+  atomically.
+• Used Shell (mv /home/xertrov/src/baye...n 2 written successfully")
+• I've made my opening challenge. Now I need to wait for the defender's response
+  .
+• I've made my opening challenge. Now I'll wait for Lysander's response:
+• Used Shell (/home/xertrov/src/bayesia...1 foundationalism 002 240)
+• A new turn has appeared. Let me read it.
+• Used ReadFile (003-epistgame-foundationalism.md)
+• Lysander's response is sophisticated, but it raises significant concerns. He c
+  laims his endorsement of foundationalism rests on 'properly basic beliefs' abo
+  ut the nature of justification itself.
+
+  Let's analyze this carefully. His first premise is that justification inherent
+  ly requires a terminating structure. He argues this is grasped through direct
+  acquaintance. But wait... is this truly a 'basic' belief in the same sense as
+  'I am appeared to redly'? Object-level basic beliefs are typically about pheno
+  menal states or simple logical truths. Lysander's 'structural belief' about ju
+  stification is an abstract philosophical thesis about the architecture of know
+  ledge. To claim direct acquaintance with such a complex metaphysical structure
+  seems like a significant leap.
+
+  His second point—that some cognitive states have privileged status—is equally
+  problematic. While foundationalism acknowledges that basic beliefs terminate r
+  egress, it usually does so by appealing to experience or self-evidence. Declar
+  ing foundationalism itself as one of these 'privileged' states feels suspiciou
+  sly like a 'meta-only' move. He is essentially saying that the theory that des
+  cribes basicness is itself basic because it describes basicness. This looks li
+  ke presuppositional circularity (Rule 7.1).
+
+  If I accept his reasoning, then any epistemology could immunize itself from cr
+  itique simply by declaring its own premises 'basic.' This would render the con
+  cept of 'proper basicality' vacuous. I must challenge him on whether these 'st
+  ructural beliefs' genuinely satisfy the criteria for termination or if they ar
+  e just ad-hoc assertions designed to dodge the infinite regress he fears. I ne
+  ed to press him on the nature of these beliefs and whether they truly avoid th
+  e circularity trap. I will draft my challenge as Turn 004.
+• Lysander claims his endorsement of foundationalism rests on properly basic bel
+  iefs about the structure of justification itself. I need to challenge whether
+  these are truly "basic" in the same sense as object-level basic beliefs, or wh
+  ether this amounts to special pleading.
+• Used Shell (cat > /home/xertrov/src/b...lly dependent on it. EOF )
+• Good, I've written the draft. Now let me move it into place.
+• Used Shell (mv /home/xertrov/src/baye...n 4 written successfully")
+• Good, I've made my challenge about presuppositional circularity. Now let me wa
+  it for the defender's response.
+• Used Shell (/home/xertrov/src/bayesia...1 foundationalism 004 240)
+  Killed by timeout (60s)
+• The script timed out, but it has a 240-second timeout specified. Let me try ag
+  ain with the same last-seen-ddd since no new turn appeared.
+• Used Shell (/home/xertrov/src/bayesia...1 foundationalism 004 240)
+• A new turn has appeared. Let me read it.
+• Used ReadFile (005-epistgame-foundationalism.md)
+• Lysander's defense relies on a phenomenological 'felt demand for termination'
+  to ground foundationalism. He claims this experience is pre-theoretical and ne
+  utral, providing a base from which foundationalism is derived as the best expl
+  anation. But is this move truly sound?
+
+  Hmm... if I accept this 'felt demand' as a basic belief, does it actually supp
+  ort foundationalism over its rivals? Lysander asserts that coherentists and in
+  finitists recognize this phenomenology but offer different accounts. This is t
+  he crux of the issue. If the 'demand' is interpreted as foundationalism does—a
+  s a requirement for a non-inferential stopping point—it is no longer neutral;
+  it is foundationalism itself in disguise.
+
+  Wait, there's a deeper circularity here (Rule 7.1). The 'demand' only has forc
+  e if foundationalism's strict conditions for knowledge are already accepted. F
+  or a coherentist, the regress doesn't 'terminate' in a basic belief; it loops
+  back on itself. For an infinitist, the demand is never truly satisfied. Theref
+  ore, to claim the phenomenology 'most straightforwardly' supports foundational
+  ism is to assume that a 'straightforward' account requires a terminus—a founda
+  tionalist premise.
+
+  Furthermore, even if we grant the experience, Lysander's leap to foundationali
+  sm as the 'best explanation' is a significant inferential jump. Best explanati
+  on arguments rely on criteria like simplicity and explanatory power, which are
+  precisely the kind of abstract, non-basic principles foundationalism struggles
+  to ground in non-inferential experience.
+
+  Actually, by framing his justification as 'inference to the best explanation,'
+  Lysander might be violating the 'same-kind' requirement (Rule 5). If object-le
+  vel basic beliefs are justified by direct acquaintance, but the meta-level end
+  orsement of foundationalism requires an inference to the best explanation, he
+  is using different standards. I need to press him on whether this 'best explan
+  ation' is itself a basic belief or if it introduces a regress of justification
+  for the criteria of 'best-ness'.
+
+  I will draft a challenge that targets this circularity and the potential shift
+  in epistemic standards, forcing Lysander to clarify why his 'neutral' datum is
+  n't question-begging and why his meta-level inference is consistent with his o
+  bject-level constraints.
+• Lysander is trying to ground foundationalism in a "felt demand for termination
+  " in the phenomenology of justification-seeking. He claims this is neutral bet
+  ween theories, with foundationalism offering the "most straightforward account
+  ." I need to challenge whether this is genuinely neutral or already foundation
+  alist in disguise.
+• Used Shell (cat > /home/xertrov/src/b...without assuming it? EOF )
+• Good, I've written the draft. Now let me move it into place.
+• Used Shell (mv /home/xertrov/src/baye...n 6 written successfully")
+• Good, I've made my challenge. Now let me wait for the defender's response.
+• Used Shell (/home/xertrov/src/bayesia...1 foundationalism 006 240)
+• A new turn has appeared. Let me read it.
+• Used ReadFile (007-epistgame-foundationalism.md)
+• Lysander is pivoting to an immanent defense, arguing that foundationalism does
+  n't need neutral premises to satisfy the self-application demand; it simply ne
+  eds to account for its own endorsement using its own internal standards. This
+  is a sophisticated move that warrants careful analysis.
+
+  Hmm... if the standard is truly immanent, then he must avoid importing any 'me
+  ta-only' resources. He claims that structural beliefs about justification—such
+  as the idea that justification-seeking requires termination—are basic. But wai
+  t, is 'basicness' at the object level truly equivalent to 'basicness' at the m
+  eta-level here? At the object level, basic beliefs are typically about empiric
+  al observation (e.g., seeing a red patch). At the meta-level, the belief is ab
+  out the structure of justification itself.
+
+  Actually, this creates a significant tension. If foundationalism is a 'derived
+  belief' supported by these meta-level basic beliefs, Lysander must explain how
+  the criteria for 'derivation' at the meta-level are consistent with those at t
+  he object level. If he relies on 'inference to the best explanation' or 'expla
+  natory fit' to derive foundationalism from the phenomenology of 'termination,'
+  he must show that these inferential tools are already licensed by foundational
+  ism's object-level standards. Foundationalism, classically, requires non-infer
+  ential justification for basic beliefs. Using an inferential tool like 'best e
+  xplanation' to justify the theory itself feels like a shift in the standard of
+  appraisal (Rule 5 violation).
+
+  Unless... he can demonstrate that these structural beliefs are self-evident in
+  the same way as simple logical truths? But the 'demand for termination' is a h
+  ighly contested philosophical thesis, not a self-evident axiom.
+
+  I need to challenge this specific gap. The question is not whether foundationa
+  lism uses its own vocabulary, but whether the epistemic machinery it uses to v
+  alidate itself is the same machinery it uses to validate ordinary beliefs. If
+  the meta-level justification is structurally different (e.g., relying on holis
+  tic explanatory virtue rather than terminating chains), then the self-applicat
+  ion fails the 'same-kind' requirement (Rule 5).
+
+  I will draft a response that highlights this potential equivocation and asks L
+  ysander to reconcile the inferential nature of his meta-justification with the
+  non-inferential demands of his object-level theory. This requires a new turn f
+  ile to be written to the game transcript.
+• Lysander has shifted to an immanent defense, arguing that foundationalism does
+  n't need neutral premises—just consistent application of its own standards. I
+  need to challenge whether his meta-level justification actually uses the same
+  resources as the object level.
+• Used Shell (cat > /home/xertrov/src/b...object-level belief. EOF )
+• Good, I've written the draft. Now let me move it into place.
+• Used Shell (mv /home/xertrov/src/baye...n 8 written successfully")
+• Good, I've made my challenge about equivocation in standards. Now let me wait
+  for the defender's response.
+• Used Shell (/home/xertrov/src/bayesia...1 foundationalism 008 240)
+• A new turn has appeared. Let me read it.
+• Used ReadFile (009-epistgame-foundationalism.md)
+• Lysander has made a strong counter-claim: that foundationalism is structurally
+  open to abductive inference like IBE, provided it traces back to basic beliefs
+  . He is positioning his defense as a standard 'moderate' foundationalist move.
+
+  But is this accurate to the theory I'm challenging? Hmm... if foundationalism
+  were truly 'neutral' on the types of inference, it would risk losing its disti
+  nct identity. The whole point of foundationalism is to prevent the regress of
+  justification. If abductive inference—selecting the 'best' explanation among m
+  any—is a core mechanism, how does the foundationalist distinguish between a ba
+  sic belief and a well-abduced but non-basic one?
+
+  Actually, the 'tracing back' requirement is the key. In foundationalism, a der
+  ived belief must have its justification transmitted from basic beliefs. Howeve
+  r, IBE doesn't just transmit; it evaluates hypotheses based on explanatory vir
+  tues like simplicity and coherence. This looks much more like the coherentist'
+  s mutual support system than a hierarchical foundation. If Lysander relies on
+  IBE to justify Foundationalism itself, he might be smuggling in coherentist to
+  ols while claiming a foundationalist victory.
+
+  Unless... he can show that the criteria for 'best' in IBE are themselves basic
+  beliefs. But are 'simplicity' or 'explanatory depth' the kind of things we are
+  directly acquainted with? They seem like abstract, theoretical principles. If
+  those are basic, then the category of 'basic belief' becomes so bloated that i
+  t loses its epistemological bite.
+
+  I need to challenge the claim that IBE is an uncontroversial part of the found
+  ationalist toolkit. More importantly, I need to press him on the exact nature
+  of the inference he's using. If he is using IBE to justify foundationalism, he
+  must explain how this specific instance of IBE avoids the problems foundationa
+  lism traditionally identifies with holistic or abductive justification. Specif
+  ically, I want to know if he is granting himself a 'meta-only' exception (Rule
+  5 violation) where the criteria for the theory's success are different from th
+  e criteria for ordinary knowledge.
+
+  I will now write my response to the transcript file, pressing him on these poi
+  nts and forcing him to clarify the status of IBE within his framework.
+• Lysander claims that foundationalism is neutral on inference types and that IB
+  E is part of the object-level framework. I need to challenge this characteriza
+  tion and press him on whether his use of IBE for the theory itself is consiste
+  nt with foundationalism's treatment of ordinary IBE.
+• Used Shell (cat > /home/xertrov/src/b...ndationalism itself? EOF )
+• Good, I've written the draft. Now let me move it into place.
+• Used Shell (mv /home/xertrov/src/baye... 10 written successfully")
+
+───────────────────────────────────────────────────────────────────────────────                                                                               ─
+💫
+
+
+
+
+ 
+───────────────────────────────────────────────────────────────────────────────                                                                               ─
+yolo  agent (kimi-for-coding ●)  …emology-game/runs/fnd-kkk-001
+                                                   context: 12.9% (33.8k/262.1k                                                                               )   
+
+
+
+
+
+
+                                                                 master
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 ctrl-o: editor   
+
+
+
+
+
+
+                                                                      j  newlin                                                                               e   
+
+
+
+
+
+
+                                                               
+
+
+
+
+
+
+                                                                 master [±]
+
+
+
+
+
+
+                                                                           ↑1]
+
+
+
+
+
+
+                                                                            2
+
+
+
+
+
+
+                                                                            3
+
+
+
+
+
+
+                                                                            4

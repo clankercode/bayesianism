@@ -13,11 +13,16 @@ clap = { version = "4", features = ["derive", "env"] }
 clap_complete = "4"
 anyhow = "1"
 chrono = { version = "0.4", default-features = false, features = ["clock"] }
+serde_json = "1"
 
 # Optional harness dependency, enabled via --features harness
 egt-harness = { path = "../egt-harness", optional = true }
 tokio = { version = "1", features = ["full"], optional = true }
 
+# Web monitor
+egt-web = { path = "../egt-web", optional = true }
+
 [features]
-default = ["harness"]
+default = ["harness", "web"]
 harness = ["dep:egt-harness", "dep:tokio"]
+web = ["dep:egt-web", "dep:tokio"]

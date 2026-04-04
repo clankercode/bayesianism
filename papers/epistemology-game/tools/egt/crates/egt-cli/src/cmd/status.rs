@@ -4,6 +4,7 @@ use std::time::SystemTime;
 
 use anyhow::{Context, Result};
 use clap::Args;
+use serde_json::Value;
 
 use egt_core::config::read_run_config;
 use egt_core::tmux;
@@ -110,7 +111,7 @@ fn compute_run_status(run_dir: &Path) -> Option<RunStatus> {
     let turns = scan_turns(run_dir, &school);
     let turn_count = turns.len() as u32;
 
-    let (last_role, last_type, last_result_status, age) = if let Some((_, last_path)) = turns.last()
+    let (last_role, last_type, transcript_status, age) = if let Some((_, last_path)) = turns.last()
     {
         let mtime = fs::metadata(last_path)
             .ok()
@@ -133,6 +134,7 @@ fn compute_run_status(run_dir: &Path) -> Option<RunStatus> {
     } else {
         ("none".into(), "none".into(), "no-turns".into(), "-".into())
     };
+    let last_result_status = read_result_status(run_dir).unwrap_or(transcript_status);
 
     let defender_alive = tmux::has_session(&tmux::session_name(&shortcode, "defender"));
     let challenger_alive = tmux::has_session(&tmux::session_name(&shortcode, "challenger"));
@@ -203,12 +205,16 @@ fn show_all_runs() -> Result<()> {
     // Summary
     let active = statuses
         .iter()
-        .filter(|s| s.last_result_status != "ended" && s.last_result_status != "recorded")
+        .filter(|s| {
+            s.last_result_status != "ended"
+                && s.last_result_status != "recorded"
+                && s.last_result_status != "stalled"
+        })
         .count();
     let ended = statuses.len() - active;
     println!();
     println!(
-        "{} runs total: {} active, {} ended/recorded",
+        "{} runs total: {} active, {} ended/recorded/stalled",
         statuses.len(),
         active,
         ended
@@ -284,6 +290,10 @@ fn show_single_run(run_dir: &Path) -> Result<()> {
         }
     }
     println!();
+    if let Some(result_status) = read_result_status(run_dir) {
+        println!("Run status: {}", result_status);
+        println!();
+    }
 
     // Liveness
     println!("Agent liveness:");
@@ -330,6 +340,13 @@ fn show_single_run(run_dir: &Path) -> Result<()> {
     }
 
     Ok(())
+}
+
+fn read_result_status(run_dir: &Path) -> Option<String> {
+    let path = run_dir.join("RESULT.json");
+    let content = fs::read_to_string(path).ok()?;
+    let value: Value = serde_json::from_str(&content).ok()?;
+    value.get("status")?.as_str().map(str::to_string)
 }
 
 fn print_agent_detail(config: &RunConfig, role: &str) {

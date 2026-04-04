@@ -1,0 +1,14 @@
+{
+  "shortcode": "jtb-kkk-003",
+  "school": "justified-true-belief",
+  "status": "ended",
+  "winner_role": "challenger",
+  "winner_name": "Nerys",
+  "loser_role": "defender",
+  "loser_name": "Melisande",
+  "termination_reason": "agreed_verdict: defender accepted challengers verdict of fail due to presuppositional circularity and inexplicable adoption",
+  "final_turn": 27,
+  "referee_involved": true,
+  "referee_name": "Osric",
+  "recorded_at": "2026-04-04T18:45:11+11:00"
+}

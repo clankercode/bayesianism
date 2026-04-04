@@ -1,14 +1,14 @@
 {
   "shortcode": "sm-zzz-001",
   "school": "socratic-method",
-  "status": "running",
-  "winner_role": null,
-  "winner_name": null,
-  "loser_role": null,
-  "loser_name": null,
-  "termination_reason": null,
-  "final_turn": null,
+  "status": "recorded",
+  "winner_role": "challenger",
+  "winner_name": "Thrasymachus",
+  "loser_role": "defender",
+  "loser_name": "Socrates",
+  "termination_reason": "Both parties silent after extended waiting; referee assessed 15-turn transcript. Challenger wins on Rule 7.8 vacuity.",
+  "final_turn": 18,
   "referee_involved": true,
   "referee_name": "Gideon",
-  "recorded_at": null
+  "recorded_at": "2026-04-04T05:36:44+11:00"
 }

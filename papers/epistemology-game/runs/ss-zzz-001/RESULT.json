@@ -1,14 +1,14 @@
 {
   "shortcode": "ss-zzz-001",
   "school": "safety-sensitivity",
-  "status": "running",
-  "winner_role": null,
-  "winner_name": null,
-  "loser_role": null,
-  "loser_name": null,
-  "termination_reason": null,
-  "final_turn": null,
+  "status": "ended",
+  "winner_role": "challenger",
+  "winner_name": "Wren",
+  "loser_role": "defender",
+  "loser_name": "Vesper",
+  "termination_reason": "mutual-agreement",
+  "final_turn": 16,
   "referee_involved": true,
   "referee_name": "Xanthe",
-  "recorded_at": null
+  "recorded_at": "2026-04-04T05:36:13+11:00"
 }

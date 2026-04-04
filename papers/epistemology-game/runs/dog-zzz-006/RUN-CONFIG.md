@@ -1,0 +1,24 @@
+# Run Config
+
+- Shortcode: dog-zzz-006
+- Short prefix: dog-zzz
+- School: dogmatism
+- School abbreviation: dog
+- Started: 2026-04-04T05:50:08+11:00
+- First role: defender
+- Defender: Jonah
+- Defender launcher: opencode
+- Defender model: zai-coding-plan/glm-5-turbo
+- Challenger: Kerensa
+- Challenger launcher: opencode
+- Challenger model: zai-coding-plan/glm-5-turbo
+- Referee enabled: true
+- Referee: Leander
+- Referee launcher: opencode
+- Referee model: zai-coding-plan/glm-5.1
+- Transcript pattern: <DDD>-epistgame-dogmatism.md
+- Transcript is append-only: yes
+- Rewind requires acceptance: yes
+- End requires mutual agreement: yes
+- Temp directory: /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/dog-zzz-006/tmp
+- Notes: 

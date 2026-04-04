@@ -29,3 +29,11 @@
 
 - Refined the rule set again after reviewing newer runs: Rule 7.2 now treats infinite or merely promissory regress as a direct loss condition rather than a permissible "in-principle" escape.
 - Added an explicit infinitism stress-point note to `docs/game-rules-sketch.md`: indefinite extendability does not count as resolving the self-application challenge in this game.
+- Implemented the `egt-web` crate: an embedded web monitor for the supervisor, replacing the old File System API SPA approach with server-pushed WebSocket data.
+  - New crate at `tools/egt/crates/egt-web/` with axum HTTP server, WS protocol v1, file watcher, and static asset serving.
+  - `egt supervise` now starts a web monitor by default (random port, printed to stderr, saved to `logs/http.port`). Use `--no-http` to disable.
+  - WebSocket protocol streams: run config/result, transcript turns, log tails, supervisor events, and LLM streaming events.
+  - Frontend: dark-themed SPA (DM Mono + Literata, role-colored turn cards, live streaming cursor, log viewer, supervisor event feed) matching the existing `run-monitor.html` design language.
+  - Built-in harness now writes JSONL streaming events (`turn.stream.start`/`turn.stream.end`) to `logs/{role}.stream`.
+  - Legacy `tools/run-monitor.html` still works but is no longer the recommended monitoring approach.
+  - See `docs/specs/2026-04-04-supervisor-web-monitor-design.md` for the full design spec.

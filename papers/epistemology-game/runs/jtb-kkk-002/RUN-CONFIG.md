@@ -1,0 +1,24 @@
+# Run Config
+
+- Shortcode: jtb-kkk-002
+- Short prefix: jtb-kkk
+- School: justified-true-belief
+- School abbreviation: jtb
+- Started: 2026-04-04T18:14:20+11:00
+- First role: defender
+- Defender: Eamon
+- Defender launcher: kimi
+- Defender model: kimi-k2
+- Challenger: Flora
+- Challenger launcher: kimi
+- Challenger model: kimi-k2
+- Referee enabled: true
+- Referee: Gregor
+- Referee launcher: kimi
+- Referee model: kimi-k2
+- Transcript pattern: <DDD>-epistgame-justified-true-belief.md
+- Transcript is append-only: yes
+- Rewind requires acceptance: yes
+- End requires mutual agreement: yes
+- Temp directory: /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/jtb-kkk-002/tmp
+- Notes: 

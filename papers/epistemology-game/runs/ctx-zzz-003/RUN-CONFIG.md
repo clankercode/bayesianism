@@ -1,0 +1,24 @@
+# Run Config
+
+- Shortcode: ctx-zzz-003
+- Short prefix: ctx-zzz
+- School: contextualism
+- School abbreviation: ctx
+- Started: 2026-04-04T05:50:08+11:00
+- First role: defender
+- Defender: Gareth
+- Defender launcher: opencode
+- Defender model: zai-coding-plan/glm-5-turbo
+- Challenger: Hyacinth
+- Challenger launcher: opencode
+- Challenger model: zai-coding-plan/glm-5-turbo
+- Referee enabled: true
+- Referee: Imogen
+- Referee launcher: opencode
+- Referee model: zai-coding-plan/glm-5.1
+- Transcript pattern: <DDD>-epistgame-contextualism.md
+- Transcript is append-only: yes
+- Rewind requires acceptance: yes
+- End requires mutual agreement: yes
+- Temp directory: /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/ctx-zzz-003/tmp
+- Notes: 

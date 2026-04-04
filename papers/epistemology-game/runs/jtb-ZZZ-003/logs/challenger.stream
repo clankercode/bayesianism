@@ -1,0 +1,7 @@
+{"role":"challenger","seq":2,"timestamp":"2026-04-04T18:28:04.590888159+11:00","type":"turn.stream.start"}
+{"seq":2,"timestamp":"2026-04-04T18:28:16.007932534+11:00","type":"turn.stream.end"}
+{"role":"challenger","seq":1,"timestamp":"2026-04-04T18:28:26.021406921+11:00","type":"turn.stream.start"}
+{"seq":1,"timestamp":"2026-04-04T18:28:42.498701883+11:00","type":"turn.stream.end"}
+{"role":"challenger","seq":1,"timestamp":"2026-04-04T18:28:52.513180800+11:00","type":"turn.stream.start"}
+{"seq":1,"timestamp":"2026-04-04T18:29:06.537814489+11:00","type":"turn.stream.end"}
+{"role":"challenger","seq":2,"timestamp":"2026-04-04T18:29:16.551882090+11:00","type":"turn.stream.start"}

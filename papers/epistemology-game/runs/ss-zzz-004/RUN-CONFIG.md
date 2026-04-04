@@ -1,0 +1,24 @@
+# Run Config
+
+- Shortcode: ss-zzz-004
+- Short prefix: ss-zzz
+- School: safety-sensitivity
+- School abbreviation: ss
+- Started: 2026-04-04T05:50:08+11:00
+- First role: defender
+- Defender: Fiorella
+- Defender launcher: opencode
+- Defender model: zai-coding-plan/glm-5-turbo
+- Challenger: Gideon
+- Challenger launcher: opencode
+- Challenger model: zai-coding-plan/glm-5-turbo
+- Referee enabled: true
+- Referee: Honora
+- Referee launcher: opencode
+- Referee model: zai-coding-plan/glm-5.1
+- Transcript pattern: <DDD>-epistgame-safety-sensitivity.md
+- Transcript is append-only: yes
+- Rewind requires acceptance: yes
+- End requires mutual agreement: yes
+- Temp directory: /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/ss-zzz-004/tmp
+- Notes: 

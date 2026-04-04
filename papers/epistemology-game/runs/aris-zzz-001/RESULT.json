@@ -1,14 +1,14 @@
 {
   "shortcode": "aris-zzz-001",
   "school": "aristotelian-epistemology",
-  "status": "running",
-  "winner_role": null,
-  "winner_name": null,
-  "loser_role": null,
-  "loser_name": null,
-  "termination_reason": null,
-  "final_turn": null,
+  "status": "ended",
+  "winner_role": "challenger",
+  "winner_name": "Ianthe",
+  "loser_role": "defender",
+  "loser_name": "Honora",
+  "termination_reason": "Mutual agreement to end. Defense achieved partial but not complete success.",
+  "final_turn": 23,
   "referee_involved": true,
   "referee_name": "Julian",
-  "recorded_at": null
+  "recorded_at": "2026-04-04T05:41:29+11:00"
 }

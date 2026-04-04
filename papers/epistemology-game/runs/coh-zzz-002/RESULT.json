@@ -1,14 +1,14 @@
 {
   "shortcode": "coh-zzz-002",
   "school": "coherentism",
-  "status": "running",
-  "winner_role": null,
-  "winner_name": null,
-  "loser_role": null,
-  "loser_name": null,
-  "termination_reason": null,
-  "final_turn": null,
+  "status": "ended",
+  "winner_role": "defender",
+  "winner_name": "Primrose",
+  "loser_role": "challenger",
+  "loser_name": "Rafferty",
+  "termination_reason": "Participant silence following referee ruling",
+  "final_turn": 21,
   "referee_involved": true,
   "referee_name": "Sabrina",
-  "recorded_at": null
+  "recorded_at": "2026-04-04T05:57:48+11:00"
 }

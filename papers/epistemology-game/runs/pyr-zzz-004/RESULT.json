@@ -1,0 +1,14 @@
+{
+  "shortcode": "pyr-zzz-004",
+  "school": "pyrrhonian-skepticism",
+  "status": "ended",
+  "winner_role": null,
+  "winner_name": null,
+  "loser_role": null,
+  "loser_name": null,
+  "termination_reason": "force-ended after stale zero-turn launch with no live agents or transcript progress",
+  "final_turn": 1,
+  "referee_involved": true,
+  "referee_name": "Evander",
+  "recorded_at": null
+}

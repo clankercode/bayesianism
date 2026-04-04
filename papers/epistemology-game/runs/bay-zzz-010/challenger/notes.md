@@ -34,4 +34,66 @@ A Bayesian with p=1 in the negation of Bayesianism is fully coherent. This shows
 - Williamson, "Bayesianism" (various)
 
 ## Turn Log
-- (No turns yet — waiting for defender opening)
+
+### Turn 1 (Theron, opening): Bayesianism = credences + coherence + conditionalization
+
+### Turn 2 (Ulyssa, challenge): On what basis does Bayesianism endorse itself?
+
+### Turn 3 (Theron, reply): Three arguments — Dutch book, accuracy-dominance, Greaves-Wallace. Admits these are "external normative arguments."
+
+### Turn 4 (Ulyssa, challenge): Two pressure points — (1) architecture dodge (Rule 7.5 self-exemption) and (2) external arguments violate same-kind requirement (Rule 5).
+
+### Turn 5 (Theron, reply): Takes "yes" fork on B being credence-bearing. Claims theorems are evidence, conditionalization is the mechanism. Claims no level-shift.
+
+### Turn 6 (Ulyssa, challenge): P_old(B) already presupposes the framework — Rule 7.11 adoption problem + Rule 7.1 presuppositional circularity.
+
+### Turn 7 (Theron, reply): Representation theorems bridge the gap. Credences are latent in preferences. "Guaranteed loss is bad" as primitive norm.
+
+### Turn 8 (Ulyssa, challenge): Representability ≠ actual possession. Preference axioms need normative licensing. "Guaranteed loss is bad" is pragmatic, not epistemic — Rule 5B level-shift.
+
+### Turn 9 (Theron, reply): Credences defined as betting dispositions (representability = possession). Money-pump arguments for preference axioms. Bayesianism is "a pragmatic epistemology" — no level-shift.
+
+### Turn 10 (Ulyssa, challenge): Betting definition pushes adoption problem back one level. Domain shrinks further. "Pragmatic epistemology" is a retreat from the opening claim.
+
+### Turn 11 (Theron, reply): Pivots to accuracy-first Bayesianism (Joyce/Pettigrew). Three premises: (A) evidence has degrees, (B) beliefs should track evidence, (C) accuracy is the metric. Claims none are Bayesian-specific.
+
+### Turn 12 (Ulyssa, challenge): (B) is the distinctive Bayesian claim, not neutral input. Normative gap between "accuracy-dominated" and "irrational." Notes three shifting foundations.
+
+### Turn 13 (Theron, reply): (A)+(B)+(C) are independently motivated. Information-preservation argument for (B). Accuracy is the metric for graded truth-aiming attitudes, not the only epistemic good.
+
+### Turn 14 (Ulyssa, challenge): (B) is the distinctive proportionalist claim. Introduces Rule 7.12 — what evidence would shift P(B)?
+
+### Turn 15 (Theron, reply): Distinguishes "substantive commitment" from "circular." Provides three hypothetical examples for 7.12. Claims B is "well-evidenced" not "revision-proof."
+
+### Turn 16 (Ulyssa, challenge): Dogmatic prior problem — framework can't distinguish accepting from rejecting itself. Compounds 7.11 and 7.12.
+
+### Turn 17 (Theron, reply): Concedes dogmatic prior problem. Denies vacuity — claims unique optimality by accuracy standard. Permissiveness is a feature.
+
+### Turn 18 (Ulyssa, challenge): Degenerate credences are coherent and undominated. Accuracy theorems don't rule out categorical belief. Self-endorsement is weaker than claimed.
+
+### Turn 19 (Theron, reply): Degenerate credences are a limiting case, not a rival. Self-endorsement is incomplete, not vacuous. Concedes gradience comes from (B).
+
+### Turn 20 (Ulyssa, challenge): Adoption account is partial in exactly the sense Rule 7.11 describes. Calls referee.
+
+### Turn 21 (Valerian, referee ruling):
+- **Rule 7.11 ESTABLISHED** — adoption account is partial
+- **Rule 7.8 NOT established** — self-endorsement does substantive work
+- **Rule 7.12 NOT established** — framework can name hypothetical evidence
+- **OVERALL: Bayesianism loses under Rule 7.11**
+- Control returned to Theron for repair/acceptance/contest
+
+### Turn 22 (Theron, reply): Accepts ruling. No repair available that avoids partiality. Proposes end.
+
+### Turn 23 (Ulyssa, accept-end): Accepts end. Game over.
+
+## Final Result
+- **Result: Loss under Rule 7.11** (inexplicable adoption)
+- Rule 7.8 (vacuity): NOT established
+- Rule 7.12 (empirical non-responsiveness): NOT established
+- Key finding: Bayesianism's self-endorsement does substantive work (accuracy theorems), but the adoption account is partial — it requires agents to already accept the framework's core format (graded beliefs) and epistemic good (accuracy) before its central arguments can operate.
+
+## Post-game reflections
+- Strongest attack line: the partiality of the adoption account under Rule 7.11. The rule's explicit example ("e.g. that beliefs are graded") mapped almost exactly onto Theron's premises (B) and (C).
+- Theron's best defense: the accuracy-first program, which grounds Bayesian norms in purely epistemic (non-pragmatic) considerations. This was a genuine improvement over the Dutch book / representation theorem approach.
+- The dogmatic prior problem was effective for illustrating the framework's permissiveness about its own rejection, but didn't independently establish a loss.
+- The degenerate-credence / categorical-belief angle was technically correct but the referee was right that it belongs under 7.11 (gradience is external) not 7.8 (vacuity).

@@ -1,14 +1,14 @@
 {
   "shortcode": "nat-zzz-001",
   "school": "naturalized-epistemology",
-  "status": "running",
-  "winner_role": null,
-  "winner_name": null,
-  "loser_role": null,
-  "loser_name": null,
-  "termination_reason": null,
-  "final_turn": null,
+  "status": "ended",
+  "winner_role": "challenger",
+  "winner_name": "Maris",
+  "loser_role": "defender",
+  "loser_name": "Leander",
+  "termination_reason": "Mutual agreement: NE gives structurally honest but globally incomplete self-application. Local self-endorsement strong and non-circular; global self-endorsement faces residual circularity acknowledged but not resolved.",
+  "final_turn": 15,
   "referee_involved": true,
   "referee_name": "Niall",
-  "recorded_at": null
+  "recorded_at": "2026-04-04T05:42:25+11:00"
 }

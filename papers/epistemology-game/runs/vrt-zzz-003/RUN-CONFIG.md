@@ -1,0 +1,24 @@
+# Run Config
+
+- Shortcode: vrt-zzz-003
+- Short prefix: vrt-zzz
+- School: virtue-epistemology
+- School abbreviation: vrt
+- Started: 2026-04-04T05:50:08+11:00
+- First role: defender
+- Defender: Nerissa
+- Defender launcher: opencode
+- Defender model: zai-coding-plan/glm-5-turbo
+- Challenger: Orion
+- Challenger launcher: opencode
+- Challenger model: zai-coding-plan/glm-5-turbo
+- Referee enabled: true
+- Referee: Portia
+- Referee launcher: opencode
+- Referee model: zai-coding-plan/glm-5.1
+- Transcript pattern: <DDD>-epistgame-virtue-epistemology.md
+- Transcript is append-only: yes
+- Rewind requires acceptance: yes
+- End requires mutual agreement: yes
+- Temp directory: /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/vrt-zzz-003/tmp
+- Notes: 

@@ -1,0 +1,24 @@
+# Run Config
+
+- Shortcode: cr-kkz-001
+- Short prefix: cr-kkz
+- School: critical-rationalism
+- School abbreviation: cr
+- Started: 2026-04-04T05:39:24+11:00
+- First role: defender
+- Defender: Fenella
+- Defender launcher: kimi
+- Defender model: kimi
+- Challenger: Gareth
+- Challenger launcher: kimi
+- Challenger model: kimi
+- Referee enabled: true
+- Referee: Hyacinth
+- Referee launcher: opencode
+- Referee model: zai-coding-plan/glm-5.1
+- Transcript pattern: <DDD>-epistgame-critical-rationalism.md
+- Transcript is append-only: yes
+- Rewind requires acceptance: yes
+- End requires mutual agreement: yes
+- Temp directory: /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/cr-kkz-001/tmp
+- Notes: 

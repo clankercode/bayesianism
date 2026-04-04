@@ -1,0 +1,14 @@
+{
+  "shortcode": "fnd-zzz-006",
+  "school": "foundationalism",
+  "status": "ended",
+  "winner_role": null,
+  "winner_name": null,
+  "loser_role": null,
+  "loser_name": null,
+  "termination_reason": "force-ended after stale zero-turn launch with no live agents or transcript progress",
+  "final_turn": 1,
+  "referee_involved": true,
+  "referee_name": "Caelan",
+  "recorded_at": null
+}

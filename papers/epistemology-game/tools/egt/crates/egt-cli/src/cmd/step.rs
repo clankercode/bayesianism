@@ -3,7 +3,9 @@ use std::path::PathBuf;
 use std::time::{Duration, Instant};
 
 use anyhow::{bail, Context, Result};
+use chrono::Local;
 use clap::Args;
+use serde_json::json;
 
 use egt_core::config::read_run_config;
 use egt_core::launcher::LauncherKind;
@@ -54,6 +56,22 @@ impl Drop for SessionGuard {
             eprintln!("egt step: killing tmux session '{}'", self.session);
             tmux::kill_session(&self.session);
         }
+    }
+}
+
+fn append_step_stream_event(
+    run_dir: &std::path::Path,
+    role: &str,
+    event: &serde_json::Value,
+) {
+    let stream_path = run_dir.join("logs").join(format!("{}.stream", role));
+    if let Ok(mut file) = fs::OpenOptions::new()
+        .create(true)
+        .append(true)
+        .open(&stream_path)
+    {
+        use std::io::Write as _;
+        let _ = writeln!(file, "{}", event);
     }
 }
 
@@ -292,32 +310,78 @@ fn run_builtin_step(
 
     let (provider, actual_model) = resolve_builtin_runtime(launcher_str, model)?;
 
-    let turn_config = egt_harness::agent_loop::TurnConfig {
-        run_dir: run_dir.to_path_buf(),
-        role: role.to_string(),
-        school: school.to_string(),
-        shortcode: shortcode.to_string(),
-        provider,
-        model: actual_model,
-        api_key: None,
-        max_rounds: 60,
-    };
-
     let rt = tokio::runtime::Runtime::new().context("Failed to create tokio runtime")?;
-    let result_path = rt.block_on(egt_harness::agent_loop::execute_turn(&turn_config, vec![]))?;
-    let finalized = finalize_role_turn(
-        run_dir,
-        cfg,
-        school,
-        current_max_seq + 1,
-        role,
-        "builtin",
-        &actual_model,
-        &result_path,
-    )?;
 
-    println!("{}", finalized.display());
-    Ok(())
+    let max_inner_retries = 4u32;
+    let mut error_context: Option<String> = None;
+
+    for attempt in 0..=max_inner_retries {
+        let turn_config = egt_harness::agent_loop::TurnConfig {
+            run_dir: run_dir.to_path_buf(),
+            role: role.to_string(),
+            school: school.to_string(),
+            shortcode: shortcode.to_string(),
+            provider: provider.clone(),
+            model: actual_model.clone(),
+            api_key: None,
+            max_rounds: 24,
+            error_context: error_context.clone(),
+        };
+
+        let result_path = rt.block_on(egt_harness::agent_loop::execute_turn(&turn_config, vec![]))?;
+
+        match finalize_role_turn(
+            run_dir,
+            cfg,
+            school,
+            current_max_seq + 1,
+            role,
+            "builtin",
+            &actual_model,
+            &result_path,
+        ) {
+            Ok(finalized) => {
+                append_step_stream_event(
+                    run_dir,
+                    role,
+                    &json!({
+                        "type": "turn.validation.ok",
+                        "role": role,
+                        "seq": current_max_seq + 1,
+                        "path": finalized.display().to_string(),
+                        "timestamp": Local::now().to_rfc3339(),
+                    }),
+                );
+                println!("{}", finalized.display());
+                return Ok(());
+            }
+            Err(err) => {
+                append_step_stream_event(
+                    run_dir,
+                    role,
+                    &json!({
+                        "type": "turn.validation.failed",
+                        "role": role,
+                        "seq": current_max_seq + 1,
+                        "attempt": attempt + 1,
+                        "error": err.to_string(),
+                        "timestamp": Local::now().to_rfc3339(),
+                    }),
+                );
+                if attempt < max_inner_retries {
+                    eprintln!(
+                        "egt step: frontmatter validation failed (attempt {}), retrying with error context: {}",
+                        attempt + 1, err
+                    );
+                    error_context = Some(err.to_string());
+                } else {
+                    return Err(err);
+                }
+            }
+        }
+    }
+
+    unreachable!()
 }
 
 fn detect_single_new_turn(

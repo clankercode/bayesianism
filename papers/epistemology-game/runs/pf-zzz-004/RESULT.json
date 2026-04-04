@@ -1,0 +1,14 @@
+{
+  "shortcode": "pf-zzz-004",
+  "school": "proper-functionalism",
+  "status": "ended",
+  "winner_role": "challenger",
+  "winner_name": "Alaric",
+  "loser_role": "defender",
+  "loser_name": "Zephyr",
+  "termination_reason": "Mutual agreement on verdict FAIL. PF triggers Rule 7.1 (presuppositional circularity), Rule 7.8 (vacuity-secondary), Rule 7.11 (inexplicable adoption).",
+  "final_turn": 21,
+  "referee_involved": true,
+  "referee_name": "Beatrix",
+  "recorded_at": "2026-04-04T06:22:34+11:00"
+}

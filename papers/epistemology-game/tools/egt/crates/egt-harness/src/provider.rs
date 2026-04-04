@@ -173,6 +173,7 @@ impl AnyClient {
         tools: Vec<Box<dyn rig::tool::ToolDyn>>,
         prompt: &str,
         history: Vec<rig::completion::message::Message>,
+        max_rounds: usize,
     ) -> Result<ChatResponse> {
         use rig::agent::PromptResponse;
         use rig::client::CompletionClient;
@@ -184,7 +185,7 @@ impl AnyClient {
                     .agent(model)
                     .preamble(preamble)
                     .max_tokens(4096)
-                    .default_max_turns(60)
+                    .default_max_turns(max_rounds.max(1))
                     .tools(tools)
                     .build();
                 let resp: PromptResponse = agent
@@ -203,7 +204,7 @@ impl AnyClient {
                     .agent(model)
                     .preamble(preamble)
                     .max_tokens(4096)
-                    .default_max_turns(60)
+                    .default_max_turns(max_rounds.max(1))
                     .tools(tools)
                     .build();
                 let resp: PromptResponse = agent

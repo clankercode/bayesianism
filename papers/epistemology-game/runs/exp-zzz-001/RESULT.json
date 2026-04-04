@@ -1,14 +1,14 @@
 {
   "shortcode": "exp-zzz-001",
   "school": "explanationism",
-  "status": "running",
-  "winner_role": null,
-  "winner_name": null,
-  "loser_role": null,
-  "loser_name": null,
-  "termination_reason": null,
-  "final_turn": null,
+  "status": "draw_survived_with_vulnerabilities",
+  "winner_role": "null",
+  "winner_name": "null",
+  "loser_role": "null",
+  "loser_name": "null",
+  "termination_reason": "mutual_agreement_with_referee_ruling",
+  "final_turn": 22,
   "referee_involved": true,
   "referee_name": "Kerensa",
-  "recorded_at": null
+  "recorded_at": "2026-04-04T06:10:48+11:00"
 }

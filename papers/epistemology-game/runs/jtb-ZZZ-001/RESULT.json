@@ -1,0 +1,14 @@
+{
+  "final_turn": 8,
+  "loser_name": null,
+  "loser_role": null,
+  "recorded_at": null,
+  "referee_involved": true,
+  "referee_name": "Demelza",
+  "school": "justified-true-belief",
+  "shortcode": "jtb-ZZZ-001",
+  "status": "stalled",
+  "termination_reason": "stalled on turn 8 for challenger: Invalid turn quarantined to /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/jtb-ZZZ-001/invalid/20260404T175418886-008-epistgame-justified-true-belief.md: Field 'type' has invalid value 'standard'; expected one of: opening, challenge, reply, call-referee, referee-ruling, return-control, propose-rewind, accept-rewind, reject-rewind, propose-end, accept-end, force-end",
+  "winner_name": null,
+  "winner_role": null
+}

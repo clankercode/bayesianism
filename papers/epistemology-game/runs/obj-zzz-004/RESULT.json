@@ -1,0 +1,14 @@
+{
+  "shortcode": "obj-zzz-004",
+  "school": "objectivism",
+  "status": "ended",
+  "winner_role": "challenger",
+  "winner_name": "Phineas",
+  "loser_role": "defender",
+  "loser_name": "Octavia",
+  "termination_reason": "Referee ruling: fail under Rule 7.1 (presuppositional circularity in perceptual directness claim), supported by Rule 7.11 and Rule 7.12. Parties disagreed on verdict; referee resolved.",
+  "final_turn": 26,
+  "referee_involved": true,
+  "referee_name": "Quintus",
+  "recorded_at": "2026-04-04T07:03:17+11:00"
+}

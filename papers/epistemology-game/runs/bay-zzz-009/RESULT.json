@@ -1,14 +1,14 @@
 {
   "shortcode": "bay-zzz-009",
   "school": "bayesianism",
-  "status": "running",
-  "winner_role": null,
-  "winner_name": null,
-  "loser_role": null,
-  "loser_name": null,
-  "termination_reason": null,
-  "final_turn": null,
+  "status": "partial",
+  "winner_role": "null",
+  "winner_name": "null",
+  "loser_role": "null",
+  "loser_name": "null",
+  "termination_reason": "mutual agreement — partial verdict: nontrivial self-application with four unresolved weaknesses",
+  "final_turn": 23,
   "referee_involved": true,
   "referee_name": "Selene",
-  "recorded_at": null
+  "recorded_at": "2026-04-04T06:37:58+11:00"
 }

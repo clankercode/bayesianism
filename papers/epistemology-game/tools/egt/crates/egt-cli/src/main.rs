@@ -25,10 +25,10 @@ enum Commands {
     /// Generate shell completions.
     Completions(cmd::completions::CompletionsArgs),
 
-    /// Supervise a running dialogue (not yet implemented).
+    /// Supervise a running dialogue.
     Supervise(cmd::supervise::SuperviseArgs),
 
-    /// Launch a new run (not yet implemented).
+    /// Launch a new run using legacy long-lived sessions.
     Launch(cmd::launch::LaunchArgs),
 
     /// Create a new run directory with initial configuration.
@@ -46,7 +46,7 @@ enum Commands {
     /// Record the result of a completed run.
     Record(cmd::record::RecordArgs),
 
-    /// Advance a run by one step (not yet implemented).
+    /// Advance a run by one turn.
     Step(cmd::step::StepArgs),
 
     /// Run the built-in LLM agent for one turn (requires --features harness).

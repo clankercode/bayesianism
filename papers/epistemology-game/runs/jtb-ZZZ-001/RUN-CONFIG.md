@@ -1,0 +1,24 @@
+# Run Config
+
+- Shortcode: jtb-ZZZ-001
+- Short prefix: jtb-ZZZ
+- School: justified-true-belief
+- School abbreviation: jtb
+- Started: 2026-04-04T17:37:32+11:00
+- First role: defender
+- Defender: Bianca
+- Defender launcher: builtin:zai-anthropic
+- Defender model: glm-4.7
+- Challenger: Cedric
+- Challenger launcher: builtin:zai-anthropic
+- Challenger model: glm-4.7
+- Referee enabled: true
+- Referee: Demelza
+- Referee launcher: builtin:zai-anthropic
+- Referee model: glm-4.7
+- Transcript pattern: <DDD>-epistgame-justified-true-belief.md
+- Transcript is append-only: yes
+- Rewind requires acceptance: yes
+- End requires mutual agreement: yes
+- Temp directory: /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/jtb-ZZZ-001/tmp
+- Notes: 

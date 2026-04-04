@@ -1,0 +1,10 @@
+{"role":"defender","seq":1,"timestamp":"2026-04-04T18:27:52.336548912+11:00","type":"turn.stream.start"}
+{"role":"defender","seq":1,"timestamp":"2026-04-04T18:27:52.366008308+11:00","type":"turn.stream.start"}
+{"seq":1,"timestamp":"2026-04-04T18:28:08.257198207+11:00","type":"turn.stream.end"}
+{"role":"defender","seq":1,"timestamp":"2026-04-04T18:28:18.277324693+11:00","type":"turn.stream.start"}
+{"seq":1,"timestamp":"2026-04-04T18:28:24.256298268+11:00","type":"turn.stream.end"}
+{"seq":1,"timestamp":"2026-04-04T18:28:47.514649452+11:00","type":"turn.stream.end"}
+{"role":"defender","seq":1,"timestamp":"2026-04-04T18:28:54.269077193+11:00","type":"turn.stream.start"}
+{"role":"defender","seq":1,"timestamp":"2026-04-04T18:28:57.529727153+11:00","type":"turn.stream.start"}
+{"seq":1,"timestamp":"2026-04-04T18:29:07.137871685+11:00","type":"turn.stream.end"}
+{"seq":1,"timestamp":"2026-04-04T18:29:20.031825514+11:00","type":"turn.stream.end"}

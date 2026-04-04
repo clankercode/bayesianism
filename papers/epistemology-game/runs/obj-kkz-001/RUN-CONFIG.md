@@ -1,0 +1,24 @@
+# Run Config
+
+- Shortcode: obj-kkz-001
+- Short prefix: obj-kkz
+- School: objectivism
+- School abbreviation: obj
+- Started: 2026-04-04T05:39:55+11:00
+- First role: defender
+- Defender: Imogen
+- Defender launcher: kimi
+- Defender model: kimi
+- Challenger: Kellan
+- Challenger launcher: kimi
+- Challenger model: kimi
+- Referee enabled: true
+- Referee: Lucasta
+- Referee launcher: opencode
+- Referee model: zai-coding-plan/glm-5.1
+- Transcript pattern: <DDD>-epistgame-objectivism.md
+- Transcript is append-only: yes
+- Rewind requires acceptance: yes
+- End requires mutual agreement: yes
+- Temp directory: /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/obj-kkz-001/tmp
+- Notes: 

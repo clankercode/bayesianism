@@ -27,12 +27,12 @@
     "timestamp": { "type": "string" },
     "role": {
       "type": "string",
-      "enum": ["defender", "challenger", "referee"]
+      "enum": ["defender", "challenger", "referee", "operator"]
     },
     "agent": { "type": "string" },
     "speaker_launcher": {
       "type": "string",
-      "enum": ["claude", "codex", "opencode"]
+      "enum": ["claude", "codex", "opencode", "kimi", "builtin", "manual"]
     },
     "speaker_model": { "type": "string" },
     "school": { "type": "string" },
@@ -49,7 +49,8 @@
         "accept-rewind",
         "reject-rewind",
         "propose-end",
-        "accept-end"
+        "accept-end",
+        "force-end"
       ]
     },
     "replying_to": {
@@ -59,7 +60,7 @@
     "active_line": { "type": "string" },
     "control": {
       "type": "string",
-      "enum": ["agents", "referee"]
+      "enum": ["agents", "referee", "none"]
     },
     "next_role": {
       "type": "string",

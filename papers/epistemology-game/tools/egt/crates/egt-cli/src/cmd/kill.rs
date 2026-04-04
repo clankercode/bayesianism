@@ -6,7 +6,7 @@ use clap::Args;
 
 use egt_core::config::read_run_config;
 use egt_core::tmux;
-use egt_core::transcript::scan_turns;
+use egt_core::transcript::{finalize_turn_file, scan_turns, FinalizeTurnRequest};
 
 /// Kill all agents in a run and write a force-end transcript.
 #[derive(Debug, Args)]
@@ -109,7 +109,7 @@ pub fn run(args: &KillArgs) -> Result<()> {
     let next_seq = last_seq + 1;
 
     // 6. Build the force-end transcript
-    let timestamp = chrono::Utc::now().format("%Y-%m-%dT%H:%M:%SZ").to_string();
+    let timestamp = chrono::Local::now().format("%Y-%m-%dT%H:%M:%S%:z").to_string();
     let filename = format!("{:03}-epistgame-{}.md", next_seq, school);
 
     let content = format!(
@@ -127,7 +127,7 @@ replying_to: null
 active_line: "Run force-ended by operator"
 control: none
 next_role: none
-next_speaker: none
+next_speaker: null
 referee_requested: false
 dispute_status: none
 result_status: ended
@@ -152,12 +152,19 @@ All agent processes have been terminated. The transcript is preserved up to turn
     fs::create_dir_all(&tmp_dir).context("Failed to create tmp/ directory")?;
 
     let tmp_path = tmp_dir.join(&filename);
-    let final_path = run_dir.join(&filename);
-
     fs::write(&tmp_path, &content)
         .with_context(|| format!("Failed to write {}", tmp_path.display()))?;
-    fs::rename(&tmp_path, &final_path)
-        .with_context(|| format!("Failed to move {} to {}", tmp_path.display(), final_path.display()))?;
+    let request = FinalizeTurnRequest {
+        run_dir: &run_dir,
+        school: &school,
+        expected_seq: next_seq,
+        role: "operator",
+        agent: "operator",
+        speaker_launcher: "manual",
+        speaker_model: "manual",
+        candidate_path: &tmp_path,
+    };
+    let final_path = finalize_turn_file(&request, &config)?;
 
     // 8. Report
     eprintln!("Wrote force-end transcript: {}", final_path.display());

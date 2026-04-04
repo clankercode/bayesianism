@@ -1,0 +1,26 @@
+{
+  "shortcode": "bay-kkz-001",
+  "school": "bayesianism",
+  "verdict": "partial",
+  "verdict_description": "PARTIAL PASS with Genuine Unresolved Weaknesses",
+  "ended_at": "2026-04-04T06:10:00Z",
+  "final_turn": 22,
+  "agreed_by": ["Cassian", "Daphne"],
+  "achievements": [
+    "Non-trivial, internally consistent, immanent account of self-endorsement for agents within domain",
+    "Accuracy-dominance argument applies at meta-level without circularity (for agents with graded beliefs)",
+    "Framework is self-modeling and can represent uncertainty about itself",
+    "Honest engagement with rules and substantive concessions where warranted"
+  ],
+  "unresolved_weaknesses": [
+    {
+      "rule": "7.11",
+      "description": "Inexplicable Adoption: Framework cannot provide non-circular account of why uncommitted agents should adopt foundational commitments (graded belief, veritism)"
+    },
+    {
+      "rule": "7.12",
+      "description": "Limited Empirical Responsiveness: Core commitments (probability axioms, conditionalization) remain structurally stable and effectively immune from direct empirical refutation"
+    }
+  ],
+  "summary": "Bayesianism passes the self-application test for agents already within its domain—it can account for its own endorsement by its own standards for those agents. But it does not fully pass the test for uncommitted agents outside its domain. The framework's self-application is partial: successful within its domain of application, but unable to fully justify the domain boundaries themselves."
+}

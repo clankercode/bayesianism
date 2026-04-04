@@ -1,0 +1,24 @@
+# Run Config
+
+- Shortcode: hng-zzz-003
+- Short prefix: hng-zzz
+- School: hinge-epistemology
+- School abbreviation: hng
+- Started: 2026-04-04T05:50:08+11:00
+- First role: defender
+- Defender: Daphne
+- Defender launcher: opencode
+- Defender model: zai-coding-plan/glm-5-turbo
+- Challenger: Elias
+- Challenger launcher: opencode
+- Challenger model: zai-coding-plan/glm-5-turbo
+- Referee enabled: true
+- Referee: Fenella
+- Referee launcher: opencode
+- Referee model: zai-coding-plan/glm-5.1
+- Transcript pattern: <DDD>-epistgame-hinge-epistemology.md
+- Transcript is append-only: yes
+- Rewind requires acceptance: yes
+- End requires mutual agreement: yes
+- Temp directory: /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/hng-zzz-003/tmp
+- Notes: 

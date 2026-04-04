@@ -27,6 +27,8 @@ pub enum ToolError {
     Io(#[from] std::io::Error),
     #[error("Command failed: {0}")]
     CommandFailed(String),
+    #[error("Command timed out after {timeout_secs}s: {command}")]
+    CommandTimedOut { command: String, timeout_secs: u64 },
     #[error("Path not allowed: {0}")]
     PathNotAllowed(String),
 }
@@ -414,21 +416,27 @@ impl Tool for Bash {
 
         let timeout = std::time::Duration::from_secs(args.timeout_secs.unwrap_or(30));
 
-        let child = std::process::Command::new("bash")
-            .arg("-c")
+        let output = std::process::Command::new("timeout")
+            .arg("--signal=TERM")
+            .arg(format!("{}s", timeout.as_secs()))
+            .arg("bash")
+            .arg("-lc")
             .arg(&args.command)
             .current_dir(&cwd)
             .stdout(std::process::Stdio::piped())
             .stderr(std::process::Stdio::piped())
-            .spawn()
+            .output()
             .map_err(ToolError::Io)?;
-
-        let output = child.wait_with_output().map_err(ToolError::Io)?;
 
         let stdout = String::from_utf8_lossy(&output.stdout).into_owned();
         let stderr = String::from_utf8_lossy(&output.stderr).into_owned();
 
-        let _ = timeout; // TODO: implement actual timeout with tokio
+        if output.status.code() == Some(124) {
+            return Err(ToolError::CommandTimedOut {
+                command: cmd_short,
+                timeout_secs: timeout.as_secs(),
+            });
+        }
 
         Ok(BashOutput {
             exit_code: output.status.code().unwrap_or(-1),
@@ -540,5 +548,29 @@ PY"#
         let rt = tokio::runtime::Runtime::new().unwrap();
         let def = rt.block_on(bash.definition(String::new()));
         assert_eq!(def.name, "bash");
+    }
+
+    #[test]
+    fn bash_timeout_is_enforced() {
+        let bash = Bash {
+            default_cwd: std::env::current_dir().unwrap(),
+            stream: StreamWriter::new(None),
+        };
+        let rt = tokio::runtime::Runtime::new().unwrap();
+        let err = rt
+            .block_on(bash.call(BashArgs {
+                command: "sleep 2".to_string(),
+                cwd: None,
+                timeout_secs: Some(1),
+            }))
+            .unwrap_err();
+
+        assert!(matches!(
+            err,
+            ToolError::CommandTimedOut {
+                timeout_secs: 1,
+                ..
+            }
+        ));
     }
 }

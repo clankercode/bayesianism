@@ -1,0 +1,14 @@
+{
+  "shortcode": "cr-zzz-003",
+  "school": "critical-rationalism",
+  "status": "ended",
+  "winner_role": "challenger",
+  "winner_name": "Selene",
+  "loser_role": "defender",
+  "loser_name": "Rosalind",
+  "termination_reason": "referee-ruling: FAIL. Rule 7.11 (inexplicable adoption) decisive; Rule 7.8 (vacuity) independent; Rule 7.1 borderline. Genuine Rule 5 consistency acknowledged but insufficient.",
+  "final_turn": 19,
+  "referee_involved": true,
+  "referee_name": "Theron",
+  "recorded_at": "2026-04-04T07:20:11+11:00"
+}

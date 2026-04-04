@@ -22,7 +22,7 @@ Read these first:
 - [docs/](/home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/docs) — rules, school index, supporting docs
 - [paper/](/home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/paper) — paper draft materials
 - [runs/](/home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs) — live and completed dialogue runs
-- [tools/](/home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/tools) — helper tools such as the local SPA monitor
+- [tools/](/home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/tools) — helper tools including the `egt` CLI (with embedded web monitor) and legacy SPA viewer
 
 Important files under `runs/`:
 
@@ -205,13 +205,32 @@ Implementation note:
 
 ### 3. Monitor the run
 
-Human-readable monitoring options:
+**Recommended: embedded web monitor** (live WebSocket streaming):
 
-- [runs/INDEX.md](/home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/INDEX.md)
+```bash
+egt supervise runs/<shortcode>
+# Web monitor URL is printed to stderr and saved to logs/http.port
+```
+
+The supervisor automatically starts a web monitor on a random port. Open the printed URL in any browser. Features:
+
+- Live transcript timeline with role-colored turn cards
+- LLM streaming events (start/end) as they happen
+- Supervisor actions and health status
+- Log tailing per role
+- Auto-reconnect on supervisor restart
+
+Flags:
+
+- `--http-port <N>` — use a specific port instead of random
+- `--no-http` — disable the web monitor entirely
+- `EGT_HTTP_PORT` env var — set default port
+
+**Other monitoring options:**
+
+- [runs/INDEX.md](/home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/INDEX.md) — run table overview
 - the run-local `logs/` directory
-- the single-file SPA monitor at [tools/run-monitor.html](/home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/tools/run-monitor.html)
-
-The SPA viewer is best opened in a Chromium-based browser. Choose the `runs/` directory or the repo root, and it will poll for updates.
+- [tools/run-monitor.html](/home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/tools/run-monitor.html) — legacy standalone SPA (uses browser File System API, Chromium only)
 
 ### 4. Record results
 
@@ -249,7 +268,10 @@ Inside a run directory:
 - `RULES-SNAPSHOT.md` — copy of the rules at run creation time
 - `RESULT.json` — run result artifact
 - `tmp/` — run-local temp directory for atomic writes
-- `logs/` — launcher and participant logs
+- `logs/` — launcher and participant logs, plus:
+  - `http.port` — web monitor port (written by supervisor)
+  - `{role}.stream` — JSONL streaming events from the built-in harness
+  - `watchdog.log` — supervisor log
 - `defender/`, `challenger/`, `referee/` — private work areas
 
 Role directories contain:
@@ -301,12 +323,15 @@ The canonical school abbreviation comes from [epistemology-index.csv](/home/xert
 
 ## Monitoring and Debugging
 
-The main places to inspect when a run behaves oddly:
+**Web monitor** (preferred): When running `egt supervise`, the embedded web monitor shows transcript, logs, supervisor events, and streaming status in real time. Check the URL printed at startup or read `logs/http.port`.
+
+**Files to inspect** when a run behaves oddly:
 
 - run transcript files in the run root
-- `logs/defender.log`
-- `logs/challenger.log`
-- `logs/referee.log`
+- `logs/defender.log`, `logs/challenger.log`, `logs/referee.log`
+- `logs/watchdog.log` — supervisor log
+- `logs/{role}.stream` — JSONL streaming events from the built-in harness
+- `logs/http.port` — web monitor port (if supervisor is running)
 - `RUN-CONFIG.md`
 - `RESULT.json`
 

@@ -1,14 +1,17 @@
 {
   "shortcode": "coh-kkk-003",
   "school": "coherentism",
-  "status": "running",
-  "winner_role": null,
-  "winner_name": null,
-  "loser_role": null,
-  "loser_name": null,
-  "termination_reason": null,
-  "final_turn": null,
-  "referee_involved": true,
-  "referee_name": "Zinnia",
-  "recorded_at": null
+  "verdict": "PARTIAL PASS",
+  "ended_at": "2026-04-04T14:46:30+11:00",
+  "final_turn": 36,
+  "summary": "Coherentism successfully demonstrates uniform self-application satisfying the same-kind requirement (Rule 5). The theory accounts for its own endorsement through substantive explanatory integration with beliefs about reasoning, belief revision, and inquiry. However, the challenger maintains that the self-application does not provide independent traction for the coherence standard—the demonstration has epistemic force only if coherence is already granted. Coherentism denies this requirement as foundationalist, but this meta-epistemological disagreement remains unresolved.",
+  "strengths": [
+    "Uniform application of holistic standard to itself (no meta-only rescue)",
+    "Substantive explanatory connections (not vacuous self-endorsement)",
+    "Non-evasive defense that engages challenges directly"
+  ],
+  "weaknesses": [
+    "Question of independent traction for coherence standard remains disputed",
+    "Self-application assumes the authority of the standard it vindicates"
+  ]
 }

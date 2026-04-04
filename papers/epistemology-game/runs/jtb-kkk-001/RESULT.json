@@ -1,0 +1,14 @@
+{
+  "shortcode": "jtb-kkk-001",
+  "school": "justified-true-belief",
+  "status": "ended",
+  "winner_role": null,
+  "winner_name": null,
+  "loser_role": null,
+  "loser_name": null,
+  "termination_reason": "force-ended after Kimi run stalled with no live agents; recovered defender turn 29 from tmp before closing",
+  "final_turn": 30,
+  "referee_involved": true,
+  "referee_name": "Anselm",
+  "recorded_at": null
+}

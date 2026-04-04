@@ -1,0 +1,24 @@
+# Run Config
+
+- Shortcode: kf-zzz-004
+- Short prefix: kf-zzz
+- School: knowledge-first
+- School abbreviation: kf
+- Started: 2026-04-04T05:50:08+11:00
+- First role: defender
+- Defender: Peregrine
+- Defender launcher: opencode
+- Defender model: zai-coding-plan/glm-5-turbo
+- Challenger: Rhea
+- Challenger launcher: opencode
+- Challenger model: zai-coding-plan/glm-5-turbo
+- Referee enabled: true
+- Referee: Soren
+- Referee launcher: opencode
+- Referee model: zai-coding-plan/glm-5.1
+- Transcript pattern: <DDD>-epistgame-knowledge-first.md
+- Transcript is append-only: yes
+- Rewind requires acceptance: yes
+- End requires mutual agreement: yes
+- Temp directory: /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/kf-zzz-004/tmp
+- Notes: 

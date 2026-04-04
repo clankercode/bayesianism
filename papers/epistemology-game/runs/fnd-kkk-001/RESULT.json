@@ -1,13 +1,13 @@
 {
   "shortcode": "fnd-kkk-001",
   "school": "foundationalism",
-  "status": "running",
+  "status": "ended",
   "winner_role": null,
   "winner_name": null,
   "loser_role": null,
   "loser_name": null,
-  "termination_reason": null,
-  "final_turn": null,
+  "termination_reason": "force-ended after ~15.7h stalled with no semantic progress; superseded by step-driven egt migration",
+  "final_turn": 11,
   "referee_involved": true,
   "referee_name": "Nolan",
   "recorded_at": null

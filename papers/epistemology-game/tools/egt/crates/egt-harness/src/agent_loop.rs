@@ -1,8 +1,8 @@
 //! Core agent execution loop for the built-in harness.
 //!
-//! Reads existing transcripts and the launch prompt, builds a system prompt,
-//! runs a rig agent with tools, and writes the resulting transcript atomically.
-//! Records LLM request metadata (tokens, cache rates, latency) for analysis.
+//! Reads existing transcripts and the launch prompt, builds a single-turn
+//! harness prompt, runs a rig agent with tools, and writes a candidate turn.
+//! Records LLM request metadata (tokens, cache use, latency) for analysis.
 
 use anyhow::{bail, Context, Result};
 use chrono::Local;
@@ -38,12 +38,11 @@ pub struct TurnConfig {
     pub api_key: Option<String>,
     /// Maximum tool-call rounds before giving up.
     pub max_rounds: usize,
+    /// Error context from a previous failed attempt (frontmatter validation error).
+    pub error_context: Option<String>,
 }
 
 /// Append a JSONL streaming event to `{run_dir}/logs/{role}.stream`.
-///
-/// Each event is a single JSON line. Errors are logged to stderr but do not
-/// fail the turn — streaming events are best-effort telemetry.
 fn append_stream_event(run_dir: &Path, role: &str, event: &serde_json::Value) {
     let stream_path = run_dir.join("logs").join(format!("{}.stream", role));
     match std::fs::OpenOptions::new()
@@ -70,24 +69,62 @@ fn append_stream_event(run_dir: &Path, role: &str, event: &serde_json::Value) {
     }
 }
 
-/// Execute a single agent turn: read context, call LLM, write transcript.
-///
-/// Returns the path to the newly written transcript file.
-/// `extra_tools` can include MCP-bridged tools (web search, etc.).
+fn default_turn_type(role: &str, next_seq: u32) -> &'static str {
+    match role {
+        "referee" => "referee-ruling",
+        _ if next_seq == 1 => "opening",
+        "challenger" => "challenge",
+        _ => "reply",
+    }
+}
+
+fn default_next_role(role: &str, last_non_ref_role: Option<&str>) -> &'static str {
+    match role {
+        "defender" => "challenger",
+        "challenger" => "defender",
+        "referee" => match last_non_ref_role {
+            Some("defender") => "challenger",
+            Some("challenger") => "defender",
+            _ => "defender",
+        },
+        _ => "none",
+    }
+}
+
+fn default_active_line(role: &str, next_seq: u32) -> String {
+    format!("{}-turn-{:03}", role, next_seq)
+}
+
+fn build_system_prompt(launch_prompt: &str) -> String {
+    format!(
+        "EGT HARNESS SINGLE-TURN MODE\n\
+         - You are running inside the built-in epistemology-game harness.\n\
+         - This invocation is for exactly one turn only.\n\
+         - Ignore any instructions below that tell you to keep monitoring, wait for future turns, relaunch yourself, or continue until the whole game ends.\n\
+         - Do not call `egt wait-turn`, do not sleep, and do not manage future turns.\n\
+         - Write exactly one transcript candidate with `file_write`, then stop.\n\
+         - Keep the large prompt prefix stable: do not invent schema variants when the provided defaults already fit.\n\
+         - Never use ad hoc frontmatter values like `standard`, `move`, `normal`, `player`, `referee-opening`, or `referee-ack`.\n\
+         - The supervisor will validate, normalize, rename, and coordinate the next turn.\n\
+         \n\
+         ORIGINAL ROLE PROMPT\n\
+         --------------------\n\
+         {launch_prompt}"
+    )
+}
+
+/// Execute a single agent turn and return the written candidate path.
 pub async fn execute_turn(
     config: &TurnConfig,
     extra_tools: Vec<Box<dyn ToolDyn>>,
 ) -> Result<PathBuf> {
-    // 1. Set up provider
     let preset = ProviderPreset::from_str(&config.provider)?;
     let client = AnyClient::from_preset(&preset, config.api_key.as_deref())?;
 
-    // 2. Read existing transcripts to build context
     let turns = scan_turns(&config.run_dir, &config.school);
     let current_max_seq = turns.last().map(|(seq, _)| *seq).unwrap_or(0);
     let next_seq = current_max_seq + 1;
 
-    // 3. Set up metrics collector
     let logs_dir = config.run_dir.join("logs");
     std::fs::create_dir_all(&logs_dir).ok();
     let metrics_log = logs_dir.join(format!("{}-harness-metrics.jsonl", config.role));
@@ -98,16 +135,23 @@ pub async fn execute_turn(
         Some(&metrics_log),
     );
 
-    // 4. Read the launch prompt
     let prompt_path = config.run_dir.join(&config.role).join("LAUNCH-PROMPT.md");
-    let system_prompt = std::fs::read_to_string(&prompt_path)
+    let launch_prompt = std::fs::read_to_string(&prompt_path)
         .with_context(|| format!("Failed to read launch prompt: {}", prompt_path.display()))?;
+    let system_prompt = build_system_prompt(&launch_prompt);
 
-    // 5. Read all existing transcript content for chat history
     let mut chat_history: Vec<Message> = Vec::new();
+    let mut last_non_ref_role: Option<String> = None;
     for (_seq, path) in &turns {
         let content = std::fs::read_to_string(path)
             .with_context(|| format!("Failed to read transcript: {}", path.display()))?;
+        if let Ok(meta) = egt_core::transcript::parse_frontmatter(&content) {
+            if let Some(role) = meta.role {
+                if matches!(role.as_str(), "defender" | "challenger") {
+                    last_non_ref_role = Some(role);
+                }
+            }
+        }
         let msg_text = format!(
             "[Transcript file: {}]\n\n{}",
             path.file_name().unwrap_or_default().to_string_lossy(),
@@ -116,7 +160,6 @@ pub async fn execute_turn(
         chat_history.push(Message::from(msg_text.as_str()));
     }
 
-    // 6. Build tools
     let sandbox = Sandbox::for_run(&config.run_dir, &config.role);
     let mut tools: Vec<Box<dyn ToolDyn>> = vec![
         Box::new(FileRead {
@@ -138,37 +181,114 @@ pub async fn execute_turn(
     ];
     tools.extend(extra_tools);
 
-    // 7. Build the user prompt for this turn
     let filename = format!("{:03}-epistgame-{}.md", next_seq, config.school);
+    let candidate_path = config.run_dir.join("tmp").join("next_turn.md");
+    let replying_to = if current_max_seq > 0 {
+        current_max_seq.to_string()
+    } else {
+        "null".to_string()
+    };
+    let default_type = default_turn_type(&config.role, next_seq);
+    let default_next_role = default_next_role(&config.role, last_non_ref_role.as_deref());
+    let default_active_line = default_active_line(&config.role, next_seq);
+
     let user_prompt = format!(
         "You are the {role} in this epistemology game run (shortcode: {shortcode}, school: {school}).\n\
          \n\
          There are {num_turns} existing transcript turns. The next turn number is {next_seq}.\n\
          \n\
-         TASK: Write exactly ONE turn, then STOP. Do not wait for responses or call egt wait-turn.\n\
+         TASK: Write exactly ONE turn candidate, then STOP.\n\
          \n\
          Steps:\n\
-         1. Read existing transcripts in the run directory to understand the dialogue so far\n\
-         2. Compose your next turn as the {role}\n\
-         3. Write it as a properly formatted transcript file with YAML frontmatter\n\
-         4. Use file_write to write the transcript to: {run_dir}/tmp/next_turn.md\n\
-         5. Use bash to run: mv {run_dir}/tmp/next_turn.md {run_dir}/{filename}\n\
-         6. STOP immediately after the mv succeeds. Do not make any more tool calls.\n\
+         1. Read existing transcripts in the run directory to understand the dialogue so far.\n\
+         2. Compose the next turn as the {role}.\n\
+         3. Write a complete transcript candidate with YAML frontmatter to {candidate_path} using `file_write`.\n\
+         4. STOP immediately after `file_write` succeeds. Do not move the file. Do not make any more tool calls.\n\
          \n\
-         The transcript filename must be: {filename}\n\
+         The supervisor will validate and install the canonical final file as {filename}.\n\
          \n\
-         IMPORTANT: After writing and moving the file, respond with a brief confirmation and STOP. \
-         Do NOT call egt wait-turn or any other waiting command. The supervisor handles turn coordination.",
+         Use these exact defaults unless the dialogue state clearly requires a different valid value:\n\
+         ```yaml\n\
+         ---\n\
+         shortcode: {shortcode}\n\
+         turn: {next_seq}\n\
+         timestamp: \"CURRENT_LOCAL_RFC3339\"\n\
+         role: {role}\n\
+         agent: YourAgentName\n\
+         speaker_launcher: builtin\n\
+         speaker_model: {model}\n\
+         school: {school}\n\
+         type: {default_type}\n\
+         replying_to: {replying_to}\n\
+         active_line: {default_active_line}\n\
+         control: agents\n\
+         next_role: {default_next_role}\n\
+         next_speaker: null\n\
+         referee_requested: false\n\
+         dispute_status: none\n\
+         result_status: running\n\
+         ---\n\
+         ```\n\
+         \n\
+         ═══ HARD CONSTRAINTS — invalid values cause rejection and retry ═══\n\
+         \n\
+         type: ONLY one of: opening | challenge | reply | defense | call-referee | referee-ruling | return-control | propose-rewind | accept-rewind | reject-rewind | propose-end | accept-end | force-end.\n\
+           FORBIDDEN: standard, move, normal, referee-opening, referee-ack.\n\
+         \n\
+         control: ONLY one of: agents | referee | none.\n\
+           FORBIDDEN: player, standard, auto, normal, defender, challenger, false.\n\
+           Use \"agents\" for normal dialogue, \"referee\" when referee has control, \"none\" when game ends.\n\
+         \n\
+         dispute_status: ONLY one of: none | pending-referee | under-referee-review | resolved.\n\
+           FORBIDDEN: null, active, live, open, \"\" (empty string).\n\
+           Use \"none\" when there is no active dispute.\n\
+         \n\
+         result_status: ONLY one of: running | disputed | ended | recorded.\n\
+           FORBIDDEN: null, undecided, ongoing, pending, in-progress, \"\" (empty string).\n\
+           Use \"running\" while the game is in progress.\n\
+         \n\
+         next_role: ONLY one of: defender | challenger | referee | none.\n\
+         \n\
+         role: ONLY one of: defender | challenger | referee | operator.\n\
+         \n\
+         active_line: A short descriptive text phrase, e.g. \"root\", \"Opening defense of Bayesianism\", \"Responding to circularity charge\".\n\
+           FORBIDDEN: numbers (1, 2, 1.1), null, \"\" (empty string). Must be a descriptive string.\n\
+         \n\
+         replying_to: An integer (the turn number) or null. FORBIDDEN: \"\" (empty string). Use null for the first turn.\n\
+         \n\
+         referee_requested: YAML boolean true or false. Not a quoted string.\n\
+         \n\
+         Additional:\n\
+         - Use the field name `turn`, never `turn_number`.\n\
+         - Do not call `egt wait-turn` or any other waiting command.\n\
+         \n\
+         IMPORTANT: After writing the candidate file, respond with a brief confirmation and STOP.\
+         {error_context}",
         role = config.role,
         shortcode = config.shortcode,
         school = config.school,
         num_turns = turns.len(),
         next_seq = next_seq,
-        run_dir = config.run_dir.display(),
+        candidate_path = candidate_path.display(),
         filename = filename,
+        model = config.model,
+        default_type = default_type,
+        replying_to = replying_to,
+        default_active_line = default_active_line,
+        default_next_role = default_next_role,
+        error_context = config
+            .error_context
+            .as_ref()
+            .map(|e| {
+                format!(
+                    "\n\nPREVIOUS ATTEMPT FAILED — you must fix this error:\n{}\n\
+                     Please rewrite the transcript file with corrected frontmatter.",
+                    e
+                )
+            })
+            .unwrap_or_default(),
     );
 
-    // 8. Run the agent with timing
     eprintln!(
         "egt harness: running {} turn {} with {} / {}",
         config.role, next_seq, config.provider, config.model
@@ -181,6 +301,9 @@ pub async fn execute_turn(
             "type": "turn.stream.start",
             "role": config.role,
             "seq": next_seq,
+            "agent_name": config.role,
+            "provider": config.provider,
+            "model": config.model,
             "timestamp": Local::now().to_rfc3339(),
         }),
     );
@@ -193,11 +316,11 @@ pub async fn execute_turn(
             tools,
             &user_prompt,
             chat_history,
+            config.max_rounds,
         )
         .await?;
     let duration = start.elapsed();
 
-    // 9. Record metrics
     metrics.record_usage(&chat_response.usage, duration, vec![]);
     metrics.print_summary();
 
@@ -217,33 +340,41 @@ pub async fn execute_turn(
         &response[..response.len().min(200)]
     );
 
-    // 10. Verify the transcript was written
-    let expected_path = config.run_dir.join(&filename);
+    if candidate_path.exists() {
+        eprintln!(
+            "egt harness: candidate turn {} written successfully to {}",
+            next_seq,
+            candidate_path.display()
+        );
+        return Ok(candidate_path);
+    }
 
+    let expected_path = config.run_dir.join(&filename);
     if expected_path.exists() {
         eprintln!(
-            "egt harness: turn {} written successfully to {}",
+            "egt harness: turn {} written directly to {}",
             next_seq,
             expected_path.display()
         );
-        Ok(expected_path)
-    } else {
-        let new_turns = scan_turns(&config.run_dir, &config.school);
-        if let Some((new_seq, new_path)) = new_turns.last() {
-            if *new_seq > current_max_seq {
-                eprintln!(
-                    "egt harness: turn {} written to {} (different name than expected)",
-                    new_seq,
-                    new_path.display()
-                );
-                return Ok(new_path.clone());
-            }
-        }
-        bail!(
-            "Agent completed but no new transcript file was written. \
-             Expected: {}. Agent response: {}",
-            expected_path.display(),
-            &response[..response.len().min(500)]
-        )
+        return Ok(expected_path);
     }
+
+    let new_turns = scan_turns(&config.run_dir, &config.school);
+    if let Some((new_seq, new_path)) = new_turns.last() {
+        if *new_seq > current_max_seq {
+            eprintln!(
+                "egt harness: turn {} written to {} (different name than expected)",
+                new_seq,
+                new_path.display()
+            );
+            return Ok(new_path.clone());
+        }
+    }
+
+    bail!(
+        "Agent completed but no transcript candidate was written. \
+         Expected candidate: {}. Agent response: {}",
+        candidate_path.display(),
+        &response[..response.len().min(500)]
+    )
 }

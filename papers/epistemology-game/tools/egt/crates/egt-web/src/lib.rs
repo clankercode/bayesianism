@@ -174,6 +174,17 @@ impl AppState {
                                     let seq = event.get("seq").and_then(|v| v.as_u64()).unwrap_or(0);
                                     format!("[turn {}] generation complete", seq)
                                 }
+                                "turn.validation.ok" => {
+                                    let seq = event.get("seq").and_then(|v| v.as_u64()).unwrap_or(0);
+                                    let path = event.get("path").and_then(|v| v.as_str()).unwrap_or("?");
+                                    format!("[turn {}] validated {}", seq, path.rsplit('/').next().unwrap_or(path))
+                                }
+                                "turn.validation.failed" => {
+                                    let seq = event.get("seq").and_then(|v| v.as_u64()).unwrap_or(0);
+                                    let attempt = event.get("attempt").and_then(|v| v.as_u64()).unwrap_or(0);
+                                    let err = event.get("error").and_then(|v| v.as_str()).unwrap_or("validation failed");
+                                    format!("[turn {}] validation failed on attempt {}: {}", seq, attempt, err)
+                                }
                                 "tool.file_read" => {
                                     let p = event.get("path").and_then(|v| v.as_str()).unwrap_or("?");
                                     let bytes = event.get("bytes").and_then(|v| v.as_u64()).unwrap_or(0);
@@ -185,6 +196,12 @@ impl AppState {
                                     let bytes = event.get("bytes").and_then(|v| v.as_u64()).unwrap_or(0);
                                     let short_path = p.rsplit('/').next().unwrap_or(p);
                                     format!("write {} ({} bytes)", short_path, bytes)
+                                }
+                                "tool.file_append" => {
+                                    let p = event.get("path").and_then(|v| v.as_str()).unwrap_or("?");
+                                    let bytes = event.get("bytes").and_then(|v| v.as_u64()).unwrap_or(0);
+                                    let short_path = p.rsplit('/').next().unwrap_or(p);
+                                    format!("append {} ({} bytes)", short_path, bytes)
                                 }
                                 "tool.bash" => {
                                     let cmd = event.get("command").and_then(|v| v.as_str()).unwrap_or("?");

@@ -1,0 +1,14 @@
+{
+  "shortcode": "sm-kkk-001",
+  "school": "socratic-method",
+  "status": "ended",
+  "winner_role": "defender",
+  "winner_name": "Socrates",
+  "loser_role": "challenger",
+  "loser_name": "Protagoras",
+  "termination_reason": "mutual_agreement",
+  "final_turn": 19,
+  "referee_involved": true,
+  "referee_name": "Brynn",
+  "recorded_at": "2026-04-04T05:51:26+11:00"
+}

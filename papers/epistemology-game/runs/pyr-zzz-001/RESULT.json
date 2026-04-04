@@ -1,14 +1,14 @@
 {
   "shortcode": "pyr-zzz-001",
   "school": "pyrrhonian-skepticism",
-  "status": "running",
-  "winner_role": null,
-  "winner_name": null,
-  "loser_role": null,
-  "loser_name": null,
-  "termination_reason": null,
-  "final_turn": null,
+  "status": "recorded",
+  "winner_role": "challenger",
+  "winner_name": "Talia",
+  "loser_role": "defender",
+  "loser_name": "Soren",
+  "termination_reason": "mutual-agreement: PS fails licensing demand at Rules 2 and 4A",
+  "final_turn": 15,
   "referee_involved": true,
   "referee_name": "Una",
-  "recorded_at": null
+  "recorded_at": "2026-04-04T05:42:19+11:00"
 }

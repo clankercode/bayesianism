@@ -1,0 +1,24 @@
+# Run Config
+
+- Shortcode: obj-zzz-004
+- Short prefix: obj-zzz
+- School: objectivism
+- School abbreviation: obj
+- Started: 2026-04-04T05:50:08+11:00
+- First role: defender
+- Defender: Octavia
+- Defender launcher: opencode
+- Defender model: zai-coding-plan/glm-5-turbo
+- Challenger: Phineas
+- Challenger launcher: opencode
+- Challenger model: zai-coding-plan/glm-5-turbo
+- Referee enabled: true
+- Referee: Quintus
+- Referee launcher: opencode
+- Referee model: zai-coding-plan/glm-5.1
+- Transcript pattern: <DDD>-epistgame-objectivism.md
+- Transcript is append-only: yes
+- Rewind requires acceptance: yes
+- End requires mutual agreement: yes
+- Temp directory: /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/obj-zzz-004/tmp
+- Notes: 

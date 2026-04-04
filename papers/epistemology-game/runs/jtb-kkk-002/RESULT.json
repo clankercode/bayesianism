@@ -1,0 +1,14 @@
+{
+  "shortcode": "jtb-kkk-002",
+  "school": "justified-true-belief",
+  "status": "running",
+  "winner_role": null,
+  "winner_name": null,
+  "loser_role": null,
+  "loser_name": null,
+  "termination_reason": null,
+  "final_turn": null,
+  "referee_involved": true,
+  "referee_name": "Gregor",
+  "recorded_at": null
+}

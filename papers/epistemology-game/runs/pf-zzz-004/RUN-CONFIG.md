@@ -1,0 +1,24 @@
+# Run Config
+
+- Shortcode: pf-zzz-004
+- Short prefix: pf-zzz
+- School: proper-functionalism
+- School abbreviation: pf
+- Started: 2026-04-04T05:50:08+11:00
+- First role: defender
+- Defender: Zephyr
+- Defender launcher: opencode
+- Defender model: zai-coding-plan/glm-5-turbo
+- Challenger: Alaric
+- Challenger launcher: opencode
+- Challenger model: zai-coding-plan/glm-5-turbo
+- Referee enabled: true
+- Referee: Beatrix
+- Referee launcher: opencode
+- Referee model: zai-coding-plan/glm-5.1
+- Transcript pattern: <DDD>-epistgame-proper-functionalism.md
+- Transcript is append-only: yes
+- Rewind requires acceptance: yes
+- End requires mutual agreement: yes
+- Temp directory: /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/pf-zzz-004/tmp
+- Notes: 

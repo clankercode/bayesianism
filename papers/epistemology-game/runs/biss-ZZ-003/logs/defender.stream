@@ -1,0 +1,112 @@
+{"role":"defender","seq":1,"timestamp":"2026-04-04T18:59:03.893807168+11:00","type":"turn.stream.start"}
+{"bytes":720,"path":"runs/biss-ZZ-003/RUN-CONFIG.md","ts":"2026-04-04T18:59:09.641108560+11:00","type":"tool.file_read"}
+{"bytes":19281,"path":"runs/biss-ZZ-003/RULES-SNAPSHOT.md","ts":"2026-04-04T18:59:09.642749113+11:00","type":"tool.file_read"}
+{"bytes":5480,"path":"runs/biss-ZZ-003/defender/LAUNCH-PROMPT.md","ts":"2026-04-04T18:59:09.646439129+11:00","type":"tool.file_read"}
+{"bytes":15,"path":"runs/biss-ZZ-003/defender/kb.md","ts":"2026-04-04T18:59:09.648816117+11:00","type":"tool.file_read"}
+{"bytes":20,"path":"runs/biss-ZZ-003/defender/sources.md","ts":"2026-04-04T18:59:09.649372625+11:00","type":"tool.file_read"}
+{"bytes":2483,"path":"runs/biss-ZZ-003/tmp/next_turn.md","ts":"2026-04-04T18:59:26.339532156+11:00","type":"tool.file_write"}
+{"command":"mv /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/biss-ZZ-003/tmp/next_turn.md /home/xertro...","ts":"2026-04-04T18:59:28.647991922+11:00","type":"tool.bash"}
+{"seq":1,"timestamp":"2026-04-04T18:59:31.386335488+11:00","type":"turn.stream.end"}
+{"role":"defender","seq":1,"timestamp":"2026-04-04T18:59:31.439062924+11:00","type":"turn.stream.start"}
+{"bytes":720,"path":"runs/biss-ZZ-003/RUN-CONFIG.md","ts":"2026-04-04T18:59:36.514839415+11:00","type":"tool.file_read"}
+{"bytes":19281,"path":"runs/biss-ZZ-003/RULES-SNAPSHOT.md","ts":"2026-04-04T18:59:36.515258140+11:00","type":"tool.file_read"}
+{"bytes":5480,"path":"runs/biss-ZZ-003/defender/LAUNCH-PROMPT.md","ts":"2026-04-04T18:59:36.517367066+11:00","type":"tool.file_read"}
+{"bytes":15,"path":"runs/biss-ZZ-003/defender/kb.md","ts":"2026-04-04T18:59:36.518227622+11:00","type":"tool.file_read"}
+{"bytes":20,"path":"runs/biss-ZZ-003/defender/sources.md","ts":"2026-04-04T18:59:36.518553292+11:00","type":"tool.file_read"}
+{"bytes":2483,"path":"runs/biss-ZZ-003/invalid/20260404T185931386-001-epistgame-because-i-said-so.md","ts":"2026-04-04T18:59:39.189583138+11:00","type":"tool.file_read"}
+{"bytes":2487,"path":"runs/biss-ZZ-003/tmp/next_turn.md","ts":"2026-04-04T18:59:50.428764389+11:00","type":"tool.file_write"}
+{"command":"mv /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/biss-ZZ-003/tmp/next_turn.md /home/xertro...","ts":"2026-04-04T18:59:53.029254014+11:00","type":"tool.bash"}
+{"seq":1,"timestamp":"2026-04-04T18:59:55.681177157+11:00","type":"turn.stream.end"}
+{"role":"defender","seq":1,"timestamp":"2026-04-04T18:59:55.756114169+11:00","type":"turn.stream.start"}
+{"bytes":720,"path":"runs/biss-ZZ-003/RUN-CONFIG.md","ts":"2026-04-04T19:00:13.149139321+11:00","type":"tool.file_read"}
+{"bytes":19281,"path":"runs/biss-ZZ-003/RULES-SNAPSHOT.md","ts":"2026-04-04T19:00:13.149666514+11:00","type":"tool.file_read"}
+{"bytes":5480,"path":"runs/biss-ZZ-003/defender/LAUNCH-PROMPT.md","ts":"2026-04-04T19:00:13.151541948+11:00","type":"tool.file_read"}
+{"bytes":15,"path":"runs/biss-ZZ-003/defender/kb.md","ts":"2026-04-04T19:00:13.152105599+11:00","type":"tool.file_read"}
+{"bytes":20,"path":"runs/biss-ZZ-003/defender/sources.md","ts":"2026-04-04T19:00:13.152406672+11:00","type":"tool.file_read"}
+{"command":"cat /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/turn.schema.json","ts":"2026-04-04T19:00:19.301850629+11:00","type":"tool.bash"}
+{"command":"ls /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/biss-ZZ-003/invalid/ 2>/dev/null","ts":"2026-04-04T19:00:19.304746744+11:00","type":"tool.bash"}
+{"bytes":2268,"path":"runs/biss-ZZ-003/tmp/next_turn.md","ts":"2026-04-04T19:00:41.382826624+11:00","type":"tool.file_write"}
+{"command":"mv /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/biss-ZZ-003/tmp/next_turn.md /home/xertro...","ts":"2026-04-04T19:00:44.443207817+11:00","type":"tool.bash"}
+{"seq":1,"timestamp":"2026-04-04T19:00:47.367911289+11:00","type":"turn.stream.end"}
+{"role":"defender","seq":1,"timestamp":"2026-04-04T19:01:17.456660748+11:00","type":"turn.stream.start"}
+{"bytes":720,"path":"runs/biss-ZZ-003/RUN-CONFIG.md","ts":"2026-04-04T19:02:02.701326599+11:00","type":"tool.file_read"}
+{"bytes":19281,"path":"runs/biss-ZZ-003/RULES-SNAPSHOT.md","ts":"2026-04-04T19:02:02.701876162+11:00","type":"tool.file_read"}
+{"bytes":5480,"path":"runs/biss-ZZ-003/defender/LAUNCH-PROMPT.md","ts":"2026-04-04T19:02:02.704498400+11:00","type":"tool.file_read"}
+{"bytes":15,"path":"runs/biss-ZZ-003/defender/kb.md","ts":"2026-04-04T19:02:02.705407025+11:00","type":"tool.file_read"}
+{"bytes":20,"path":"runs/biss-ZZ-003/defender/sources.md","ts":"2026-04-04T19:02:02.705737217+11:00","type":"tool.file_read"}
+{"bytes":2742,"path":"runs/biss-ZZ-003/tmp/next_turn.md","ts":"2026-04-04T19:02:27.247583802+11:00","type":"tool.file_write"}
+{"command":"mv /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/biss-ZZ-003/tmp/next_turn.md /home/xertro...","ts":"2026-04-04T19:02:29.983700729+11:00","type":"tool.bash"}
+{"seq":1,"timestamp":"2026-04-04T19:02:33.185508033+11:00","type":"turn.stream.end"}
+{"role":"defender","seq":1,"timestamp":"2026-04-04T19:02:33.302496690+11:00","type":"turn.stream.start"}
+{"bytes":720,"path":"runs/biss-ZZ-003/RUN-CONFIG.md","ts":"2026-04-04T19:02:39.219736757+11:00","type":"tool.file_read"}
+{"bytes":19281,"path":"runs/biss-ZZ-003/RULES-SNAPSHOT.md","ts":"2026-04-04T19:02:39.220180568+11:00","type":"tool.file_read"}
+{"bytes":5480,"path":"runs/biss-ZZ-003/defender/LAUNCH-PROMPT.md","ts":"2026-04-04T19:02:39.222294331+11:00","type":"tool.file_read"}
+{"bytes":15,"path":"runs/biss-ZZ-003/defender/kb.md","ts":"2026-04-04T19:02:39.222890402+11:00","type":"tool.file_read"}
+{"bytes":20,"path":"runs/biss-ZZ-003/defender/sources.md","ts":"2026-04-04T19:02:39.223149774+11:00","type":"tool.file_read"}
+{"bytes":2742,"path":"runs/biss-ZZ-003/invalid/20260404T190233186-001-epistgame-because-i-said-so.md","ts":"2026-04-04T19:02:42.169917171+11:00","type":"tool.file_read"}
+{"command":"ls /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/biss-ZZ-003/[0-9]*.md 2>/dev/null || echo...","ts":"2026-04-04T19:02:45.643093937+11:00","type":"tool.bash"}
+{"role":"defender","seq":1,"timestamp":"2026-04-04T19:03:10.458278389+11:00","type":"turn.stream.start"}
+{"bytes":720,"path":"runs/biss-ZZ-003/RUN-CONFIG.md","ts":"2026-04-04T19:03:16.791297165+11:00","type":"tool.file_read"}
+{"bytes":19281,"path":"runs/biss-ZZ-003/RULES-SNAPSHOT.md","ts":"2026-04-04T19:03:16.791711039+11:00","type":"tool.file_read"}
+{"bytes":5480,"path":"runs/biss-ZZ-003/defender/LAUNCH-PROMPT.md","ts":"2026-04-04T19:03:16.793533525+11:00","type":"tool.file_read"}
+{"bytes":15,"path":"runs/biss-ZZ-003/defender/kb.md","ts":"2026-04-04T19:03:16.794188391+11:00","type":"tool.file_read"}
+{"bytes":20,"path":"runs/biss-ZZ-003/defender/sources.md","ts":"2026-04-04T19:03:16.794587204+11:00","type":"tool.file_read"}
+{"bytes":2577,"path":"runs/biss-ZZ-003/tmp/next_turn.md","ts":"2026-04-04T19:03:40.643893248+11:00","type":"tool.file_write"}
+{"command":"mv /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/biss-ZZ-003/tmp/next_turn.md /home/xertro...","ts":"2026-04-04T19:03:43.643384963+11:00","type":"tool.bash"}
+{"seq":1,"timestamp":"2026-04-04T19:03:48.472423512+11:00","type":"turn.stream.end"}
+{"role":"defender","seq":1,"timestamp":"2026-04-04T19:03:48.538741789+11:00","type":"turn.stream.start"}
+{"bytes":720,"path":"runs/biss-ZZ-003/RUN-CONFIG.md","ts":"2026-04-04T19:03:53.527202769+11:00","type":"tool.file_read"}
+{"bytes":19281,"path":"runs/biss-ZZ-003/RULES-SNAPSHOT.md","ts":"2026-04-04T19:03:53.527559893+11:00","type":"tool.file_read"}
+{"bytes":5480,"path":"runs/biss-ZZ-003/defender/LAUNCH-PROMPT.md","ts":"2026-04-04T19:03:53.529337024+11:00","type":"tool.file_read"}
+{"bytes":15,"path":"runs/biss-ZZ-003/defender/kb.md","ts":"2026-04-04T19:03:53.530033508+11:00","type":"tool.file_read"}
+{"bytes":20,"path":"runs/biss-ZZ-003/defender/sources.md","ts":"2026-04-04T19:03:53.530344740+11:00","type":"tool.file_read"}
+{"bytes":2577,"path":"runs/biss-ZZ-003/invalid/20260404T190348472-001-epistgame-because-i-said-so.md","ts":"2026-04-04T19:03:56.251726322+11:00","type":"tool.file_read"}
+{"bytes":2570,"path":"runs/biss-ZZ-003/tmp/next_turn.md","ts":"2026-04-04T19:04:11.734571612+11:00","type":"tool.file_write"}
+{"command":"mv /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/biss-ZZ-003/tmp/next_turn.md /home/xertro...","ts":"2026-04-04T19:04:14.349865830+11:00","type":"tool.bash"}
+{"seq":1,"timestamp":"2026-04-04T19:04:18.373052129+11:00","type":"turn.stream.end"}
+{"role":"defender","seq":1,"timestamp":"2026-04-04T19:04:18.439336043+11:00","type":"turn.stream.start"}
+{"bytes":720,"path":"runs/biss-ZZ-003/RUN-CONFIG.md","ts":"2026-04-04T19:04:24.623630834+11:00","type":"tool.file_read"}
+{"bytes":19281,"path":"runs/biss-ZZ-003/RULES-SNAPSHOT.md","ts":"2026-04-04T19:04:24.624025875+11:00","type":"tool.file_read"}
+{"bytes":5480,"path":"runs/biss-ZZ-003/defender/LAUNCH-PROMPT.md","ts":"2026-04-04T19:04:24.625573304+11:00","type":"tool.file_read"}
+{"bytes":15,"path":"runs/biss-ZZ-003/defender/kb.md","ts":"2026-04-04T19:04:24.626306468+11:00","type":"tool.file_read"}
+{"bytes":20,"path":"runs/biss-ZZ-003/defender/sources.md","ts":"2026-04-04T19:04:24.626601581+11:00","type":"tool.file_read"}
+{"bytes":2570,"path":"runs/biss-ZZ-003/invalid/20260404T190418373-001-epistgame-because-i-said-so.md","ts":"2026-04-04T19:04:28.083339419+11:00","type":"tool.file_read"}
+{"bytes":2566,"path":"runs/biss-ZZ-003/tmp/next_turn.md","ts":"2026-04-04T19:04:42.003409439+11:00","type":"tool.file_write"}
+{"command":"mv /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/biss-ZZ-003/tmp/next_turn.md /home/xertro...","ts":"2026-04-04T19:04:44.633018011+11:00","type":"tool.bash"}
+{"seq":1,"timestamp":"2026-04-04T19:04:50.796433877+11:00","type":"turn.stream.end"}
+{"role":"defender","seq":1,"timestamp":"2026-04-04T19:05:20.857369967+11:00","type":"turn.stream.start"}
+{"bytes":720,"path":"runs/biss-ZZ-003/RUN-CONFIG.md","ts":"2026-04-04T19:05:26.031420357+11:00","type":"tool.file_read"}
+{"bytes":19281,"path":"runs/biss-ZZ-003/RULES-SNAPSHOT.md","ts":"2026-04-04T19:05:26.031827652+11:00","type":"tool.file_read"}
+{"bytes":5480,"path":"runs/biss-ZZ-003/defender/LAUNCH-PROMPT.md","ts":"2026-04-04T19:05:26.033204259+11:00","type":"tool.file_read"}
+{"bytes":15,"path":"runs/biss-ZZ-003/defender/kb.md","ts":"2026-04-04T19:05:26.033802142+11:00","type":"tool.file_read"}
+{"bytes":20,"path":"runs/biss-ZZ-003/defender/sources.md","ts":"2026-04-04T19:05:26.034043014+11:00","type":"tool.file_read"}
+{"command":"cat /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/turn.schema.json","ts":"2026-04-04T19:05:31.440886487+11:00","type":"tool.bash"}
+{"bytes":2150,"path":"runs/biss-ZZ-003/tmp/next_turn.md","ts":"2026-04-04T19:05:44.868625228+11:00","type":"tool.file_write"}
+{"command":"mv /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/biss-ZZ-003/tmp/next_turn.md /home/xertro...","ts":"2026-04-04T19:05:48.123891515+11:00","type":"tool.bash"}
+{"seq":1,"timestamp":"2026-04-04T19:05:51.037565565+11:00","type":"turn.stream.end"}
+{"role":"defender","seq":3,"timestamp":"2026-04-04T19:06:16.892001822+11:00","type":"turn.stream.start"}
+{"bytes":19281,"path":"runs/biss-ZZ-003/RULES-SNAPSHOT.md","ts":"2026-04-04T19:06:19.996234979+11:00","type":"tool.file_read"}
+{"bytes":15,"path":"runs/biss-ZZ-003/defender/kb.md","ts":"2026-04-04T19:06:19.997646030+11:00","type":"tool.file_read"}
+{"bytes":20,"path":"runs/biss-ZZ-003/defender/sources.md","ts":"2026-04-04T19:06:22.795343363+11:00","type":"tool.file_read"}
+{"bytes":5480,"path":"runs/biss-ZZ-003/defender/LAUNCH-PROMPT.md","ts":"2026-04-04T19:06:22.795742098+11:00","type":"tool.file_read"}
+{"bytes":4897,"path":"runs/biss-ZZ-003/tmp/next_turn.md","ts":"2026-04-04T19:06:46.506354194+11:00","type":"tool.file_write"}
+{"command":"mv /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/biss-ZZ-003/tmp/next_turn.md /home/xertro...","ts":"2026-04-04T19:06:49.405399441+11:00","type":"tool.bash"}
+{"seq":3,"timestamp":"2026-04-04T19:06:54.395281154+11:00","type":"turn.stream.end"}
+{"role":"defender","seq":5,"timestamp":"2026-04-04T19:07:22.963782188+11:00","type":"turn.stream.start"}
+{"bytes":19281,"path":"runs/biss-ZZ-003/RULES-SNAPSHOT.md","ts":"2026-04-04T19:07:27.368612615+11:00","type":"tool.file_read"}
+{"bytes":720,"path":"runs/biss-ZZ-003/RUN-CONFIG.md","ts":"2026-04-04T19:07:27.370529344+11:00","type":"tool.file_read"}
+{"bytes":15,"path":"runs/biss-ZZ-003/defender/kb.md","ts":"2026-04-04T19:07:27.370889603+11:00","type":"tool.file_read"}
+{"bytes":5480,"path":"runs/biss-ZZ-003/defender/LAUNCH-PROMPT.md","ts":"2026-04-04T19:07:27.371199362+11:00","type":"tool.file_read"}
+{"bytes":7685,"path":"runs/biss-ZZ-003/tmp/next_turn.md","ts":"2026-04-04T19:07:54.088137467+11:00","type":"tool.file_write"}
+{"command":"mv /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/biss-ZZ-003/tmp/next_turn.md /home/xertro...","ts":"2026-04-04T19:07:57.299140680+11:00","type":"tool.bash"}
+{"seq":5,"timestamp":"2026-04-04T19:08:02.137340739+11:00","type":"turn.stream.end"}
+{"role":"defender","seq":7,"timestamp":"2026-04-04T19:08:54.777934904+11:00","type":"turn.stream.start"}
+{"bytes":720,"path":"runs/biss-ZZ-003/RUN-CONFIG.md","ts":"2026-04-04T19:08:59.884400237+11:00","type":"tool.file_read"}
+{"bytes":19281,"path":"runs/biss-ZZ-003/RULES-SNAPSHOT.md","ts":"2026-04-04T19:08:59.884878609+11:00","type":"tool.file_read"}
+{"bytes":5480,"path":"runs/biss-ZZ-003/defender/LAUNCH-PROMPT.md","ts":"2026-04-04T19:08:59.887179939+11:00","type":"tool.file_read"}
+{"bytes":15,"path":"runs/biss-ZZ-003/defender/kb.md","ts":"2026-04-04T19:08:59.888047575+11:00","type":"tool.file_read"}
+{"bytes":20,"path":"runs/biss-ZZ-003/defender/sources.md","ts":"2026-04-04T19:08:59.888404343+11:00","type":"tool.file_read"}
+{"bytes":4749,"path":"runs/biss-ZZ-003/tmp/next_turn.md","ts":"2026-04-04T19:09:35.536270237+11:00","type":"tool.file_write"}
+{"bytes":4969,"path":"runs/biss-ZZ-003/tmp/next_turn.md","ts":"2026-04-04T19:09:47.889511701+11:00","type":"tool.file_write"}
+{"command":"mv /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/biss-ZZ-003/tmp/next_turn.md /home/xertro...","ts":"2026-04-04T19:09:50.684849798+11:00","type":"tool.bash"}
+{"seq":7,"timestamp":"2026-04-04T19:09:53.857367227+11:00","type":"turn.stream.end"}

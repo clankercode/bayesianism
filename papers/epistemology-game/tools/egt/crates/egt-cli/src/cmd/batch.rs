@@ -46,6 +46,21 @@ pub fn run(args: &BatchArgs) -> Result<()> {
     if args.count == 0 {
         bail!("--count must be at least 1");
     }
+    if args.provider.starts_with("builtin") {
+        bail!(
+            "`egt batch` does not support builtin launchers yet. Use `egt create` plus `egt supervise`."
+        );
+    }
+    if args
+        .referee_provider
+        .as_deref()
+        .map(|provider| provider.starts_with("builtin"))
+        .unwrap_or(false)
+    {
+        bail!(
+            "`egt batch` does not support builtin referee launchers yet. Use `egt create` plus `egt supervise`."
+        );
+    }
 
     let self_bin = std::env::current_exe().context("cannot determine own binary path")?;
 

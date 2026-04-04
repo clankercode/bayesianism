@@ -1,0 +1,1 @@
+{"timestamp":"2026-04-04T18:56:36.822434912+11:00","provider":"zai-anthropic","model":"glm-5-turbo","turn":2,"call_index":0,"input_tokens":12291,"output_tokens":2012,"total_tokens":54259,"cached_input_tokens":39956,"cache_creation_input_tokens":0,"duration_ms":37459,"tool_calls":[]}

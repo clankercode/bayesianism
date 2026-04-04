@@ -1,0 +1,24 @@
+# Run Config
+
+- Shortcode: biss-kkz-001
+- Short prefix: biss-kkz
+- School: because-i-said-so
+- School abbreviation: biss
+- Started: 2026-04-04T15:13:20+11:00
+- First role: defender
+- Defender: Verity
+- Defender launcher: kimi
+- Defender model: kimi
+- Challenger: Wilfred
+- Challenger launcher: kimi
+- Challenger model: kimi
+- Referee enabled: true
+- Referee: Xenia
+- Referee launcher: opencode
+- Referee model: zai-coding-plan/glm-5.1
+- Transcript pattern: <DDD>-epistgame-because-i-said-so.md
+- Transcript is append-only: yes
+- Rewind requires acceptance: yes
+- End requires mutual agreement: yes
+- Temp directory: /home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/runs/biss-kkz-001/tmp
+- Notes: e2e test of egt tooling
