@@ -146,6 +146,23 @@ def render_mermaid(
         if edge.get("type", "") == "direct-reply":
             sources_of_replies.add(edge.get("source", ""))
 
+    # Detect label collisions and disambiguate
+    label_counts: dict[str, list[dict[str, str]]] = {}
+    for node in nodes:
+        label = short_label(node)
+        label_counts.setdefault(label, []).append(node)
+
+    def unique_label(node: dict[str, str]) -> str:
+        base = short_label(node)
+        if len(label_counts.get(base, [])) <= 1:
+            return base
+        # Disambiguate with short title
+        title = node.get("title", "").strip("*").strip('"')
+        if title:
+            short = title[:30] + "..." if len(title) > 30 else title
+            return f"{base}: {short}"
+        return f"{base} [{node.get('id', '')}]"
+
     # Group chapters under parent books
     parent_map: dict[str, list[dict[str, str]]] = {}
     standalone: list[dict[str, str]] = []
@@ -169,7 +186,7 @@ def render_mermaid(
     for node in standalone:
         nid = node.get("id", "")
         sid = sanitize_id(nid)
-        label = short_label(node)
+        label = unique_label(node)
         status = node.get("status", "")
 
         children = parent_map.get(nid, [])
@@ -180,7 +197,7 @@ def render_mermaid(
             for child in children:
                 cid = child.get("id", "")
                 csid = sanitize_id(cid)
-                clabel = short_label(child)
+                clabel = unique_label(child)
                 lines.append(f"        {csid}[\"{clabel}\"]")
             lines.append("    end")
         else:

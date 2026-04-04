@@ -52,7 +52,7 @@ Karl Popper argued that induction is a myth — science proceeds by conjecture a
 | deutsch-1997 | Deutsch, D. | 1997 | *The Fabric of Reality* | book | unverified | — | — | — |
 | howson-2000 | Howson, C. | 2000 | *Hume's Problem: Induction and the Justification of Belief* | book | stub | — | — | — |
 | maxwell-1972 | Maxwell, N. | 1972 | "A Critique of Popper's Views on Scientific Method" | paper | stub | — | — | — |
-| musgrave-2004 | Musgrave, A. | 2004 | "How Popper [might have] solved the problem of induction" | chapter | unverified | — | https://philpapers.org/rec/MUSHPM | — |
+| musgrave-2004 | Musgrave, A. | 2004 | "How Popper [might have] solved the problem of induction" | paper | unverified | — | https://philpapers.org/rec/MUSHPM | — |
 | yudkowsky-2008 | Yudkowsky, E. | 2008 | "Where Recursive Justification Hits Bottom" | blog-post | unverified | archive/yudkowsky-2008.md | https://www.lesswrong.com/posts/C8nEXTcjZb9oauTCW/where-recursive-justification-hits-bottom | — |
 | cripps-2011 | Cripps, D. | 2011 | "Bayesianism versus Critical Rationalism" | blog-post | unverified | archive/cripps-2011.md | https://www.lesswrong.com/posts/7wzZsPdhXiAStKANw/bayesianism-versus-critical-rationalism | — |
 | deutsch-2011 | Deutsch, D. | 2011 | *The Beginning of Infinity* | book | unverified | — | — | — |
@@ -64,7 +64,7 @@ Karl Popper argued that induction is a myth — science proceeds by conjecture a
 | popper-miller-1987 | Popper, K.; Miller, D. | 1987 | "Why Probabilistic Support is Not Inductive" | paper | unverified | — | — | — |
 | musgrave-1993 | Musgrave, A. | 1993 | *Common Sense, Science and Scepticism* | book | unverified | — | https://philpapers.org/rec/MUSCSS | — |
 | musgrave-1999 | Musgrave, A. | 1999 | *Essays on Realism and Rationalism* | book | unverified | — | https://philpapers.org/rec/MUSEOR | — |
-| musgrave-2006-hd | Musgrave, A. | 2011 | "Popper and Hypothetico-deductivism" | chapter | unverified | — | https://philpapers.org/rec/MUSPAH | — |
+| musgrave-2006-hd | Musgrave, A. | 2011 | "Popper and Hypothetico-deductivism" | paper | unverified | — | https://philpapers.org/rec/MUSPAH | — |
 | agassi-1959 | Agassi, J. | 1959 | "Corroboration versus Induction" | paper | unverified | — | https://philpapers.org/rec/AGACVI-2 | — |
 | agassi-1975 | Agassi, J. | 1975 | *Science in Flux* | book | unverified | — | — | — |
 | miller-2006 | Miller, D. | 2006 | *Out of Error: Further Essays on Critical Rationalism* | book | unverified | — | https://philpapers.org/rec/MILOOE | — |
@@ -382,7 +382,7 @@ Full bibliographic references:
 - Lakatos, I. (1970). "Falsification and the Methodology of Scientific Research Programmes." In I. Lakatos & A. Musgrave (eds.), *Criticism and the Growth of Knowledge*, pp. 91-196. Cambridge: Cambridge University Press.
 - Lakatos, I. (1974). "Popper on Demarcation and Induction." In P.A. Schilpp (ed.), *The Philosophy of Karl Popper*, pp. 241-273. La Salle, IL: Open Court.
 - Lakatos, I. & Musgrave, A. (eds.) (1970). *Criticism and the Growth of Knowledge*. Cambridge: Cambridge University Press.
-- Masrani, V. (2020). "Critical Rationalism and Bayesian Epistemology" (debate series). https://vmasrani.github.io/blog/2020/vaden_second_response/
+- Masrani, V. (2020). "Critical Rationalism and Bayesian Epistemology" (debate series, 7 posts). https://vmasrani.github.io/blog/2020/mauricio_first_response/
 - Masrani, V. (2021). "The Credence Assumption." https://vmasrani.github.io/blog/2021/the_credence_assumption/
 - Masrani, V. & Chugg, B. (2023). "Is P(Doom) Meaningful? Bayesian vs. Popperian Epistemology Debate." LessWrong. https://www.lesswrong.com/posts/uaGQJPGLCgYJcnDSP/is-p-doom-meaningful-bayesian-vs-popperian-epistemology
 - Maxwell, N. (1972). "A Critique of Popper's Views on Scientific Method." *Philosophy of Science* 39(2): 131-152.
@@ -410,7 +410,7 @@ Full bibliographic references:
 - Popper, K. & Miller, D. (1983). "A proof of the impossibility of inductive probability." *Nature* 302: 687-688. https://doi.org/10.1038/302687a0
 - Popper, K. & Miller, D. (1984). "The impossibility of inductive probability (reply)." *Nature* 310: 434.
 - Popper, K. & Miller, D. (1987). "Why Probabilistic Support is Not Inductive." *Philosophical Transactions of the Royal Society A* 321(1562): 569-591.
-- Putnam, H. (1974). "The 'Corroboration' of Theories."
+- Putnam, H. (1974). "The 'Corroboration' of Theories." In P.A. Schilpp (ed.), *The Philosophy of Karl Popper*. La Salle, IL: Open Court.
 - Putnam, H. (1979). "Retrospective Note: A Critic Replies to His Philosopher." In T. Honderich & M. Burnyeat (eds.), *Philosophy as It Is*, pp. 377-380. Harmondsworth: Penguin.
 - Redhead, M. (1985). "On the Impossibility of Inductive Probability." *British Journal for the Philosophy of Science* 36(2): 185-191.
 - Rosenkrantz, R.D. (1977). *Inference, Method and Decision: Towards a Bayesian Philosophy of Science*. Dordrecht: Reidel.
