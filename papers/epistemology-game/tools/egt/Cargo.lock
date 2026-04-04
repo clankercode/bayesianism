@@ -496,7 +496,9 @@ dependencies = [
  "egt-core",
  "egt-harness",
  "egt-web",
+ "serde",
  "serde_json",
+ "serde_yaml",
  "tokio",
 ]
 
