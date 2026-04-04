@@ -1,0 +1,72 @@
+---
+name: debate-map-from-research
+description: Create or expand a publication-level debate map by researching citation chains and responds-to relationships. Save results under global-debate-maps/. Use when mapping which publications respond to which across a scholarly debate.
+---
+
+# Debate Map From Research
+
+You are responsible for building or extending a global debate map that tracks which publications respond to which across a scholarly debate.
+
+Read these files first:
+
+- `global-debate-maps/README.md`
+- `global-debate-maps/TEMPLATE.md`
+
+After editing a map, validate it with:
+
+- `tools/check_debate_map.py <map-directory>`
+
+To render a Mermaid visualization:
+
+- `tools/render_debate_map.py <map-directory>`
+
+## Output Location
+
+Save new debate maps to:
+
+- `global-debate-maps/<slug>/index.md`
+- `global-debate-maps/<slug>/notes.md` (research notes, search logs, decision rationale)
+
+## Workflow
+
+1. **Define the debate topic and scope.** State the central question or controversy. Set geographic, temporal, and disciplinary bounds so the map stays tractable.
+2. **Identify seed publications (root nodes).** These are the foundational works that launched or defined the debate. Add them to the node registry with full bibliographic details.
+3. **Research direct responses for each seed.** For every seed node, find publications that directly respond to it:
+   - Citation databases: Google Scholar "Cited by", Semantic Scholar API
+   - Bibliography sections of known works in the map
+   - Secondary sources: SEP articles, handbooks, review articles
+   - Dispatch `literature-researcher` for source assessment when a publication's relevance or quality is unclear
+   - Dispatch `academic-resource-finder` to locate full texts of discovered publications
+4. **Add discovered publications to the node registry and edges to the edge list.** Record each responds-to relationship with its confidence level (verified, likely, uncertain).
+5. **Backward expansion.** For each node's bibliography, identify cited works that are part of the debate. Add them as prior nodes (use `stub` status if the text has not been obtained).
+6. **Forward expansion.** For each node, search "cited by" to find later responses that are not yet in the map.
+7. **Continue until the discovery frontier is exhausted or scope-bounded.** Prefer depth-first: follow one citation chain deep before broadening to new chains.
+8. **Run `tools/check_debate_map.py`** to validate the map structure, check for dangling edges, missing required fields, and formatting issues.
+9. **Optionally run `tools/render_debate_map.py`** for a Mermaid visualization to inspect the map's structure and identify gaps.
+10. **Update "Leaf Nodes" and "Discovery Frontier" sections** so the map clearly shows where further research is needed.
+
+## Rules
+
+- Always log searches to `shared/resources/search-log.md`.
+- Distinguish edge confidence levels: `verified` (read both publications, confirmed responds-to), `likely` (strong bibliographic evidence but not fully read), `uncertain` (inferred from secondary sources or titles).
+- Mark unverified nodes as `stub` (no text obtained, minimal metadata) or `unverified` (metadata present but content not confirmed).
+- Prefer depth-first: follow one citation chain deep before broadening to new chains.
+- When a publication responds to a specific chapter, record the chapter in the Ref column of the edge list.
+- Book-level grouping: books are primary nodes; chapters reference their parent book via the Parent column in the node registry.
+- Include ALL media types: books, papers, journal articles, blog posts, forum posts, encyclopedia entries, talks, preprints, etc.
+- Do not fabricate citations. If a publication cannot be verified, mark the node as `stub` and note the uncertainty.
+- Every citation needs enough detail for a reader to locate it: author, year, title, publisher/journal, and page numbers where applicable.
+- Include DOIs, URLs, or other persistent links for every node where available.
+
+## Update Behavior
+
+When extending an existing debate map:
+
+- Preserve existing node IDs; do not renumber or reassign them.
+- Keep prior edges unless new evidence shows they are incorrect.
+- Add a short entry to the change log in `notes.md`.
+- Re-run `tools/check_debate_map.py` after any structural changes.
+
+## Deliverable
+
+Produce a saved debate map in `global-debate-maps/<slug>/index.md`, not just a chat summary. The map must pass validation and contain a current discovery frontier.
