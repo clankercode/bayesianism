@@ -7,7 +7,7 @@ status: in-progress
 topic: Popper's critique of induction and responses from inductivists, Bayesians, and critical rationalists
 scope: Publications directly engaging Popper's anti-inductivism, from Logik der Forschung (1934) through modern CR/CF work. Excludes general philosophy of science not specifically about induction.
 node_count: 80
-edge_count: 106
+edge_count: 105
 ---
 
 # Debate Map: Popper and the Problem of Induction
@@ -123,7 +123,6 @@ Karl Popper argued that induction is a myth — science proceeds by conjecture a
 | putnam-1974 | popper-1959 | — | direct-reply | Argues corroboration is covert induction | likely |
 | popper-1972-ch1 | salmon-1967 | — | direct-reply | Directly addresses Salmon's defense of induction | likely |
 | popper-1974-replies | putnam-1974 | — | direct-reply | Replies to Putnam's critique of corroboration | uncertain |
-| popper-1974-replies | lakatos-musgrave-1970 | — | indirect-response | Replies to Schilpp contributors whose ideas overlap with the 1970 volume; does not cite the 1970 volume directly | uncertain |
 | salmon-1981 | popper-1972-ch1 | — | direct-reply | Argues Popper cannot account for rational prediction; corroboration has inductive import | likely |
 | salmon-1981 | popper-1959 | — | direct-reply | Critiques Popper's account of corroboration as lacking predictive content | likely |
 | stove-1982 | popper-1959 | — | direct-reply | Hostile critique arguing Popper's anti-inductivism is irrational | likely |
@@ -133,7 +132,7 @@ Karl Popper argued that induction is a myth — science proceeds by conjecture a
 | worrall-1989 | watkins-1984 | — | direct-reply | Directly critiques Watkins' attempt at solving the problem | likely |
 | howson-urbach-1989 | popper-1959 | — | direct-reply | Bayesian defense of induction against Popper's critique | likely |
 | earman-1992 | popper-1959 | — | direct-reply | Critically examines Popper's anti-Bayesian arguments | likely |
-| earman-1992 | howson-urbach-1989 | — | direct-reply | Engages with Howson & Urbach's Bayesian approach | uncertain |
+| earman-1992 | howson-urbach-1989 | — | direct-reply | Critically examines Bayesian confirmation theory; Howson & Urbach's approach is a central target | uncertain |
 | miller-1994 | popper-1959 | — | extends | Restates and defends critical rationalism against inductivist objections | likely |
 | mayo-1996 | popper-1959 | — | direct-reply | Frequentist/error-statistical response to both Popper and Bayesians | likely |
 | deutsch-1997 | popper-1963 | ch.3,ch.7 | extends | Integrates Popperian epistemology with physics and computation | likely |
@@ -141,7 +140,7 @@ Karl Popper argued that induction is a myth — science proceeds by conjecture a
 | musgrave-2004 | salmon-1981 | — | direct-reply | Addresses Salmon's rational prediction challenge from CR standpoint | uncertain |
 | yudkowsky-2008 | popper-1963 | — | indirect-response | Addresses same problem (recursive justification) without citing Popper; offers competing Bayesian answer | likely |
 | virissimo-2011 | popper-1963 | — | indirect-response | LessWrong post comparing Bayesianism and Critical Rationalism via Albert's paper; engages CR tradition without confirmed citation of C&R | likely |
-| virissimo-2011 | yudkowsky-2008 | — | extends | Builds on LessWrong Bayesian epistemology discussions | uncertain |
+| virissimo-2011 | yudkowsky-2008 | — | indirect-response | Post shares Albert's paper on CR vs. Bayesianism on LessWrong; engages same Bayesian tradition but no confirmed citation of this post | uncertain |
 | deutsch-2011 | popper-1972 | — | extends | Develops explanationist epistemology building on Popper | likely |
 | rowbottom-2011 | popper-1959 | — | extends | Philosophical investigation revising and developing CR; evidence text describes development not explicit reply | likely |
 | temple-2009-bayes-induction | popper-1963 | — | extends | CF/CR critique of Bayesian induction | likely |
@@ -175,7 +174,7 @@ Karl Popper argued that induction is a myth — science proceeds by conjecture a
 | liron-2024-pdoom | deutsch-2011 | — | extends | Debate applying Popperian/CR epistemology to challenge meaningfulness of P(doom) | likely |
 | liron-2024-pdoom | yudkowsky-2008 | — | indirect-response | Challenges Bayesian foundations of AI doom estimates from CR perspective; engages Yudkowsky's tradition but does not cite the 2008 post specifically | likely |
 | masrani-2020-cr-bayes | popper-1963 | — | extends | Multi-part blog debate defending CR against Bayesian epistemology | likely |
-| masrani-2020-cr-bayes | howson-urbach-1989 | — | direct-reply | Argues Bayesian focus on belief updating misses the centrality of criticism | uncertain |
+| masrani-2020-cr-bayes | howson-urbach-1989 | — | indirect-response | Argues Bayesian focus on belief updating misses the centrality of criticism; H&U not cited in archive | uncertain |
 | masrani-2021-credence | popper-1963 | — | extends | Argues credence assumption is unnecessary and leads to paradox; instrumentalist alternative | likely |
 | liron-2020-dissolving | deutsch-2011 | — | extends | Acknowledges Deutsch dissolved the problem of induction by showing induction plays no role in science | likely |
 | liron-2020-dissolving | popper-1963 | — | extends | Synthesizes Popperian and Solomonoff approaches to dissolving the problem of induction | likely |
