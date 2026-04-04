@@ -215,6 +215,11 @@ def render_mermaid(
         "contains": "-->",
     }
 
+    def format_edge_label(label: str) -> str:
+        """Quote Mermaid edge labels so refs like `(ch.2)` parse reliably."""
+        escaped = label.replace("\\", "\\\\").replace('"', '\\"')
+        return f'|"{escaped}"|'
+
     for edge in edges:
         source = edge.get("source", "")
         target = edge.get("target", "")
@@ -231,7 +236,7 @@ def render_mermaid(
         if ref:
             label = f"{etype} ({ref})"
 
-        lines.append(f"    {ssid} {arrow}|{label}| {tsid}")
+        lines.append(f"    {ssid} {arrow}{format_edge_label(label)} {tsid}")
 
     lines.append("")
 
