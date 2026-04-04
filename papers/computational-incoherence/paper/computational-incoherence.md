@@ -959,19 +959,19 @@ The conclusion of this section is therefore limited but firm. The best Bayesian 
 ### References
 
 - Bjerring, Jens Christian, and Weng Hong Tang (2023). "Fragmentation, Metalinguistic Ignorance, and Logical Omniscience." *Philosophical Studies* 180(7): 2129-2151. DOI: https://doi.org/10.1007/s11098-023-01962-2
+- de Finetti, Bruno (1937). "La Prévision: Ses Lois Logiques, Ses Sources Subjectives." *Annales de l'Institut Henri Poincaré* 7(1): 1--68. English translation in Henry E. Kyburg Jr. and Howard E. Smokler (eds.), *Studies in Subjective Probability*, 2nd ed., pp. 53--118. Huntington, NY: Robert E. Krieger, 1980.
 - Elga, Adam, and Agustín Rayo (2022). "Fragmentation and Logical Omniscience." *Nous* 56(3): 716-741. DOI: [10.1111/nous.12381](https://doi.org/10.1111/nous.12381)
 - Garber, Daniel (1983). "Old Evidence and Logical Omniscience in Bayesian Confirmation Theory." In James Earman (ed.), *Testing Scientific Theories*. Minnesota Studies in the Philosophy of Science, vol. 10, pp. 99-132. University of Minnesota Press. PDF: http://fitelson.org/probability/garber.pdf
-- de Finetti, Bruno (1937). "La Prévision: Ses Lois Logiques, Ses Sources Subjectives." *Annales de l'Institut Henri Poincaré* 7(1): 1--68. English translation in Henry E. Kyburg Jr. and Howard E. Smokler (eds.), *Studies in Subjective Probability*, 2nd ed., pp. 53--118. Huntington, NY: Robert E. Krieger, 1980.
 - Garrabrant, Scott, Tsvi Benson-Tilsen, Andrew Critch, Nate Soares, and Jessica Taylor (2016). "Logical Induction." arXiv:1609.03543. DOI: https://doi.org/10.48550/arXiv.1609.03543
 - Icard, Thomas F. (2018). "Bayes, Bounds, and Rational Analysis." *Philosophy of Science* 85(2): 171-190. DOI: [10.1086/699346](https://doi.org/10.1086/699346)
-- Lieder, Falk, and Thomas L. Griffiths (2020). "Resource-Rational Analysis: Understanding Human Cognition as the Optimal Use of Limited Computational Resources." *Behavioral and Brain Sciences* 43: e1, 1-60. DOI: https://doi.org/10.1017/S0140525X1900061X
-- Machine Intelligence Research Institute (2016). "New Paper: Logical Induction." https://intelligence.org/2016/09/12/new-paper-logical-induction/
-- Popper, Karl R. (1963). *Conjectures and Refutations: The Growth of Scientific Knowledge*. London: Routledge and Kegan Paul.
-- Pettigrew, Richard (2016). *Accuracy and the Laws of Credence*. Oxford: Oxford University Press. DOI: [10.1093/acprof:oso/9780198732716.001.0001](https://doi.org/10.1093/acprof:oso/9780198732716.001.0001)
-- Savage, Leonard J. (1954). *The Foundations of Statistics*. New York: John Wiley & Sons.
 - Joyce, James M. (1998). "A Nonpragmatic Vindication of Probabilism." *Philosophy of Science* 65(4): 575-603. DOI: [10.1086/392661](https://doi.org/10.1086/392661)
 - Joyce, James M. (2010). "A Defense of Imprecise Credences in Inference and Decision Making." *Philosophical Perspectives* 24(1): 281-323. DOI: [10.1111/j.1520-8583.2010.00194.x](https://doi.org/10.1111/j.1520-8583.2010.00194.x)
 - Levi, Isaac (1980). *The Enterprise of Knowledge: An Essay on Knowledge, Credal Probability, and Chance*. Cambridge, MA: MIT Press.
+- Lieder, Falk, and Thomas L. Griffiths (2020). "Resource-Rational Analysis: Understanding Human Cognition as the Optimal Use of Limited Computational Resources." *Behavioral and Brain Sciences* 43: e1, 1-60. DOI: https://doi.org/10.1017/S0140525X1900061X
+- Machine Intelligence Research Institute (2016). "New Paper: Logical Induction." https://intelligence.org/2016/09/12/new-paper-logical-induction/
+- Pettigrew, Richard (2016). *Accuracy and the Laws of Credence*. Oxford: Oxford University Press. DOI: [10.1093/acprof:oso/9780198732716.001.0001](https://doi.org/10.1093/acprof:oso/9780198732716.001.0001)
+- Popper, Karl R. (1963). *Conjectures and Refutations: The Growth of Scientific Knowledge*. London: Routledge and Kegan Paul.
+- Savage, Leonard J. (1954). *The Foundations of Statistics*. New York: John Wiley & Sons.
 - Temple, Elliot (2024). "Introduction to Critical Fallibilism." *Critical Fallibilism*, 4 April 2024. https://criticalfallibilism.com/introduction-to-critical-fallibilism/
 - Walley, Peter (1991). *Statistical Reasoning with Imprecise Probabilities*. London: Chapman and Hall.
 
