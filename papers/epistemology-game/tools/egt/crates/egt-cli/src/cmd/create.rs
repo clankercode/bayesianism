@@ -7,6 +7,9 @@ use chrono::Local;
 use clap::Args;
 
 use egt_core::launcher::LauncherKind;
+use egt_core::paths::collect_run_dirs;
+
+use super::status::{compute_run_status, write_index_md, RunStatus};
 
 // ---------------------------------------------------------------------------
 // Clap args
@@ -906,12 +909,11 @@ NOTES={notes_escaped}
         )?;
     }
 
-    // ── 12. Render runs index (best-effort) ─────────────────────────────
-    let render_script = scripts_root.join("render_runs_index.sh");
-    if render_script.exists() {
-        let _ = std::process::Command::new("bash")
-            .arg(&render_script)
-            .status();
+    // ── 12. Update INDEX.md (best-effort) ─────────────────────────────────
+    {
+        let dirs = collect_run_dirs(&runs_root);
+        let statuses: Vec<RunStatus> = dirs.iter().filter_map(|d| compute_run_status(d)).collect();
+        let _ = write_index_md(&runs_root, &statuses);
     }
 
     // ── 13. Print run directory ─────────────────────────────────────────

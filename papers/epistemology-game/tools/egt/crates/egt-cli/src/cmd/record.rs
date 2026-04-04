@@ -1,12 +1,15 @@
 use std::fs;
 use std::io::Write as _;
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 
 use anyhow::{bail, Context, Result};
 use chrono::Local;
 use clap::Args;
 
 use egt_core::config::read_run_config;
+use egt_core::paths::{collect_run_dirs, find_repo_root};
+
+use super::status::{compute_run_status, write_index_md, RunStatus};
 use egt_core::transcript::{parse_frontmatter, scan_turns};
 
 /// Record the result of a completed run.
@@ -33,26 +36,6 @@ pub struct RecordArgs {
     /// Loser role (defender or challenger).
     #[arg(long)]
     pub loser: Option<String>,
-}
-
-/// Walk up from `start` looking for the repo root that contains
-/// `papers/epistemology-game/runs/`.
-fn find_repo_root(start: &Path) -> Result<PathBuf> {
-    let mut dir = start.to_path_buf();
-    loop {
-        if dir.join("papers/epistemology-game/runs").is_dir()
-            || dir.join("papers/epistemology-game/docs").is_dir()
-        {
-            return Ok(dir);
-        }
-        if !dir.pop() {
-            bail!(
-                "Cannot find repo root (looking for papers/epistemology-game/) \
-                 starting from {}",
-                start.display()
-            );
-        }
-    }
 }
 
 /// Produce a JSON string value or "null" for an Option.
@@ -341,14 +324,12 @@ pub fn run(args: &RecordArgs) -> Result<()> {
         eprintln!("egt record: updated registry.csv status to 'recorded'");
     }
 
-    // ── 6. Run render script (best-effort) ──────────────────────────────
-    let render_script = root.join(
-        ".claude/skills/epistemology-game-dialogue-runner/scripts/render_runs_index.sh",
-    );
-    if render_script.exists() {
-        let _ = std::process::Command::new("bash")
-            .arg(&render_script)
-            .status();
+    // ── 6. Update INDEX.md (best-effort) ─────────────────────────────────
+    {
+        let runs_dir = root.join("papers/epistemology-game/runs");
+        let dirs = collect_run_dirs(&runs_dir);
+        let statuses: Vec<RunStatus> = dirs.iter().filter_map(|d| compute_run_status(d)).collect();
+        let _ = write_index_md(&runs_dir, &statuses);
     }
 
     eprintln!(
