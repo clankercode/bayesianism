@@ -40,10 +40,10 @@ enum Commands {
     /// Show status of runs (single run or all runs).
     Status(cmd::status::StatusArgs),
 
-    /// Run a batch of dialogues (not yet implemented).
+    /// Create and launch multiple runs for a school.
     Batch(cmd::batch::BatchArgs),
 
-    /// Record the result of a completed run (not yet implemented).
+    /// Record the result of a completed run.
     Record(cmd::record::RecordArgs),
 
     /// Advance a run by one step (not yet implemented).
