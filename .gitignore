@@ -18,3 +18,4 @@ papers/epistemology-game/runs/*/logs/*.session
 output/*
 .superpowers/
 site/public/
+*/worktrees/
