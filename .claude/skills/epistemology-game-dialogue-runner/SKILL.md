@@ -19,7 +19,7 @@ Use these defaults unless the user specifies otherwise:
 - defender goes first
 - transcript files live in the run root and are named `<DDD>-epistgame-<school>.md`
 - polling interval: 5 seconds
-- per-wait timeout: 240 seconds max, repeated as needed
+- per-wait timeout: 90 seconds per iteration, repeated as needed
 - transcript is append-only
 - rewind is allowed only by explicit proposal and acceptance
 - end of game requires `propose-end` followed by `accept-end`
@@ -127,7 +127,20 @@ Transcript files must be written in one go. Write to a temp file first, then `mv
 
 Use the run-local `tmp/` directory for temporary files during atomic writes. Do not use `/tmp`.
 
-Use the helper scripts:
+Use the `egt` CLI tool (preferred) or the legacy helper scripts:
+
+**`egt` commands** (compiled Rust binary at `papers/epistemology-game/tools/egt/target/release/egt`):
+
+- `egt create` — create a new run directory with all scaffolding
+- `egt launch <run-dir> [-w]` — launch agents in tmux; `-w` starts a supervisor watchdog
+- `egt supervise <run-dir>` — monitor agents for stalls/crashes, auto-relaunch, trigger referee
+- `egt kill <run-dir> [reason]` — force-end a run cleanly
+- `egt status [run-dir]` — show status of all or one run
+- `egt wait-turn <run-dir>` — wait for next turn file (90s default timeout)
+- `egt check <run-dir>` — non-blocking run state check
+- `egt completions <shell>` — generate shell completions (bash/zsh/fish)
+
+**Legacy bash scripts** (still functional, being phased out):
 
 - `scripts/create_run.sh`
 - `scripts/launch_run.sh`
@@ -166,7 +179,7 @@ The game ends only when both agents agree. Operationally:
 1. one agent writes `propose-end`
 2. the other writes `accept-end`
 3. both agents then stop
-4. if a referee is enabled, the referee writes or updates `RESULT.json` and calls `scripts/record_result.sh`
+4. if a referee is enabled, the referee writes or updates `RESULT.json` and calls `egt record` (or legacy `scripts/record_result.sh`)
 
 If the second agent thinks the game is not over, it must explain why in a normal reply rather than silently stopping.
 
@@ -223,6 +236,17 @@ So:
 - reserve `spawn_agent` for side analysis, protocol drafting, or post-run review rather than direct turn-taking
 
 ## Minimal Orchestrator Checklist
+
+Using `egt` (preferred):
+
+1. `egt create -S <school> -p opencode -m <model> [-r opencode --rm <ref-model>]`
+2. `egt launch <run-dir> -w` — launches all agents with supervisor watchdog
+3. `egt status` — monitor progress across all runs
+4. supervisor auto-detects stalls, crashes, and referee triggers
+5. `egt kill <run-dir> [reason]` — force-end if needed
+6. if a referee is enabled, ensure `RESULT.json` and `results.csv` are written
+
+Using legacy bash scripts:
 
 1. create a shortcode-backed run with `scripts/create_run.sh`
 2. choose names, models, and whether a referee is enabled
