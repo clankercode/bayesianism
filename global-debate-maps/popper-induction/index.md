@@ -7,7 +7,7 @@ status: in-progress
 topic: Popper's critique of induction and responses from inductivists, Bayesians, and critical rationalists
 scope: Publications directly engaging Popper's anti-inductivism, from Logik der Forschung (1934) through modern CR/CF work. Excludes general philosophy of science not specifically about induction.
 node_count: 80
-edge_count: 103
+edge_count: 104
 ---
 
 # Debate Map: Popper and the Problem of Induction
@@ -214,6 +214,7 @@ Karl Popper argued that induction is a myth — science proceeds by conjecture a
 | keuth-2005 | popper-1959 | — | extends | Systematic exposition of Popper; defends corroboration | likely |
 | sprenger-hartmann-2019 | popper-1959 | ch.9 | direct-reply | Proves impossibility results for corroboration, develops Bayesian alternative | likely |
 | sprenger-hartmann-2019 | earman-1992 | — | extends | Builds on Earman's Bayesian confirmation program | uncertain |
+| maxwell-1972 | popper-1959 | — | direct-reply | Critiques Popper's views on scientific method | likely |
 
 ## Root Nodes
 
@@ -361,21 +362,32 @@ Full bibliographic references:
 - Agassi, J. (1975). *Science in Flux*. Boston Studies in the Philosophy of Science, Vol. 28. Dordrecht: D. Reidel.
 - Albert, M. (2017). "How Bayesian Rationality Fails and Critical Rationality Works." *Homo Oeconomicus* 34(4): 313-341. https://doi.org/10.1007/s41412-017-0062-3
 - Ayer, A.J. (1956). *The Problem of Knowledge*. London: Macmillan.
+- Bar-Hillel, Y. (1974). "Popper's Theory of Corroboration." In P.A. Schilpp (ed.), *The Philosophy of Karl Popper*. La Salle, IL: Open Court.
 - Bartley, W.W. III (1984). *The Retreat to Commitment* (2nd ed.). La Salle, IL: Open Court.
 - Catton, P. & MacDonald, G. (eds.) (2004). *Karl Popper: Critical Appraisals*. London: Routledge.
 - Cripps, D. (2011). "Bayesianism versus Critical Rationalism." LessWrong. https://www.lesswrong.com/posts/7wzZsPdhXiAStKANw
 - Deutsch, D. (1997). *The Fabric of Reality*. London: Allen Lane.
 - Deutsch, D. (2011). *The Beginning of Infinity*. London: Allen Lane.
 - Earman, J. (1992). *Bayes or Bust? A Critical Examination of Bayesian Confirmation Theory*. Cambridge, MA: MIT Press.
+- Eells, E. (1988). "On the Alleged Impossibility of Inductive Probability." *British Journal for the Philosophy of Science* 39: 111-116.
+- Feyerabend, P. (1975). *Against Method*. London: New Left Books.
+- Gillies, D. (1986). "In Defence of the Popper-Miller Argument." *Philosophy of Science* 53(1): 110-113.
+- Good, I.J. (1984). "A Suspicious Feature of the Popper/Miller Argument." *Philosophy of Science* 51(3): 554-555.
+- Howson, C. (1984). "Popper's Solution to the Problem of Induction." *Philosophical Quarterly* 34(135): 143-147.
 - Howson, C. (2000). *Hume's Problem: Induction and the Justification of Belief*. Oxford: Oxford University Press.
 - Howson, C. & Urbach, P. (1989). *Scientific Reasoning: The Bayesian Approach*. La Salle, IL: Open Court.
+- Jeffrey, R.C. (1975). "Probability and Falsification: Critique of the Popper Program." *Synthese* 30: 95-117.
+- Jeffrey, R.C. (1984). "The Impossibility of Inductive Probability." *Nature* 310: 433.
+- Keuth, H. (2005). *The Philosophy of Karl Popper*. Cambridge: Cambridge University Press.
 - Lakatos, I. (1968). "Changes in the Problem of Inductive Logic." In I. Lakatos (ed.), *The Problem of Inductive Logic*. Amsterdam: North-Holland.
 - Lakatos, I. (1970). "Falsification and the Methodology of Scientific Research Programmes." In I. Lakatos & A. Musgrave (eds.), *Criticism and the Growth of Knowledge*, pp. 91-196. Cambridge: Cambridge University Press.
+- Lakatos, I. (1974). "Popper on Demarcation and Induction." In P.A. Schilpp (ed.), *The Philosophy of Karl Popper*, pp. 241-273. La Salle, IL: Open Court.
 - Lakatos, I. & Musgrave, A. (eds.) (1970). *Criticism and the Growth of Knowledge*. Cambridge: Cambridge University Press.
 - Masrani, V. (2020). "Critical Rationalism and Bayesian Epistemology" (debate series). https://vmasrani.github.io/blog/2020/vaden_second_response/
 - Masrani, V. (2021). "The Credence Assumption." https://vmasrani.github.io/blog/2021/the_credence_assumption/
 - Masrani, V. & Chugg, B. (2023). "Is P(Doom) Meaningful? Bayesian vs. Popperian Epistemology Debate." LessWrong. https://www.lesswrong.com/posts/uaGQJPGLCgYJcnDSP
 - Maxwell, N. (1972). "A Critique of Popper's Views on Scientific Method." *Philosophy of Science* 39(2): 131-152.
+- Lipton, P. (2004). *Inference to the Best Explanation* (2nd ed.). London: Routledge.
 - Mayo, D. (1996). *Error and the Growth of Experimental Knowledge*. Chicago: University of Chicago Press.
 - Miller, D. (1994). *Critical Rationalism: A Restatement and Defence*. La Salle, IL: Open Court.
 - Miller, D. (2006). *Out of Error: Further Essays on Critical Rationalism*. Aldershot: Ashgate.
@@ -386,6 +398,7 @@ Full bibliographic references:
 - Musgrave, A. (2006). "Popper and Hypothetico-deductivism." In D.M. Gabbay, S. Hartmann & J. Woods (eds.), *Handbook of the History of Logic*, Vol. 10. Amsterdam: Elsevier.
 - Ngo, R. (2020). "Dissolving the Problem of Induction." LessWrong. https://www.lesswrong.com/posts/c89N96R7nTse2RpNz
 - Ngo, R. (2020). "Deutsch and Yudkowsky on scientific explanation." LessWrong. https://www.lesswrong.com/posts/mHZRauLwZWhR8KWbL
+- O'Hear, A. (1980). *Karl Popper*. London: Routledge & Kegan Paul.
 - Norton, J.D. (2003). "A Material Theory of Induction." *Philosophy of Science* 70(4): 647-670.
 - Norton, J.D. (2024). "The Rise and Fall of Karl Popper's Anti-inductivism." PhilSci-Archive, #27217. https://philsci-archive.pitt.edu/27217/
 - Popper, K. (1934). *Logik der Forschung*. Vienna: Julius Springer.
@@ -394,14 +407,22 @@ Full bibliographic references:
 - Popper, K. (1972). *Objective Knowledge: An Evolutionary Approach*. Oxford: Oxford University Press.
 - Popper, K. (1974). "Replies to My Critics." In P.A. Schilpp (ed.), *The Philosophy of Karl Popper*. La Salle, IL: Open Court.
 - Popper, K. (1983). *Realism and the Aim of Science*. London: Hutchinson. (Ed. W.W. Bartley III.)
+- Popper, K. (1972). "Conjectural Knowledge: My Solution of the Problem of Induction." In *Objective Knowledge*, ch. 1. Oxford: Oxford University Press.
 - Popper, K. & Miller, D. (1983). "A proof of the impossibility of inductive probability." *Nature* 302: 687-688. https://doi.org/10.1038/302687a0
+- Popper, K. & Miller, D. (1984). "The impossibility of inductive probability (reply)." *Nature* 310: 434.
 - Popper, K. & Miller, D. (1987). "Why Probabilistic Support is Not Inductive." *Philosophical Transactions of the Royal Society A* 321(1562): 569-591.
-- Putnam, H. (1974). "The 'Corroboration' of Theories." In P.A. Schilpp (ed.), *The Philosophy of Karl Popper*. La Salle, IL: Open Court.
+- Putnam, H. (1974). "The 'Corroboration' of Theories."
+- Putnam, H. (1979). "Retrospective Note: A Critic Replies to His Philosopher." In T. Honderich & M. Burnyeat (eds.), *Philosophy as It Is*, pp. 377-380. Harmondsworth: Penguin. In P.A. Schilpp (ed.), *The Philosophy of Karl Popper*. La Salle, IL: Open Court.
+- Redhead, M. (1985). "On the Impossibility of Inductive Probability." *British Journal for the Philosophy of Science* 36(2): 185-191.
+- Rosenkrantz, R.D. (1977). *Inference, Method and Decision: Towards a Bayesian Philosophy of Science*. Dordrecht: Reidel.
 - Rowbottom, D. (2011). *Popper's Critical Rationalism: A Philosophical Investigation*. London: Routledge.
 - Salmon, W. (1967). *The Foundations of Scientific Inference*. Pittsburgh: University of Pittsburgh Press.
+- Salmon, W. (1978). "Unfinished Business: The Problem of Induction." *Philosophical Studies* 33: 1-19.
 - Salmon, W. (1981). "Rational Prediction." *British Journal for the Philosophy of Science* 32(2): 115-125.
+- Settle, T.W. (1974). "Induction and Probability Unfused." In P.A. Schilpp (ed.), *The Philosophy of Karl Popper*, pp. 697-749. La Salle, IL: Open Court.
 - Schilpp, P.A. (ed.) (1974). *The Philosophy of Karl Popper*. La Salle, IL: Open Court.
 - Shan, Y. (ed.) (2024). *Karl Popper and the Open Future of the Philosophy of Science*. London: Routledge.
+- Sprenger, J. & Hartmann, S. (2019). *Bayesian Philosophy of Science*. Oxford: Oxford University Press.
 - Stove, D. (1982). *Popper and After: Four Modern Irrationalists*. Oxford: Pergamon Press.
 - Temple, E. (2009). "Criticism of Eliezer Yudkowsky on Karl Popper." curi.us. https://curi.us/2063
 - Temple, E. (2013). "Bayes and Induction." curi.us. https://curi.us/1417
