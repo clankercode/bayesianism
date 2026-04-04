@@ -103,3 +103,58 @@ Popper 1934 → Salmon 1967 → Popper 1972 ch.1 → Salmon 1981 → ?
 4. Are there CR responses to Norton 2024?
 
 **Sources used:** WebSearch via Google, PhilPapers, PhilSci-Archive, LessWrong, curi.us
+
+### Session 3 (2026-04-04) — CR/CF Web-Native and Extended Academic Expansion
+
+Targeted web research for CR/CF publications and web sources engaging the induction debate. Expanded from 36 to 62 nodes and 38 to 73 edges.
+
+**Major discoveries:**
+
+1. **Popper-Miller theorem (1983, 1987):** Popper and Miller published a formal proof in *Nature* that probabilistic support is never inductive. This is a major CR contribution not previously mapped. Generated substantial debate (Eells 1988, Howson & Franklin 1994, etc.) — responses not yet mapped but known to exist.
+
+2. **Temple's extensive curi.us engagement:** Found 8 additional Temple posts directly relevant to the induction debate:
+   - "Criticism of Eliezer Yudkowsky on Karl Popper" (2009) — sent directly to Yudkowsky, who did not reply
+   - "Reply to David Stove on Popper" (2017) — argues Stove misunderstands Popper's main ideas
+   - "Open Letter to MIRI" (2017) — argues MIRI's Bayesian approach rests on refuted inductivism
+   - "Rejecting Gradations of Certainty" (2017) — rejects probability-based epistemology
+   - "Induction is Wrong. A lot" (2013) — only two categories: refuted and non-refuted
+   - "Induction is Authoritarian" (2015) — induction introduces authority into epistemology
+   - "Induction and Critical Rationalism" (criticalfallibilism.com, ~2023) — comprehensive CF article
+
+3. **Masrani-Chugg CR advocacy:** A new generation of CR advocates:
+   - Multi-part debate series with Mauricio on CR vs. Bayesian epistemology (2020)
+   - "The Credence Assumption" (2021) — argues credences lead to paradox
+   - "Is P(Doom) Meaningful?" debate on LessWrong (2023) — applies CR to AI safety
+
+4. **Musgrave's broader corpus:** Found three additional Musgrave works defending CR:
+   - *Common Sense, Science and Scepticism* (1993) — textbook with chapter countering Hume on induction
+   - *Essays on Realism and Rationalism* (1999) — collected essays including "Falsification and its Critics"
+   - "Popper and Hypothetico-deductivism" (2006) — defends deductivism
+
+5. **Miller's further work:** David Miller (d. 2024) published extensively beyond 1994:
+   - *Out of Error* (2006) — includes "Induction: a problem solved" chapter
+   - "Some Hard Questions for Critical Rationalism" (2009) — self-critical paper identifying six difficulties for CR
+
+6. **Norton's material theory of induction (2003):** Norton's alternative — inductive inference is local/material, not universal/formal — provides a different kind of response to both Popper and Bayesians. His 2024 "Rise and Fall" paper builds on this.
+
+7. **Albert 2017:** Max Albert published "How Bayesian Rationality Fails and Critical Rationality Works" in *Homo Oeconomicus* — argues Bayesian recipe is "too thin" for decision-making while CR successfully exploits environmental structure.
+
+8. **LessWrong engagement expanded:** Found two significant additional posts:
+   - "Dissolving the Problem of Induction" — synthesizes Popperian and Solomonoff approaches
+   - "Deutsch and Yudkowsky on scientific explanation" — detailed comparison agreeing Solomonoff lacks explanatory properties
+
+9. **Agassi's early work:** Joseph Agassi published "Corroboration versus Induction" (BJPS, 1959) and *Science in Flux* (1975) — early Popperian contributions.
+
+**Key pattern discovered — non-response:**
+Temple's 2009 criticism was sent directly to Yudkowsky with no reply. The 2017 MIRI open letter also received no substantive philosophical engagement. This pattern of non-response from the Bayesian/LessWrong community to CF/CR challenges is itself a significant finding for the debate map.
+
+**Key remaining questions (updated):**
+1. Did anyone respond to Salmon 1981? Still the most critical academic leaf.
+2. What are the responses to the Popper-Miller theorem? (Substantial literature exists — needs mapping)
+3. Academic reviews of Deutsch 1997/2011 in philosophy journals still needed.
+4. Responses to Norton 2024 from CR side?
+5. Did Putnam respond to Popper's 1974 "Replies to My Critics"?
+6. Chapter contents and authors of Shan 2024 volume?
+7. Responses to Albert 2017 from Bayesian economists?
+
+**Sources used:** WebSearch via curi.us, criticalfallibilism.com, LessWrong, PhilPapers, Google Scholar, Springer, Nature, ResearchGate, Routledge, Warwick University
