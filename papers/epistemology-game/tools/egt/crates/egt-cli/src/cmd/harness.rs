@@ -32,6 +32,10 @@ pub struct HarnessArgs {
     /// Maximum tool-call rounds before giving up.
     #[arg(long = "max-rounds", default_value = "60")]
     pub max_rounds: usize,
+
+    /// Enable MCP servers (web search + web reader via ZAI).
+    #[arg(long)]
+    pub mcp: bool,
 }
 
 pub fn run(args: &HarnessArgs) -> Result<()> {
@@ -65,7 +69,25 @@ pub fn run(args: &HarnessArgs) -> Result<()> {
 
     // Run the async agent loop
     let rt = tokio::runtime::Runtime::new().context("Failed to create tokio runtime")?;
-    let result_path = rt.block_on(egt_harness::agent_loop::execute_turn(&turn_config))?;
+    let result_path = rt.block_on(async {
+        // Optionally connect MCP servers
+        let mut extra_tools: Vec<Box<dyn egt_harness::ToolDyn>> = Vec::new();
+        if args.mcp {
+            match egt_harness::mcp::connect_zai_mcp().await {
+                Ok(mcp_tools) => {
+                    eprintln!("egt harness: {} MCP tools available", mcp_tools.len());
+                    for t in mcp_tools {
+                        extra_tools.push(Box::new(t));
+                    }
+                }
+                Err(e) => {
+                    eprintln!("egt harness: warning: MCP connection failed: {}", e);
+                }
+            }
+        }
+
+        egt_harness::agent_loop::execute_turn(&turn_config, extra_tools).await
+    })?;
 
     println!("{}", result_path.display());
     Ok(())

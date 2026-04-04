@@ -37,7 +37,11 @@ pub struct TurnConfig {
 /// Execute a single agent turn: read context, call LLM, write transcript.
 ///
 /// Returns the path to the newly written transcript file.
-pub async fn execute_turn(config: &TurnConfig) -> Result<PathBuf> {
+/// `extra_tools` can include MCP-bridged tools (web search, etc.).
+pub async fn execute_turn(
+    config: &TurnConfig,
+    extra_tools: Vec<Box<dyn ToolDyn>>,
+) -> Result<PathBuf> {
     // 1. Set up provider
     let preset = ProviderPreset::from_str(&config.provider)?;
     let client = AnyClient::from_preset(&preset, config.api_key.as_deref())?;
@@ -67,7 +71,7 @@ pub async fn execute_turn(config: &TurnConfig) -> Result<PathBuf> {
 
     // 5. Build tools
     let sandbox = Sandbox::for_run(&config.run_dir, &config.role);
-    let tools: Vec<Box<dyn ToolDyn>> = vec![
+    let mut tools: Vec<Box<dyn ToolDyn>> = vec![
         Box::new(FileRead {
             sandbox: sandbox.clone(),
         }),
@@ -84,6 +88,7 @@ pub async fn execute_turn(config: &TurnConfig) -> Result<PathBuf> {
             default_cwd: config.run_dir.clone(),
         }),
     ];
+    tools.extend(extra_tools);
 
     // 6. Build the user prompt for this turn
     let filename = format!("{:03}-epistgame-{}.md", next_seq, config.school);

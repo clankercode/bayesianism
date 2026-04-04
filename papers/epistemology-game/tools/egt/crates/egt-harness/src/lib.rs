@@ -6,5 +6,9 @@
 //! and MCP-based tool servers.
 
 pub mod agent_loop;
+pub mod mcp;
 pub mod provider;
 pub mod tools;
+
+// Re-export rig's ToolDyn for use by egt-cli
+pub use rig::tool::ToolDyn;

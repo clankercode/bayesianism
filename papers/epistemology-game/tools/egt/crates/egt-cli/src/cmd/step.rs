@@ -298,7 +298,7 @@ fn run_builtin_step(
     };
 
     let rt = tokio::runtime::Runtime::new().context("Failed to create tokio runtime")?;
-    let result_path = rt.block_on(egt_harness::agent_loop::execute_turn(&turn_config))?;
+    let result_path = rt.block_on(egt_harness::agent_loop::execute_turn(&turn_config, vec![]))?;
 
     println!("{}", result_path.display());
     Ok(())
