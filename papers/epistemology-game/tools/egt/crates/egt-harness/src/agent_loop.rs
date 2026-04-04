@@ -271,7 +271,18 @@ fn build_history_messages(
     }
 }
 
-fn build_system_prompt(role: &str, school: &str, next_seq: u32) -> String {
+fn build_system_prompt(role: &str, school: &str, next_seq: u32, run_dir: &Path) -> String {
+    let methodology_path = run_dir
+        .parent()
+        .and_then(|p| p.parent())
+        .map(|p| p.join("docs/discussion-methodology.md"));
+    let methodology_line = match &methodology_path {
+        Some(p) => format!(
+            "- Read `{}` on turn 1 for debate strategy guidance (use `file_read` or `bash`).\n",
+            p.display()
+        ),
+        None => String::new(),
+    };
     let role_mission = match role {
         "defender" => format!(
             "- Your job is to defend the school '{}' as strongly and honestly as possible.\n\
@@ -307,8 +318,8 @@ fn build_system_prompt(role: &str, school: &str, next_seq: u32) -> String {
          - Never use ad hoc frontmatter values like `standard`, `move`, `normal`, `player`, `referee-opening`, or `referee-ack`.\n\
          - The supervisor will validate, normalize, rename, and coordinate the next turn.\n\
          {role_mission}\
-         - Available files if needed: `RUN-CONFIG.md`, `RULES-SNAPSHOT.md`, `{role}/kb.md`, `{role}/sources.md`, `docs/discussion-methodology.md` (in the project root), and numbered transcript files in the run root.\n\
-         - Read `docs/discussion-methodology.md` on turn 1 for debate strategy guidance.\n\
+         - Available files if needed: `RUN-CONFIG.md`, `RULES-SNAPSHOT.md`, `{role}/kb.md`, `{role}/sources.md`, and numbered transcript files in the run root.\n\
+         {methodology_line}\
          - Before writing your turn, update your debate tree (`{role}/notes/debate-tree.md`) and argument backlog (`{role}/notes/backlog.md`).\n\
          - Focus on one decisive point per turn. Do not spray multiple arguments.\n\
          - Classify each opponent point: agree, minor disagreement, or major/decisive disagreement. Only the decisive ones drive the discussion.\n\
@@ -342,7 +353,7 @@ pub async fn execute_turn(
         Some(&metrics_log),
     );
 
-    let system_prompt = build_system_prompt(&config.role, &config.school, next_seq);
+    let system_prompt = build_system_prompt(&config.role, &config.school, next_seq, &config.run_dir);
 
     let mut last_non_ref_role: Option<String> = None;
     for (_seq, path) in &turns {
@@ -358,7 +369,13 @@ pub async fn execute_turn(
     }
     let (chat_history, compaction) = build_history_messages(&turns)?;
 
-    let sandbox = Sandbox::for_run(&config.run_dir, &config.role);
+    let mut sandbox = Sandbox::for_run(&config.run_dir, &config.role);
+    // Allow file_read access to the methodology doc (lives outside the run directory).
+    if let Some(docs_dir) = config.run_dir.parent().and_then(|p| p.parent()).map(|p| p.join("docs")) {
+        if docs_dir.exists() {
+            sandbox.read_paths.push(docs_dir);
+        }
+    }
     let mut tools: Vec<Box<dyn ToolDyn>> = vec![
         Box::new(FileRead {
             sandbox: sandbox.clone(),
@@ -613,7 +630,7 @@ mod tests {
 
     #[test]
     fn compact_system_prompt_avoids_legacy_launch_prompt_dependency() {
-        let prompt = build_system_prompt("defender", "because-i-said-so", 1);
+        let prompt = build_system_prompt("defender", "because-i-said-so", 1, Path::new("/tmp/fake/runs/xx-ZZ-001"));
         assert!(prompt.contains("EGT HARNESS SINGLE-TURN MODE"));
         assert!(prompt.contains("defend the school 'because-i-said-so'"));
         assert!(prompt.contains("Do not read `defender/LAUNCH-PROMPT.md`"));
