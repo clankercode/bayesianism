@@ -1,0 +1,11 @@
+/home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/tools/egt/target/debug/deps/egt_core-5a2c147bbcaa7826.d: crates/egt-core/src/lib.rs crates/egt-core/src/config.rs crates/egt-core/src/error.rs crates/egt-core/src/glob.rs crates/egt-core/src/transcript.rs crates/egt-core/src/types.rs crates/egt-core/src/watcher.rs
+
+/home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/tools/egt/target/debug/deps/libegt_core-5a2c147bbcaa7826.rmeta: crates/egt-core/src/lib.rs crates/egt-core/src/config.rs crates/egt-core/src/error.rs crates/egt-core/src/glob.rs crates/egt-core/src/transcript.rs crates/egt-core/src/types.rs crates/egt-core/src/watcher.rs
+
+crates/egt-core/src/lib.rs:
+crates/egt-core/src/config.rs:
+crates/egt-core/src/error.rs:
+crates/egt-core/src/glob.rs:
+crates/egt-core/src/transcript.rs:
+crates/egt-core/src/types.rs:
+crates/egt-core/src/watcher.rs:

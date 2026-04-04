@@ -1,0 +1,14 @@
+[package]
+name = "egt"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "egt"
+path = "src/main.rs"
+
+[dependencies]
+egt-core = { path = "../egt-core" }
+clap = { version = "4", features = ["derive", "env"] }
+clap_complete = "4"
+anyhow = "1"
