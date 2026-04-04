@@ -1,560 +1,262 @@
-// egt web monitor — WebSocket client + UI
+// EGT Monitor - WebSocket Client
+(function () {
+    'use strict';
 
-(function() {
-  'use strict';
+    let ws = null;
+    let mode = 'unknown';
+    let reconnectTimer = null;
 
-  // ── State ──
-  const state = {
-    ws: null,
-    connected: false,
-    shortcode: '',
-    school: '',
-    config: {},
-    result: null,
-    turns: [],
-    events: [],
-    logs: { defender: [], challenger: [], referee: [], watchdog: [], both: [] },
-    activeLogTab: 'both',
-    streaming: {},       // seq -> { role, chunks, thinking, tools }
-    reconnectDelay: 1000,
-    reconnectTimer: null,
-  };
+    // DOM references
+    const shortcodeEl = document.getElementById('shortcode');
+    const modeBadge = document.getElementById('mode-badge');
+    const schoolBadge = document.getElementById('school-badge');
+    const turnCountEl = document.getElementById('turn-count');
+    const configBody = document.getElementById('config-body');
+    const turnsList = document.getElementById('turns-list');
+    const gameEventsLog = document.getElementById('game-events-log');
+    const supervisorLog = document.getElementById('supervisor-log-content');
+    const resultPanel = document.getElementById('result-panel');
+    const resultBody = document.getElementById('result-body');
+    const killBtn = document.getElementById('kill-btn');
+    const wsStatus = document.getElementById('ws-status');
 
-  // ── DOM refs ──
-  const $ = (sel, el) => (el || document).querySelector(sel);
-  const $$ = (sel, el) => [...(el || document).querySelectorAll(sel)];
+    // Tab switching
+    document.querySelectorAll('.tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+            var target = this.dataset.tab;
+            document.querySelectorAll('.tab').forEach(function (t) {
+                t.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-content').forEach(function (c) {
+                c.classList.remove('active');
+            });
+            this.classList.add('active');
+            document.getElementById(target).classList.add('active');
+        });
+    });
 
-  // ── Init ──
-  document.addEventListener('DOMContentLoaded', () => {
-    render();
-    connect();
-  });
+    // Kill button
+    killBtn.addEventListener('click', function () {
+        if (!ws || ws.readyState !== WebSocket.OPEN) return;
+        var reason = prompt('Reason for killing run (optional):');
+        if (reason === null) return; // cancelled
+        ws.send(JSON.stringify({
+            type: 'run.kill',
+            reason: reason || undefined
+        }));
+        killBtn.disabled = true;
+        killBtn.textContent = 'Killing...';
+    });
 
-  // ── WebSocket ──
-  function connect() {
-    const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
-    const url = `${proto}//${location.host}/ws/v1`;
-    setWsStatus('connecting');
+    function connect() {
+        var proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+        var url = proto + '//' + location.host + '/ws/v1';
+        ws = new WebSocket(url);
 
-    const ws = new WebSocket(url);
-    state.ws = ws;
-
-    ws.onopen = () => {
-      state.connected = true;
-      state.reconnectDelay = 1000;
-      setWsStatus('connected');
-    };
-
-    ws.onmessage = (e) => {
-      try {
-        const msg = JSON.parse(e.data);
-        handleMessage(msg);
-      } catch (err) {
-        console.error('Failed to parse WS message:', err);
-      }
-    };
-
-    ws.onclose = () => {
-      state.connected = false;
-      setWsStatus('disconnected');
-      scheduleReconnect();
-    };
-
-    ws.onerror = () => {
-      ws.close();
-    };
-  }
-
-  function scheduleReconnect() {
-    if (state.reconnectTimer) return;
-    state.reconnectTimer = setTimeout(() => {
-      state.reconnectTimer = null;
-      state.reconnectDelay = Math.min(state.reconnectDelay * 2, 30000);
-      connect();
-    }, state.reconnectDelay);
-  }
-
-  function setWsStatus(status) {
-    const dot = $('#ws-dot');
-    const label = $('#ws-label');
-    if (!dot || !label) return;
-    dot.className = 'ws-dot ' + (status === 'connected' ? 'connected' : status === 'connecting' ? 'connecting' : '');
-    label.textContent = status;
-  }
-
-  // ── Message handler ──
-  function handleMessage(msg) {
-    switch (msg.type) {
-      case 'hello':
-        state.shortcode = msg.shortcode;
-        state.school = msg.school;
-        updateHeader();
-        break;
-
-      case 'run.config':
-        state.config = msg.config || {};
-        renderRunInfo();
-        break;
-
-      case 'run.result':
-        state.result = msg.result;
-        updateHeader();
-        renderRunInfo();
-        break;
-
-      case 'run.status':
-        updateStatusBadge(msg);
-        break;
-
-      case 'turn.full':
-        addOrUpdateTurn(msg);
-        break;
-
-      case 'turn.stream.start':
-        state.streaming[msg.seq] = {
-          role: msg.role,
-          agentName: msg.agent_name,
-          chunks: '',
-          thinking: '',
-          tools: [],
+        ws.onopen = function () {
+            wsStatus.textContent = 'connected';
+            wsStatus.className = 'badge badge-connected';
+            if (reconnectTimer) {
+                clearTimeout(reconnectTimer);
+                reconnectTimer = null;
+            }
         };
-        renderStreaming(msg.seq);
-        break;
 
-      case 'turn.stream.chunk':
-        if (state.streaming[msg.seq]) {
-          if (msg.chunk_type === 'thinking') {
-            state.streaming[msg.seq].thinking += msg.content;
-          } else {
-            state.streaming[msg.seq].chunks += msg.content;
-          }
-          renderStreaming(msg.seq);
-        }
-        break;
+        ws.onclose = function () {
+            wsStatus.textContent = 'disconnected';
+            wsStatus.className = 'badge badge-disconnected';
+            // Reconnect after delay
+            reconnectTimer = setTimeout(connect, 3000);
+        };
 
-      case 'turn.stream.tool_call':
-        if (state.streaming[msg.seq]) {
-          state.streaming[msg.seq].tools.push({
-            type: 'call',
-            name: msg.tool_name,
-            input: msg.tool_input,
-          });
-          renderStreaming(msg.seq);
-        }
-        break;
+        ws.onerror = function () {
+            ws.close();
+        };
 
-      case 'turn.stream.tool_result':
-        if (state.streaming[msg.seq]) {
-          state.streaming[msg.seq].tools.push({
-            type: 'result',
-            name: msg.tool_name,
-            output: msg.output,
-            isError: msg.is_error,
-          });
-          renderStreaming(msg.seq);
-        }
-        break;
-
-      case 'turn.stream.end':
-        delete state.streaming[msg.seq];
-        break;
-
-      case 'log.line':
-        addLog(msg);
-        break;
-
-      case 'supervisor.action':
-        addEvent(msg);
-        break;
-
-      case 'supervisor.health':
-        updateStatusBadge(msg);
-        break;
-
-      default:
-        break;
-    }
-  }
-
-  // ── Turn management ──
-  function addOrUpdateTurn(msg) {
-    const idx = state.turns.findIndex(t => t.seq === msg.seq);
-    const turnData = {
-      seq: msg.seq,
-      role: msg.role,
-      frontmatter: msg.frontmatter,
-      body: msg.body,
-      filename: msg.filename,
-    };
-    if (idx >= 0) {
-      state.turns[idx] = turnData;
-    } else {
-      state.turns.push(turnData);
-      state.turns.sort((a, b) => a.seq - b.seq);
-    }
-    renderTurns();
-  }
-
-  function addLog(msg) {
-    const role = msg.role || 'watchdog';
-    if (!state.logs[role]) state.logs[role] = [];
-    const entry = { time: msg.timestamp, line: msg.line, role: role };
-    state.logs[role].push(entry);
-    if (state.logs[role].length > 500) state.logs[role].shift();
-
-    // Also add to "both" if it's defender or challenger
-    if (role === 'defender' || role === 'challenger') {
-      state.logs.both.push(entry);
-      if (state.logs.both.length > 500) state.logs.both.shift();
+        ws.onmessage = function (event) {
+            var msg;
+            try {
+                msg = JSON.parse(event.data);
+            } catch (e) {
+                return;
+            }
+            handleMessage(msg);
+        };
     }
 
-    if (state.activeLogTab === role || state.activeLogTab === 'both') renderLogs();
-  }
+    function handleMessage(msg) {
+        switch (msg.type) {
+            case 'hello':
+                handleHello(msg);
+                break;
+            case 'turn.new':
+                addTurn(msg);
+                break;
+            case 'supervisor.action':
+                addSupervisorEvent(msg);
+                break;
+            case 'run.status':
+                addGameEvent(msg);
+                break;
+            case 'command.result':
+                handleCommandResult(msg);
+                break;
+        }
+    }
 
-  function addEvent(msg) {
-    state.events.push({
-      time: new Date().toLocaleTimeString(),
-      type: msg.action_type,
-      role: msg.role,
-      message: msg.message,
-    });
-    if (state.events.length > 200) state.events.shift();
-    renderEvents();
-  }
+    function handleHello(msg) {
+        mode = msg.mode || 'unknown';
 
-  // ── Rendering ──
-  function render() {
-    const app = $('#app');
-    app.innerHTML = `
-      <div class="header">
-        <div class="header-left">
-          <h1><span class="dim">egt</span> <span id="shortcode">...</span></h1>
-          <span id="status-badge" class="badge">...</span>
-          <span id="school-badge" class="badge"></span>
-        </div>
-        <div>
-          <span id="seq-info" class="badge"></span>
-        </div>
-      </div>
-      <div class="main">
-        <div class="panel timeline-panel">
-          <div class="panel-header">
-            <h2>Transcript</h2>
-            <span id="turn-count" class="badge">0 turns</span>
-          </div>
-          <div class="panel-body">
-            <div id="timeline" class="timeline"></div>
-          </div>
-        </div>
-        <div class="sidebar">
-          <div class="panel logs-panel">
-            <div class="panel-header"><h2>Logs</h2></div>
-            <div id="log-tabs" class="log-tabs">
-              <button class="log-tab active" data-role="both">D/C</button>
-              <button class="log-tab" data-role="defender">Def</button>
-              <button class="log-tab" data-role="challenger">Chal</button>
-              <button class="log-tab" data-role="referee">Ref</button>
-              <button class="log-tab" data-role="watchdog">Sup</button>
-            </div>
-            <div id="log-output" class="log-output"></div>
-          </div>
-          <div class="panel">
-            <div class="panel-header"><h2>Supervisor</h2></div>
-            <div class="panel-body">
-              <div id="events" class="event-list"></div>
-            </div>
-          </div>
-          <div class="panel">
-            <div class="panel-header collapsible" id="info-header">
-              <h2>Run Info</h2>
-              <span class="collapse-arrow">▸</span>
-            </div>
-            <div id="info-body" class="panel-body" style="display:none">
-              <div id="run-info"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="footer">
-        <span>egt web monitor</span>
-        <div class="ws-status">
-          <span id="ws-dot" class="ws-dot"></span>
-          <span id="ws-label">connecting</span>
-        </div>
-      </div>
-    `;
+        shortcodeEl.textContent = msg.shortcode || '?';
+        document.title = 'EGT - ' + (msg.shortcode || '?');
 
-    // Log tab click handlers
-    $$('.log-tab').forEach(tab => {
-      tab.addEventListener('click', () => {
-        state.activeLogTab = tab.dataset.role;
-        $$('.log-tab').forEach(t => t.classList.toggle('active', t === tab));
-        renderLogs();
-      });
-    });
+        modeBadge.textContent = mode;
+        modeBadge.className = 'badge badge-' + mode;
 
-    // Collapsible Run Info
-    const infoHeader = $('#info-header');
-    if (infoHeader) {
-      infoHeader.addEventListener('click', () => {
-        const body = $('#info-body');
-        const arrow = infoHeader.querySelector('.collapse-arrow');
-        if (body.style.display === 'none') {
-          body.style.display = '';
-          arrow.textContent = '▾';
+        schoolBadge.textContent = msg.school || '?';
+        schoolBadge.className = 'badge badge-school';
+
+        turnCountEl.textContent = (msg.turn_count || 0) + ' turns';
+
+        // Show/hide kill button based on mode
+        if (mode === 'live') {
+            killBtn.classList.remove('hidden');
         } else {
-          body.style.display = 'none';
-          arrow.textContent = '▸';
+            killBtn.classList.add('hidden');
         }
-      });
-    }
-  }
 
-  function updateHeader() {
-    const sc = $('#shortcode');
-    if (sc) sc.textContent = state.shortcode || '...';
-    const sb = $('#school-badge');
-    if (sb) {
-      sb.textContent = state.school;
-      sb.style.display = state.school ? '' : 'none';
-    }
+        // Populate config
+        if (msg.config) {
+            renderConfig(msg.config);
+        }
 
-    const resultStatus = state.result && state.result.status;
-    const badge = $('#status-badge');
-    if (badge) {
-      if (!resultStatus || resultStatus === 'running') {
-        badge.className = 'badge live';
-        badge.textContent = 'Running';
-      } else if (resultStatus === 'stalled') {
-        badge.className = 'badge warn';
-        badge.textContent = 'Stalled';
-      } else {
-        badge.className = 'badge ended';
-        badge.textContent = resultStatus;
-      }
-    }
-  }
+        // Populate turns
+        turnsList.innerHTML = '';
+        if (msg.turns) {
+            msg.turns.forEach(function (t) {
+                addTurn(t);
+            });
+        }
 
-  function updateStatusBadge(msg) {
-    const info = $('#seq-info');
-    if (info) {
-      let text = `Turn ${msg.current_seq}`;
-      if (msg.expected_role) text += ` \u2192 ${msg.expected_role}`;
-      info.textContent = text;
-    }
-  }
-
-  function renderRunInfo() {
-    const el = $('#run-info');
-    if (!el) return;
-
-    // Show a compact summary: key config fields + result status
-    const c = state.config;
-    const r = state.result || {};
-
-    const configKeys = ['DEFENDER_NAME', 'DEFENDER_LAUNCHER', 'DEFENDER_MODEL',
-                        'CHALLENGER_NAME', 'CHALLENGER_LAUNCHER', 'CHALLENGER_MODEL',
-                        'REFEREE_ENABLED', 'REFEREE_NAME', 'REFEREE_LAUNCHER', 'REFEREE_MODEL',
-                        'FIRST_ROLE', 'NOTES'];
-
-    let html = '<table class="config-table">';
-    for (const k of configKeys) {
-      const v = c[k];
-      if (v === undefined || v === '') continue;
-      html += `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`;
-    }
-    html += '</table>';
-
-    if (r && typeof r === 'object' && Object.keys(r).length > 0) {
-      html += '<h3 style="margin:10px 0 4px;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-sec)">Result</h3>';
-      html += '<table class="config-table">';
-      for (const [k, v] of Object.entries(r)) {
-        html += `<tr><th>${esc(k)}</th><td>${esc(v === null ? '\u2014' : String(v))}</td></tr>`;
-      }
-      html += '</table>';
+        // Show result if present
+        if (msg.result) {
+            resultPanel.classList.remove('hidden');
+            resultBody.textContent = JSON.stringify(msg.result, null, 2);
+        }
     }
 
-    el.innerHTML = html;
-  }
-
-  function renderTurns() {
-    const timeline = $('#timeline');
-    const counter = $('#turn-count');
-    if (!timeline) return;
-    if (counter) counter.textContent = `${state.turns.length} turns`;
-
-    const existingSeqs = new Set();
-    $$('.turn[data-seq]', timeline).forEach(el => {
-      existingSeqs.add(parseInt(el.dataset.seq));
-    });
-
-    let html = '';
-    for (const turn of state.turns) {
-      html += renderTurnCard(turn, !existingSeqs.has(turn.seq));
+    function renderConfig(cfg) {
+        configBody.innerHTML = '';
+        var fields = [
+            ['shortcode', 'Shortcode'],
+            ['school', 'School'],
+            ['defender_name', 'Defender'],
+            ['defender_launcher', 'Def. Launcher'],
+            ['defender_model', 'Def. Model'],
+            ['challenger_name', 'Challenger'],
+            ['challenger_launcher', 'Chl. Launcher'],
+            ['challenger_model', 'Chl. Model'],
+            ['referee_enabled', 'Referee'],
+            ['referee_name', 'Ref. Name'],
+            ['referee_launcher', 'Ref. Launcher'],
+            ['referee_model', 'Ref. Model']
+        ];
+        fields.forEach(function (pair) {
+            var key = pair[0];
+            var label = pair[1];
+            var val = cfg[key];
+            if (val != null) {
+                var div = document.createElement('div');
+                div.className = 'config-item';
+                div.innerHTML = '<div class="label">' + label + '</div><div class="value">' + escapeHtml(String(val)) + '</div>';
+                configBody.appendChild(div);
+            }
+        });
     }
 
-    for (const [seq, data] of Object.entries(state.streaming)) {
-      if (!state.turns.find(t => t.seq === parseInt(seq))) {
-        html += renderStreamingCard(parseInt(seq), data);
-      }
+    function addTurn(t) {
+        var role = t.role || 'unknown';
+        var div = document.createElement('div');
+        div.className = 'turn-item ' + role;
+        div.innerHTML =
+            '<span class="turn-seq">#' + (t.seq || '?') + '</span>' +
+            '<span class="turn-role">' + escapeHtml(role) + '</span>' +
+            '<span class="turn-type">' + escapeHtml(t.type || t['type'] || '') + '</span>' +
+            '<span class="turn-summary">' + escapeHtml(t.active_line || '') + '</span>' +
+            '<span class="turn-words">' + (t.word_count != null ? t.word_count + 'w' : '') + '</span>';
+        turnsList.appendChild(div);
+
+        // Update turn count
+        var count = turnsList.children.length;
+        turnCountEl.textContent = count + ' turn' + (count !== 1 ? 's' : '');
+
+        // Auto-scroll
+        turnsList.scrollTop = turnsList.scrollHeight;
+
+        // Also log as a game event
+        addGameEvent({
+            type: 'turn.new',
+            timestamp: t.timestamp,
+            detail: '#' + t.seq + ' ' + role + ' (' + (t.type || t['type'] || '?') + ')'
+        });
     }
 
-    timeline.innerHTML = html;
-
-    const body = timeline.closest('.panel-body');
-    if (body) {
-      requestAnimationFrame(() => {
-        body.scrollTop = body.scrollHeight;
-      });
-    }
-  }
-
-  function renderTurnCard(turn, isNew) {
-    const fm = turn.frontmatter || {};
-    const role = turn.role || 'unknown';
-    const type = fm.type || '';
-    const agent = fm.agent || '';
-    const nextRole = fm.next_role || '';
-    const control = fm.control || '';
-
-    const chips = [];
-    if (type) chips.push(type);
-    if (agent) chips.push(agent);
-    if (fm.speaker_launcher) chips.push(fm.speaker_launcher);
-    if (control && control !== 'agents') chips.push(`ctrl:${control}`);
-    if (nextRole) chips.push(`\u2192${nextRole}`);
-
-    const bodyHtml = renderMarkdown(turn.body || '');
-
-    return `<div class="turn role-${esc(role)}${isNew ? ' new-turn' : ''}" data-seq="${turn.seq}">
-      <div class="turn-head">
-        <span class="turn-title">#${turn.seq} ${esc(role)}</span>
-        <div class="turn-meta">
-          ${chips.map(c => `<span class="chip">${esc(c)}</span>`).join('')}
-        </div>
-      </div>
-      <div class="turn-body">
-        <div class="markdown-body">${bodyHtml}</div>
-      </div>
-    </div>`;
-  }
-
-  function renderStreamingCard(seq, data) {
-    const role = data.role || 'unknown';
-    let body = '';
-
-    if (data.thinking) {
-      body += `<div class="thinking-block open">
-        <div class="thinking-header" onclick="this.parentElement.classList.toggle('open')">
-          <span class="thinking-arrow">\u25b8</span> Thinking...
-        </div>
-        <div class="thinking-body">${esc(data.thinking)}</div>
-      </div>`;
+    function addSupervisorEvent(msg) {
+        var entry = document.createElement('div');
+        entry.className = 'log-entry action';
+        var ts = msg.timestamp ? formatTime(msg.timestamp) : now();
+        entry.innerHTML = '<span class="ts">' + ts + '</span>' +
+            escapeHtml(msg.action + (msg.detail ? ': ' + msg.detail : ''));
+        supervisorLog.appendChild(entry);
+        supervisorLog.scrollTop = supervisorLog.scrollHeight;
     }
 
-    for (const tool of data.tools) {
-      if (tool.type === 'call') {
-        body += `<div class="tool-call">
-          <div class="tool-call-header">\u26a1 ${esc(tool.name)}</div>
-          <div class="tool-call-body">${esc(typeof tool.input === 'string' ? tool.input : JSON.stringify(tool.input, null, 2))}</div>
-        </div>`;
-      } else if (tool.type === 'result') {
-        body += `<div class="tool-call${tool.isError ? ' error' : ''}">
-          <div class="tool-call-header">${tool.isError ? '\u2717' : '\u2713'} ${esc(tool.name)}</div>
-          <div class="tool-call-body">${esc(tool.output)}</div>
-        </div>`;
-      }
+    function addGameEvent(msg) {
+        var entry = document.createElement('div');
+        entry.className = 'log-entry ' + (msg.type === 'run.status' ? 'status' : '');
+        var ts = msg.timestamp ? formatTime(msg.timestamp) : now();
+        var text = msg.detail || msg.status || msg.type || '';
+        entry.innerHTML = '<span class="ts">' + ts + '</span>' + escapeHtml(text);
+        gameEventsLog.appendChild(entry);
+        gameEventsLog.scrollTop = gameEventsLog.scrollHeight;
     }
 
-    if (data.chunks) {
-      body += `<div class="markdown-body">${renderMarkdown(data.chunks)}<span class="streaming-cursor"></span></div>`;
-    } else if (!body) {
-      body += `<div class="markdown-body"><span class="streaming-cursor"></span></div>`;
+    function handleCommandResult(msg) {
+        var entry = document.createElement('div');
+        entry.className = 'log-entry ' + (msg.success ? 'result' : 'error');
+        entry.innerHTML = '<span class="ts">' + now() + '</span>' +
+            escapeHtml(msg.command + ': ' + msg.message);
+        gameEventsLog.appendChild(entry);
+        gameEventsLog.scrollTop = gameEventsLog.scrollHeight;
+
+        // Re-enable kill button
+        if (msg.command === 'run.kill') {
+            killBtn.disabled = false;
+            killBtn.textContent = 'Kill Run';
+            if (msg.success) {
+                killBtn.classList.add('hidden');
+            }
+        }
     }
 
-    return `<div class="turn role-${esc(role)} new-turn" data-seq="${seq}">
-      <div class="turn-head">
-        <span class="turn-title">#${seq} ${esc(role)} <span style="color:var(--text-dim)">(streaming)</span></span>
-      </div>
-      <div class="turn-body">${body}</div>
-    </div>`;
-  }
-
-  function renderStreaming(seq) {
-    renderTurns();
-  }
-
-  function renderEvents() {
-    const el = $('#events');
-    if (!el) return;
-    const recent = state.events.slice(-50);
-    el.innerHTML = recent.map(ev =>
-      `<div class="event">
-        <span class="event-time">${esc(ev.time)}</span>
-        <span class="event-type">${esc(ev.type)}</span>
-        <span class="event-msg">${esc(ev.message)}</span>
-      </div>`
-    ).join('');
-    el.scrollTop = el.scrollHeight;
-  }
-
-  function renderLogs() {
-    const el = $('#log-output');
-    if (!el) return;
-    const lines = state.logs[state.activeLogTab] || [];
-    const recent = lines.slice(-200);
-    const showRole = state.activeLogTab === 'both';
-    el.textContent = recent.map(l => {
-      const prefix = showRole ? `[${(l.role || '?').substring(0, 3)}] ` : '';
-      const ts = l.time ? `${l.time} ` : '';
-      return `${ts}${prefix}${l.line}`;
-    }).join('\n');
-    el.scrollTop = el.scrollHeight;
-  }
-
-  // ── Markdown ──
-  function renderMarkdown(text) {
-    if (!text) return '';
-
-    let html;
-    if (typeof marked !== 'undefined') {
-      try {
-        html = marked.parse(text);
-      } catch (e) {
-        html = `<pre>${esc(text)}</pre>`;
-      }
-    } else {
-      html = `<pre>${esc(text)}</pre>`;
+    function escapeHtml(str) {
+        var div = document.createElement('div');
+        div.appendChild(document.createTextNode(str));
+        return div.innerHTML;
     }
 
-    if (typeof katex !== 'undefined') {
-      html = html.replace(/\$\$([\s\S]+?)\$\$/g, (_, tex) => {
+    function now() {
+        return new Date().toLocaleTimeString();
+    }
+
+    function formatTime(ts) {
         try {
-          return katex.renderToString(tex.trim(), { displayMode: true, throwOnError: false });
+            return new Date(ts).toLocaleTimeString();
         } catch (e) {
-          return `<code>${esc(tex)}</code>`;
+            return ts;
         }
-      });
-      html = html.replace(/(?<!\$)\$(?!\$)(.+?)(?<!\$)\$(?!\$)/g, (_, tex) => {
-        try {
-          return katex.renderToString(tex.trim(), { displayMode: false, throwOnError: false });
-        } catch (e) {
-          return `<code>${esc(tex)}</code>`;
-        }
-      });
     }
 
-    return html;
-  }
-
-  // ── Utilities ──
-  function esc(str) {
-    if (str === null || str === undefined) return '';
-    return String(str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-  }
-
+    // Start connection
+    connect();
 })();

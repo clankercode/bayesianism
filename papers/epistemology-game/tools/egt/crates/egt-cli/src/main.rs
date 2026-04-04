@@ -70,6 +70,14 @@ enum Commands {
     /// Run the built-in LLM agent for one turn (requires --features harness).
     #[cfg(feature = "harness")]
     Harness(cmd::harness::HarnessArgs),
+
+    /// View a completed run in the web monitor.
+    #[cfg(feature = "web")]
+    Replay(cmd::replay::ReplayArgs),
+
+    /// Multi-run monitoring dashboard.
+    #[cfg(feature = "web")]
+    Monitor(cmd::monitor::MonitorArgs),
 }
 
 /// Load .env file from the repo root if it exists.
@@ -130,5 +138,9 @@ fn main() -> Result<()> {
         Commands::Clean(args) => cmd::clean::run(&args),
         #[cfg(feature = "harness")]
         Commands::Harness(args) => cmd::harness::run(&args),
+        #[cfg(feature = "web")]
+        Commands::Replay(args) => cmd::replay::run(&args),
+        #[cfg(feature = "web")]
+        Commands::Monitor(args) => cmd::monitor::run(&args),
     }
 }

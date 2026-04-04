@@ -23,3 +23,8 @@ pub mod watch_referee;
 
 #[cfg(feature = "harness")]
 pub mod harness;
+
+#[cfg(feature = "web")]
+pub mod monitor;
+#[cfg(feature = "web")]
+pub mod replay;

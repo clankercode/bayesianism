@@ -1,410 +1,213 @@
-//! Web monitor for the epistemology game supervisor.
-//!
-//! Provides an embedded HTTP server with WebSocket support for
-//! live monitoring of a single run. The supervisor calls
-//! `start_server()` and pushes events via `AppState` methods.
-
 pub mod assets;
+pub mod persistence;
 pub mod protocol;
-pub mod watcher;
 pub mod ws;
 
-use std::collections::HashMap;
-use std::net::SocketAddr;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
+use tokio::sync::{broadcast, watch, RwLock};
 
-use axum::routing::get;
-use axum::Router;
-use tokio::sync::{broadcast, RwLock};
-use tracing::info;
+use persistence::EventLogger;
 
-use protocol::WsMessage;
-
-/// Data for a single transcript turn (cached in state).
-#[derive(Debug, Clone)]
-pub struct TurnData {
-    pub seq: u32,
-    pub role: String,
-    pub frontmatter: serde_json::Value,
-    pub body: String,
-    pub filename: String,
+/// Server operating mode.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ServerMode {
+    Live,
+    Replay,
 }
 
-/// Shared application state for the web server.
+/// Shared application state.
 pub struct AppState {
-    /// Path to the run directory.
     pub run_dir: PathBuf,
-    /// Run configuration (RUN-CONFIG.env key-value pairs).
-    pub config: RwLock<HashMap<String, String>>,
-    /// Current RESULT.json content.
-    pub result: RwLock<serde_json::Value>,
-    /// Cached transcript turns.
-    pub turns: RwLock<Vec<TurnData>>,
-    /// Broadcast channel for pushing events to all connected WS clients.
-    pub broadcast: broadcast::Sender<WsMessage>,
-    /// Supervisor snapshot — updated each supervisor loop iteration.
-    pub supervisor_snapshot: RwLock<SupervisorSnapshot>,
-    /// Run shortcode.
     pub shortcode: String,
-    /// School slug.
     pub school: String,
-}
-
-/// Snapshot of supervisor state, pushed each iteration.
-#[derive(Debug, Clone, Default)]
-pub struct SupervisorSnapshot {
-    pub expected_role: Option<String>,
-    pub current_seq: u32,
-    pub failures: serde_json::Value,
-    pub running: bool,
-    pub uptime_secs: u64,
+    pub mode: ServerMode,
+    pub broadcast: broadcast::Sender<String>,
+    pub event_logger: Option<EventLogger>,
+    pub kill_requested: watch::Sender<Option<String>>,
+    pub snapshot: RwLock<serde_json::Value>,
+    pub supervisor_events: RwLock<Vec<String>>,
 }
 
 impl AppState {
-    /// Build the initial snapshot messages to send to a new WS client.
-    ///
-    /// Re-scans the filesystem for turns and result to guarantee completeness,
-    /// then updates the cache so the watcher doesn't re-broadcast them.
-    pub async fn build_snapshot(&self) -> Vec<WsMessage> {
-        let mut msgs = Vec::new();
-
-        // Hello
-        msgs.push(WsMessage::Hello {
-            protocol_version: "1".to_string(),
-            server_version: env!("CARGO_PKG_VERSION").to_string(),
-            shortcode: self.shortcode.clone(),
-            school: self.school.clone(),
-        });
-
-        // Run config — re-read from disk
-        let fresh_config = read_run_config(&self.run_dir);
-        {
-            let mut config = self.config.write().await;
-            *config = fresh_config;
+    /// Broadcast a message to all WS clients and optionally log it.
+    pub async fn log_and_broadcast(&self, msg: &str) {
+        if let Some(ref logger) = self.event_logger {
+            logger.log(msg);
         }
-        let config = self.config.read().await;
-        let config_value = serde_json::to_value(&*config).unwrap_or(serde_json::Value::Null);
-        msgs.push(WsMessage::RunConfig {
-            config: config_value,
-        });
-
-        // Result — re-read from disk
-        let fresh_result = read_result(&self.run_dir);
-        {
-            let mut result = self.result.write().await;
-            *result = fresh_result;
-        }
-        let result = self.result.read().await;
-        msgs.push(WsMessage::RunResult {
-            result: result.clone(),
-        });
-
-        // Supervisor status
-        let snap = self.supervisor_snapshot.read().await;
-        msgs.push(WsMessage::RunStatus {
-            expected_role: snap.expected_role.clone(),
-            current_seq: snap.current_seq,
-            failures: snap.failures.clone(),
-            running: snap.running,
-        });
-
-        // Turns — re-scan filesystem for authoritative list
-        let fresh_turns = load_initial_turns(&self.run_dir, &self.school);
-        {
-            let mut turns = self.turns.write().await;
-            *turns = fresh_turns;
-        }
-        let turns = self.turns.read().await;
-        for turn in turns.iter() {
-            msgs.push(WsMessage::TurnFull {
-                seq: turn.seq,
-                role: turn.role.clone(),
-                frontmatter: turn.frontmatter.clone(),
-                body: turn.body.clone(),
-                filename: turn.filename.clone(),
-            });
-        }
-
-        // Historical logs — tail last 200 lines from each .log file
-        let logs_dir = self.run_dir.join("logs");
-        if logs_dir.is_dir() {
-            for role in &["defender", "challenger", "referee", "watchdog"] {
-                let log_path = logs_dir.join(format!("{}.log", role));
-                if let Ok(content) = std::fs::read_to_string(&log_path) {
-                    let lines: Vec<&str> = content.lines().collect();
-                    let start = lines.len().saturating_sub(200);
-                    for line in &lines[start..] {
-                        if line.trim().is_empty() {
-                            continue;
-                        }
-                        msgs.push(WsMessage::LogLine {
-                            role: role.to_string(),
-                            line: line.to_string(),
-                            timestamp: String::new(),
-                        });
-                    }
-                }
-            }
-
-            // Historical stream events — tail from each .stream file
-            for role in &["defender", "challenger", "referee"] {
-                let stream_path = logs_dir.join(format!("{}.stream", role));
-                if let Ok(content) = std::fs::read_to_string(&stream_path) {
-                    let lines: Vec<&str> = content.lines().collect();
-                    let start = lines.len().saturating_sub(100);
-                    for line in &lines[start..] {
-                        if let Ok(event) = serde_json::from_str::<serde_json::Value>(line) {
-                            let event_type = event.get("type")
-                                .and_then(|t| t.as_str())
-                                .unwrap_or_default();
-
-                            let ts = event.get("ts")
-                                .or_else(|| event.get("timestamp"))
-                                .and_then(|v| v.as_str())
-                                .unwrap_or_default();
-                            let short_ts = if ts.len() >= 19 { &ts[11..19] } else { ts };
-
-                            let log_line = match event_type {
-                                "turn.stream.start" => {
-                                    let seq = event.get("seq").and_then(|v| v.as_u64()).unwrap_or(0);
-                                    format!("[turn {}] generation started", seq)
-                                }
-                                "turn.stream.end" => {
-                                    let seq = event.get("seq").and_then(|v| v.as_u64()).unwrap_or(0);
-                                    format!("[turn {}] generation complete", seq)
-                                }
-                                "turn.validation.ok" => {
-                                    let seq = event.get("seq").and_then(|v| v.as_u64()).unwrap_or(0);
-                                    let path = event.get("path").and_then(|v| v.as_str()).unwrap_or("?");
-                                    format!("[turn {}] validated {}", seq, path.rsplit('/').next().unwrap_or(path))
-                                }
-                                "turn.validation.failed" => {
-                                    let seq = event.get("seq").and_then(|v| v.as_u64()).unwrap_or(0);
-                                    let attempt = event.get("attempt").and_then(|v| v.as_u64()).unwrap_or(0);
-                                    let err = event.get("error").and_then(|v| v.as_str()).unwrap_or("validation failed");
-                                    format!("[turn {}] validation failed on attempt {}: {}", seq, attempt, err)
-                                }
-                                "turn.timeout.salvaged" => {
-                                    let seq = event.get("seq").and_then(|v| v.as_u64()).unwrap_or(0);
-                                    let path = event.get("path").and_then(|v| v.as_str()).unwrap_or("?");
-                                    format!("[turn {}] timeout salvaged {}", seq, path.rsplit('/').next().unwrap_or(path))
-                                }
-                                "turn.timeout.failed" => {
-                                    let seq = event.get("seq").and_then(|v| v.as_u64()).unwrap_or(0);
-                                    let secs = event.get("timeout_secs").and_then(|v| v.as_u64()).unwrap_or(0);
-                                    format!("[turn {}] timed out after {}s", seq, secs)
-                                }
-                                "turn.execution.failed" => {
-                                    let seq = event.get("seq").and_then(|v| v.as_u64()).unwrap_or(0);
-                                    let err = event.get("error").and_then(|v| v.as_str()).unwrap_or("execution failed");
-                                    format!("[turn {}] execution failed: {}", seq, err)
-                                }
-                                "tool.file_read" => {
-                                    let p = event.get("path").and_then(|v| v.as_str()).unwrap_or("?");
-                                    let bytes = event.get("bytes").and_then(|v| v.as_u64()).unwrap_or(0);
-                                    let short_path = p.rsplit('/').next().unwrap_or(p);
-                                    format!("read {} ({} bytes)", short_path, bytes)
-                                }
-                                "tool.file_write" => {
-                                    let p = event.get("path").and_then(|v| v.as_str()).unwrap_or("?");
-                                    let bytes = event.get("bytes").and_then(|v| v.as_u64()).unwrap_or(0);
-                                    let short_path = p.rsplit('/').next().unwrap_or(p);
-                                    format!("write {} ({} bytes)", short_path, bytes)
-                                }
-                                "tool.file_write_rejected" => {
-                                    let p = event.get("path").and_then(|v| v.as_str()).unwrap_or("?");
-                                    let reason = event.get("reason").and_then(|v| v.as_str()).unwrap_or("rejected");
-                                    let short_path = p.rsplit('/').next().unwrap_or(p);
-                                    format!("write rejected for {}: {}", short_path, reason)
-                                }
-                                "tool.file_append" => {
-                                    let p = event.get("path").and_then(|v| v.as_str()).unwrap_or("?");
-                                    let bytes = event.get("bytes").and_then(|v| v.as_u64()).unwrap_or(0);
-                                    let short_path = p.rsplit('/').next().unwrap_or(p);
-                                    format!("append {} ({} bytes)", short_path, bytes)
-                                }
-                                "tool.bash" => {
-                                    let cmd = event.get("command").and_then(|v| v.as_str()).unwrap_or("?");
-                                    let short_cmd = if cmd.len() > 60 { &cmd[..60] } else { cmd };
-                                    format!("$ {}", short_cmd)
-                                }
-                                _ => continue,
-                            };
-
-                            msgs.push(WsMessage::LogLine {
-                                role: role.to_string(),
-                                line: log_line,
-                                timestamp: short_ts.to_string(),
-                            });
-                        }
-                    }
-                }
-            }
-        }
-
-        msgs
+        let _ = self.broadcast.send(msg.to_string());
     }
 
     /// Push a supervisor action event to all connected clients.
-    pub fn push_action(&self, action_type: &str, role: &str, message: &str) {
-        let _ = self.broadcast.send(WsMessage::SupervisorAction {
-            action_type: action_type.to_string(),
-            role: role.to_string(),
-            message: message.to_string(),
+    pub fn push_action(&self, action: &str, role: &str, detail: &str) {
+        let msg = serde_json::json!({
+            "type": "supervisor.action",
+            "action": action,
+            "role": role,
+            "detail": detail,
+            "timestamp": chrono::Utc::now().to_rfc3339(),
         });
+        let msg_str = msg.to_string();
+        if let Some(ref logger) = self.event_logger {
+            logger.log(&msg_str);
+        }
+        // Buffer for reconnecting clients
+        if let Ok(mut events) = self.supervisor_events.try_write() {
+            events.push(msg_str.clone());
+            if events.len() > 200 {
+                events.remove(0);
+            }
+        }
+        let _ = self.broadcast.send(msg_str);
     }
 
-    /// Push a supervisor health snapshot.
+    /// Push a health/status snapshot to all connected clients.
     pub async fn push_health(&self) {
-        let snap = self.supervisor_snapshot.read().await;
-        let _ = self.broadcast.send(WsMessage::SupervisorHealth {
-            expected_role: snap.expected_role.clone(),
-            current_seq: snap.current_seq,
-            failures: snap.failures.clone(),
-            uptime_secs: snap.uptime_secs,
+        let snapshot = build_snapshot(&self.run_dir, &self.shortcode, &self.school, self.mode);
+        *self.snapshot.write().await = snapshot.clone();
+        let msg = serde_json::json!({
+            "type": "run.status",
+            "status": "update",
+            "snapshot": snapshot,
         });
+        let _ = self.broadcast.send(msg.to_string());
     }
 
-    /// Update the supervisor snapshot.
+    /// Update supervisor state tracking.
     pub async fn update_supervisor(
         &self,
-        expected_role: Option<String>,
-        current_seq: u32,
-        failures: serde_json::Value,
-        running: bool,
-        uptime_secs: u64,
+        _expected_role: Option<String>,
+        _current_seq: u32,
+        _failures: serde_json::Value,
+        _running: bool,
+        _uptime_secs: u64,
     ) {
-        let mut snap = self.supervisor_snapshot.write().await;
-        snap.expected_role = expected_role;
-        snap.current_seq = current_seq;
-        snap.failures = failures;
-        snap.running = running;
-        snap.uptime_secs = uptime_secs;
+        // State is tracked via push_action/push_health; this is a no-op hook
+        // for future structured supervisor state if needed.
     }
 }
 
-/// Start the web server. Returns the `Arc<AppState>` for the supervisor to push events to,
-/// and the actual bound port.
-pub async fn start_server(
+/// Build a snapshot of the current run state from the filesystem.
+pub fn build_snapshot(
     run_dir: &Path,
+    shortcode: &str,
+    school: &str,
+    mode: ServerMode,
+) -> serde_json::Value {
+    // Read RUN-CONFIG.env
+    let config = egt_core::config::read_run_config(run_dir);
+
+    // Read turns
+    let turns = egt_core::transcript::scan_turns(run_dir, school);
+    let mut turn_list = Vec::new();
+    for (_seq, path) in &turns {
+        if let Ok((meta, body)) = egt_core::transcript::parse_full_turn(path) {
+            turn_list.push(serde_json::json!({
+                "seq": meta.seq,
+                "role": meta.role,
+                "type": meta.type_,
+                "active_line": meta.active_line,
+                "agent": meta.agent,
+                "control": meta.control,
+                "next_role": meta.next_role,
+                "result_status": meta.result_status,
+                "referee_requested": meta.referee_requested,
+                "word_count": body.split_whitespace().count(),
+            }));
+        }
+    }
+
+    // Read RESULT.json if exists
+    let result = std::fs::read_to_string(run_dir.join("RESULT.json"))
+        .ok()
+        .and_then(|s| serde_json::from_str::<serde_json::Value>(&s).ok());
+
+    // Build config from RunConfig
+    let config_json = config.as_ref().map(|c| {
+        serde_json::json!({
+            "shortcode": c.get("SHORTCODE"),
+            "school": c.get("SCHOOL"),
+            "defender_name": c.get("DEFENDER_NAME"),
+            "defender_launcher": c.get("DEFENDER_LAUNCHER"),
+            "defender_model": c.get("DEFENDER_MODEL"),
+            "challenger_name": c.get("CHALLENGER_NAME"),
+            "challenger_launcher": c.get("CHALLENGER_LAUNCHER"),
+            "challenger_model": c.get("CHALLENGER_MODEL"),
+            "referee_enabled": c.get("REFEREE_ENABLED"),
+            "referee_name": c.get("REFEREE_NAME"),
+            "referee_launcher": c.get("REFEREE_LAUNCHER"),
+            "referee_model": c.get("REFEREE_MODEL"),
+        })
+    });
+
+    serde_json::json!({
+        "type": "hello",
+        "version": "1",
+        "mode": format!("{:?}", mode).to_lowercase(),
+        "shortcode": shortcode,
+        "school": school,
+        "config": config_json,
+        "turns": turn_list,
+        "result": result,
+        "turn_count": turns.len(),
+    })
+}
+
+/// Start the web server for a run directory, returning (AppState, actual_port).
+///
+/// This is the convenience entry point used by `egt supervise`.
+pub async fn start_server(
+    run_dir: &std::path::Path,
     port: u16,
     shortcode: &str,
     school: &str,
 ) -> anyhow::Result<(Arc<AppState>, u16)> {
-    let (broadcast_tx, _) = broadcast::channel::<WsMessage>(1024);
+    let snapshot = build_snapshot(run_dir, shortcode, school, ServerMode::Live);
+    let (broadcast_tx, _) = broadcast::channel(256);
+    let (kill_tx, _) = watch::channel(None);
 
-    // Read initial state
-    let config = read_run_config(run_dir);
-    let result = read_result(run_dir);
-    let turns = load_initial_turns(run_dir, school);
+    let logs_dir = run_dir.join("logs");
+    std::fs::create_dir_all(&logs_dir).ok();
+    let event_logger = EventLogger::new(logs_dir.join("ws-events.jsonl")).ok();
 
     let state = Arc::new(AppState {
         run_dir: run_dir.to_path_buf(),
-        config: RwLock::new(config),
-        result: RwLock::new(result),
-        turns: RwLock::new(turns),
-        broadcast: broadcast_tx,
-        supervisor_snapshot: RwLock::new(SupervisorSnapshot::default()),
         shortcode: shortcode.to_string(),
         school: school.to_string(),
+        mode: ServerMode::Live,
+        broadcast: broadcast_tx,
+        event_logger,
+        kill_requested: kill_tx,
+        snapshot: RwLock::new(snapshot),
+        supervisor_events: RwLock::new(Vec::new()),
     });
 
-    let app = Router::new()
-        .route("/", get(assets::serve_index))
-        .route("/ws/v1", get(ws::ws_handler))
-        .route("/health", get(health_handler))
-        .route("/static/{*path}", get(assets::serve_asset))
-        .with_state(state.clone());
-
-    let addr = SocketAddr::from(([127, 0, 0, 1], port));
-    let listener = tokio::net::TcpListener::bind(addr).await?;
-    let actual_port = listener.local_addr()?.port();
-
-    info!(
-        "egt-web: serving monitor at http://127.0.0.1:{}/",
-        actual_port
-    );
-
-    // Spawn file watcher (handle must stay alive)
-    let watcher_state = state.clone();
-    let _watcher_handle = watcher::spawn_watcher(watcher_state);
-
-    // Spawn HTTP server
-    tokio::spawn(async move {
-        // Keep watcher handle alive alongside the server
-        let _watcher = _watcher_handle;
-        if let Err(e) = axum::serve(listener, app).await {
-            tracing::error!("Web server error: {}", e);
-        }
-    });
-
+    let actual_port = start_server_with_state(state.clone(), port).await?;
     Ok((state, actual_port))
 }
 
-async fn health_handler() -> &'static str {
+/// Start the web server with a pre-built AppState, returning the actual bound port.
+pub async fn start_server_with_state(state: Arc<AppState>, port: u16) -> anyhow::Result<u16> {
+    use axum::{routing::get, Router};
+
+    let app = Router::new()
+        .route("/", get(assets::serve_index))
+        .route("/style.css", get(assets::serve_css))
+        .route("/app.js", get(assets::serve_js))
+        .route("/health", get(health))
+        .route("/ws/v1", get(ws::ws_handler))
+        .with_state(state);
+
+    let listener = tokio::net::TcpListener::bind(format!("0.0.0.0:{}", port)).await?;
+    let actual_port = listener.local_addr()?.port();
+
+    tokio::spawn(async move {
+        axum::serve(listener, app).await.ok();
+    });
+
+    Ok(actual_port)
+}
+
+async fn health() -> &'static str {
     "ok"
-}
-
-fn read_run_config(run_dir: &Path) -> HashMap<String, String> {
-    egt_core::config::read_run_config(run_dir)
-        .map(|cfg| cfg.entries)
-        .unwrap_or_default()
-}
-
-fn read_result(run_dir: &Path) -> serde_json::Value {
-    let path = run_dir.join("RESULT.json");
-    if path.exists() {
-        std::fs::read_to_string(&path)
-            .ok()
-            .and_then(|s| serde_json::from_str(&s).ok())
-            .unwrap_or(serde_json::Value::Null)
-    } else {
-        serde_json::Value::Null
-    }
-}
-
-fn load_initial_turns(run_dir: &Path, school: &str) -> Vec<TurnData> {
-    let turns = egt_core::transcript::scan_turns(run_dir, school);
-    let mut result = Vec::new();
-
-    for (seq, path) in &turns {
-        let content = match std::fs::read_to_string(path) {
-            Ok(c) => c,
-            Err(_) => continue,
-        };
-
-        let meta = match egt_core::transcript::parse_frontmatter(&content) {
-            Ok(m) => m,
-            Err(_) => continue,
-        };
-
-        let frontmatter = match egt_core::transcript::split_frontmatter(&content) {
-            Ok((yaml, _)) => serde_yaml::from_str::<serde_json::Value>(yaml)
-                .unwrap_or(serde_json::Value::Null),
-            Err(_) => serde_json::Value::Null,
-        };
-
-        let body = match egt_core::transcript::split_frontmatter(&content) {
-            Ok((_, b)) => b.to_string(),
-            Err(_) => String::new(),
-        };
-
-        let role = meta.role.unwrap_or_else(|| "unknown".to_string());
-        let filename = path
-            .file_name()
-            .and_then(|n| n.to_str())
-            .unwrap_or_default()
-            .to_string();
-
-        result.push(TurnData {
-            seq: *seq,
-            role,
-            frontmatter,
-            body,
-            filename,
-        });
-    }
-
-    result
 }

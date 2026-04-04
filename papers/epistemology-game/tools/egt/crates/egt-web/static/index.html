@@ -1,19 +1,60 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>egt monitor</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
-  <link rel="stylesheet" href="/static/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EGT Monitor</title>
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <div id="app" class="app">Loading...</div>
-  <script src="https://cdn.jsdelivr.net/npm/marked@15.0.0/marked.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
-  <script src="/static/app.js"></script>
+    <header>
+        <h1>EGT <span id="shortcode">...</span></h1>
+        <div class="header-meta">
+            <span class="badge" id="mode-badge">...</span>
+            <span class="badge" id="school-badge">...</span>
+            <span id="turn-count">0 turns</span>
+        </div>
+    </header>
+
+    <main>
+        <section id="config-panel" class="panel">
+            <h2>Configuration</h2>
+            <div id="config-body" class="config-grid"></div>
+        </section>
+
+        <section id="turns-panel" class="panel">
+            <h2>Turns</h2>
+            <div id="turns-list" class="turns-list"></div>
+        </section>
+
+        <section id="events-panel" class="panel">
+            <div class="tab-bar">
+                <button class="tab active" data-tab="game-events">Game Events</button>
+                <button class="tab" data-tab="supervisor-log">Supervisor Log</button>
+            </div>
+            <div id="game-events" class="tab-content active">
+                <div class="log-scroll" id="game-events-log"></div>
+            </div>
+            <div id="supervisor-log" class="tab-content">
+                <div class="log-scroll" id="supervisor-log-content"></div>
+            </div>
+        </section>
+
+        <section id="result-panel" class="panel hidden">
+            <h2>Result</h2>
+            <pre id="result-body"></pre>
+        </section>
+    </main>
+
+    <footer>
+        <div id="controls">
+            <button id="kill-btn" class="btn-danger hidden">Kill Run</button>
+        </div>
+        <div id="status-bar">
+            <span id="ws-status" class="badge badge-disconnected">disconnected</span>
+        </div>
+    </footer>
+
+    <script src="/app.js"></script>
 </body>
 </html>

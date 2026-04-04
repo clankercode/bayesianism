@@ -23,8 +23,9 @@ tokio = { version = "1", features = ["full"], optional = true }
 
 # Web monitor
 egt-web = { path = "../egt-web", optional = true }
+axum = { version = "0.8", optional = true }
 
 [features]
 default = ["harness", "web"]
 harness = ["dep:egt-harness", "dep:tokio"]
-web = ["dep:egt-web", "dep:tokio"]
+web = ["dep:egt-web", "dep:tokio", "dep:axum"]
