@@ -13,3 +13,7 @@ lto = "fat"
 strip = true
 codegen-units = 1
 panic = "abort"
+
+# Apply size optimization to all dependencies too
+[profile.release.package."*"]
+opt-level = "z"
