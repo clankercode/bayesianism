@@ -10,6 +10,16 @@ use serde::{Deserialize, Serialize};
 use serde_json::json;
 use std::path::{Path, PathBuf};
 
+/// Display a path relative to cwd if it's under cwd, otherwise absolute.
+fn short_path(p: &Path) -> String {
+    if let Ok(cwd) = std::env::current_dir() {
+        if let Ok(rel) = p.strip_prefix(&cwd) {
+            return rel.display().to_string();
+        }
+    }
+    p.display().to_string()
+}
+
 /// Error type for tool execution.
 #[derive(Debug, thiserror::Error)]
 pub enum ToolError {
@@ -132,7 +142,7 @@ impl Tool for FileRead {
         let path = PathBuf::from(&args.path);
         self.sandbox.check_read(&path)?;
         let content = std::fs::read_to_string(&path).map_err(ToolError::Io)?;
-        eprintln!("  [tool] file_read: {} ({} bytes)", path.display(), content.len());
+        eprintln!("  [tool] file_read: {} ({} bytes)", short_path(&path), content.len());
         Ok(content)
     }
 }
@@ -189,7 +199,7 @@ impl Tool for FileWrite {
             std::fs::create_dir_all(parent).map_err(ToolError::Io)?;
         }
 
-        eprintln!("  [tool] file_write: {} ({} bytes)", path.display(), args.content.len());
+        eprintln!("  [tool] file_write: {} ({} bytes)", short_path(&path), args.content.len());
         std::fs::write(&path, &args.content).map_err(ToolError::Io)?;
         Ok(format!("Wrote {} bytes to {}", args.content.len(), path.display()))
     }
@@ -243,7 +253,7 @@ impl Tool for FileAppend {
         let path = PathBuf::from(&args.path);
         self.sandbox.check_write(&path)?;
 
-        eprintln!("  [tool] file_append: {} ({} bytes)", path.display(), args.content.len());
+        eprintln!("  [tool] file_append: {} ({} bytes)", short_path(&path), args.content.len());
 
         let mut file = std::fs::OpenOptions::new()
             .create(true)
@@ -429,7 +439,7 @@ impl Tool for ListFiles {
     async fn call(&self, args: Self::Args) -> Result<Self::Output, Self::Error> {
         let path = PathBuf::from(&args.path);
         self.sandbox.check_read(&path)?;
-        eprintln!("  [tool] list_files: {}", path.display());
+        eprintln!("  [tool] list_files: {}", short_path(&path));
 
         let mut entries = Vec::new();
         for entry in std::fs::read_dir(&path).map_err(ToolError::Io)? {
