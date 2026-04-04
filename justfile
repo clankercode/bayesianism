@@ -177,6 +177,19 @@ pdf-wr:
 paper name:
     @just markdown-{{name}} typst-{{name}} pdf-{{name}}
 
+# Copy built paper PDFs to ./output
+copy-built-pdfs:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    shopt -s globstar nullglob
+    mkdir -p output
+    pdfs=(papers/**/paper/*.pdf)
+    if ((${#pdfs[@]} == 0)); then
+      echo "No PDFs found matching papers/**/paper/*.pdf"
+      exit 0
+    fi
+    cp -v "${pdfs[@]}" output/
+
 # Clean generated files (combined .md and .typ from markdown, not handwritten .typ)
 clean:
     rm -f {{cac_dir}}/catch-all-collapse.md {{cac_dir}}/catch-all-collapse.typ {{cac_dir}}/catch-all-collapse.pdf {{cac_dir}}/catch-all-collapse.bib

@@ -13,3 +13,4 @@ papers/epistemology-game/tools/agent-comms/rust/target/
 papers/epistemology-game/runs/*/logs/*.log
 papers/epistemology-game/runs/*/logs/*.pid
 papers/epistemology-game/runs/*/logs/*.session
+output/*
