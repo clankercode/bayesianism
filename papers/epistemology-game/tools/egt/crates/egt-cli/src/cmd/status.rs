@@ -103,6 +103,23 @@ fn alive_char(alive: bool) -> &'static str {
     if alive { "+" } else { "-" }
 }
 
+fn effective_result_status(
+    persisted_status: Option<&str>,
+    transcript_status: &str,
+    watchdog_alive: bool,
+) -> String {
+    if matches!(transcript_status, "ended" | "recorded") {
+        return transcript_status.to_string();
+    }
+
+    let persisted = persisted_status.unwrap_or(transcript_status);
+    if watchdog_alive && persisted == "stalled" {
+        "running".to_string()
+    } else {
+        persisted.to_string()
+    }
+}
+
 fn compute_run_status(run_dir: &Path) -> Option<RunStatus> {
     let config = read_run_config(run_dir)?;
     let shortcode = config.get("SHORTCODE")?.to_string();
@@ -134,12 +151,13 @@ fn compute_run_status(run_dir: &Path) -> Option<RunStatus> {
     } else {
         ("none".into(), "none".into(), "no-turns".into(), "-".into())
     };
-    let last_result_status = read_result_status(run_dir).unwrap_or(transcript_status);
-
     let defender_alive = tmux::has_session(&tmux::session_name(&shortcode, "defender"));
     let challenger_alive = tmux::has_session(&tmux::session_name(&shortcode, "challenger"));
     let referee_alive = tmux::has_session(&tmux::session_name(&shortcode, "referee"));
     let watchdog_alive = tmux::has_session(&tmux::session_name(&shortcode, "watchdog"));
+    let persisted_status = read_result_status(run_dir);
+    let last_result_status =
+        effective_result_status(persisted_status.as_deref(), &transcript_status, watchdog_alive);
 
     Some(RunStatus {
         shortcode,
@@ -260,11 +278,13 @@ fn show_single_run(run_dir: &Path) -> Result<()> {
 
     // Turn info
     let turns = scan_turns(run_dir, &school);
+    let mut transcript_status = "no-turns".to_string();
     println!("Turns: {}", turns.len());
 
     if let Some((_, last_path)) = turns.last() {
         if let Ok(content) = fs::read_to_string(last_path) {
             if let Ok(meta) = parse_frontmatter(&content) {
+                transcript_status = meta.result_status.clone().unwrap_or_else(|| "?".into());
                 println!(
                     "Last turn: seq={}, role={}, type={}, result_status={}",
                     meta.seq,
@@ -290,10 +310,15 @@ fn show_single_run(run_dir: &Path) -> Result<()> {
         }
     }
     println!();
-    if let Some(result_status) = read_result_status(run_dir) {
-        println!("Run status: {}", result_status);
-        println!();
-    }
+
+    let watchdog_alive = tmux::has_session(&tmux::session_name(&shortcode, "watchdog"));
+    let displayed_status = effective_result_status(
+        read_result_status(run_dir).as_deref(),
+        &transcript_status,
+        watchdog_alive,
+    );
+    println!("Run status: {}", displayed_status);
+    println!();
 
     // Liveness
     println!("Agent liveness:");
@@ -372,4 +397,29 @@ fn print_liveness(shortcode: &str, role: &str) {
         if alive { "ALIVE" } else { "dead" },
         session
     );
+}
+
+#[cfg(test)]
+mod tests {
+    use super::effective_result_status;
+
+    #[test]
+    fn terminal_transcript_status_overrides_stale_result_file() {
+        assert_eq!(
+            effective_result_status(Some("stalled"), "ended", false),
+            "ended"
+        );
+        assert_eq!(
+            effective_result_status(Some("stalled"), "recorded", false),
+            "recorded"
+        );
+    }
+
+    #[test]
+    fn live_watchdog_overrides_stalled_result_file() {
+        assert_eq!(
+            effective_result_status(Some("stalled"), "running", true),
+            "running"
+        );
+    }
 }

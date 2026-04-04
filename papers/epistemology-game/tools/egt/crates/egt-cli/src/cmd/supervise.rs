@@ -35,9 +35,9 @@ pub struct SuperviseArgs {
     #[arg(short = 'T', long = "turn-secs", default_value_t = 1800)]
     pub turn_secs: u64,
 
-    /// Seconds to wait between failed attempts.
-    #[arg(long = "poll-secs", default_value_t = 1)]
-    pub poll_secs: u64,
+    /// Initial retry delay in seconds after a failed step (doubles each consecutive failure, max 120s). Set to 0 for no delay.
+    #[arg(long = "retry-delay", default_value_t = 10)]
+    pub retry_delay: u64,
 
     /// Disable automatic referee stepping.
     #[arg(long)]
@@ -105,6 +105,8 @@ fn run_sync(args: &SuperviseArgs, run_dir: &Path) -> Result<()> {
         .get("FIRST_ROLE")
         .unwrap_or("defender")
         .to_ascii_lowercase();
+
+    clear_stalled_result_status(run_dir, &cfg)?;
 
     let mut failures: HashMap<(u32, String), u32> = HashMap::new();
 
@@ -179,8 +181,10 @@ fn run_sync(args: &SuperviseArgs, run_dir: &Path) -> Result<()> {
                     );
                 }
 
-                if args.poll_secs > 0 {
-                    std::thread::sleep(Duration::from_secs(args.poll_secs));
+                if args.retry_delay > 0 {
+                    let delay = (args.retry_delay << (*failure_count - 1).min(4)).min(120);
+                    eprintln!("egt supervise: retrying in {}s", delay);
+                    std::thread::sleep(Duration::from_secs(delay));
                 }
             }
         }
@@ -210,6 +214,8 @@ async fn run_async_inner(args: &SuperviseArgs, run_dir: &Path) -> Result<()> {
         .get("FIRST_ROLE")
         .unwrap_or("defender")
         .to_ascii_lowercase();
+
+    clear_stalled_result_status(run_dir, &cfg)?;
 
     // Start web server
     let (web_state, actual_port) =
@@ -368,8 +374,10 @@ async fn run_async_inner(args: &SuperviseArgs, run_dir: &Path) -> Result<()> {
                     );
                 }
 
-                if args.poll_secs > 0 {
-                    tokio::time::sleep(Duration::from_secs(args.poll_secs)).await;
+                if args.retry_delay > 0 {
+                    let delay = (args.retry_delay << (*failure_count - 1).min(4)).min(120);
+                    eprintln!("egt supervise: retrying in {}s", delay);
+                    tokio::time::sleep(Duration::from_secs(delay)).await;
                 }
             }
         }
@@ -423,8 +431,8 @@ fn self_exec_in_tmux(args: &SuperviseArgs, run_dir: &Path) -> Result<()> {
         args.stall_secs.to_string(),
         "--turn-secs".to_string(),
         args.turn_secs.to_string(),
-        "--poll-secs".to_string(),
-        args.poll_secs.to_string(),
+        "--retry-delay".to_string(),
+        args.retry_delay.to_string(),
     ];
     if args.no_referee {
         cmd_parts.push("--no-referee".to_string());
@@ -464,6 +472,43 @@ fn mark_run_stalled(
 ) -> Result<()> {
     write_result_status(run_dir, cfg, final_turn, role, reason)?;
     update_registry_status(run_dir, cfg, "stalled")?;
+    Ok(())
+}
+
+fn clear_stalled_result_status(run_dir: &Path, cfg: &egt_core::types::RunConfig) -> Result<()> {
+    let result_path = run_dir.join("RESULT.json");
+    if !result_path.exists() {
+        return Ok(());
+    }
+
+    let content = fs::read_to_string(&result_path)
+        .with_context(|| format!("Cannot read {}", result_path.display()))?;
+    let mut object = serde_json::from_str::<Value>(&content)
+        .unwrap_or_else(|_| Value::Object(Map::new()));
+    let Some(map) = object.as_object_mut() else {
+        bail!("RESULT.json must contain a JSON object");
+    };
+
+    if map.get("status").and_then(Value::as_str) != Some("stalled") {
+        return Ok(());
+    }
+
+    map.insert("status".into(), Value::String("running".to_string()));
+    map.insert(
+        "termination_reason".into(),
+        Value::String("resumed after previous stall".to_string()),
+    );
+
+    let tmp_dir = run_dir.join("tmp");
+    fs::create_dir_all(&tmp_dir).ok();
+    let tmp_path = tmp_dir.join("RESULT.json.tmp");
+    let content = serde_json::to_string_pretty(&object).context("Failed to serialize RESULT.json")?;
+    fs::write(&tmp_path, format!("{}\n", content))
+        .with_context(|| format!("Failed to write {}", tmp_path.display()))?;
+    fs::rename(&tmp_path, &result_path)
+        .with_context(|| format!("Failed to move {} into place", result_path.display()))?;
+
+    update_registry_status(run_dir, cfg, "running")?;
     Ok(())
 }
 

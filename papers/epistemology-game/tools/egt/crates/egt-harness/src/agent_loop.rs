@@ -19,6 +19,11 @@ use crate::metrics::MetricsCollector;
 use crate::provider::{AnyClient, ProviderPreset};
 use crate::tools::{Bash, FileAppend, FileRead, FileWrite, ListFiles, Sandbox};
 
+const MAX_HISTORY_CHARS: usize = 48_000;
+const DEFAULT_RECENT_FULL_TURNS: usize = 6;
+const MIN_RECENT_FULL_TURNS: usize = 2;
+const SUMMARY_EXCERPT_CHARS: usize = 120;
+
 /// Configuration for a single agent turn.
 #[derive(Debug, Clone)]
 pub struct TurnConfig {
@@ -95,6 +100,113 @@ fn default_active_line(role: &str, next_seq: u32) -> String {
     format!("{}-turn-{:03}", role, next_seq)
 }
 
+fn clip_chars(s: &str, max_chars: usize) -> String {
+    let mut out = String::new();
+    for ch in s.chars().take(max_chars) {
+        out.push(ch);
+    }
+    if s.chars().count() > max_chars {
+        out.push_str("...");
+    }
+    out
+}
+
+fn single_line_excerpt(body: &str, max_chars: usize) -> String {
+    let compact = body
+        .lines()
+        .map(str::trim)
+        .filter(|line| !line.is_empty())
+        .collect::<Vec<_>>()
+        .join(" ");
+    clip_chars(&compact, max_chars)
+}
+
+fn summarize_turn(seq: u32, content: &str) -> String {
+    let meta = egt_core::transcript::parse_frontmatter(content).ok();
+    let role = meta
+        .as_ref()
+        .and_then(|m| m.role.clone())
+        .unwrap_or_else(|| "unknown".to_string());
+    let type_ = meta
+        .as_ref()
+        .and_then(|m| m.type_.clone())
+        .unwrap_or_else(|| "unknown".to_string());
+    let excerpt = egt_core::transcript::split_frontmatter(content)
+        .ok()
+        .map(|(_, body)| single_line_excerpt(body, SUMMARY_EXCERPT_CHARS))
+        .unwrap_or_else(|| clip_chars(content, SUMMARY_EXCERPT_CHARS));
+    format!(
+        "- Turn {:03} | role={} | type={} | {}",
+        seq, role, type_, excerpt
+    )
+}
+
+fn build_history_messages(
+    turns: &[(u32, PathBuf)],
+) -> Result<(Vec<Message>, Option<(usize, usize, usize)>)> {
+    let mut full_turns = Vec::with_capacity(turns.len());
+    for (seq, path) in turns {
+        let content = std::fs::read_to_string(path)
+            .with_context(|| format!("Failed to read transcript: {}", path.display()))?;
+        let msg_text = format!(
+            "[Transcript file: {}]\n\n{}",
+            path.file_name().unwrap_or_default().to_string_lossy(),
+            content
+        );
+        full_turns.push((*seq, content, msg_text));
+    }
+
+    let full_chars: usize = full_turns.iter().map(|(_, _, msg)| msg.len()).sum();
+    if full_chars <= MAX_HISTORY_CHARS {
+        return Ok((
+            full_turns
+                .into_iter()
+                .map(|(_, _, msg)| Message::from(msg.as_str()))
+                .collect(),
+            None,
+        ));
+    }
+
+    let mut keep_recent = DEFAULT_RECENT_FULL_TURNS.min(full_turns.len());
+    loop {
+        let summary_count = full_turns.len().saturating_sub(keep_recent);
+        let summary_lines = full_turns
+            .iter()
+            .take(summary_count)
+            .map(|(seq, content, _)| summarize_turn(*seq, content))
+            .collect::<Vec<_>>();
+        let summary_text = if summary_lines.is_empty() {
+            String::new()
+        } else {
+            format!(
+                "[Compacted earlier turns: {} summarized]\n{}",
+                summary_count,
+                summary_lines.join("\n")
+            )
+        };
+        let recent_chars: usize = full_turns
+            .iter()
+            .skip(summary_count)
+            .map(|(_, _, msg)| msg.len())
+            .sum();
+        let total_chars = summary_text.len() + recent_chars;
+        if total_chars <= MAX_HISTORY_CHARS || keep_recent <= MIN_RECENT_FULL_TURNS {
+            let mut messages = Vec::new();
+            if !summary_text.is_empty() {
+                messages.push(Message::from(summary_text.as_str()));
+            }
+            messages.extend(
+                full_turns
+                    .iter()
+                    .skip(summary_count)
+                    .map(|(_, _, msg)| Message::from(msg.as_str())),
+            );
+            return Ok((messages, Some((summary_count, keep_recent, total_chars))));
+        }
+        keep_recent -= 1;
+    }
+}
+
 fn build_system_prompt(role: &str, school: &str, next_seq: u32) -> String {
     let role_mission = match role {
         "defender" => format!(
@@ -163,7 +275,6 @@ pub async fn execute_turn(
 
     let system_prompt = build_system_prompt(&config.role, &config.school, next_seq);
 
-    let mut chat_history: Vec<Message> = Vec::new();
     let mut last_non_ref_role: Option<String> = None;
     for (_seq, path) in &turns {
         let content = std::fs::read_to_string(path)
@@ -175,13 +286,8 @@ pub async fn execute_turn(
                 }
             }
         }
-        let msg_text = format!(
-            "[Transcript file: {}]\n\n{}",
-            path.file_name().unwrap_or_default().to_string_lossy(),
-            content
-        );
-        chat_history.push(Message::from(msg_text.as_str()));
     }
+    let (chat_history, compaction) = build_history_messages(&turns)?;
 
     let sandbox = Sandbox::for_run(&config.run_dir, &config.role);
     let mut tools: Vec<Box<dyn ToolDyn>> = vec![
@@ -332,6 +438,20 @@ pub async fn execute_turn(
             "timestamp": Local::now().to_rfc3339(),
         }),
     );
+    if let Some((summarized_turns, kept_full_turns, total_chars)) = compaction {
+        append_stream_event(
+            &config.run_dir,
+            &config.role,
+            &json!({
+                "type": "turn.history.compacted",
+                "seq": next_seq,
+                "summarized_turns": summarized_turns,
+                "kept_full_turns": kept_full_turns,
+                "approx_chars": total_chars,
+                "timestamp": Local::now().to_rfc3339(),
+            }),
+        );
+    }
 
     let start = Instant::now();
     let chat_response = client
