@@ -58,6 +58,19 @@ Save all relevant external resources encountered during research, even if they d
 - Use the resource manifest for downloaded files
 - The academic-resource-finder skill handles detailed search logging, but ANY agent or workflow that encounters a relevant paper/book/post should append to the search log
 
+## Website
+
+The project has a website at `clankercode.github.io/bayesianism`, built from `site/` using Zola.
+
+When creating a new paper or changing a paper's status:
+1. Create/update `site/content/evidence/<paper-name>.md` with narrative summary
+2. Set `extra.status` in frontmatter to "draft" or "complete"
+3. Ensure PDF and HTML are built (`just paper <name>`) and copied (`just copy-papers-to-site`)
+4. Papers default to "draft" status until explicitly marked complete
+
+Blog posts go in `site/content/posterior/` as markdown with TOML frontmatter.
+Build locally with `just site` or `just serve-site`.
+
 ## Logs
 
 We want to keep research logs. Brief notes about what we're trying, what worked what didn't, etc. it should link

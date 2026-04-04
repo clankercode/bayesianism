@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}#{{ term.name }} | {{ config.title }}{% endblock %}
+
+{% block content %}
+<div style="padding-top: 3rem;">
+  <h1>Tagged: #{{ term.name }}</h1>
+  <div style="margin-top: 1.5rem;">
+    {% for page in term.pages %}
+    <div class="blog-entry">
+      <a href="{{ page.permalink }}" class="title">{{ page.title }}</a>
+      <div class="meta">{{ page.date | date(format="%Y-%m-%d") }}</div>
+      {% if page.description %}
+        <div class="excerpt">{{ page.description }}</div>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

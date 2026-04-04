@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div id="hero-measurer" aria-hidden="true"></div>
+
+<div class="hero">
+  <div class="hero-invite">We invite you to update your priors after reading.</div>
+
+  <div class="equation-frame">
+    <div class="eq-top-line">
+      <span class="eq-fn">P</span><span class="eq-paren">(</span><span class="eq-target">Bayesianism</span><span class="eq-pipe"> | </span>
+    </div>
+
+    <div class="eq-evidence-area">
+      <div class="eq-evidence-container" id="evidenceContainer">
+        <div class="cycle-item active">the catch-all likelihood is irreducibly arbitrary</div>
+        <div class="cycle-item">misindividuating evidence distorts posteriors by up to 95 percentage points</div>
+        <div class="cycle-item">no tractable procedure can guarantee coherence, responsiveness, and correct updating</div>
+        <div class="cycle-item">expanding the hypothesis space can reverse which hypothesis wins</div>
+        <div class="cycle-item">three independent structural gaps compound to 48 percentage points of indeterminacy</div>
+        <div class="cycle-item">encoding explanatory commitments into priors conceals them from scrutiny</div>
+        <div class="cycle-item">the formalism cannot determine what evidence is evidence for</div>
+        <span class="eq-floating-paren" id="floatingParen">)</span>
+      </div>
+
+      <div class="eq-result" id="eqResult">
+        <span class="arrow">&rarr;</span> <span class="val">update pending</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-tagline">A Systematic Investigation</div>
+  <div class="hero-body">
+    Seven independent structural failures in Bayesian epistemology. Each paper identifies
+    a gap that no amount of prior-tweaking or model refinement can close.
+  </div>
+</div>
+
+{% set evidence_section = get_section(path="evidence/_index.md") %}
+{% if evidence_section.pages | length > 0 %}
+<div class="recent-papers">
+  <div class="section-label">Evidence</div>
+  {% for page in evidence_section.pages %}
+  <div class="paper-entry">
+    <div>
+      <a href="{{ page.permalink }}" class="title">{{ page.title }}</a>
+      <div class="desc">{{ page.description }}</div>
+    </div>
+    <div class="meta">
+      {% if page.extra.status == "complete" %}
+        <span class="status status-complete">complete</span>
+      {% else %}
+        <span class="status status-draft">draft</span>
+      {% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ get_url(path='js/hero-cycle.js') }}"></script>
+{% endblock %}

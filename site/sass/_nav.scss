@@ -1,0 +1,45 @@
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 4px;
+  color: var(--copper);
+  text-transform: uppercase;
+  text-decoration: none;
+
+  &:hover {
+    color: var(--copper-light);
+  }
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  font-family: 'Victor Mono', monospace;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+
+  a {
+    color: var(--text-dim);
+    text-decoration: none;
+    transition: color 0.2s;
+
+    &:hover {
+      color: var(--copper-light);
+    }
+
+    &.active {
+      color: var(--copper);
+    }
+  }
+}

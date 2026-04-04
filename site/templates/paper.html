@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} | {{ config.title }}{% endblock %}
+{% block description %}{{ page.description }}{% endblock %}
+
+{% block content %}
+<div class="paper-detail">
+  <h1 class="paper-title">{{ page.title }}</h1>
+
+  <div class="paper-meta">
+    {% if page.extra.status == "complete" %}
+      <span class="status status-complete">complete</span>
+    {% else %}
+      <span class="status status-draft">draft</span>
+    {% endif %}
+    <span>{{ page.date | date(format="%B %Y") }}</span>
+    {% if page.extra.authors %}
+      <span class="paper-authors">{{ page.extra.authors | join(sep=" · ") }}</span>
+    {% endif %}
+  </div>
+
+  <div class="paper-summary">
+    {{ page.content | safe }}
+  </div>
+
+  <div class="paper-actions">
+    {% if page.extra.pdf %}
+      <a href="{{ get_url(path='papers/' ~ page.extra.pdf) }}" class="paper-link">Download PDF</a>
+    {% endif %}
+    {% if page.extra.html_preview %}
+      <a href="{{ get_url(path='papers/' ~ page.extra.html_preview) }}" class="paper-link" target="_blank">View HTML</a>
+    {% endif %}
+  </div>
+
+  {% if page.extra.html_preview %}
+  <div class="paper-preview">
+    <div class="preview-label">Preview</div>
+    <iframe src="{{ get_url(path='papers/' ~ page.extra.html_preview) }}" loading="lazy" title="Paper preview: {{ page.title }}"></iframe>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

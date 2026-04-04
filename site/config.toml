@@ -1,0 +1,21 @@
+base_url = "https://clankercode.github.io/bayesianism"
+title = "Bayesianism: A Systematic Investigation"
+description = "Seven independent structural failures in Bayesian epistemology"
+compile_sass = true
+build_search_index = false
+generate_feeds = true
+feed_filenames = ["atom.xml"]
+
+[markdown]
+render_emoji = false
+
+[markdown.highlighting]
+enabled = true
+theme = "dracula"
+
+[extra]
+author = "Max Kaye"
+
+[[taxonomies]]
+name = "tags"
+feed = true

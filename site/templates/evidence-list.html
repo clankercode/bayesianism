@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Evidence | {{ config.title }}{% endblock %}
+
+{% block content %}
+<div class="recent-papers" style="padding-top: 3rem;">
+  <h1>Evidence</h1>
+  <p style="color: var(--text-mid); margin-bottom: 2rem; max-width: 640px;">
+    Each paper identifies an independent structural failure in Bayesian epistemology &mdash;
+    a gap that cannot be closed by adjusting priors, refining models, or appealing to
+    idealised agents.
+  </p>
+
+  {% for page in section.pages %}
+  <div class="paper-entry">
+    <div>
+      <a href="{{ page.permalink }}" class="title">{{ page.title }}</a>
+      <div class="desc">{{ page.description }}</div>
+    </div>
+    <div class="meta">
+      {% if page.extra.status == "complete" %}
+        <span class="status status-complete">complete</span>
+      {% else %}
+        <span class="status status-draft">draft</span>
+      {% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

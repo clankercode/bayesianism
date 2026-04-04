@@ -1,0 +1,147 @@
+// Paper listing
+.paper-entry {
+  padding: 1.4rem 0;
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 2rem;
+
+  &:last-child {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .title {
+    font-family: 'Cinzel', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    display: block;
+
+    &:hover {
+      color: var(--copper-light);
+    }
+  }
+
+  .desc {
+    font-size: 15px;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+
+  .meta {
+    text-align: right;
+  }
+}
+
+.status {
+  font-family: 'Victor Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 3px 12px;
+  border-radius: 2px;
+  border: 1px solid;
+  display: inline-block;
+}
+
+.status-complete {
+  color: var(--copper);
+  border-color: var(--copper-dim);
+}
+
+.status-draft {
+  color: var(--text-dim);
+  border-color: #2a2825;
+}
+
+// Paper detail page
+.paper-detail {
+  padding-top: 3rem;
+
+  .paper-title {
+    font-family: 'Cinzel', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--text);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  .paper-meta {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    font-family: 'Victor Mono', monospace;
+    font-size: 12px;
+    color: var(--text-dim);
+    letter-spacing: 0.5px;
+    flex-wrap: wrap;
+  }
+
+  .paper-authors {
+    color: var(--text-mid);
+  }
+
+  .paper-summary {
+    max-width: 750px;
+    margin-bottom: 2.5rem;
+
+    p {
+      color: var(--text-mid);
+      line-height: 1.8;
+    }
+  }
+
+  .paper-actions {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .paper-link {
+    font-family: 'Victor Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 0.6rem 1.5rem;
+    border: 1px solid var(--copper-dim);
+    border-radius: 3px;
+    color: var(--copper);
+    text-decoration: none;
+    transition: background 0.2s, border-color 0.2s;
+
+    &:hover {
+      background: rgba(196, 122, 82, 0.08);
+      border-color: var(--copper);
+    }
+  }
+
+  .paper-preview {
+    margin-top: 2rem;
+    margin-bottom: 3rem;
+
+    .preview-label {
+      font-family: 'Cinzel', serif;
+      font-size: 13px;
+      letter-spacing: 3px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    iframe {
+      width: 100%;
+      height: 600px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fff;
+    }
+  }
+}

@@ -1,0 +1,182 @@
+.hero {
+  padding: 6rem 0 4rem;
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: -20%;
+    left: -30%;
+    right: -30%;
+    bottom: -20%;
+    background: radial-gradient(ellipse at 25% 30%, var(--copper-glow) 0%, transparent 55%);
+    pointer-events: none;
+  }
+}
+
+.hero-invite {
+  font-family: 'Victor Mono', monospace;
+  font-size: 20px;
+  font-style: italic;
+  color: var(--text-mid);
+  letter-spacing: 0.5px;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 2rem;
+}
+
+// Equation frame
+.equation-frame {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 3rem;
+}
+
+.eq-top-line {
+  font-family: 'Computer Modern Serif', 'CMU Serif', Georgia, serif;
+  font-size: 36px;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.eq-fn {
+  font-style: italic;
+  color: var(--text-mid);
+}
+
+.eq-paren {
+  font-style: normal;
+  color: var(--text-dim);
+}
+
+.eq-pipe {
+  font-style: normal;
+  color: var(--copper-dim);
+}
+
+.eq-target {
+  font-family: 'Cinzel', serif;
+  font-style: normal;
+  font-size: 28px;
+  letter-spacing: 2px;
+  color: var(--text);
+  position: relative;
+  top: 1px;
+}
+
+// Evidence cycling area
+.eq-evidence-area {
+  position: relative;
+  margin-top: 0.4rem;
+  padding-left: 2.5rem;
+}
+
+.eq-evidence-container {
+  position: relative;
+  width: 100%;
+}
+
+.cycle-item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  font-family: 'Victor Mono', monospace;
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--copper);
+  line-height: 1.5;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  pointer-events: none;
+
+  &.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+// Floating close-paren — tracks end of text
+.eq-floating-paren {
+  position: absolute;
+  font-family: 'Computer Modern Serif', 'CMU Serif', Georgia, serif;
+  font-style: normal;
+  font-size: 36px;
+  color: var(--text-dim);
+  line-height: 1;
+  transition: left 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+              top 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.eq-result {
+  font-family: 'Victor Mono', monospace;
+  font-size: 15px;
+  color: var(--copper-dim);
+  margin-top: 0.8rem;
+  letter-spacing: 0.5px;
+  padding-left: 2.5rem;
+
+  .arrow {
+    margin: 0 0.5em;
+  }
+
+  .val {
+    color: var(--copper);
+    font-weight: 500;
+  }
+}
+
+// Tagline
+.hero-tagline {
+  font-family: 'Cinzel', serif;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: var(--text-mid);
+  text-transform: uppercase;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 1.5rem;
+}
+
+.hero-body {
+  font-size: 18px;
+  line-height: 1.8;
+  color: var(--text-mid);
+  max-width: 640px;
+  position: relative;
+  z-index: 1;
+}
+
+// Off-screen measurer
+#hero-measurer {
+  position: absolute;
+  top: -9999px;
+  left: 0;
+  visibility: hidden;
+  font-family: 'Victor Mono', monospace;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.5;
+  white-space: normal;
+  display: block;
+  pointer-events: none;
+}
+
+// Recent papers on homepage
+.recent-papers {
+  margin-top: 4rem;
+  padding-top: 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.section-label {
+  font-family: 'Cinzel', serif;
+  font-size: 14px;
+  letter-spacing: 4px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}

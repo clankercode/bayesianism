@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Tags | {{ config.title }}{% endblock %}
+
+{% block content %}
+<div style="padding-top: 3rem;">
+  <h1>Tags</h1>
+  <div style="margin-top: 1.5rem;">
+    {% for term in terms %}
+      <a href="{{ term.permalink }}" style="display: inline-block; margin: 0.3rem 0.5rem 0.3rem 0; font-family: 'Victor Mono', monospace; font-size: 13px; letter-spacing: 1px; padding: 4px 14px; border: 1px solid var(--border); border-radius: 3px;">
+        #{{ term.name }} <span style="color: var(--text-dim);">({{ term.pages | length }})</span>
+      </a>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

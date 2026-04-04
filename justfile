@@ -18,8 +18,8 @@ wr_dir := "papers/winner-reversal/paper"
 # Default: build everything
 default: all
 
-# Build all papers (markdown + typst + PDF)
-all: markdown typst pdf
+# Build all papers (markdown + typst + PDF + HTML)
+all: markdown typst pdf html
 
 # --- Combined Markdown ---
 
@@ -171,6 +171,36 @@ pdf-is: typst-is
 pdf-wr:
     typst compile --root . {{wr_dir}}/winner-reversal.typ
 
+# --- HTML (via typst compile) ---
+
+# Build all HTML files
+html: html-cac html-ci html-ct html-ei html-is html-wr
+    @just copy-built-html
+
+# Catch-All Collapse → HTML
+html-cac: typst-cac
+    typst compile --root . --features html {{cac_dir}}/catch-all-collapse.typ {{cac_dir}}/catch-all-collapse.html
+
+# Computational Incoherence → HTML
+html-ci: typst-ci
+    typst compile --root . --features html {{ci_dir}}/computational-incoherence.typ {{ci_dir}}/computational-incoherence.html
+
+# Evidence Individuation → HTML
+html-ei: typst-ei
+    typst compile --root . --features html {{ei_dir}}/evidence-individuation.typ {{ei_dir}}/evidence-individuation.html
+
+# Compounding Theorem → HTML
+html-ct: typst-ct
+    typst compile --root . --features html {{ct_dir}}/compounding-theorem.typ {{ct_dir}}/compounding-theorem.html
+
+# IBE Smuggling → HTML
+html-is: typst-is
+    typst compile --root . --features html {{is_dir}}/ibe-smuggling.typ {{is_dir}}/ibe-smuggling.html
+
+# Winner Reversal → HTML (handwritten typst, no markdown source)
+html-wr:
+    typst compile --root . --features html {{wr_dir}}/winner-reversal.typ {{wr_dir}}/winner-reversal.html
+
 # --- Utilities ---
 
 # Build a single paper: just paper catch-all-collapse
@@ -190,6 +220,19 @@ copy-built-pdfs:
     fi
     cp -v "${pdfs[@]}" output/
 
+# Copy built paper HTML files to ./output
+copy-built-html:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    shopt -s globstar nullglob
+    mkdir -p output
+    htmls=(papers/**/paper/*.html)
+    if ((${#htmls[@]} == 0)); then
+      echo "No HTML files found matching papers/**/paper/*.html"
+      exit 0
+    fi
+    cp -v "${htmls[@]}" output/
+
 # Clean generated files (combined .md and .typ from markdown, not handwritten .typ)
 clean:
     rm -f {{cac_dir}}/catch-all-collapse.md {{cac_dir}}/catch-all-collapse.typ {{cac_dir}}/catch-all-collapse.pdf {{cac_dir}}/catch-all-collapse.bib
@@ -198,3 +241,24 @@ clean:
     rm -f {{ei_dir}}/evidence-individuation.md {{ei_dir}}/evidence-individuation.typ {{ei_dir}}/evidence-individuation.pdf {{ei_dir}}/evidence-individuation.bib
     rm -f {{is_dir}}/ibe-smuggling.md {{is_dir}}/ibe-smuggling.typ {{is_dir}}/ibe-smuggling.pdf {{is_dir}}/ibe-smuggling.bib
     rm -f {{wr_dir}}/winner-reversal.md {{wr_dir}}/winner-reversal.pdf
+    rm -f {{cac_dir}}/catch-all-collapse.html
+    rm -f {{ci_dir}}/computational-incoherence.html
+    rm -f {{ct_dir}}/compounding-theorem.html
+    rm -f {{ei_dir}}/evidence-individuation.html
+    rm -f {{is_dir}}/ibe-smuggling.html
+    rm -f {{wr_dir}}/winner-reversal.html
+
+# --- Site ---
+
+# Copy built papers to site static directory
+copy-papers-to-site:
+    cp output/*.pdf site/static/papers/ 2>/dev/null || true
+    cp output/*.html site/static/papers/ 2>/dev/null || true
+
+# Build the site
+site: copy-papers-to-site
+    cd site && zola build
+
+# Serve the site locally for development
+serve-site: copy-papers-to-site
+    cd site && zola serve

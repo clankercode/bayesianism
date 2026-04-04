@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Posterior | {{ config.title }}{% endblock %}
+
+{% block content %}
+<div style="padding-top: 3rem;">
+  <h1>Posterior</h1>
+  <p style="color: var(--text-mid); margin-bottom: 2rem; max-width: 640px;">
+    Updates, reflections, and new directions from the investigation.
+  </p>
+
+  {% for page in section.pages %}
+  <div class="blog-entry">
+    <a href="{{ page.permalink }}" class="title">{{ page.title }}</a>
+    <div class="meta">
+      {{ page.date | date(format="%Y-%m-%d") }}
+      {% if page.taxonomies.tags %}
+        {% for tag in page.taxonomies.tags %}
+          <span class="tag">{{ tag }}</span>
+        {% endfor %}
+      {% endif %}
+    </div>
+    {% if page.summary %}
+      <div class="excerpt">{{ page.summary | safe }}</div>
+    {% elif page.description %}
+      <div class="excerpt">{{ page.description }}</div>
+    {% endif %}
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
