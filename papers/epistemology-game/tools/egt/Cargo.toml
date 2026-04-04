@@ -17,3 +17,7 @@ panic = "abort"
 # Apply size optimization to all dependencies too
 [profile.release.package."*"]
 opt-level = "z"
+
+# Patch rmcp to tolerate ZAI's non-compliant SSE notification responses
+[patch.crates-io]
+rmcp = { path = "patches/rmcp-1.3.0" }

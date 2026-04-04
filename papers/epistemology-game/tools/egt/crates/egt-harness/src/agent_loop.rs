@@ -2,14 +2,17 @@
 //!
 //! Reads existing transcripts and the launch prompt, builds a system prompt,
 //! runs a rig agent with tools, and writes the resulting transcript atomically.
+//! Records LLM request metadata (tokens, cache rates, latency) for analysis.
 
 use anyhow::{bail, Context, Result};
 use rig::completion::message::Message;
 use rig::tool::ToolDyn;
 use std::path::PathBuf;
+use std::time::Instant;
 
 use egt_core::transcript::scan_turns;
 
+use crate::metrics::MetricsCollector;
 use crate::provider::{AnyClient, ProviderPreset};
 use crate::tools::{Bash, FileAppend, FileRead, FileWrite, ListFiles, Sandbox};
 
@@ -51,12 +54,23 @@ pub async fn execute_turn(
     let current_max_seq = turns.last().map(|(seq, _)| *seq).unwrap_or(0);
     let next_seq = current_max_seq + 1;
 
-    // 3. Read the launch prompt
+    // 3. Set up metrics collector
+    let logs_dir = config.run_dir.join("logs");
+    std::fs::create_dir_all(&logs_dir).ok();
+    let metrics_log = logs_dir.join(format!("{}-harness-metrics.jsonl", config.role));
+    let metrics = MetricsCollector::new(
+        &config.provider,
+        &config.model,
+        next_seq,
+        Some(&metrics_log),
+    );
+
+    // 4. Read the launch prompt
     let prompt_path = config.run_dir.join(&config.role).join("LAUNCH-PROMPT.md");
     let system_prompt = std::fs::read_to_string(&prompt_path)
         .with_context(|| format!("Failed to read launch prompt: {}", prompt_path.display()))?;
 
-    // 4. Read all existing transcript content for chat history
+    // 5. Read all existing transcript content for chat history
     let mut chat_history: Vec<Message> = Vec::new();
     for (_seq, path) in &turns {
         let content = std::fs::read_to_string(path)
@@ -69,7 +83,7 @@ pub async fn execute_turn(
         chat_history.push(Message::from(msg_text.as_str()));
     }
 
-    // 5. Build tools
+    // 6. Build tools
     let sandbox = Sandbox::for_run(&config.run_dir, &config.role);
     let mut tools: Vec<Box<dyn ToolDyn>> = vec![
         Box::new(FileRead {
@@ -90,7 +104,7 @@ pub async fn execute_turn(
     ];
     tools.extend(extra_tools);
 
-    // 6. Build the user prompt for this turn
+    // 7. Build the user prompt for this turn
     let filename = format!("{:03}-epistgame-{}.md", next_seq, config.school);
     let user_prompt = format!(
         "You are the {role} in this epistemology game run (shortcode: {shortcode}, school: {school}).\n\
@@ -114,13 +128,14 @@ pub async fn execute_turn(
         filename = filename,
     );
 
-    // 7. Run the agent
+    // 8. Run the agent with timing
     eprintln!(
         "egt harness: running {} turn {} with {} / {}",
         config.role, next_seq, config.provider, config.model
     );
 
-    let response = client
+    let start = Instant::now();
+    let chat_response = client
         .chat(
             &config.model,
             &system_prompt,
@@ -129,13 +144,19 @@ pub async fn execute_turn(
             chat_history,
         )
         .await?;
+    let duration = start.elapsed();
 
+    // 9. Record metrics
+    metrics.record_usage(&chat_response.usage, duration, vec![]);
+    metrics.print_summary();
+
+    let response = &chat_response.text;
     eprintln!(
         "egt harness: agent response: {}",
         &response[..response.len().min(200)]
     );
 
-    // 8. Verify the transcript was written
+    // 10. Verify the transcript was written
     let expected_path = config.run_dir.join(&filename);
 
     if expected_path.exists() {

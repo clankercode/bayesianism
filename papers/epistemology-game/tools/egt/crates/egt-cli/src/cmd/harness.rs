@@ -17,11 +17,14 @@ pub struct HarnessArgs {
     /// Role to play (defender, challenger, referee).
     pub role: String,
 
-    /// Provider preset (openai, groq, zai-coding, kimi-coding, or a URL).
+    /// Provider preset (openai, groq, zai-coding, zai-anthropic, kimi-coding, or URL).
+    /// Auto-detected when using model shorthands (e.g., glm5t, opus, kimi).
     #[arg(short = 'p', long = "provider")]
-    pub provider: String,
+    pub provider: Option<String>,
 
-    /// Model identifier (e.g., gpt-4o, gpt-oss-120b, glm-5-turbo).
+    /// Model shorthand or full identifier.
+    /// Shorthands: glm5t, glm51, glm47, kimi, opus, sonnet, haiku, gpt54, o3, groq120.
+    /// Or use full model IDs (e.g., glm-5-turbo, claude-opus-4-6).
     #[arg(short = 'm', long = "model")]
     pub model: String,
 
@@ -56,13 +59,41 @@ pub fn run(args: &HarnessArgs) -> Result<()> {
         .context("SCHOOL not set in RUN-CONFIG.env")?
         .to_string();
 
+    // Resolve model shorthands (e.g., "glm5t" -> provider="zai-anthropic", model="glm-5-turbo")
+    let (provider, model) = if let Some(resolved) = egt_harness::models::resolve_model(&args.model)
+    {
+        let (auto_provider, auto_model) = resolved;
+        let provider = args
+            .provider
+            .clone()
+            .unwrap_or_else(|| auto_provider.to_string());
+        eprintln!(
+            "egt harness: resolved shorthand '{}' -> {} / {}",
+            args.model, provider, auto_model
+        );
+        (provider, auto_model.to_string())
+    } else if let Some(ref p) = args.provider {
+        (p.clone(), args.model.clone())
+    } else if args.model.contains('/') {
+        // Format: "provider/model"
+        let (p, m) = args.model.split_once('/').unwrap();
+        (p.to_string(), m.to_string())
+    } else {
+        anyhow::bail!(
+            "Unknown model shorthand '{}' and no --provider specified.\n\
+             Known shorthands: glm5t, glm51, glm47, kimi, opus, sonnet, haiku, gpt54, o3, groq120.\n\
+             Or pass --provider explicitly with a full model name.",
+            args.model
+        );
+    };
+
     let turn_config = egt_harness::agent_loop::TurnConfig {
         run_dir,
         role: args.role.to_ascii_lowercase(),
         school,
         shortcode,
-        provider: args.provider.clone(),
-        model: args.model.clone(),
+        provider,
+        model,
         api_key: args.api_key.clone(),
         max_rounds: args.max_rounds,
     };

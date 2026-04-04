@@ -132,6 +132,14 @@ pub fn create_anthropic_client(
     Ok(builder.build()?)
 }
 
+/// Response from a chat completion, including usage metrics.
+pub struct ChatResponse {
+    /// The agent's text response.
+    pub text: String,
+    /// Token usage for this completion (aggregated across all turns).
+    pub usage: rig::completion::request::Usage,
+}
+
 /// Wrapper that erases the concrete client type.
 ///
 /// This allows agent_loop to work with any provider without being
@@ -153,8 +161,9 @@ impl AnyClient {
         }
     }
 
-    /// Build an agent and run a chat completion.
+    /// Build an agent and run a chat completion with extended details.
     ///
+    /// Returns both the response text and token usage for metrics.
     /// Since rig's `Chat` trait is not object-safe, we dispatch to the
     /// concrete agent type here rather than returning a trait object.
     pub async fn chat(
@@ -164,9 +173,10 @@ impl AnyClient {
         tools: Vec<Box<dyn rig::tool::ToolDyn>>,
         prompt: &str,
         history: Vec<rig::completion::message::Message>,
-    ) -> Result<String> {
+    ) -> Result<ChatResponse> {
+        use rig::agent::PromptResponse;
         use rig::client::CompletionClient;
-        use rig::completion::Chat;
+        use rig::completion::Prompt;
 
         match self {
             Self::OpenAI(client) => {
@@ -177,10 +187,16 @@ impl AnyClient {
                     .default_max_turns(60)
                     .tools(tools)
                     .build();
-                agent
-                    .chat(prompt, history)
+                let resp: PromptResponse = agent
+                    .prompt(prompt)
+                    .with_history(history)
+                    .extended_details()
                     .await
-                    .map_err(|e| anyhow::anyhow!("Agent execution failed: {}", e))
+                    .map_err(|e| anyhow::anyhow!("Agent execution failed: {}", e))?;
+                Ok(ChatResponse {
+                    text: resp.output,
+                    usage: resp.usage,
+                })
             }
             Self::Anthropic(client) => {
                 let agent = client
@@ -190,10 +206,16 @@ impl AnyClient {
                     .default_max_turns(60)
                     .tools(tools)
                     .build();
-                agent
-                    .chat(prompt, history)
+                let resp: PromptResponse = agent
+                    .prompt(prompt)
+                    .with_history(history)
+                    .extended_details()
                     .await
-                    .map_err(|e| anyhow::anyhow!("Agent execution failed: {}", e))
+                    .map_err(|e| anyhow::anyhow!("Agent execution failed: {}", e))?;
+                Ok(ChatResponse {
+                    text: resp.output,
+                    usage: resp.usage,
+                })
             }
         }
     }

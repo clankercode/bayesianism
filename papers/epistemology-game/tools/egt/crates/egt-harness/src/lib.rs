@@ -7,6 +7,8 @@
 
 pub mod agent_loop;
 pub mod mcp;
+pub mod metrics;
+pub mod models;
 pub mod provider;
 pub mod tools;
 
