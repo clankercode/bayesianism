@@ -275,12 +275,21 @@ Your job:
   - `{run_dir_s}/defender/LAUNCH-PROMPT.md`
   - `{run_dir_s}/defender/kb.md`
   - `{run_dir_s}/defender/sources.md`
+  - `{root_s}/papers/epistemology-game/docs/discussion-methodology.md`
 - Use only the numbered transcript files in the run root to communicate with the other participants.
 - Do not read or edit the challenger's private directory or the referee private directory.
 - Do not read `RUN-CONFIG.env`. It is script-only and some agent backends reject it.
 - After reading the startup files above, read all numbered transcript files in the run root in order (`001-epistgame-{school}.md`, `002-epistgame-{school}.md`, etc.) if any exist. This lets you resume correctly if you are being relaunched mid-game.
 - Do not do exploratory globbing or broad directory reads beyond the startup files and numbered transcript files.
 - You may do research if useful. Keep your notes in your own role directory and append genuinely relevant external resources to `shared/resources/search-log.md`.
+
+Discussion methodology:
+- Read `{root_s}/papers/epistemology-game/docs/discussion-methodology.md` before your first turn. It teaches how to debate effectively using decisive arguments, depth-first resolution, and debate trees.
+- Maintain these files in your role directory, updating them every turn:
+  - `{run_dir_s}/defender/notes/debate-tree.md` — your debate tree tracking the logical structure
+  - `{run_dir_s}/defender/notes/backlog.md` — your private argument backlog
+- Follow the per-turn checklist in the methodology doc.
+- Focus depth-first: one decisive point at a time. Do not spray multiple arguments.
 
 Transcript protocol:
 - Files must be named `<DDD>-epistgame-{school}.md`.
@@ -368,12 +377,21 @@ Your job:
   - `{run_dir_s}/challenger/LAUNCH-PROMPT.md`
   - `{run_dir_s}/challenger/kb.md`
   - `{run_dir_s}/challenger/sources.md`
+  - `{root_s}/papers/epistemology-game/docs/discussion-methodology.md`
 - Use only the numbered transcript files in the run root to communicate with the other participants.
 - Do not read or edit the defender's private directory or the referee private directory.
 - Do not read `RUN-CONFIG.env`. It is script-only and some agent backends reject it.
 - After reading the startup files above, read all numbered transcript files in the run root in order (`001-epistgame-{school}.md`, `002-epistgame-{school}.md`, etc.) if any exist. This lets you resume correctly if you are being relaunched mid-game.
 - Do not do exploratory globbing or broad directory reads beyond the startup files and numbered transcript files.
 - You may do research if useful. Keep your notes in your own role directory and append genuinely relevant external resources to `shared/resources/search-log.md`.
+
+Discussion methodology:
+- Read `{root_s}/papers/epistemology-game/docs/discussion-methodology.md` before your first turn. It teaches how to debate effectively using decisive arguments, depth-first resolution, and debate trees.
+- Maintain these files in your role directory, updating them every turn:
+  - `{run_dir_s}/challenger/notes/debate-tree.md` — your debate tree tracking the logical structure
+  - `{run_dir_s}/challenger/notes/backlog.md` — your private argument backlog
+- Follow the per-turn checklist in the methodology doc.
+- Focus depth-first: one decisive point at a time. Do not spray multiple arguments.
 
 Transcript protocol:
 - Files must be named `<DDD>-epistgame-{school}.md`.
@@ -413,7 +431,7 @@ Practical constraints:
 - Take the rules seriously. Grant legitimate repairs, but do not lower the standard.
 - Before giving up on a line of attack, actively plan other candidate questions, objections, or pressure points that might still matter.
 - Keep a running backlog in your own notes of the avenues you want to press, the objections you still want to make, and the questions you still want to ask.
-- Prefer a deeper, narrower line of questioning in the live transcript: go DFS more than BFS. Do not branch the discussion unnecessarily by spraying many unrelated objections at once.
+- Prefer a deeper, narrower line of questioning in the live transcript: go DFS more than BFS. Do not branch the discussion unnecessarily by spraying many unrelated objections at once. See the discussion methodology doc for the full framework behind these guidelines.
 - If an earlier question does not yield a fruitful avenue, pivot rather than going flat — but usually pivot to the next best prepared line from your notes, not to a grab-bag of fresh branches.
 - Use creativity and brainstorming where useful. Look for neglected implications, hidden assumptions, ambiguous standards, meta-level instability, unforced concessions, or tensions between different parts of the view.
 - Do literature and background research when it could sharpen the challenge. Use it to surface stronger formulations of objections or better tests of the school's claims.
@@ -474,6 +492,7 @@ Your job:
   - `{run_dir_s}/referee/LAUNCH-PROMPT.md`
   - `{run_dir_s}/referee/kb.md`
   - `{run_dir_s}/referee/sources.md`
+  - `{root_s}/papers/epistemology-game/docs/discussion-methodology.md`
 - Use only the numbered transcript files in the run root to communicate rulings.
 - Do not take sides on the philosophical merits except insofar as the protocol requires ruling on circularity, regress, self-exemption, equivocation, or other Rule 7 failures.
 - Use `{run_dir_s}/tmp` for any temporary files. Do not use `/tmp`.
@@ -775,14 +794,34 @@ NOTES={notes_escaped}
     );
     fs::write(run_dir.join("RESULT.json"), &result_json)?;
 
-    // ── 9. Write per-role kb.md and sources.md stubs ────────────────────
+    // ── 9. Write per-role kb.md, sources.md, and notes stubs ────────────
     fs::write(run_dir.join("defender/kb.md"), "# Defender KB\n\n")?;
     fs::write(run_dir.join("defender/sources.md"), "# Defender Sources\n\n")?;
+    fs::write(
+        run_dir.join("defender/notes/debate-tree.md"),
+        "# Debate Tree\n\nUpdate this every turn. See discussion-methodology.md for format.\n",
+    )?;
+    fs::write(
+        run_dir.join("defender/notes/backlog.md"),
+        "# Argument Backlog\n\nYour private list of untried arguments, ordered by priority.\n",
+    )?;
     fs::write(run_dir.join("challenger/kb.md"), "# Challenger KB\n\n")?;
     fs::write(run_dir.join("challenger/sources.md"), "# Challenger Sources\n\n")?;
+    fs::write(
+        run_dir.join("challenger/notes/debate-tree.md"),
+        "# Debate Tree\n\nUpdate this every turn. See discussion-methodology.md for format.\n",
+    )?;
+    fs::write(
+        run_dir.join("challenger/notes/backlog.md"),
+        "# Argument Backlog\n\nYour private list of untried arguments, ordered by priority.\n",
+    )?;
     if referee_enabled {
         fs::write(run_dir.join("referee/kb.md"), "# Referee KB\n\n")?;
         fs::write(run_dir.join("referee/sources.md"), "# Referee Sources\n\n")?;
+        fs::write(
+            run_dir.join("referee/notes/debate-tree.md"),
+            "# Debate Tree\n\nUpdate this every turn. See discussion-methodology.md for format.\n",
+        )?;
     }
 
     // ── 10. Generate LAUNCH-PROMPT.md for each role ─────────────────────

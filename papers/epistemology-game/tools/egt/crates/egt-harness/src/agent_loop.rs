@@ -307,7 +307,11 @@ fn build_system_prompt(role: &str, school: &str, next_seq: u32) -> String {
          - Never use ad hoc frontmatter values like `standard`, `move`, `normal`, `player`, `referee-opening`, or `referee-ack`.\n\
          - The supervisor will validate, normalize, rename, and coordinate the next turn.\n\
          {role_mission}\
-         - Available files if needed: `RUN-CONFIG.md`, `RULES-SNAPSHOT.md`, `{role}/kb.md`, `{role}/sources.md`, and numbered transcript files in the run root.\n\
+         - Available files if needed: `RUN-CONFIG.md`, `RULES-SNAPSHOT.md`, `{role}/kb.md`, `{role}/sources.md`, `docs/discussion-methodology.md` (in the project root), and numbered transcript files in the run root.\n\
+         - Read `docs/discussion-methodology.md` on turn 1 for debate strategy guidance.\n\
+         - Before writing your turn, update your debate tree (`{role}/notes/debate-tree.md`) and argument backlog (`{role}/notes/backlog.md`).\n\
+         - Focus on one decisive point per turn. Do not spray multiple arguments.\n\
+         - Classify each opponent point: agree, minor disagreement, or major/decisive disagreement. Only the decisive ones drive the discussion.\n\
          - Do not read `{role}/LAUNCH-PROMPT.md`; this harness prompt replaces it.\n\
          - Do not read or edit other roles' private directories.\n\
          - Do not wait, sleep, or relaunch yourself.\n\

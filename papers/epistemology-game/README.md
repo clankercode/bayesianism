@@ -14,6 +14,7 @@ Read these first:
 - [PLAN.md](/home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/PLAN.md) — paper scope, thesis, section plan
 - [PROGRESS.md](/home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/PROGRESS.md) — running project log
 - [docs/game-rules-sketch.md](/home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/docs/game-rules-sketch.md) — current game rules
+- [docs/discussion-methodology.md](/home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/docs/discussion-methodology.md) — CF-informed discussion strategy for agents
 - [docs/epistemology-index.md](/home/xertrov/src/bayesian-inconsistencies/papers/epistemology-game/docs/epistemology-index.md) — canonical school list and shortcode abbreviations
 - [.claude/skills/epistemology-game-dialogue-runner/SKILL.md](/home/xertrov/src/bayesian-inconsistencies/.claude/skills/epistemology-game-dialogue-runner/SKILL.md) — operational protocol for runs
 
@@ -278,6 +279,8 @@ Role directories contain:
 
 - `research/`
 - `notes/`
+  - `debate-tree.md` — argument structure tracker (updated each turn)
+  - `backlog.md` — private list of untried arguments
 - `kb.md`
 - `sources.md`
 - `LAUNCH-PROMPT.md`
