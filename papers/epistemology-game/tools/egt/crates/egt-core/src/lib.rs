@@ -10,6 +10,7 @@ pub mod kill;
 pub mod launcher;
 pub mod paths;
 pub mod results;
+pub mod stream_adapter;
 pub mod supervisor;
 pub mod tmux;
 pub mod transcript;
