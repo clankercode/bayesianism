@@ -119,6 +119,78 @@ done"#
             }
         }
     }
+
+    /// Returns the CLI flag to enable JSON/stream output, if the launcher supports it.
+    pub fn json_output_flag(&self) -> Option<&'static str> {
+        match self {
+            Self::Claude => Some("--output-format stream-json"),
+            Self::OpenCode => Some("--format json"),
+            Self::Kimi => Some("--output-format stream-json"),
+            Self::Codex => None,
+        }
+    }
+
+    /// Returns the canonical launcher name string (for adapter lookup).
+    pub fn adapter_name(&self) -> &'static str {
+        match self {
+            Self::Claude => "claude",
+            Self::Codex => "codex",
+            Self::OpenCode => "opencode",
+            Self::Kimi => "kimi",
+        }
+    }
+
+    /// Build the shell command with JSON output enabled and stdout tee'd to `stream_raw_path`.
+    ///
+    /// For launchers that support JSON output, this adds the JSON flag and pipes
+    /// stdout through `tee` so JSON lines are written to the raw stream file
+    /// (while still flowing to the tmux log via the normal redirect).
+    ///
+    /// For launchers without JSON support, this is identical to `build_command`.
+    pub fn build_command_with_stream(
+        &self,
+        model: &str,
+        run_dir: &Path,
+        prompt_path: &Path,
+        stream_raw_path: &Path,
+    ) -> String {
+        let base = self.build_command(model, run_dir, prompt_path);
+        match self.json_output_flag() {
+            Some(flag) => {
+                // Insert the JSON flag into the command, then pipe through tee.
+                // The base command's stdout becomes JSON; tee duplicates it to
+                // stream_raw_path and passes it through to the tmux log redirect.
+                let sr = stream_raw_path.display();
+                let flagged = self.insert_json_flag(&base, flag);
+                format!(r#"{flagged} | tee -a "{sr}""#)
+            }
+            None => base,
+        }
+    }
+
+    /// Insert the JSON output flag into the existing command string.
+    /// Each launcher has a different command structure so the flag goes in a
+    /// launcher-specific position.
+    fn insert_json_flag(&self, cmd: &str, flag: &str) -> String {
+        match self {
+            Self::Claude => {
+                // Insert after "claude -p"
+                cmd.replacen("claude -p", &format!("claude -p {flag}"), 1)
+            }
+            Self::OpenCode => {
+                // Insert after "opencode run"
+                cmd.replacen("opencode run", &format!("opencode run {flag}"), 1)
+            }
+            Self::Kimi => {
+                // Insert after "kimi"
+                cmd.replacen("kimi ", &format!("kimi {flag} "), 1)
+            }
+            Self::Codex => {
+                // Codex doesn't support JSON output
+                cmd.to_string()
+            }
+        }
+    }
 }
 
 #[cfg(test)]
@@ -228,5 +300,77 @@ mod tests {
         assert!(cmd.contains("defender"));
         assert!(cmd.contains("while"));
         assert!(cmd.contains("egt wait-turn"));
+    }
+
+    #[test]
+    fn test_json_output_flag() {
+        assert_eq!(
+            LauncherKind::Claude.json_output_flag(),
+            Some("--output-format stream-json")
+        );
+        assert_eq!(
+            LauncherKind::OpenCode.json_output_flag(),
+            Some("--format json")
+        );
+        assert_eq!(
+            LauncherKind::Kimi.json_output_flag(),
+            Some("--output-format stream-json")
+        );
+        assert_eq!(LauncherKind::Codex.json_output_flag(), None);
+    }
+
+    #[test]
+    fn test_adapter_name() {
+        assert_eq!(LauncherKind::Claude.adapter_name(), "claude");
+        assert_eq!(LauncherKind::Codex.adapter_name(), "codex");
+        assert_eq!(LauncherKind::OpenCode.adapter_name(), "opencode");
+        assert_eq!(LauncherKind::Kimi.adapter_name(), "kimi");
+    }
+
+    #[test]
+    fn test_build_command_with_stream_claude() {
+        let cmd = LauncherKind::Claude.build_command_with_stream(
+            "opus-4",
+            &PathBuf::from("/run"),
+            &PathBuf::from("/prompt.md"),
+            &PathBuf::from("/run/logs/defender.stream.raw"),
+        );
+        // Should include the JSON flag
+        assert!(cmd.contains("--output-format stream-json"));
+        // Should pipe through tee
+        assert!(cmd.contains("| tee -a \"/run/logs/defender.stream.raw\""));
+        // Original command parts should still be present
+        assert!(cmd.contains("claude -p"));
+        assert!(cmd.contains("--dangerously-skip-permissions"));
+    }
+
+    #[test]
+    fn test_build_command_with_stream_opencode() {
+        let cmd = LauncherKind::OpenCode.build_command_with_stream(
+            "glm-5-turbo",
+            &PathBuf::from("/run"),
+            &PathBuf::from("/prompt.md"),
+            &PathBuf::from("/run/logs/challenger.stream.raw"),
+        );
+        assert!(cmd.contains("--format json"));
+        assert!(cmd.contains("| tee -a"));
+    }
+
+    #[test]
+    fn test_build_command_with_stream_codex_no_json() {
+        let without_stream = LauncherKind::Codex.build_command(
+            "gpt-5.4",
+            &PathBuf::from("/run"),
+            &PathBuf::from("/prompt.md"),
+        );
+        let with_stream = LauncherKind::Codex.build_command_with_stream(
+            "gpt-5.4",
+            &PathBuf::from("/run"),
+            &PathBuf::from("/prompt.md"),
+            &PathBuf::from("/run/logs/defender.stream.raw"),
+        );
+        // Codex doesn't support JSON, so commands should be identical
+        assert_eq!(without_stream, with_stream);
+        assert!(!with_stream.contains("tee"));
     }
 }

@@ -1,11 +1,14 @@
 use std::fs;
-use std::path::PathBuf;
+use std::io::{BufRead, BufReader, Write};
+use std::path::{Path, PathBuf};
+use std::time::Duration;
 
 use anyhow::{bail, Context, Result};
 use clap::Args;
 
 use egt_core::config;
 use egt_core::launcher::LauncherKind;
+use egt_core::stream_adapter::adapter_for_launcher;
 use egt_core::tmux;
 
 /// Launch agents for an epistemology game run.
@@ -169,8 +172,15 @@ fn launch_role(
     }
 
     let log_path = logs_dir.join(format!("{}.log", info.role));
+    let stream_raw_path = logs_dir.join(format!("{}.stream.raw", info.role));
+    let stream_path = logs_dir.join(format!("{}.stream", info.role));
     let session = tmux::session_name(shortcode, &info.role);
-    let cmd_str = info.launcher.build_command(&info.model, run_dir, &prompt_path);
+
+    // Use the stream-aware command builder: adds JSON output flags for
+    // supported launchers and tees raw JSON lines to stream_raw_path.
+    let cmd_str = info.launcher.build_command_with_stream(
+        &info.model, run_dir, &prompt_path, &stream_raw_path,
+    );
 
     eprintln!(
         "egt launch: starting {} ({} / {})",
@@ -198,6 +208,27 @@ fn launch_role(
         &session,
     )
     .context("Failed to write session file")?;
+
+    // Spawn a background thread that reads raw JSON lines from stream_raw_path,
+    // translates them through the stream adapter, and writes normalized JSONL
+    // events to the .stream file for the web monitor.
+    if info.launcher.json_output_flag().is_some() {
+        let adapter_session = session.clone();
+        let adapter_launcher = info.launcher.adapter_name().to_string();
+        let adapter_role = info.role.clone();
+        let adapter_raw = stream_raw_path;
+        let adapter_out = stream_path;
+
+        std::thread::spawn(move || {
+            run_stream_adapter(
+                &adapter_session,
+                &adapter_launcher,
+                &adapter_role,
+                &adapter_raw,
+                &adapter_out,
+            );
+        });
+    }
 
     eprintln!(
         "egt launch: {} running in tmux session '{}' (pid {})",
@@ -238,6 +269,97 @@ fn launch_watchdog(
     );
 
     Ok(())
+}
+
+/// Background thread: reads raw JSON lines from `raw_path` (written by `tee` in the
+/// tmux session), translates them through the appropriate `StreamAdapter`, and
+/// appends normalized JSONL events to `out_path` (`logs/{role}.stream`).
+///
+/// The thread polls the raw file until the tmux session dies, handling the
+/// fact that the file may not exist yet or may grow incrementally.
+fn run_stream_adapter(
+    session: &str,
+    launcher_name: &str,
+    role: &str,
+    raw_path: &Path,
+    out_path: &Path,
+) {
+    // Wait for the raw file to appear (the tmux session may take a moment to start)
+    let mut waited = 0u32;
+    while !raw_path.exists() && waited < 30_000 {
+        std::thread::sleep(Duration::from_millis(100));
+        waited += 100;
+    }
+
+    let raw_file = match fs::File::open(raw_path) {
+        Ok(f) => f,
+        Err(e) => {
+            eprintln!(
+                "egt launch: stream adapter could not open {}: {}",
+                raw_path.display(),
+                e
+            );
+            return;
+        }
+    };
+
+    let mut out_file = match fs::OpenOptions::new()
+        .create(true)
+        .append(true)
+        .open(out_path)
+    {
+        Ok(f) => f,
+        Err(e) => {
+            eprintln!(
+                "egt launch: stream adapter could not open {}: {}",
+                out_path.display(),
+                e
+            );
+            return;
+        }
+    };
+
+    let mut adapter = adapter_for_launcher(launcher_name, role);
+    let mut reader = BufReader::new(raw_file);
+    let mut line_buf = String::new();
+
+    loop {
+        line_buf.clear();
+        match reader.read_line(&mut line_buf) {
+            Ok(0) => {
+                // EOF — check if the tmux session is still alive
+                if !tmux::has_session(session) {
+                    break;
+                }
+                // Session still alive but no new data yet; wait briefly
+                std::thread::sleep(Duration::from_millis(50));
+            }
+            Ok(_) => {
+                let line = line_buf.trim_end();
+                if line.is_empty() {
+                    continue;
+                }
+                let events = adapter.process_line(line);
+                for event in &events {
+                    if let Ok(json) = serde_json::to_string(event) {
+                        let _ = writeln!(out_file, "{}", json);
+                    }
+                }
+            }
+            Err(e) => {
+                eprintln!("egt launch: stream adapter read error: {}", e);
+                break;
+            }
+        }
+    }
+
+    // Flush any end-of-stream events
+    let end_events = adapter.finish();
+    for event in &end_events {
+        if let Ok(json) = serde_json::to_string(event) {
+            let _ = writeln!(out_file, "{}", json);
+        }
+    }
 }
 
 /// Launch a single role fresh (used by the supervisor for relaunches).
