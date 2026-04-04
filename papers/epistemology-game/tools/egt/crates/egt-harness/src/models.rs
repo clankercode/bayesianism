@@ -23,7 +23,9 @@ pub struct ModelSpec {
 /// | `glm47` | zai-anthropic | glm-4.7 | ZAI GLM-4.7 (Sonnet-tier, coding plan) |
 /// | `glm45` | zai-anthropic | glm-4.5 | ZAI GLM-4.5 (Haiku-tier, coding plan) |
 /// | `glm45a` | zai-anthropic | glm-4.5-air | ZAI GLM-4.5 Air (lightest) |
-/// | `kimi` | kimi-coding | kimi-for-coding | Kimi for Coding |
+/// | `kimi` | kimi-coding | kimi-for-coding | Kimi For Coding |
+/// | `moonshot` | moonshot | kimi-k2.5 | Moonshot Kimi K2.5 |
+/// | `k2t` | moonshot | kimi-k2-turbo-preview | Moonshot Kimi K2 Turbo |
 /// | `gpt54` | openai | gpt-5.4 | OpenAI GPT-5.4 |
 /// | `gpt5m` | openai | gpt-5-mini | OpenAI GPT-5 Mini |
 /// | `opus` | anthropic | claude-opus-4-6 | Anthropic Claude Opus 4.6 |
@@ -87,13 +89,46 @@ static KNOWN_MODELS: &[(&str, ModelSpec)] = &[
             description: "ZAI GLM-4.5 Air (lightest, coding plan)",
         },
     ),
-    // Kimi
+    // Kimi Coding
     (
         "kimi",
         ModelSpec {
             provider: "kimi-coding",
             model: "kimi-for-coding",
-            description: "Kimi for Coding",
+            description: "Kimi For Coding",
+        },
+    ),
+    // Moonshot Open Platform
+    (
+        "moonshot",
+        ModelSpec {
+            provider: "moonshot",
+            model: "kimi-k2.5",
+            description: "Moonshot Kimi K2.5",
+        },
+    ),
+    (
+        "k2",
+        ModelSpec {
+            provider: "moonshot",
+            model: "kimi-k2.5",
+            description: "Moonshot Kimi K2.5",
+        },
+    ),
+    (
+        "k2t",
+        ModelSpec {
+            provider: "moonshot",
+            model: "kimi-k2-turbo-preview",
+            description: "Moonshot Kimi K2 Turbo",
+        },
+    ),
+    (
+        "kimit",
+        ModelSpec {
+            provider: "moonshot",
+            model: "kimi-k2-turbo-preview",
+            description: "Moonshot Kimi K2 Turbo",
         },
     ),
     // OpenAI
@@ -208,6 +243,10 @@ mod tests {
         let (p, m) = resolve_model("kimi").unwrap();
         assert_eq!(p, "kimi-coding");
         assert_eq!(m, "kimi-for-coding");
+
+        let (p, m) = resolve_model("moonshot").unwrap();
+        assert_eq!(p, "moonshot");
+        assert_eq!(m, "kimi-k2.5");
     }
 
     #[test]

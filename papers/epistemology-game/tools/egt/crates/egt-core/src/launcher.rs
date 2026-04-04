@@ -38,7 +38,7 @@ impl LauncherKind {
     /// Single-char tag used in shortcode signatures.
     ///
     /// Uppercase = harness mode, lowercase = CLI mode.
-    /// Z=zai-anthropic, K=kimi-coding, A=anthropic, G=groq, O=openai.
+    /// Z=zai-anthropic, K=kimi-coding, M=moonshot, A=anthropic, G=groq, O=openai.
     pub fn tag(&self) -> char {
         match self {
             Self::Claude => 'c',
@@ -48,6 +48,7 @@ impl LauncherKind {
             Self::Builtin { provider } => match provider.as_str() {
                 "zai-anthropic" | "zai" | "zai-coding" => 'Z',
                 "kimi-coding" | "kimi" => 'K',
+                "moonshot" => 'M',
                 "anthropic" => 'A',
                 "groq" => 'G',
                 "openai" => 'O',
@@ -160,6 +161,10 @@ mod tests {
         assert_eq!(
             LauncherKind::Builtin { provider: "anthropic".into() }.tag(),
             'A'
+        );
+        assert_eq!(
+            LauncherKind::Builtin { provider: "moonshot".into() }.tag(),
+            'M'
         );
         assert_eq!(
             LauncherKind::Builtin { provider: "groq".into() }.tag(),

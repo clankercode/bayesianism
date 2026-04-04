@@ -18,13 +18,13 @@ pub struct HarnessArgs {
     /// Role to play (defender, challenger, referee).
     pub role: String,
 
-    /// Provider preset (openai, groq, zai-coding, zai-anthropic, kimi-coding, or URL).
+    /// Provider preset (openai, groq, zai-coding, zai-anthropic, kimi-coding, moonshot, or URL).
     /// Auto-detected when using model shorthands (e.g., glm5t, opus, kimi).
     #[arg(short = 'p', long = "provider")]
     pub provider: Option<String>,
 
     /// Model shorthand or full identifier.
-    /// Shorthands: glm5t, glm51, glm5, glm47, kimi, opus, sonnet, haiku, gpt54, groq120.
+    /// Shorthands: glm5t, glm51, glm5, glm47, kimi, moonshot, k2, k2t, opus, sonnet, haiku, gpt54, groq120.
     /// Or use full model IDs (e.g., glm-5-turbo, claude-opus-4-6).
     #[arg(short = 'm', long = "model")]
     pub model: String,
@@ -86,7 +86,7 @@ pub fn run(args: &HarnessArgs) -> Result<()> {
     } else {
         anyhow::bail!(
             "Unknown model shorthand '{}' and no --provider specified.\n\
-             Known shorthands: glm5t, glm51, glm47, kimi, opus, sonnet, haiku, gpt54, o3, groq120.\n\
+             Known shorthands: glm5t, glm51, glm47, kimi, moonshot, k2, k2t, opus, sonnet, haiku, gpt54, groq120.\n\
              Or pass --provider explicitly with a full model name.",
             args.model
         );
