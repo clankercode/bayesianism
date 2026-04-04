@@ -7,7 +7,7 @@
 //! - `groq` — Groq API (fast inference, OpenAI-compatible)
 //! - `zai-coding` — ZAI Coding Plan, OpenAI-compatible (api.z.ai/api/coding/paas/v4)
 //! - `zai-anthropic` — ZAI Coding Plan, Anthropic-compatible (api.z.ai/api/anthropic)
-//! - `kimi-coding` — Kimi Code OpenAI-compatible API (api.kimi.com/coding/v1)
+//! - `kimi-coding` — Kimi Code Anthropic-compatible API (api.kimi.com/coding/)
 //! - `moonshot` — Moonshot Open Platform OpenAI-compatible API (api.moonshot.ai/v1)
 //! - `custom` — arbitrary OpenAI-compatible endpoint via base URL
 
@@ -66,7 +66,7 @@ impl ProviderPreset {
             Self::Groq => Some("https://api.groq.com/openai/v1"),
             Self::ZaiCoding => Some("https://api.z.ai/api/coding/paas/v4"),
             Self::ZaiAnthropic => Some("https://api.z.ai/api/anthropic"),
-            Self::KimiCoding => Some("https://api.kimi.com/coding/v1"),
+            Self::KimiCoding => Some("https://api.kimi.com/coding/"),
             Self::Moonshot => Some("https://api.moonshot.ai/v1"),
             Self::Custom { base_url } => Some(base_url),
         }
@@ -79,7 +79,7 @@ impl ProviderPreset {
             Self::Anthropic => "ANTHROPIC_API_KEY",
             Self::Groq => "GROQ_API_KEY",
             Self::ZaiCoding | Self::ZaiAnthropic => "ZAI_API_KEY",
-            Self::KimiCoding => "KIMI_API_KEY",
+            Self::KimiCoding => "KIMI_CODING_API_KEY",
             Self::Moonshot => "MOONSHOT_API_KEY",
             Self::Custom { .. } => "OPENAI_API_KEY",
         }
@@ -88,7 +88,7 @@ impl ProviderPreset {
     /// Which wire protocol this provider uses.
     pub fn wire_protocol(&self) -> WireProtocol {
         match self {
-            Self::Anthropic | Self::ZaiAnthropic => WireProtocol::Anthropic,
+            Self::Anthropic | Self::ZaiAnthropic | Self::KimiCoding => WireProtocol::Anthropic,
             _ => WireProtocol::OpenAI,
         }
     }
@@ -286,7 +286,7 @@ mod tests {
         );
         assert_eq!(
             ProviderPreset::KimiCoding.base_url(),
-            Some("https://api.kimi.com/coding/v1")
+            Some("https://api.kimi.com/coding/")
         );
         assert_eq!(
             ProviderPreset::Moonshot.base_url(),
@@ -305,7 +305,10 @@ mod tests {
         assert_eq!(ProviderPreset::Groq.api_key_env(), "GROQ_API_KEY");
         assert_eq!(ProviderPreset::ZaiCoding.api_key_env(), "ZAI_API_KEY");
         assert_eq!(ProviderPreset::ZaiAnthropic.api_key_env(), "ZAI_API_KEY");
-        assert_eq!(ProviderPreset::KimiCoding.api_key_env(), "KIMI_API_KEY");
+        assert_eq!(
+            ProviderPreset::KimiCoding.api_key_env(),
+            "KIMI_CODING_API_KEY"
+        );
         assert_eq!(ProviderPreset::Moonshot.api_key_env(), "MOONSHOT_API_KEY");
     }
 
@@ -318,6 +321,10 @@ mod tests {
         );
         assert_eq!(
             ProviderPreset::ZaiAnthropic.wire_protocol(),
+            WireProtocol::Anthropic
+        );
+        assert_eq!(
+            ProviderPreset::KimiCoding.wire_protocol(),
             WireProtocol::Anthropic
         );
         assert_eq!(ProviderPreset::Groq.wire_protocol(), WireProtocol::OpenAI);

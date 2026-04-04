@@ -194,7 +194,7 @@ static KNOWN_MODELS: &[(&str, ModelSpec)] = &[
         "groq120",
         ModelSpec {
             provider: "groq",
-            model: "gpt-oss-120b",
+            model: "openai/gpt-oss-120b",
             description: "GPT-OSS 120B via Groq (fast inference)",
         },
     ),

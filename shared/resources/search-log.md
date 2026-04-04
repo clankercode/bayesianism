@@ -1,5 +1,57 @@
 # Resource Search Log
 
+## 2026-04-04 -- Process supervision tools for AI agent pipelines
+
+**Query:** Compiled (Rust/Go/C/Zig) process supervision tools suitable for monitoring AI agents in tmux sessions, with stall detection (process alive but not writing files) and restart capability.
+
+**Search terms used:**
+- "Rust crate process supervisor restart on stall file watching health check"
+- "modern Rust implementation daemontools runit s6 supervise pattern"
+- "compiled process supervision tool stall detection file watching restart agent pipeline"
+- "process supervisor tools restart if no output / restart if file not modified"
+- "process watchdog Rust compiled no output no progress restart subprocess"
+- "github.com rust process supervisor file stall heartbeat watchdog restart tmux agent"
+- "AI agent process supervisor file output stall detection restart compiled tool"
+
+**Sources checked:**
+
+| Source | URL | Result |
+|--------|-----|--------|
+| crates.io search | https://crates.io/keywords/healthcheck | Found minmon, heartbeat-watchdog, horust, task-mon, watchexec |
+| Horust (GitHub) | https://github.com/FedericoPonzi/Horust | Rust supervisor/init system. File-path health check checks for file EXISTENCE, not recent modification. Does NOT support stall detection via file age. Usable as library crate. |
+| Horust docs | https://gh.fponzi.me/Horust/ | Confirmed: file-path check is "file was created" not "file was recently modified". Command-based health check is the workaround. |
+| Monit docs | https://www.mmonit.com/monit/documentation/monit.html | C tool. Supports `if timestamp > 65 minutes then restart` for file age stall detection. BEST fit for file-age stall detection out of the box. |
+| Monit config examples | https://mmonit.com/wiki/Monit/ConfigurationExamples | Confirmed timestamp-based monitoring with restart actions. |
+| processmon (AppSignal, Rust) | https://github.com/appsignal/processmon | Rust. Watches files for CHANGES and restarts processes. Inverted use case (trigger on write, not trigger on no-write). Not a stall detector. |
+| diffstorm/processWatchdog | https://github.com/diffstorm/processWatchdog | C++. UDP heartbeat-based watchdog. No file-mod monitoring. Not useful for our use case. |
+| Batty (DEV article) | https://dev.to/battyterm/building-a-tmux-native-agent-supervisor-in-rust-5hek | Rust tmux-native AI agent supervisor. Detects stalls via pane output hashing + idle nudge. Has crash detection via tmux pane_dead. cargo install batty-cli. Closest match to the use case. |
+| Batty (GitHub) | https://github.com/battysh/batty | 687 commits, MIT, active. YAML config. Not a library — CLI only. No file-modification-time stall detection specifically but has pane-output-hash stall detection. |
+| heartbeat-watchdog | https://github.com/roboplc/heartbeat-watchdog | Rust library crate. UDP/GPIO heartbeat only. No file monitoring, no process restart. Not useful. |
+| specto | https://github.com/d-e-s-o/specto | Rust process watchdog with output capture/log rotation. Details unclear from README. |
+| pmdaemon | https://github.com/entrepeneur4lyf/pmdaemon | Rust PM2-inspired process manager. HTTP health checks and custom scripts only. No file-age stall detection. |
+| watchdogd | https://github.com/troglobit/watchdogd | C, embedded Linux / server system watchdog. Monitors load avg, fd leaks, memory, temp. Has "process livelock" detection but no file-mod stall detection found. |
+| minmon | https://lib.rs/crates/minmon | Rust minimal monitoring tool. No file-age checks, no process restart. Can exec scripts on alarm. Not suitable. |
+| GitHub topics/watchdog?l=rust | https://github.com/topics/watchdog?l=rust | Found: tokio-watchdog, specto, BTY, watchdog-rs, sdwd. None specifically file-age-based. |
+| GitHub topics/process-supervisor?l=rust | https://github.com/topics/process-supervisor?l=rust | Found: pmdaemon, exeio, nancyr (WIP supervisor for Claude Code). |
+| nancyr | https://github.com/srobinson/nancyr | WIP Rust process supervisor for Claude Code CLI with token budgets and hooks. Very early stage. |
+| s6/daemontools Rust port search | Various | No Rust rewrite of s6/daemontools found. |
+
+**Key findings:**
+
+1. **Batty** (https://github.com/battysh/batty) — Closest fit: Rust, tmux-native, AI agent supervisor, stall detection via pane-output hashing, crash detection via pane_dead. No direct file-mtime stall detection; pane output hash is the proxy. Not a library.
+
+2. **Monit** (https://mmonit.com/monit/) — C, compiled binary. Best built-in support for file-timestamp stall detection: `if timestamp > N minutes then restart`. Mature, widely deployed. Not Rust, not a library.
+
+3. **Horust** (https://github.com/FedericoPonzi/Horust) — Rust, usable as library crate. Supports command-based health checks (can shell out to `test $(( $(date +%s) - $(stat -c %Y /path/to/file) )) -lt 60`). No native file-age stall detection, but extensible.
+
+4. **processmon** (https://github.com/appsignal/processmon) — Rust, watches files and restarts on file change. Wrong direction (trigger on write not on absence of write) but shows the Rust file-watching + process restart pattern.
+
+5. **Monit timestamp check** — The exact syntax for stall detection: `check file agent_output with path /shared/output.log` then `if timestamp > 60 seconds then restart service_name`.
+
+**Result:** No single tool perfectly fits all requirements (Rust + file-age stall detection + tmux awareness + library). Closest options: Batty for tmux/AI-agent awareness, Monit for file-age stall detection, Horust for Rust library extensibility.
+
+---
+
 ## 2026-04-03 -- Source verification pass: scoping-problem paper
 
 **Query:** Tighten exact support for the scoping paper's current citation bottlenecks in Sections 1, 2, and 6, and confirm the corrected metadata for Wenmackers & Romeijn (2016).
@@ -576,3 +628,19 @@ Sci-Hub now returns an HTML landing page (with CAPTCHA/altcha challenge) when ac
 | Eric Raidl & Wolfgang Spohn, "An Accuracy Argument in Favor of Ranking Theory" (PhilPapers record) | https://philpapers.org/rec/RAIAAA | Relevant because it argues that accuracy considerations can also support ranking theory, so accuracy-style benchmarks do not automatically discriminate for Bayesianism. DOI listed: `10.1007/s10992-019-09518-8`. |
 
 **Result:** Used to pressure-test the defender's claim that ordinary cumulative-evidence and accuracy-style considerations uniquely or specially favor Bayesianism over Spohn-style ranking theory.
+
+## 2026-04-04 -- Research: Kimi Coding, Moonshot, and Groq model integration for epistemology-game
+
+**Query:** Official integration requirements for Kimi Coding / Moonshot / Groq in a custom Rust harness, especially Kimi's `403 ... only available for Coding Agents` behavior and Groq GPT-OSS 120B support.
+
+**Sources checked:**
+
+| Source | URL | Result |
+|--------|-----|--------|
+| Kimi Code docs, membership / programming tools | https://www.kimi.com/coding/docs/ | Confirms Kimi Code is distinct from Moonshot Open Platform and is intended for coding agents; documents `Kimi Code API Key` access and supported workflows. |
+| Kimi Code docs, third-party / agent support | https://www.kimi.com/code/docs/en/ | Shows supported integrations for Claude Code, Roo Code, OpenCode, and direct API calls; documents Anthropic-compatible `https://api.kimi.com/coding/` for Claude Code and OpenAI-compatible `https://api.kimi.com/coding/v1` for Roo/OpenCode-style clients. |
+| Moonshot API docs, agent support | https://platform.moonshot.ai/docs/guide/agent-support.en-US | Confirms Moonshot Open Platform is separate from Kimi Code; documents `https://api.moonshot.ai/v1` for OpenAI-compatible calls, `https://api.moonshot.ai/anthropic` for Anthropic-compatible calls, and `MOONSHOT_API_KEY` for direct API usage. |
+| MoonshotAI official GitHub repo, K2 Vendor Verifier | https://github.com/MoonshotAI/K2-Vendor-Verifier | Official vendor-verification repo for Kimi K2 APIs. Useful for implementation details and confirms the official API is sensitive to tool-call behavior and schema correctness. |
+| Groq docs, reasoning / GPT-OSS models | https://console.groq.com/docs/reasoning | Confirms `openai/gpt-oss-120b` is officially supported on Groq, uses the OpenAI-compatible chat-completions endpoint, and does not support `reasoning_format` for GPT-OSS models. |
+
+**Result:** The evidence points to Kimi Coding and Moonshot being separate products with different endpoints and keys. I found no official documentation requiring a special `User-Agent` or custom headers for Kimi Coding; the documented requirements are endpoint, model, and auth token, plus using the correct agent-compatible protocol. For Groq, `openai/gpt-oss-120b` is officially supported and should be treated as an OpenAI-compatible model with Groq-specific reasoning controls.
