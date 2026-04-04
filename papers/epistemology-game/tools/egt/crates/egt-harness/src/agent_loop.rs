@@ -1,7 +1,7 @@
 //! Core agent execution loop for the built-in harness.
 //!
-//! Reads existing transcripts and the launch prompt, builds a single-turn
-//! harness prompt, runs a rig agent with tools, and writes a candidate turn.
+//! Reads existing transcripts, builds a compact single-turn harness prompt,
+//! runs a rig agent with tools, and writes a candidate turn.
 //! Records LLM request metadata (tokens, cache use, latency) for analysis.
 
 use anyhow::{bail, Context, Result};
@@ -95,11 +95,26 @@ fn default_active_line(role: &str, next_seq: u32) -> String {
     format!("{}-turn-{:03}", role, next_seq)
 }
 
-fn build_system_prompt(launch_prompt: &str, next_seq: u32) -> String {
+fn build_system_prompt(role: &str, school: &str, next_seq: u32) -> String {
+    let role_mission = match role {
+        "defender" => format!(
+            "- Your job is to defend the school '{}' as strongly and honestly as possible.\n\
+             - Steelman the school, answer real objections, and do not use cheap evasions.\n",
+            school
+        ),
+        "challenger" => format!(
+            "- Your job is to challenge the school '{}' honestly and rigorously.\n\
+             - Press the strongest objections and avoid weak or irrelevant attacks.\n",
+            school
+        ),
+        "referee" => "- Your job is to intervene only when called or when orderly control needs restoring.\n\
+             - Be neutral, enforce the protocol, and return control clearly.\n"
+            .to_string(),
+        _ => String::new(),
+    };
     let turn1_override = if next_seq == 1 {
         "\n\
-         - This is turn 1. Do not reread startup files from the original role prompt.\n\
-         - For turn 1, do not use `file_read`, `list_files`, or `bash` unless a validation retry explicitly says some required detail is missing.\n\
+         - This is turn 1.\n\
          - The startup contract and transcript schema defaults are already provided in this harness prompt.\n"
     } else {
         ""
@@ -114,11 +129,13 @@ fn build_system_prompt(launch_prompt: &str, next_seq: u32) -> String {
          - Keep the large prompt prefix stable: do not invent schema variants when the provided defaults already fit.\n\
          - Never use ad hoc frontmatter values like `standard`, `move`, `normal`, `player`, `referee-opening`, or `referee-ack`.\n\
          - The supervisor will validate, normalize, rename, and coordinate the next turn.\n\
+         {role_mission}\
+         - Available files if needed: `RUN-CONFIG.md`, `RULES-SNAPSHOT.md`, `{role}/kb.md`, `{role}/sources.md`, and numbered transcript files in the run root.\n\
+         - Do not read `{role}/LAUNCH-PROMPT.md`; this harness prompt replaces it.\n\
+         - Do not read or edit other roles' private directories.\n\
+         - Do not wait, sleep, or relaunch yourself.\n\
          {turn1_override}\
-         \n\
-         ORIGINAL ROLE PROMPT\n\
-         --------------------\n\
-         {launch_prompt}"
+         "
     )
 }
 
@@ -144,10 +161,7 @@ pub async fn execute_turn(
         Some(&metrics_log),
     );
 
-    let prompt_path = config.run_dir.join(&config.role).join("LAUNCH-PROMPT.md");
-    let launch_prompt = std::fs::read_to_string(&prompt_path)
-        .with_context(|| format!("Failed to read launch prompt: {}", prompt_path.display()))?;
-    let system_prompt = build_system_prompt(&launch_prompt, next_seq);
+    let system_prompt = build_system_prompt(&config.role, &config.school, next_seq);
 
     let mut chat_history: Vec<Message> = Vec::new();
     let mut last_non_ref_role: Option<String> = None;
@@ -388,4 +402,18 @@ pub async fn execute_turn(
         candidate_path.display(),
         &response[..response.len().min(500)]
     )
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn compact_system_prompt_avoids_legacy_launch_prompt_dependency() {
+        let prompt = build_system_prompt("defender", "because-i-said-so", 1);
+        assert!(prompt.contains("EGT HARNESS SINGLE-TURN MODE"));
+        assert!(prompt.contains("defend the school 'because-i-said-so'"));
+        assert!(prompt.contains("Do not read `defender/LAUNCH-PROMPT.md`"));
+        assert!(!prompt.contains("ORIGINAL ROLE PROMPT"));
+    }
 }
