@@ -9,7 +9,15 @@ path = "src/main.rs"
 
 [dependencies]
 egt-core = { path = "../egt-core" }
-clap = { version = "4", features = ["derive"] }
+clap = { version = "4", features = ["derive", "env"] }
 clap_complete = "4"
 anyhow = "1"
 chrono = { version = "0.4", default-features = false, features = ["clock"] }
+
+# Optional harness dependency, enabled via --features harness
+egt-harness = { path = "../egt-harness", optional = true }
+tokio = { version = "1", features = ["full"], optional = true }
+
+[features]
+default = []
+harness = ["dep:egt-harness", "dep:tokio"]

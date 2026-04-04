@@ -48,6 +48,10 @@ enum Commands {
 
     /// Advance a run by one step (not yet implemented).
     Step(cmd::step::StepArgs),
+
+    /// Run the built-in LLM agent for one turn (requires --features harness).
+    #[cfg(feature = "harness")]
+    Harness(cmd::harness::HarnessArgs),
 }
 
 fn main() -> Result<()> {
@@ -69,5 +73,7 @@ fn main() -> Result<()> {
         Commands::Batch(args) => cmd::batch::run(&args),
         Commands::Record(args) => cmd::record::run(&args),
         Commands::Step(args) => cmd::step::run(&args),
+        #[cfg(feature = "harness")]
+        Commands::Harness(args) => cmd::harness::run(&args),
     }
 }

@@ -107,9 +107,6 @@ pub fn run(args: &StepArgs) -> Result<()> {
             )
         })?;
 
-    let launcher = LauncherKind::from_str_loose(launcher_str)
-        .with_context(|| format!("Unknown launcher '{}' for role '{}'", launcher_str, role))?;
-
     let model = args
         .model
         .as_deref()
@@ -121,6 +118,30 @@ pub fn run(args: &StepArgs) -> Result<()> {
             )
         })?
         .to_string();
+
+    // Check for built-in harness mode
+    #[cfg(feature = "harness")]
+    if launcher_str == "builtin" {
+        return run_builtin_step(
+            &run_dir,
+            &role,
+            &school,
+            &shortcode,
+            &model,
+            args,
+            current_max_seq,
+        );
+    }
+
+    #[cfg(not(feature = "harness"))]
+    if launcher_str == "builtin" {
+        bail!(
+            "Built-in harness not available. Rebuild with: cargo build --features harness"
+        );
+    }
+
+    let launcher = LauncherKind::from_str_loose(launcher_str)
+        .with_context(|| format!("Unknown launcher '{}' for role '{}'", launcher_str, role))?;
 
     // 5. If --dry-run, print what would be done and exit
     if args.dry_run {
@@ -232,4 +253,53 @@ pub fn run(args: &StepArgs) -> Result<()> {
         let wait_time = remaining.min(poll_interval);
         let _ = watcher.wait(wait_time);
     }
+}
+
+#[cfg(feature = "harness")]
+fn run_builtin_step(
+    run_dir: &std::path::Path,
+    role: &str,
+    school: &str,
+    shortcode: &str,
+    model: &str,
+    args: &StepArgs,
+    current_max_seq: u32,
+) -> Result<()> {
+    if args.dry_run {
+        eprintln!("egt step [DRY RUN — builtin harness]:");
+        eprintln!("  run_dir:    {}", run_dir.display());
+        eprintln!("  role:       {}", role);
+        eprintln!("  launcher:   builtin (rig-core)");
+        eprintln!("  model:      {}", model);
+        eprintln!("  current_seq: {}", current_max_seq);
+        eprintln!("  waiting_for: seq > {}", current_max_seq);
+        eprintln!("  timeout:    {}s", args.timeout);
+        return Ok(());
+    }
+
+    // The harness provider is parsed from the model string.
+    // Format: "provider/model" (e.g., "groq/gpt-oss-120b") or just "model"
+    // (defaults to "openai").
+    let (provider, actual_model) = if let Some((p, m)) = model.split_once('/') {
+        (p.to_string(), m.to_string())
+    } else {
+        ("openai".to_string(), model.to_string())
+    };
+
+    let turn_config = egt_harness::agent_loop::TurnConfig {
+        run_dir: run_dir.to_path_buf(),
+        role: role.to_string(),
+        school: school.to_string(),
+        shortcode: shortcode.to_string(),
+        provider,
+        model: actual_model,
+        api_key: None,
+        max_rounds: 20,
+    };
+
+    let rt = tokio::runtime::Runtime::new().context("Failed to create tokio runtime")?;
+    let result_path = rt.block_on(egt_harness::agent_loop::execute_turn(&turn_config))?;
+
+    println!("{}", result_path.display());
+    Ok(())
 }

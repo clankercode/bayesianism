@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/egt-core", "crates/egt-cli"]
+members = ["crates/egt-core", "crates/egt-cli", "crates/egt-harness"]
 resolver = "2"
 
 [workspace.package]
