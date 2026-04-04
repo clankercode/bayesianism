@@ -116,7 +116,7 @@ Targeted web research for CR/CF publications and web sources engaging the induct
    - "Criticism of Eliezer Yudkowsky on Karl Popper" (2009) — sent directly to Yudkowsky, who did not reply
    - "Reply to David Stove on Popper" (2017) — argues Stove misunderstands Popper's main ideas
    - "Open Letter to MIRI" (2017) — argues MIRI's Bayesian approach rests on refuted inductivism
-   - "Rejecting Gradations of Certainty" (2017) — rejects probability-based epistemology
+   - "Rejecting Gradations of Certainty" (2016) — rejects probability-based epistemology
    - "Induction is Wrong. A lot" (2013) — only two categories: refuted and non-refuted
    - "Induction is Authoritarian" (2015) — induction introduces authority into epistemology
    - "Induction and Critical Rationalism" (criticalfallibilism.com, ~2023) — comprehensive CF article

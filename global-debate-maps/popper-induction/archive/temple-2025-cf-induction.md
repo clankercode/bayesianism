@@ -1,9 +1,9 @@
 # Archived: Induction and Critical Rationalism
 - Source: https://criticalfallibilism.com/induction-and-critical-rationalism/
 - Our snapshot date: 2026-04-04
-- Wayback (nearest to publication): uncertain — web.archive.org not accessible for direct URL lookup; try https://web.archive.org/web/2023*/https://criticalfallibilism.com/induction-and-critical-rationalism/
+- Wayback (nearest to publication): uncertain — web.archive.org not accessible for direct URL lookup; try https://web.archive.org/web/2025*/https://criticalfallibilism.com/induction-and-critical-rationalism/
 - Wayback (most recent): uncertain — same limitation
-- Content verified: uncertain — page header shows "28 May 2025 • 5 min read"; the map entry dates this to 2023 but the page itself shows 2025. Either the map has an incorrect date or the page was updated.
+- Content verified: uncertain — page header shows "28 May 2025 • 5 min read"; registry year corrected to 2025 to match.
 
 ---
 

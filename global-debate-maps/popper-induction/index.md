@@ -78,12 +78,12 @@ Karl Popper argued that induction is a myth — science proceeds by conjecture a
 | temple-2015-induction-auth | Temple, E. | 2015 | "Induction is Authoritarian" | blog-post | unverified | archive/temple-2015-induction-auth.md | https://curi.us/1774 | — |
 | temple-2017-miri | Temple, E. | 2017 | "Open Letter to Machine Intelligence Research Institute" | blog-post | unverified | archive/temple-2017-miri.md | https://curi.us/2065 | — |
 | temple-2016-certainty | Temple, E. | 2016 | "Rejecting Gradations of Certainty" | blog-post | unverified | archive/temple-2016-certainty.md | https://curi.us/1917 | — |
-| temple-2023-cf-induction | Temple, E. | 2023 | "Induction and Critical Rationalism" | web-page | unverified | archive/temple-2023-cf-induction.md | https://criticalfallibilism.com/induction-and-critical-rationalism/ | — |
+| temple-2025-cf-induction | Temple, E. | 2025 | "Induction and Critical Rationalism" | web-page | unverified | archive/temple-2025-cf-induction.md | https://criticalfallibilism.com/induction-and-critical-rationalism/ | — |
 | liron-2024-pdoom | Liron | 2024 | "Is P(Doom) Meaningful? Bayesian vs. Popperian Epistemology Debate (hosted by Liron, featuring Masrani & Chugg)" | blog-post | unverified | archive/liron-2024-pdoom.md | https://www.lesswrong.com/posts/uaGQJPGLCgYJcnDSP/is-p-doom-meaningful-bayesian-vs-popperian-epistemology | — |
 | masrani-2020-cr-bayes | Masrani, V. | 2020 | "Critical Rationalism and Bayesian Epistemology" (debate series, 7 posts) | blog-post | unverified | archive/masrani-2020-cr-bayes.md | https://vmasrani.github.io/blog/2020/mauricio_first_response/ | — |
 | masrani-2021-credence | Masrani, V. | 2021 | "The Credence Assumption" | blog-post | unverified | archive/masrani-2021-credence.md | https://vmasrani.github.io/blog/2021/the_credence_assumption/ | — |
-| lw-dissolving-induction | Liron | 2020 | "Dissolving the Problem of Induction" | blog-post | unverified | archive/lw-dissolving-induction.md | https://www.lesswrong.com/posts/c89N96R7nTse2RpNz/dissolving-the-problem-of-induction | — |
-| lw-deutsch-yudkowsky | Ngo, R. | 2021 | "Deutsch and Yudkowsky on scientific explanation" | blog-post | unverified | archive/lw-deutsch-yudkowsky.md | https://www.lesswrong.com/posts/mHZRauLwZWhR8KWbL/deutsch-and-yudkowsky-on-scientific-explanation | — |
+| liron-2020-dissolving | Liron | 2020 | "Dissolving the Problem of Induction" | blog-post | unverified | archive/liron-2020-dissolving.md | https://www.lesswrong.com/posts/c89N96R7nTse2RpNz/dissolving-the-problem-of-induction | — |
+| ngo-2021-deutsch-yudkowsky | Ngo, R. | 2021 | "Deutsch and Yudkowsky on scientific explanation" | blog-post | unverified | archive/ngo-2021-deutsch-yudkowsky.md | https://www.lesswrong.com/posts/mHZRauLwZWhR8KWbL/deutsch-and-yudkowsky-on-scientific-explanation | — |
 | popper-miller-1984 | Popper, K.; Miller, D. | 1984 | "The impossibility of inductive probability (reply)" | paper | unverified | — | https://www.nature.com/articles/310434b0 | — |
 | lakatos-1974 | Lakatos, I. | 1974 | "Popper on Demarcation and Induction" | chapter | unverified | — | — | schilpp-1974 |
 | bar-hillel-1974 | Bar-Hillel, Y. | 1974 | "Popper's Theory of Corroboration" | chapter | unverified | — | — | schilpp-1974 |
@@ -139,7 +139,7 @@ Karl Popper argued that induction is a myth — science proceeds by conjecture a
 | deutsch-1997 | popper-1963 | ch.3,ch.7 | extends | Integrates Popperian epistemology with physics and computation | likely |
 | musgrave-2004 | popper-1959 | — | extends | Defends CR approach to induction at Popper Centenary Conference | likely |
 | musgrave-2004 | salmon-1981 | — | direct-reply | Addresses Salmon's rational prediction challenge from CR standpoint | uncertain |
-| yudkowsky-2008 | popper-1963 | — | extends | Argues recursive justification allows reflective but non-circular defense of induction | likely |
+| yudkowsky-2008 | popper-1963 | — | indirect-response | Addresses same problem (recursive justification) without citing Popper; offers competing Bayesian answer | likely |
 | virissimo-2011 | popper-1963 | — | direct-reply | LessWrong post directly comparing Bayesianism and Critical Rationalism | likely |
 | virissimo-2011 | yudkowsky-2008 | — | extends | Builds on LessWrong Bayesian epistemology discussions | uncertain |
 | deutsch-2011 | popper-1972 | — | extends | Develops explanationist epistemology building on Popper | likely |
@@ -157,7 +157,7 @@ Karl Popper argued that induction is a myth — science proceeds by conjecture a
 | miller-2006 | miller-1994 | — | extends | Further essays defending CR; includes "Induction: a problem solved" chapter | likely |
 | miller-2006 | popper-miller-1983 | — | extends | Develops themes from the impossibility proof into broader CR defense | likely |
 | miller-2009 | miller-1994 | — | extends | Identifies six hard problems for CR: contradictions, verisimilitude, corroboration, decision-making, evidence in law, logical content | likely |
-| catton-macdonald-2004 | popper-1959 | — | direct-reply | Edited volume with critical appraisals of Popper's philosophy | likely |
+| catton-macdonald-2004 | popper-1959 | — | extends | Edited volume engaging Popper's philosophy (edited volumes cannot directly reply) | likely |
 | norton-2003 | popper-1959 | — | direct-reply | Material theory of induction argues inductive inference is local, not universal; dissolves Hume's problem differently than Popper | likely |
 | norton-2024 | norton-2003 | — | extends | Applies material theory to argue Popper's anti-inductivism must fail | likely |
 | albert-2017 | popper-1959 | — | extends | Characterizes CR and Bayesianism as alternative decision-making recipes; argues CR works but Bayesianism is "too thin" | likely |
@@ -170,18 +170,18 @@ Karl Popper argued that induction is a myth — science proceeds by conjecture a
 | temple-2017-miri | yudkowsky-2008 | — | direct-reply | Open letter arguing MIRI's Bayesian approach rests on refuted inductivism; proposes "Paths Forward" methodology | verified |
 | temple-2017-miri | popper-1963 | — | extends | Applies Popperian epistemology to critique AI alignment research methodology | likely |
 | temple-2016-certainty | popper-1963 | — | extends | Rejects gradations of certainty and probability-based epistemology from CR/CF perspective | likely |
-| temple-2023-cf-induction | popper-1963 | — | extends | CF article summarizing CR position on induction: knowledge created by evolution, not induction | likely |
-| temple-2023-cf-induction | deutsch-2011 | — | extends | Builds on Deutsch's evolutionary epistemology to present CF position on induction | likely |
+| temple-2025-cf-induction | popper-1963 | — | extends | CF article summarizing CR position on induction: knowledge created by evolution, not induction | likely |
+| temple-2025-cf-induction | deutsch-2011 | — | extends | Builds on Deutsch's evolutionary epistemology to present CF position on induction | likely |
 | liron-2024-pdoom | deutsch-2011 | — | extends | Debate applying Popperian/CR epistemology to challenge meaningfulness of P(doom) | likely |
-| liron-2024-pdoom | yudkowsky-2008 | — | direct-reply | Challenges Bayesian foundations of AI doom estimates from CR perspective | likely |
+| liron-2024-pdoom | yudkowsky-2008 | — | indirect-response | Challenges Bayesian foundations of AI doom estimates from CR perspective; engages Yudkowsky's tradition but does not cite the 2008 post specifically | likely |
 | masrani-2020-cr-bayes | popper-1963 | — | extends | Multi-part blog debate defending CR against Bayesian epistemology | likely |
 | masrani-2020-cr-bayes | howson-urbach-1989 | — | direct-reply | Argues Bayesian focus on belief updating misses the centrality of criticism | uncertain |
 | masrani-2021-credence | popper-1963 | — | extends | Argues credence assumption is unnecessary and leads to paradox; instrumentalist alternative | likely |
-| lw-dissolving-induction | deutsch-2011 | — | extends | Acknowledges Deutsch dissolved the problem of induction by showing induction plays no role in science | likely |
-| lw-dissolving-induction | popper-1963 | — | extends | Synthesizes Popperian and Solomonoff approaches to dissolving the problem of induction | likely |
-| lw-deutsch-yudkowsky | deutsch-2011 | — | direct-reply | Compares Deutsch's "hard to vary" criterion with Bayesian/Solomonoff approaches; agrees Solomonoff lacks explanatory properties | likely |
-| lw-deutsch-yudkowsky | yudkowsky-2008 | — | direct-reply | Contrasts Yudkowsky's Bayesian epistemology with Deutsch's explanationism | likely |
-| shan-2024 | popper-1959 | — | direct-reply | Edited volume examining Popper's legacy for contemporary philosophy of science | likely |
+| liron-2020-dissolving | deutsch-2011 | — | extends | Acknowledges Deutsch dissolved the problem of induction by showing induction plays no role in science | likely |
+| liron-2020-dissolving | popper-1963 | — | extends | Synthesizes Popperian and Solomonoff approaches to dissolving the problem of induction | likely |
+| ngo-2021-deutsch-yudkowsky | deutsch-2011 | — | direct-reply | Compares Deutsch's "hard to vary" criterion with Bayesian/Solomonoff approaches; agrees Solomonoff lacks explanatory properties | likely |
+| ngo-2021-deutsch-yudkowsky | yudkowsky-2008 | — | direct-reply | Contrasts Yudkowsky's Bayesian epistemology with Deutsch's explanationism | likely |
+| shan-2024 | popper-1959 | — | extends | Edited volume examining Popper's legacy for contemporary philosophy of science | likely |
 | popper-miller-1983 | popper-1959 | — | extends | Formalizes anti-inductivism as theorem: all probabilistic support is purely deductive | likely |
 | popper-miller-1984 | jeffrey-1984 | — | direct-reply | Defends 1983 theorem against Jeffrey's critique | likely |
 | popper-miller-1984 | good-1984 | — | direct-reply | Defends 1983 theorem against Good's objection | likely |
@@ -242,7 +242,7 @@ Selected publications with no outgoing `direct-reply` edges — they contribute 
 - **temple-2016-certainty**: "Rejecting Gradations of Certainty" — CF on probability
 - **temple-2021-popperian**: "Popperian Alternative to Induction" — CF perspective
 - **temple-2021-cr-debate**: "State of the CR Debate" — Maps the debate
-- **temple-2023-cf-induction**: "Induction and Critical Rationalism" — CF article
+- **temple-2025-cf-induction**: "Induction and Critical Rationalism" — CF article
 - **temple-2025-ai-popper**: "Responding to AI Summaries of Popper's Critics"
 - **masrani-2021-credence**: "The Credence Assumption" — Against credences
 
@@ -254,6 +254,8 @@ Selected publications with no incoming `direct-reply` edges targeting them. This
 - **popper-miller-1987**: "Why Probabilistic Support is Not Inductive" — Sequel to impossibility proof
 - **mayo-1996**: *Error and the Growth of Experimental Knowledge* — Frequentist response
 - **howson-2000**: *Hume's Problem* — Later Bayesian treatment
+- **miller-1994**: *Critical Rationalism: A Restatement and Defence* — Terminal leaf of the Popper-Salmon exchange; directly replies to Salmon 1981 and Worrall 1989
+- **sprenger-hartmann-2019**: *Bayesian Philosophy of Science* — Major recent Bayesian treatment; proves impossibility results for corroboration
 - **norton-2024**: "The Rise and Fall of Karl Popper's Anti-inductivism" — Recent critique
 - **shan-2024**: *Karl Popper and the Open Future* — Latest edited volume
 - **miller-2009**: "Some Hard Questions for Critical Rationalism" — Self-critique of CR
@@ -271,12 +273,12 @@ Selected publications with no incoming `direct-reply` edges targeting them. This
 - **temple-2017-stove**: Reply to Stove on Popper
 - **temple-2017-miri**: Open letter to MIRI (no substantive response mapped)
 - **temple-2016-certainty**: Rejecting Gradations of Certainty
-- **temple-2023-cf-induction**: CF article on induction
+- **temple-2025-cf-induction**: CF article on induction
 - **temple-2025-ai-popper**: Responding to AI Summaries of Popper's Critics
 - **liron-2024-pdoom**: P(doom) Bayesian vs. Popperian debate
 - **masrani-2021-credence**: The Credence Assumption
-- **lw-dissolving-induction**: Dissolving the Problem of Induction
-- **lw-deutsch-yudkowsky**: Deutsch and Yudkowsky on scientific explanation
+- **liron-2020-dissolving**: Dissolving the Problem of Induction
+- **ngo-2021-deutsch-yudkowsky**: Deutsch and Yudkowsky on scientific explanation
 
 ### Nodes That Are Leaves But Not Expected to Receive Direct Replies
 - **schilpp-1974**: Container volume (responses go to individual chapters, not the volume)
@@ -348,7 +350,7 @@ Sources not yet examined that might contain relevant responses:
 - [DONE] Norton 2003 — material theory of induction
 - [DONE] Albert 2017 — CR vs. Bayesian decision-making
 - [DONE] Catton & MacDonald 2004 — Popper critical appraisals volume
-- [DONE] Temple: criticism of Yudkowsky (2009), reply to Stove (2017), MIRI letter (2017), certainty (2016), induction posts (2009, 2015), CF induction article (2023)
+- [DONE] Temple: criticism of Yudkowsky (2009), reply to Stove (2017), MIRI letter (2017), certainty (2016), induction posts (2009, 2015), CF induction article (2025)
 - [DONE] Masrani/Liron: P(doom) debate (2024), CR vs. Bayesian debate series (2020), credence assumption (2021)
 - [DONE] LessWrong: Dissolving the Problem of Induction (2020), Deutsch and Yudkowsky on explanation (2020)
 - [DONE] Shan 2024 — latest edited volume on Popper
@@ -364,7 +366,6 @@ Full bibliographic references:
 - Bar-Hillel, Y. (1974). "Popper's Theory of Corroboration." In P.A. Schilpp (ed.), *The Philosophy of Karl Popper*. La Salle, IL: Open Court.
 - Bartley, W.W. III (1984). *The Retreat to Commitment* (2nd ed.). La Salle, IL: Open Court.
 - Catton, P. & MacDonald, G. (eds.) (2004). *Karl Popper: Critical Appraisals*. London: Routledge.
-- Virissimo, J. (2011). "Bayesianism versus Critical Rationalism." LessWrong. https://www.lesswrong.com/posts/7wzZsPdhXiAStKANw/bayesianism-versus-critical-rationalism
 - Deutsch, D. (1997). *The Fabric of Reality*. London: Allen Lane.
 - Deutsch, D. (2011). *The Beginning of Infinity*. London: Allen Lane.
 - Earman, J. (1992). *Bayes or Bust? A Critical Examination of Bayesian Confirmation Theory*. Cambridge, MA: MIT Press.
@@ -382,11 +383,12 @@ Full bibliographic references:
 - Lakatos, I. (1970). "Falsification and the Methodology of Scientific Research Programmes." In I. Lakatos & A. Musgrave (eds.), *Criticism and the Growth of Knowledge*, pp. 91-196. Cambridge: Cambridge University Press.
 - Lakatos, I. (1974). "Popper on Demarcation and Induction." In P.A. Schilpp (ed.), *The Philosophy of Karl Popper*, pp. 241-273. La Salle, IL: Open Court.
 - Lakatos, I. & Musgrave, A. (eds.) (1970). *Criticism and the Growth of Knowledge*. Cambridge: Cambridge University Press.
+- Liron (2020). "Dissolving the Problem of Induction." LessWrong. https://www.lesswrong.com/posts/c89N96R7nTse2RpNz/dissolving-the-problem-of-induction
+- Liron (2024). "Is P(Doom) Meaningful? Bayesian vs. Popperian Epistemology Debate." LessWrong. https://www.lesswrong.com/posts/uaGQJPGLCgYJcnDSP/is-p-doom-meaningful-bayesian-vs-popperian-epistemology
+- Lipton, P. (2004). *Inference to the Best Explanation* (2nd ed.). London: Routledge.
 - Masrani, V. (2020). "Critical Rationalism and Bayesian Epistemology" (debate series, 7 posts). https://vmasrani.github.io/blog/2020/mauricio_first_response/
 - Masrani, V. (2021). "The Credence Assumption." https://vmasrani.github.io/blog/2021/the_credence_assumption/
-- Liron (2024). "Is P(Doom) Meaningful? Bayesian vs. Popperian Epistemology Debate." LessWrong. https://www.lesswrong.com/posts/uaGQJPGLCgYJcnDSP/is-p-doom-meaningful-bayesian-vs-popperian-epistemology
 - Maxwell, N. (1972). "A Critique of Popper's Views on Scientific Method." *Philosophy of Science* 39(2): 131-152.
-- Lipton, P. (2004). *Inference to the Best Explanation* (2nd ed.). London: Routledge.
 - Mayo, D. (1996). *Error and the Growth of Experimental Knowledge*. Chicago: University of Chicago Press.
 - Miller, D. (1994). *Critical Rationalism: A Restatement and Defence*. La Salle, IL: Open Court.
 - Miller, D. (2006). *Out of Error: Further Essays on Critical Rationalism*. Aldershot: Ashgate.
@@ -395,11 +397,10 @@ Full bibliographic references:
 - Musgrave, A. (1999). *Essays on Realism and Rationalism*. Amsterdam: Rodopi.
 - Musgrave, A. (2004). "How Popper [might have] solved the problem of induction." In I.C. Jarvie, K. Milford & D.W. Miller (eds.), *Karl Popper: A Centenary Assessment*, Vol. 2. Aldershot: Ashgate.
 - Musgrave, A. (2011). "Popper and Hypothetico-deductivism." In D.M. Gabbay, S. Hartmann & J. Woods (eds.), *Handbook of the History of Logic*, Vol. 10. Amsterdam: Elsevier.
-- Liron (2020). "Dissolving the Problem of Induction." LessWrong. https://www.lesswrong.com/posts/c89N96R7nTse2RpNz/dissolving-the-problem-of-induction
 - Ngo, R. (2021). "Deutsch and Yudkowsky on scientific explanation." LessWrong. https://www.lesswrong.com/posts/mHZRauLwZWhR8KWbL/deutsch-and-yudkowsky-on-scientific-explanation
-- O'Hear, A. (1980). *Karl Popper*. London: Routledge & Kegan Paul.
 - Norton, J.D. (2003). "A Material Theory of Induction." *Philosophy of Science* 70(4): 647-670.
 - Norton, J.D. (2024). "The Rise and Fall of Karl Popper's Anti-inductivism." PhilSci-Archive, #27217. https://philsci-archive.pitt.edu/27217/
+- O'Hear, A. (1980). *Karl Popper*. London: Routledge & Kegan Paul.
 - Popper, K. (1934). *Logik der Forschung*. Vienna: Julius Springer.
 - Popper, K. (1959). *The Logic of Scientific Discovery*. London: Hutchinson.
 - Popper, K. (1963). *Conjectures and Refutations: The Growth of Scientific Knowledge*. London: Routledge & Kegan Paul.
@@ -418,8 +419,8 @@ Full bibliographic references:
 - Salmon, W. (1967). *The Foundations of Scientific Inference*. Pittsburgh: University of Pittsburgh Press.
 - Salmon, W. (1978). "Unfinished Business: The Problem of Induction." *Philosophical Studies* 33: 1-19.
 - Salmon, W. (1981). "Rational Prediction." *British Journal for the Philosophy of Science* 32(2): 115-125.
-- Settle, T.W. (1974). "Induction and Probability Unfused." In P.A. Schilpp (ed.), *The Philosophy of Karl Popper*, pp. 697-749. La Salle, IL: Open Court.
 - Schilpp, P.A. (ed.) (1974). *The Philosophy of Karl Popper*. La Salle, IL: Open Court.
+- Settle, T.W. (1974). "Induction and Probability Unfused." In P.A. Schilpp (ed.), *The Philosophy of Karl Popper*, pp. 697-749. La Salle, IL: Open Court.
 - Shan, Y. (ed.) (2024). *Karl Popper and the Open Future of the Philosophy of Science*. London: Routledge.
 - Sprenger, J. & Hartmann, S. (2019). *Bayesian Philosophy of Science*. Oxford: Oxford University Press.
 - Stove, D. (1982). *Popper and After: Four Modern Irrationalists*. Oxford: Pergamon Press.
@@ -432,7 +433,8 @@ Full bibliographic references:
 - Temple, E. (2017). "Reply to David Stove on Popper." curi.us. https://curi.us/1991
 - Temple, E. (2021). "Popperian Alternative to Induction." curi.us. https://curi.us/2470
 - Temple, E. (2021). "Tree: State of the CR Debate." curi.us. https://curi.us/2441
-- Temple, E. (2023). "Induction and Critical Rationalism." criticalfallibilism.com. https://criticalfallibilism.com/induction-and-critical-rationalism/
+- Temple, E. (2025). "Induction and Critical Rationalism." criticalfallibilism.com. https://criticalfallibilism.com/induction-and-critical-rationalism/
+- Virissimo, J. (2011). "Bayesianism versus Critical Rationalism." LessWrong. https://www.lesswrong.com/posts/7wzZsPdhXiAStKANw/bayesianism-versus-critical-rationalism
 - Temple, E. (2025). "Responding to AI Summaries of Popper's Critics." curi.us. https://curi.us/2586
 - Watkins, J. (1984). *Science and Scepticism*. Princeton: Princeton University Press.
 - Worrall, J. (1989). "Why Both Popper and Watkins Fail to Solve the Problem of Induction." In G. Gavroglu, Y. Goudaroulis & P. Nicolacopoulos (eds.), *Imre Lakatos and Theories of Scientific Change*, pp. 257-272. Dordrecht: Springer.

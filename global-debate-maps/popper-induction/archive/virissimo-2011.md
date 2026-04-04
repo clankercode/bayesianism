@@ -36,4 +36,4 @@ The post invites community discussion about these competing epistemological fram
 
 ---
 
-**Note on map attribution:** The node ID `cripps-2011` in the debate map attributes this post to "Cripps, D." The actual author of the LessWrong post is Jayson_Virissimo. The post discusses Max Albert's paper "How Bayesian Rationality Fails and Critical Rationality Works." The map entry may need correction.
+**Note on map attribution:** The original node ID was `cripps-2011` with incorrect author attribution. This was corrected: the node is now `virissimo-2011` with author Virissimo, J. (LessWrong username Jayson_Virissimo). The post discusses Max Albert's paper "How Bayesian Rationality Fails and Critical Rationality Works."
