@@ -58,7 +58,7 @@ impl LauncherKind {
 
     /// Whether this launcher uses tmux sessions.
     pub fn uses_tmux(&self) -> bool {
-        !matches!(self, Self::Builtin { .. })
+        true
     }
 
     /// Whether this is the built-in harness.
@@ -85,13 +85,35 @@ impl LauncherKind {
                 r#"kimi --work-dir "{rd}" --yolo --thinking --prompt "$(cat "{pp}")""#
             ),
             Self::Builtin { provider } => {
+                // Extract role from prompt_path parent dir name
                 let role = prompt_path
                     .parent()
                     .and_then(|p| p.file_name())
                     .map(|n| n.to_string_lossy().to_string())
                     .unwrap_or_else(|| "defender".to_string());
+                // Loop: wait for our turn, write one turn via harness, repeat.
+                // Non-defender roles wait for the first turn before starting.
+                // `egt wait-turn` blocks until a new transcript appears.
+                // The harness writes exactly one turn per invocation.
+                // Exit code 0 = turn written, nonzero = error/game over.
+                let wait_before = if role == "defender" {
+                    String::new()
+                } else {
+                    // Wait for at least one turn before starting
+                    format!(
+                        r#"echo "[harness:{role}] waiting for first turn..."; egt wait-turn "{rd}" --timeout 300 || true; "#
+                    )
+                };
                 format!(
-                    r#"cd "{rd}" && egt harness "{rd}" "{role}" -p "{provider}" -m "{model}""#
+                    r#"cd "{rd}" && {wait_before}while true; do \
+  echo "[harness:{role}] writing next turn..."; \
+  if ! egt harness "{rd}" "{role}" -p "{provider}" -m "{model}"; then \
+    echo "[harness:{role}] harness exited with error, retrying in 10s..."; sleep 10; \
+  else \
+    echo "[harness:{role}] turn written, waiting for next turn..."; \
+    egt wait-turn "{rd}" --after "$(ls -1 ???-epistgame-*.md 2>/dev/null | tail -1 | cut -c1-3 | sed 's/^0*//' || echo 0)" --timeout 300 || true; \
+  fi; \
+done"#
                 )
             }
         }
@@ -150,7 +172,7 @@ mod tests {
         assert!(LauncherKind::Claude.uses_tmux());
         assert!(LauncherKind::OpenCode.uses_tmux());
         assert!(LauncherKind::Kimi.uses_tmux());
-        assert!(!LauncherKind::Builtin { provider: "zai-anthropic".into() }.uses_tmux());
+        assert!(LauncherKind::Builtin { provider: "zai-anthropic".into() }.uses_tmux());
     }
 
     #[test]
@@ -199,5 +221,7 @@ mod tests {
         assert!(cmd.contains("zai-anthropic"));
         assert!(cmd.contains("glm-4.7"));
         assert!(cmd.contains("defender"));
+        assert!(cmd.contains("while"));
+        assert!(cmd.contains("egt wait-turn"));
     }
 }

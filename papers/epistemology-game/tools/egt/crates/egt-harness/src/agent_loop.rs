@@ -5,9 +5,12 @@
 //! Records LLM request metadata (tokens, cache rates, latency) for analysis.
 
 use anyhow::{bail, Context, Result};
+use chrono::Local;
 use rig::completion::message::Message;
 use rig::tool::ToolDyn;
-use std::path::PathBuf;
+use serde_json::json;
+use std::io::Write;
+use std::path::{Path, PathBuf};
 use std::time::Instant;
 
 use egt_core::transcript::scan_turns;
@@ -35,6 +38,36 @@ pub struct TurnConfig {
     pub api_key: Option<String>,
     /// Maximum tool-call rounds before giving up.
     pub max_rounds: usize,
+}
+
+/// Append a JSONL streaming event to `{run_dir}/logs/{role}.stream`.
+///
+/// Each event is a single JSON line. Errors are logged to stderr but do not
+/// fail the turn — streaming events are best-effort telemetry.
+fn append_stream_event(run_dir: &Path, role: &str, event: &serde_json::Value) {
+    let stream_path = run_dir.join("logs").join(format!("{}.stream", role));
+    match std::fs::OpenOptions::new()
+        .create(true)
+        .append(true)
+        .open(&stream_path)
+    {
+        Ok(mut f) => {
+            if let Err(e) = writeln!(f, "{}", event) {
+                eprintln!(
+                    "egt harness: failed to write stream event to {}: {}",
+                    stream_path.display(),
+                    e
+                );
+            }
+        }
+        Err(e) => {
+            eprintln!(
+                "egt harness: failed to open stream file {}: {}",
+                stream_path.display(),
+                e
+            );
+        }
+    }
 }
 
 /// Execute a single agent turn: read context, call LLM, write transcript.
@@ -100,6 +133,7 @@ pub async fn execute_turn(
         }),
         Box::new(Bash {
             default_cwd: config.run_dir.clone(),
+            stream: sandbox.stream.clone(),
         }),
     ];
     tools.extend(extra_tools);
@@ -140,6 +174,17 @@ pub async fn execute_turn(
         config.role, next_seq, config.provider, config.model
     );
 
+    append_stream_event(
+        &config.run_dir,
+        &config.role,
+        &json!({
+            "type": "turn.stream.start",
+            "role": config.role,
+            "seq": next_seq,
+            "timestamp": Local::now().to_rfc3339(),
+        }),
+    );
+
     let start = Instant::now();
     let chat_response = client
         .chat(
@@ -155,6 +200,16 @@ pub async fn execute_turn(
     // 9. Record metrics
     metrics.record_usage(&chat_response.usage, duration, vec![]);
     metrics.print_summary();
+
+    append_stream_event(
+        &config.run_dir,
+        &config.role,
+        &json!({
+            "type": "turn.stream.end",
+            "seq": next_seq,
+            "timestamp": Local::now().to_rfc3339(),
+        }),
+    );
 
     let response = &chat_response.text;
     eprintln!(
