@@ -64,7 +64,7 @@ Karl Popper argued that induction is a myth — science proceeds by conjecture a
 | popper-miller-1987 | Popper, K.; Miller, D. | 1987 | "Why Probabilistic Support is Not Inductive" | paper | unverified | — | — | — |
 | musgrave-1993 | Musgrave, A. | 1993 | *Common Sense, Science and Scepticism* | book | unverified | — | https://philpapers.org/rec/MUSCSS | — |
 | musgrave-1999 | Musgrave, A. | 1999 | *Essays on Realism and Rationalism* | book | unverified | — | https://philpapers.org/rec/MUSEOR | — |
-| musgrave-2011-hd | Musgrave, A. | 2011 | "Popper and Hypothetico-deductivism" | paper | unverified | — | https://philpapers.org/rec/MUSPAH | — |
+| musgrave-2011-hd | Musgrave, A. | 2011 | "Popper and Hypothetico-deductivism" | chapter | unverified | — | https://philpapers.org/rec/MUSPAH | — |
 | agassi-1959 | Agassi, J. | 1959 | "Corroboration versus Induction" | paper | unverified | — | https://philpapers.org/rec/AGACVI-2 | — |
 | agassi-1975 | Agassi, J. | 1975 | *Science in Flux* | book | unverified | — | — | — |
 | miller-2006 | Miller, D. | 2006 | *Out of Error: Further Essays on Critical Rationalism* | book | unverified | — | https://philpapers.org/rec/MILOOE | — |
@@ -123,7 +123,7 @@ Karl Popper argued that induction is a myth — science proceeds by conjecture a
 | putnam-1974 | popper-1959 | — | direct-reply | Argues corroboration is covert induction | likely |
 | popper-1972-ch1 | salmon-1967 | — | direct-reply | Directly addresses Salmon's defense of induction | likely |
 | popper-1974-replies | putnam-1974 | — | direct-reply | Replies to Putnam's critique of corroboration | uncertain |
-| popper-1974-replies | lakatos-musgrave-1970 | — | direct-reply | Replies to critics from the Bedford College conference | uncertain |
+| popper-1974-replies | lakatos-musgrave-1970 | — | indirect-response | Replies to Schilpp contributors whose ideas overlap with the 1970 volume; does not cite the 1970 volume directly | uncertain |
 | salmon-1981 | popper-1972-ch1 | — | direct-reply | Argues Popper cannot account for rational prediction; corroboration has inductive import | likely |
 | salmon-1981 | popper-1959 | — | direct-reply | Critiques Popper's account of corroboration as lacking predictive content | likely |
 | stove-1982 | popper-1959 | — | direct-reply | Hostile critique arguing Popper's anti-inductivism is irrational | likely |
@@ -140,10 +140,10 @@ Karl Popper argued that induction is a myth — science proceeds by conjecture a
 | musgrave-2004 | popper-1959 | — | extends | Defends CR approach to induction at Popper Centenary Conference | likely |
 | musgrave-2004 | salmon-1981 | — | direct-reply | Addresses Salmon's rational prediction challenge from CR standpoint | uncertain |
 | yudkowsky-2008 | popper-1963 | — | indirect-response | Addresses same problem (recursive justification) without citing Popper; offers competing Bayesian answer | likely |
-| virissimo-2011 | popper-1963 | — | direct-reply | LessWrong post directly comparing Bayesianism and Critical Rationalism | likely |
+| virissimo-2011 | popper-1963 | — | indirect-response | LessWrong post comparing Bayesianism and Critical Rationalism via Albert's paper; engages CR tradition without confirmed citation of C&R | likely |
 | virissimo-2011 | yudkowsky-2008 | — | extends | Builds on LessWrong Bayesian epistemology discussions | uncertain |
 | deutsch-2011 | popper-1972 | — | extends | Develops explanationist epistemology building on Popper | likely |
-| rowbottom-2011 | popper-1959 | — | direct-reply | Philosophical investigation revising and developing CR | likely |
+| rowbottom-2011 | popper-1959 | — | extends | Philosophical investigation revising and developing CR; evidence text describes development not explicit reply | likely |
 | temple-2009-bayes-induction | popper-1963 | — | extends | CF/CR critique of Bayesian induction | likely |
 | temple-2021-popperian | popper-1963 | — | extends | Presents Popperian alternative to induction from CF perspective | likely |
 | temple-2021-cr-debate | popper-1963 | — | extends | Maps the state of the CR debate, identifies unanswered criticisms | verified |
@@ -405,9 +405,9 @@ Full bibliographic references:
 - Popper, K. (1959). *The Logic of Scientific Discovery*. London: Hutchinson.
 - Popper, K. (1963). *Conjectures and Refutations: The Growth of Scientific Knowledge*. London: Routledge & Kegan Paul.
 - Popper, K. (1972). *Objective Knowledge: An Evolutionary Approach*. Oxford: Oxford University Press.
+- Popper, K. (1972). "Conjectural Knowledge: My Solution of the Problem of Induction." In *Objective Knowledge*, ch. 1. Oxford: Oxford University Press.
 - Popper, K. (1974). "Replies to My Critics." In P.A. Schilpp (ed.), *The Philosophy of Karl Popper*. La Salle, IL: Open Court.
 - Popper, K. (1983). *Realism and the Aim of Science*. London: Hutchinson. (Ed. W.W. Bartley III.)
-- Popper, K. (1972). "Conjectural Knowledge: My Solution of the Problem of Induction." In *Objective Knowledge*, ch. 1. Oxford: Oxford University Press.
 - Popper, K. & Miller, D. (1983). "A proof of the impossibility of inductive probability." *Nature* 302: 687-688. https://doi.org/10.1038/302687a0
 - Popper, K. & Miller, D. (1984). "The impossibility of inductive probability (reply)." *Nature* 310: 434.
 - Popper, K. & Miller, D. (1987). "Why Probabilistic Support is Not Inductive." *Philosophical Transactions of the Royal Society A* 321(1562): 569-591.
@@ -428,14 +428,14 @@ Full bibliographic references:
 - Temple, E. (2009). "Bayes and Induction." curi.us. https://curi.us/1417
 - Temple, E. (2013). "Induction is Wrong. A lot." curi.us. https://curi.us/1582
 - Temple, E. (2015). "Induction is Authoritarian." curi.us. https://curi.us/1774
-- Temple, E. (2017). "Open Letter to Machine Intelligence Research Institute." curi.us. https://curi.us/2065
 - Temple, E. (2016). "Rejecting Gradations of Certainty." curi.us. https://curi.us/1917
+- Temple, E. (2017). "Open Letter to Machine Intelligence Research Institute." curi.us. https://curi.us/2065
 - Temple, E. (2017). "Reply to David Stove on Popper." curi.us. https://curi.us/1991
 - Temple, E. (2021). "Popperian Alternative to Induction." curi.us. https://curi.us/2470
 - Temple, E. (2021). "Tree: State of the CR Debate." curi.us. https://curi.us/2441
 - Temple, E. (2025). "Induction and Critical Rationalism." criticalfallibilism.com. https://criticalfallibilism.com/induction-and-critical-rationalism/
-- Virissimo, J. (2011). "Bayesianism versus Critical Rationalism." LessWrong. https://www.lesswrong.com/posts/7wzZsPdhXiAStKANw/bayesianism-versus-critical-rationalism
 - Temple, E. (2025). "Responding to AI Summaries of Popper's Critics." curi.us. https://curi.us/2586
+- Virissimo, J. (2011). "Bayesianism versus Critical Rationalism." LessWrong. https://www.lesswrong.com/posts/7wzZsPdhXiAStKANw/bayesianism-versus-critical-rationalism
 - Watkins, J. (1984). *Science and Scepticism*. Princeton: Princeton University Press.
 - Worrall, J. (1989). "Why Both Popper and Watkins Fail to Solve the Problem of Induction." In G. Gavroglu, Y. Goudaroulis & P. Nicolacopoulos (eds.), *Imre Lakatos and Theories of Scientific Change*, pp. 257-272. Dordrecht: Springer.
 - Yudkowsky, E. (2008). "Where Recursive Justification Hits Bottom." LessWrong. https://www.lesswrong.com/posts/C8nEXTcjZb9oauTCW/where-recursive-justification-hits-bottom

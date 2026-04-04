@@ -119,7 +119,7 @@ Targeted web research for CR/CF publications and web sources engaging the induct
    - "Rejecting Gradations of Certainty" (2016) — rejects probability-based epistemology
    - "Induction is Wrong. A lot" (2013) — only two categories: refuted and non-refuted
    - "Induction is Authoritarian" (2015) — induction introduces authority into epistemology
-   - "Induction and Critical Rationalism" (criticalfallibilism.com, ~2023) — comprehensive CF article
+   - "Induction and Critical Rationalism" (criticalfallibilism.com, 2025) — comprehensive CF article
 
 3. **Masrani-Chugg CR advocacy:** A new generation of CR advocates:
    - Multi-part debate series with Mauricio on CR vs. Bayesian epistemology (2020)
