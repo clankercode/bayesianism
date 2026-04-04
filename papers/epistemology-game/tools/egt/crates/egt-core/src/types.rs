@@ -95,6 +95,72 @@ where
     deserializer.deserialize_any(StringOrBool)
 }
 
+/// Full metadata from a turn file's YAML frontmatter.
+///
+/// Contains all 18 canonical fields that appear in turn files.
+/// Unlike [`TurnMeta`] (which captures only the subset needed for
+/// sequencing and control flow), this struct captures every field
+/// for use in analysis, export, and summary commands.
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct FullTurnMeta {
+    /// Run shortcode (e.g., "bay-zzz-001").
+    #[serde(default)]
+    pub shortcode: Option<String>,
+    /// Sequence number.
+    /// Accepts both "seq" and "turn" from YAML frontmatter.
+    #[serde(alias = "turn", default)]
+    pub seq: u32,
+    /// ISO-8601 timestamp of when the turn was created.
+    #[serde(default)]
+    pub timestamp: Option<String>,
+    /// The role that authored this turn (e.g., "defender", "challenger", "referee").
+    #[serde(default)]
+    pub role: Option<String>,
+    /// Agent name (e.g., "Ambrose", "Brynn").
+    #[serde(default)]
+    pub agent: Option<String>,
+    /// Launcher used for the speaker (e.g., "opencode", "claude").
+    #[serde(default)]
+    pub speaker_launcher: Option<String>,
+    /// Model identifier for the speaker (e.g., "zai-coding-plan/glm-5-turbo").
+    #[serde(default)]
+    pub speaker_model: Option<String>,
+    /// School of thought being debated (e.g., "bayesianism").
+    #[serde(default)]
+    pub school: Option<String>,
+    /// Turn type (e.g., "opening", "rebuttal", "verdict", "accept-end").
+    #[serde(rename = "type", default)]
+    pub type_: Option<String>,
+    /// Sequence number of the turn this is replying to.
+    #[serde(default)]
+    pub replying_to: Option<u32>,
+    /// Brief summary line for the turn.
+    #[serde(default)]
+    pub active_line: Option<String>,
+    /// Who currently has control (e.g., "agents", "human").
+    #[serde(default)]
+    pub control: Option<String>,
+    /// Which role goes next (e.g., "challenger", "defender", "none").
+    #[serde(default)]
+    pub next_role: Option<String>,
+    /// Name of the next speaker, if known.
+    #[serde(default)]
+    pub next_speaker: Option<String>,
+    /// Whether a referee ruling was requested.
+    /// Accepts both string ("true") and bool (true) from YAML.
+    #[serde(default, deserialize_with = "deserialize_string_or_bool")]
+    pub referee_requested: Option<String>,
+    /// Current dispute status (e.g., "none", "pending").
+    #[serde(default)]
+    pub dispute_status: Option<String>,
+    /// Result status (e.g., "running", "ended", "recorded").
+    #[serde(default)]
+    pub result_status: Option<String>,
+    /// Any additional frontmatter fields not captured above.
+    #[serde(flatten)]
+    pub extra: HashMap<String, serde_yaml::Value>,
+}
+
 /// Configuration parsed from a run's `RUN-CONFIG.env` file.
 #[derive(Debug, Clone)]
 pub struct RunConfig {

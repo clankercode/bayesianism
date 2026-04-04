@@ -8,7 +8,7 @@ use chrono::{DateTime, Local};
 use serde::Serialize;
 use serde_yaml::{Mapping, Value};
 
-use crate::types::{RunConfig, TurnMeta};
+use crate::types::{FullTurnMeta, RunConfig, TurnMeta};
 
 const TURN_TYPES: &[&str] = &[
     "opening",
@@ -97,9 +97,28 @@ pub fn split_frontmatter(content: &str) -> Result<(&str, &str)> {
         .ok_or_else(|| anyhow!("No closing --- found for frontmatter"))?;
 
     let yaml_str = after_first[..closing].trim();
-    let body_start = closing + 4;
-    let body = &after_first[body_start..];
+    let body_start = closing + 4; // skip "\n---"
+    let body = if body_start < after_first.len() {
+        let rest = &after_first[body_start..];
+        rest.strip_prefix('\n').unwrap_or(rest)
+    } else {
+        ""
+    };
+
     Ok((yaml_str, body))
+}
+
+/// Parse the full YAML frontmatter from a turn file into [`FullTurnMeta`].
+///
+/// Reads the file at `path`, splits it into frontmatter and body, and
+/// deserializes all canonical fields. Returns `(FullTurnMeta, body_text)`.
+pub fn parse_full_turn(path: &Path) -> Result<(FullTurnMeta, String)> {
+    let content = fs::read_to_string(path)
+        .with_context(|| format!("Failed to read turn file: {}", path.display()))?;
+    let (yaml_str, body) = split_frontmatter(&content)?;
+    let meta: FullTurnMeta =
+        serde_yaml::from_str(yaml_str).context("Failed to parse full frontmatter YAML")?;
+    Ok((meta, body.to_string()))
 }
 
 pub fn scan_turns(dir: &Path, school: &str) -> Vec<(u32, PathBuf)> {
@@ -812,5 +831,69 @@ result_status: running
             .unwrap()
             .collect();
         assert_eq!(invalid_entries.len(), 1);
+    }
+
+    #[test]
+    fn test_split_frontmatter() {
+        let content = "---\nseq: 1\nrole: defender\n---\nBody text\n";
+        let (yaml, body) = split_frontmatter(content).unwrap();
+        assert_eq!(yaml, "seq: 1\nrole: defender");
+        assert_eq!(body, "Body text\n");
+    }
+
+    #[test]
+    fn test_split_frontmatter_no_body() {
+        let content = "---\nseq: 1\n---";
+        let (yaml, body) = split_frontmatter(content).unwrap();
+        assert_eq!(yaml, "seq: 1");
+        assert_eq!(body, "");
+    }
+
+    #[test]
+    fn test_full_turn_meta_deserialization() {
+        let content = r#"---
+shortcode: bay-zzz-001
+turn: 21
+timestamp: 2026-04-04T04:34:00+11:00
+role: defender
+agent: Ambrose
+speaker_launcher: opencode
+speaker_model: zai-coding-plan/glm-5-turbo
+school: bayesianism
+type: accept-end
+replying_to: 20
+active_line: "Ambrose accepts end."
+control: agents
+next_role: none
+next_speaker: null
+referee_requested: false
+dispute_status: none
+result_status: ended
+---
+
+Body text here.
+"#;
+        let (yaml_str, body) = split_frontmatter(content).unwrap();
+        assert_eq!(body, "\nBody text here.\n");
+
+        let meta: FullTurnMeta = serde_yaml::from_str(yaml_str).unwrap();
+        assert_eq!(meta.shortcode.as_deref(), Some("bay-zzz-001"));
+        assert_eq!(meta.seq, 21);
+        assert_eq!(meta.timestamp.as_deref(), Some("2026-04-04T04:34:00+11:00"));
+        assert_eq!(meta.role.as_deref(), Some("defender"));
+        assert_eq!(meta.agent.as_deref(), Some("Ambrose"));
+        assert_eq!(meta.speaker_launcher.as_deref(), Some("opencode"));
+        assert_eq!(meta.speaker_model.as_deref(), Some("zai-coding-plan/glm-5-turbo"));
+        assert_eq!(meta.school.as_deref(), Some("bayesianism"));
+        assert_eq!(meta.type_.as_deref(), Some("accept-end"));
+        assert_eq!(meta.replying_to, Some(20));
+        assert_eq!(meta.active_line.as_deref(), Some("Ambrose accepts end."));
+        assert_eq!(meta.control.as_deref(), Some("agents"));
+        assert_eq!(meta.next_role.as_deref(), Some("none"));
+        assert!(meta.next_speaker.is_none()); // null -> None
+        assert_eq!(meta.referee_requested.as_deref(), Some("false"));
+        assert_eq!(meta.dispute_status.as_deref(), Some("none"));
+        assert_eq!(meta.result_status.as_deref(), Some("ended"));
+        assert!(meta.extra.is_empty());
     }
 }
