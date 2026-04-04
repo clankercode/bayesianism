@@ -111,14 +111,20 @@ pub async fn execute_turn(
          \n\
          There are {num_turns} existing transcript turns. The next turn number is {next_seq}.\n\
          \n\
-         Please:\n\
-         1. Read and understand all existing transcripts in the run directory\n\
+         TASK: Write exactly ONE turn, then STOP. Do not wait for responses or call egt wait-turn.\n\
+         \n\
+         Steps:\n\
+         1. Read existing transcripts in the run directory to understand the dialogue so far\n\
          2. Compose your next turn as the {role}\n\
          3. Write it as a properly formatted transcript file with YAML frontmatter\n\
          4. Use file_write to write the transcript to: {run_dir}/tmp/next_turn.md\n\
-         5. Then use bash to run: mv {run_dir}/tmp/next_turn.md {run_dir}/{filename}\n\
+         5. Use bash to run: mv {run_dir}/tmp/next_turn.md {run_dir}/{filename}\n\
+         6. STOP immediately after the mv succeeds. Do not make any more tool calls.\n\
          \n\
-         The transcript filename must be: {filename}",
+         The transcript filename must be: {filename}\n\
+         \n\
+         IMPORTANT: After writing and moving the file, respond with a brief confirmation and STOP. \
+         Do NOT call egt wait-turn or any other waiting command. The supervisor handles turn coordination.",
         role = config.role,
         shortcode = config.shortcode,
         school = config.school,
