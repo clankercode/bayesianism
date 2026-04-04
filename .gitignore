@@ -19,3 +19,5 @@ output/*
 .superpowers/
 site/public/
 */worktrees/
+
+*.tmp.*
