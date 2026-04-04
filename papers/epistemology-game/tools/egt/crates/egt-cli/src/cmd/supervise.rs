@@ -18,6 +18,10 @@ use super::launch;
 ///
 /// Implements an observe-decide-execute loop that monitors agent
 /// health, detects stalls and crashes, and relaunches agents as needed.
+///
+/// By default, if not already in tmux, the supervisor re-execs itself
+/// inside a tmux session so its output is easily accessible. Use
+/// `--no-tmux` to disable this behavior.
 #[derive(Debug, Args)]
 pub struct SuperviseArgs {
     /// Path to the run directory.
@@ -42,6 +46,14 @@ pub struct SuperviseArgs {
     /// Disable automatic referee triggering.
     #[arg(long)]
     pub no_referee: bool,
+
+    /// Don't wrap the supervisor in a tmux session.
+    #[arg(long)]
+    pub no_tmux: bool,
+
+    /// Port for live status HTTP server (0 = disabled, future feature).
+    #[arg(long = "http-port", default_value_t = 0)]
+    pub http_port: u16,
 }
 
 /// Per-role configuration for launching.
@@ -57,6 +69,24 @@ pub fn run(args: &SuperviseArgs) -> Result<()> {
 
     if !run_dir.is_dir() {
         bail!("Not a directory: {}", run_dir.display());
+    }
+
+    // If not already in tmux and --no-tmux wasn't set, re-exec inside a tmux session.
+    // This ensures the supervisor's output is easily accessible via tmux attach.
+    if !args.no_tmux && std::env::var("TMUX").is_err() {
+        return self_exec_in_tmux(args, &run_dir);
+    }
+
+    if args.http_port > 0 {
+        eprintln!(
+            "egt supervise: HTTP status server on port {} (not yet implemented)",
+            args.http_port
+        );
+        // Future: spawn an async HTTP server here that streams:
+        // - Live run status (turns, roles, stall timers)
+        // - Agent log tails
+        // - For harness agents: thinking data, tool calls, streaming tokens
+        // - WebSocket for real-time updates
     }
 
     let cfg = config::read_run_config(&run_dir)
@@ -239,6 +269,68 @@ fn observe(
         referee_alive,
         roles,
     })
+}
+
+/// Re-exec the supervisor inside a new tmux session.
+///
+/// This creates a tmux session named `<shortcode>-watchdog` and runs the
+/// same `egt supervise` command inside it with `--no-tmux` to prevent
+/// infinite recursion. The supervisor's output is logged to
+/// `<run_dir>/logs/watchdog.log`.
+fn self_exec_in_tmux(args: &SuperviseArgs, run_dir: &std::path::Path) -> Result<()> {
+    // Read shortcode for session naming
+    let cfg = config::read_run_config(run_dir)
+        .with_context(|| format!("Cannot read RUN-CONFIG.env in {}", run_dir.display()))?;
+    let shortcode = cfg
+        .get("SHORTCODE")
+        .context("SHORTCODE not set in RUN-CONFIG.env")?;
+
+    let session = tmux::session_name(shortcode, "watchdog");
+    let logs_dir = run_dir.join("logs");
+    fs::create_dir_all(&logs_dir).context("Failed to create logs directory")?;
+    let log_path = logs_dir.join("watchdog.log");
+
+    // Build the command to re-exec with --no-tmux
+    let exe = std::env::current_exe().context("Cannot determine egt binary path")?;
+    let mut cmd_parts = vec![
+        exe.display().to_string(),
+        "supervise".to_string(),
+        run_dir.display().to_string(),
+        "--no-tmux".to_string(),
+        "--max-restarts".to_string(),
+        args.max_restarts.to_string(),
+        "--stall-secs".to_string(),
+        args.stall_secs.to_string(),
+        "--turn-secs".to_string(),
+        args.turn_secs.to_string(),
+        "--poll-secs".to_string(),
+        args.poll_secs.to_string(),
+    ];
+    if args.no_referee {
+        cmd_parts.push("--no-referee".to_string());
+    }
+    if args.http_port > 0 {
+        cmd_parts.push("--http-port".to_string());
+        cmd_parts.push(args.http_port.to_string());
+    }
+
+    let cmd_str = cmd_parts.join(" ");
+
+    eprintln!(
+        "egt supervise: launching in tmux session '{}' (log: {})",
+        session,
+        log_path.display()
+    );
+
+    tmux::create_session(&session, &cmd_str, &log_path)
+        .with_context(|| format!("Failed to create tmux session '{}'", session))?;
+
+    eprintln!(
+        "egt supervise: running in background. Attach with: tmux attach -t {}",
+        session
+    );
+
+    Ok(())
 }
 
 /// Relaunch a role using its stored launch configuration.
