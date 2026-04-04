@@ -127,6 +127,7 @@ done"#
             Self::OpenCode => Some("--format json"),
             Self::Kimi => Some("--output-format stream-json"),
             Self::Codex => None,
+            Self::Builtin { .. } => None,
         }
     }
 
@@ -137,6 +138,7 @@ done"#
             Self::Codex => "codex",
             Self::OpenCode => "opencode",
             Self::Kimi => "kimi",
+            Self::Builtin { .. } => "builtin",
         }
     }
 
@@ -185,8 +187,8 @@ done"#
                 // Insert after "kimi"
                 cmd.replacen("kimi ", &format!("kimi {flag} "), 1)
             }
-            Self::Codex => {
-                // Codex doesn't support JSON output
+            Self::Codex | Self::Builtin { .. } => {
+                // Codex/Builtin don't support JSON output
                 cmd.to_string()
             }
         }
