@@ -333,7 +333,7 @@ def render_html(mermaid_source: str, title: str) -> str:
   <div class="legend">
     <div class="legend-item"><div class="legend-swatch swatch-leaf"></div> Leaf (unanswered)</div>
     <div class="legend-item"><div class="legend-swatch swatch-root"></div> Root node</div>
-    <div class="legend-item"><div class="legend-swatch swatch-stub"></div> Stub (unverified)</div>
+    <div class="legend-item"><div class="legend-swatch swatch-stub"></div> Stub (minimal metadata)</div>
     <div class="legend-item"><div class="legend-swatch swatch-reply"></div> &#8594; direct-reply</div>
     <div class="legend-item"><div class="legend-swatch swatch-extends"></div> &#8674; extends</div>
   </div>

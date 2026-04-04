@@ -124,7 +124,7 @@ To render a debate map as an interactive or static graph:
 .venv/bin/python tools/render_debate_map.py global-debate-maps/<slug>/index.md --output global-debate-maps/<slug>/diagram.mmd --html
 ```
 
-This produces an SVG or HTML visualization of the DAG. Nodes are labeled with author-year and colored by type. Edges are styled by confidence level.
+This produces a Mermaid diagram and optional HTML wrapper. Nodes are labeled with author (year) and styled by status: red border = leaf (unanswered), teal border = root, dashed border = stub. Edges are styled by type: solid arrows for direct-reply, dashed for extends, double for revision.
 
 ## Validation
 

@@ -418,14 +418,14 @@ def main() -> int:
     # ------------------------------------------------------------------
     # 4b. Duplicate edge detection
     # ------------------------------------------------------------------
-    seen_edges: dict[tuple[str, str], int] = {}
+    seen_edges: dict[tuple[str, str, str], int] = {}
     for edge in edges:
-        pair = (edge.source, edge.target)
-        seen_edges[pair] = seen_edges.get(pair, 0) + 1
-    for (src, tgt), count in sorted(seen_edges.items()):
+        key = (edge.source, edge.target, edge.edge_type)
+        seen_edges[key] = seen_edges.get(key, 0) + 1
+    for (src, tgt, etype), count in sorted(seen_edges.items()):
         if count > 1:
             warnings.append(
-                f"Duplicate edge: '{src}' -> '{tgt}' appears {count} times."
+                f"Duplicate edge: '{src}' -> '{tgt}' ({etype}) appears {count} times."
             )
 
     # ------------------------------------------------------------------

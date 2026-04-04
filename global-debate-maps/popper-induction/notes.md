@@ -124,7 +124,7 @@ Targeted web research for CR/CF publications and web sources engaging the induct
 3. **Masrani-Chugg CR advocacy:** A new generation of CR advocates:
    - Multi-part debate series with Mauricio on CR vs. Bayesian epistemology (2020)
    - "The Credence Assumption" (2021) — argues credences lead to paradox
-   - "Is P(Doom) Meaningful?" debate on LessWrong (2023) — applies CR to AI safety
+   - "Is P(Doom) Meaningful?" debate on LessWrong (2024) — applies CR to AI safety
 
 4. **Musgrave's broader corpus:** Found three additional Musgrave works defending CR:
    - *Common Sense, Science and Scepticism* (1993) — textbook with chapter countering Hume on induction

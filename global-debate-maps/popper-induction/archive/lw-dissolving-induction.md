@@ -4,7 +4,7 @@
 - Wayback (nearest to publication): uncertain — web.archive.org not accessible for direct URL lookup; try https://web.archive.org/web/2020*/https://www.lesswrong.com/posts/c89N96R7nTse2RpNz/dissolving-the-problem-of-induction
 - Wayback (most recent): uncertain — same limitation
 - Content verified: uncertain — LessWrong uses client-side rendering; fetched via GreaterWrong mirror (greaterwrong.com).
-- Note: Author listed in map as "Ngo, R." but GreaterWrong shows author as "Liron". This is a discrepancy that needs investigation. The post date is 27 Dec 2020.
+- Note: Author is Liron (confirmed, map registry updated). Post date is 27 Dec 2020.
 - Also available at: https://www.greaterwrong.com/posts/c89N96R7nTse2RpNz/dissolving-the-problem-of-induction
 
 ---
