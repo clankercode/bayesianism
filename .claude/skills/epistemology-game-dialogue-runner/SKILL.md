@@ -31,8 +31,8 @@ Use these defaults unless the user specifies otherwise:
 
 - School slugs should be lower-kebab-case and should be registered in `papers/epistemology-game/docs/epistemology-index.csv`.
 - Each registered school gets a stable abbreviation for shortcode use, for example `biss`, `bay`, `cr`, or `cf`.
-- `create_run.sh` uses the registered abbreviation automatically when building default shortcodes.
-- If a school is not yet registered, `create_run.sh` falls back to a heuristic abbreviation, but serious use should add the school to the canonical index first.
+- `egt create` uses the registered abbreviation automatically when building default shortcodes.
+- If a school is not yet registered, `egt create` falls back to a heuristic abbreviation, but serious use should add the school to the canonical index first.
 
 ## Run Layout
 
@@ -130,27 +130,27 @@ Transcript files must be written in one go. Write to a temp file first, then `mv
 
 Use the run-local `tmp/` directory for temporary files during atomic writes. Do not use `/tmp`.
 
-Use the `egt` CLI tool (preferred) or the legacy helper scripts:
-
-**`egt` commands** (compiled Rust binary at `papers/epistemology-game/tools/egt/target/release/egt`):
+Use the `egt` CLI tool (compiled Rust binary at `papers/epistemology-game/tools/egt/target/release/egt`):
 
 - `egt create` — create a new run directory with all scaffolding
 - `egt launch <run-dir> [-w]` — launch agents in tmux; `-w` starts a supervisor watchdog
 - `egt supervise <run-dir>` — monitor agents for stalls/crashes, auto-relaunch, trigger referee; starts a web monitor by default (URL printed to stderr, port saved to `logs/http.port`). Use `--http-port <N>` for a fixed port, `--no-http` to disable.
+- `egt record <run-dir>` — record run results to registry
 - `egt kill <run-dir> [reason]` — force-end a run cleanly
 - `egt status [run-dir]` — show status of all or one run
+- `egt status --write-index` — write INDEX.md after status display
 - `egt wait-turn <run-dir>` — wait for next turn file (90s default timeout)
+- `egt watch-referee <run-dir>` — watch for referee triggers and invoke referee automatically
+- `egt batch` — launch a batch of self-play runs
+- `egt summary` — aggregate statistics across all runs
+- `egt analyze <run>` — deep single-run analysis
+- `egt export transcript|results|turns|metrics` — export data in various formats
+- `egt compare schools|models|runs` — cross-run comparison
+- `egt clean` — clean up stale runs
 - `egt check <run-dir>` — non-blocking run state check
 - `egt completions <shell>` — generate shell completions (bash/zsh/fish)
 
-**Legacy bash scripts** (still functional, being phased out):
-
-- `scripts/create_run.sh`
-- `scripts/launch_run.sh`
-- `scripts/launch_glm_selfplay_batch.sh`
-- `scripts/record_result.sh`
-- `scripts/render_runs_index.sh`
-- `scripts/wait_for_new_turn.sh`
+> **Note:** Legacy bash scripts have been deprecated and moved to `scripts/deprecated/`. Use `egt` commands instead.
 
 ## Honest Rewind Rule
 
@@ -184,7 +184,7 @@ The game ends only when both agents agree. Operationally:
 1. one agent writes `propose-end`
 2. the other writes `accept-end`
 3. both agents then stop
-4. if a referee is enabled, the referee writes or updates `RESULT.json` and calls `egt record` (or legacy `scripts/record_result.sh`)
+4. if a referee is enabled, the referee writes or updates `RESULT.json` and calls `egt record`
 
 If the second agent thinks the game is not over, it must explain why in a normal reply rather than silently stopping.
 
@@ -252,16 +252,7 @@ Using `egt` (preferred):
 6. `egt kill <run-dir> [reason]` — force-end if needed
 7. if a referee is enabled, ensure `RESULT.json` and `results.csv` are written
 
-Using legacy bash scripts:
-
-1. create a shortcode-backed run with `scripts/create_run.sh`
-2. choose names, models, and whether a referee is enabled
-3. assign roles and first player
-4. launch bash participants with `scripts/launch_run.sh`
-   or relaunch only a specific role with `scripts/launch_run.sh <run-dir> referee`
-5. monitor until both agree the game is over
-6. if a referee is enabled, ensure `RESULT.json` and `results.csv` are written
-7. preserve the full transcript, including abandoned lines and rewind proposals
+Legacy bash scripts have been deprecated and moved to `scripts/deprecated/`. Use the `egt` commands above.
 
 ## Shortcodes
 
@@ -282,7 +273,7 @@ Launcher signature letters:
 - `x` = Codex
 - `z` = Z.AI / GLM via OpenCode
 
-`create_run.sh` also supports:
+`egt create` also supports:
 
 - `--short-prefix <prefix>` if you want to control the descriptive prefix
 - `--shortcode <code>` if you want to set the full shortcode manually
