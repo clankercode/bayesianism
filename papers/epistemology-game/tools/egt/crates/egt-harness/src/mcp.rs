@@ -3,104 +3,281 @@
 //! Connects to remote MCP servers (e.g., ZAI's web-search-prime and
 //! web-reader) and wraps their tools as rig `Tool` impls so the
 //! harness agent can use them.
+//!
+//! Uses a minimal direct HTTP client instead of rmcp's worker-based
+//! transport, which has compatibility issues with ZAI's SSE responses.
 
 use anyhow::Result;
 use rig::completion::ToolDefinition;
 use rig::tool::Tool;
-use rmcp::model::{CallToolRequestParams, Tool as McpToolDef};
-use rmcp::service::RunningService;
-use rmcp::transport::StreamableHttpClientTransport;
-use rmcp::{RoleClient, ServiceExt};
 use serde::{Deserialize, Serialize};
 use std::sync::Arc;
 use tokio::sync::Mutex;
 
-/// A connected MCP client that holds the running service.
+/// A minimal MCP client that speaks the protocol directly over HTTP.
+#[derive(Debug)]
 pub struct McpClient {
-    service: Arc<Mutex<RunningService<RoleClient, ()>>>,
-    tools: Vec<McpToolDef>,
+    http: reqwest::Client,
+    url: String,
+    session_id: Option<String>,
     server_name: String,
+    bearer_token: Option<String>,
 }
 
 /// Configuration for connecting to an MCP server.
 #[derive(Debug, Clone)]
 pub struct McpServerConfig {
-    /// Display name for this server.
     pub name: String,
-    /// URL of the MCP server endpoint.
     pub url: String,
-    /// Bearer token for authorization.
     pub bearer_token: Option<String>,
 }
 
-impl McpClient {
-    /// Connect to a remote MCP server via HTTP/SSE transport.
-    pub async fn connect(config: &McpServerConfig) -> Result<Self> {
-        use rmcp::transport::streamable_http_client::StreamableHttpClientTransportConfig;
+#[derive(Debug, Deserialize)]
+struct JsonRpcResponse {
+    #[allow(dead_code)]
+    jsonrpc: String,
+    #[allow(dead_code)]
+    id: Option<serde_json::Value>,
+    result: Option<serde_json::Value>,
+    error: Option<serde_json::Value>,
+}
 
-        let mut transport_config = StreamableHttpClientTransportConfig::with_uri(&*config.url);
-        if let Some(token) = &config.bearer_token {
-            transport_config = transport_config.auth_header(token.clone());
+#[derive(Debug, Deserialize)]
+struct ToolsList {
+    tools: Vec<McpToolInfo>,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+struct McpToolInfo {
+    name: String,
+    description: Option<String>,
+    #[serde(rename = "inputSchema")]
+    input_schema: serde_json::Value,
+}
+
+#[derive(Debug, Deserialize)]
+struct ToolCallResult {
+    content: Vec<ToolContent>,
+    #[serde(rename = "isError")]
+    is_error: Option<bool>,
+}
+
+#[derive(Debug, Deserialize)]
+struct ToolContent {
+    #[serde(rename = "type")]
+    content_type: String,
+    text: Option<String>,
+}
+
+impl McpClient {
+    /// Connect to a remote MCP server, perform initialize handshake.
+    pub async fn connect(config: &McpServerConfig) -> Result<Self> {
+        let http = reqwest::Client::new();
+
+        let mut client = Self {
+            http,
+            url: config.url.clone(),
+            session_id: None,
+            server_name: config.name.clone(),
+            bearer_token: config.bearer_token.clone(),
+        };
+
+        // 1. Initialize
+        let init_resp = client
+            .post_raw(
+                serde_json::json!({
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "initialize",
+                    "params": {
+                        "protocolVersion": "2024-11-05",
+                        "capabilities": {},
+                        "clientInfo": {"name": "egt-harness", "version": "0.1.0"}
+                    }
+                }),
+                true,
+            )
+            .await?;
+
+        // Extract session ID from response headers
+        if let Some(sid) = init_resp.session_id {
+            client.session_id = Some(sid);
         }
 
-        let transport = StreamableHttpClientTransport::from_config(transport_config);
+        // 2. Send initialized notification
+        client
+            .post_raw(
+                serde_json::json!({
+                    "jsonrpc": "2.0",
+                    "method": "notifications/initialized"
+                }),
+                false,
+            )
+            .await?;
 
-        let service = ()
-            .serve(transport)
-            .await
-            .map_err(|e| anyhow::anyhow!("Failed to connect to MCP server '{}': {}", config.name, e))?;
+        eprintln!("egt mcp: connected to '{}'", config.name);
+        Ok(client)
+    }
 
-        let tools = service
-            .list_all_tools()
-            .await
-            .map_err(|e| anyhow::anyhow!("Failed to list tools from '{}': {}", config.name, e))?;
+    /// List all tools from the MCP server.
+    pub async fn list_tools(&self) -> Result<Vec<McpToolInfo>> {
+        let resp = self
+            .post_raw(
+                serde_json::json!({
+                    "jsonrpc": "2.0",
+                    "id": 2,
+                    "method": "tools/list",
+                    "params": {}
+                }),
+                true,
+            )
+            .await?;
+
+        let parsed: JsonRpcResponse = serde_json::from_value(resp.body)?;
+        if let Some(err) = parsed.error {
+            anyhow::bail!("MCP error listing tools: {:?}", err);
+        }
+        let tools_list: ToolsList =
+            serde_json::from_value(parsed.result.unwrap_or_default())?;
 
         eprintln!(
-            "egt mcp: connected to '{}' ({} tools: {})",
-            config.name,
-            tools.len(),
-            tools
+            "egt mcp: '{}' has {} tools: {}",
+            self.server_name,
+            tools_list.tools.len(),
+            tools_list.tools
                 .iter()
-                .map(|t| t.name.as_ref())
+                .map(|t| t.name.as_str())
                 .collect::<Vec<_>>()
                 .join(", ")
         );
-
-        Ok(Self {
-            service: Arc::new(Mutex::new(service)),
-            tools,
-            server_name: config.name.clone(),
-        })
+        Ok(tools_list.tools)
     }
 
-    /// Create rig Tool wrappers for all tools exposed by this MCP server.
-    pub fn into_rig_tools(self) -> Vec<McpToolWrapper> {
-        let service = self.service;
-        self.tools
+    /// Call a tool on the MCP server.
+    pub async fn call_tool(
+        &self,
+        name: &str,
+        arguments: serde_json::Value,
+    ) -> Result<String> {
+        let resp = self
+            .post_raw(
+                serde_json::json!({
+                    "jsonrpc": "2.0",
+                    "id": 3,
+                    "method": "tools/call",
+                    "params": {
+                        "name": name,
+                        "arguments": arguments
+                    }
+                }),
+                true,
+            )
+            .await?;
+
+        let parsed: JsonRpcResponse = serde_json::from_value(resp.body)?;
+        if let Some(err) = parsed.error {
+            anyhow::bail!("MCP tool call error: {:?}", err);
+        }
+        let result: ToolCallResult =
+            serde_json::from_value(parsed.result.unwrap_or_default())?;
+
+        if result.is_error.unwrap_or(false) {
+            let err_text = result
+                .content
+                .iter()
+                .filter_map(|c| c.text.as_deref())
+                .collect::<Vec<_>>()
+                .join("\n");
+            anyhow::bail!("MCP tool error: {}", err_text);
+        }
+
+        Ok(result
+            .content
+            .iter()
+            .filter_map(|c| c.text.as_deref())
+            .collect::<Vec<_>>()
+            .join("\n"))
+    }
+
+    /// Low-level POST to the MCP endpoint.
+    async fn post_raw(
+        &self,
+        body: serde_json::Value,
+        expect_response: bool,
+    ) -> Result<McpRawResponse> {
+        let mut req = self
+            .http
+            .post(&self.url)
+            .header("Content-Type", "application/json")
+            .header("Accept", "text/event-stream, application/json");
+
+        if let Some(token) = &self.bearer_token {
+            req = req.header("Authorization", format!("Bearer {}", token));
+        }
+        if let Some(sid) = &self.session_id {
+            req = req.header("Mcp-Session-Id", sid);
+        }
+
+        let resp = req.json(&body).send().await?;
+        let session_id = resp
+            .headers()
+            .get("Mcp-Session-Id")
+            .and_then(|v| v.to_str().ok())
+            .map(|s| s.to_string());
+
+        let status = resp.status();
+        let text = resp.text().await?;
+
+        if !status.is_success() {
+            anyhow::bail!("MCP HTTP {}: {}", status, &text[..text.len().min(200)]);
+        }
+
+        if !expect_response || text.trim().is_empty() {
+            return Ok(McpRawResponse {
+                session_id,
+                body: serde_json::Value::Null,
+            });
+        }
+
+        // Parse SSE format: look for "data:" lines
+        let json_text = text
+            .lines()
+            .filter(|l| l.starts_with("data:"))
+            .map(|l| l.strip_prefix("data:").unwrap().trim())
+            .filter(|l| !l.is_empty())
+            .last()
+            .unwrap_or(&text);
+
+        let body: serde_json::Value = serde_json::from_str(json_text)?;
+        Ok(McpRawResponse { session_id, body })
+    }
+
+    /// Create rig Tool wrappers for all tools from this server.
+    pub async fn into_rig_tools(self) -> Result<Vec<McpToolWrapper>> {
+        let tools = self.list_tools().await?;
+        let client = Arc::new(Mutex::new(self));
+
+        Ok(tools
             .into_iter()
-            .map(|tool_def| McpToolWrapper {
-                service: Arc::clone(&service),
-                name: tool_def.name.to_string(),
-                description: tool_def
-                    .description
-                    .as_deref()
-                    .unwrap_or("")
-                    .to_string(),
-                input_schema: serde_json::Value::Object(
-                    tool_def.input_schema.as_ref().clone(),
-                ),
-                server_name: self.server_name.clone(),
+            .map(|info| McpToolWrapper {
+                client: Arc::clone(&client),
+                name: info.name,
+                description: info.description.unwrap_or_default(),
+                input_schema: info.input_schema,
             })
-            .collect()
+            .collect())
     }
 }
 
+struct McpRawResponse {
+    session_id: Option<String>,
+    body: serde_json::Value,
+}
+
 /// Connect to the default ZAI MCP servers (web-search-prime + web-reader).
-///
-/// Reads the bearer token from the `ZAI_MCP_API_KEY` env var.
 pub async fn connect_zai_mcp() -> Result<Vec<McpToolWrapper>> {
     let token = std::env::var("ZAI_MCP_API_KEY").map_err(|_| {
-        anyhow::anyhow!("ZAI_MCP_API_KEY not set in environment (needed for MCP web search)")
+        anyhow::anyhow!("ZAI_MCP_API_KEY not set (needed for MCP web search)")
     })?;
 
     let servers = vec![
@@ -119,11 +296,18 @@ pub async fn connect_zai_mcp() -> Result<Vec<McpToolWrapper>> {
     let mut all_tools = Vec::new();
     for config in &servers {
         match McpClient::connect(config).await {
-            Ok(client) => {
-                all_tools.extend(client.into_rig_tools());
-            }
+            Ok(client) => match client.into_rig_tools().await {
+                Ok(tools) => all_tools.extend(tools),
+                Err(e) => eprintln!(
+                    "egt mcp: warning: failed to list tools from '{}': {}",
+                    config.name, e
+                ),
+            },
             Err(e) => {
-                eprintln!("egt mcp: warning: failed to connect to '{}': {}", config.name, e);
+                eprintln!(
+                    "egt mcp: warning: failed to connect to '{}': {}",
+                    config.name, e
+                );
             }
         }
     }
@@ -133,28 +317,23 @@ pub async fn connect_zai_mcp() -> Result<Vec<McpToolWrapper>> {
 
 // ── McpToolWrapper: bridges MCP tools into rig's Tool trait ────────
 
-/// Wraps a single MCP tool as a rig `Tool` implementation.
 #[derive(Clone)]
 pub struct McpToolWrapper {
-    service: Arc<Mutex<RunningService<RoleClient, ()>>>,
+    client: Arc<Mutex<McpClient>>,
     name: String,
     description: String,
     input_schema: serde_json::Value,
-    server_name: String,
 }
 
-/// Error type for MCP tool calls.
 #[derive(Debug, thiserror::Error)]
 pub enum McpToolError {
     #[error("MCP call failed: {0}")]
     CallFailed(String),
 }
 
-/// Args are just a raw JSON object — we pass them through to MCP.
 #[derive(Debug, Deserialize)]
 pub struct McpToolArgs(serde_json::Value);
 
-/// Output is the stringified content from the MCP response.
 #[derive(Debug, Serialize)]
 pub struct McpToolOutput(String);
 
@@ -183,28 +362,14 @@ impl Tool for McpToolWrapper {
     }
 
     async fn call(&self, args: Self::Args) -> Result<Self::Output, Self::Error> {
-        eprintln!("  [tool] mcp/{}: {}", self.server_name, self.name);
-        let arguments = args.0.as_object().cloned();
+        eprintln!("  [tool] mcp/{}: {}", "zai", self.name);
 
-        let params = CallToolRequestParams::new(self.name.clone())
-            .with_arguments(arguments.unwrap_or_default());
-
-        let service = self.service.lock().await;
-        let result = service
-            .call_tool(params)
+        let client = self.client.lock().await;
+        let result = client
+            .call_tool(&self.name, args.0)
             .await
-            .map_err(|e| McpToolError::CallFailed(format!("{}: {}", self.server_name, e)))?;
+            .map_err(|e| McpToolError::CallFailed(e.to_string()))?;
 
-        // Concatenate all content items into a string
-        let mut output = String::new();
-        for content in &result.content {
-            output.push_str(&format!("{:?}\n", content));
-        }
-
-        if result.is_error.unwrap_or(false) {
-            return Err(McpToolError::CallFailed(output));
-        }
-
-        Ok(McpToolOutput(output))
+        Ok(McpToolOutput(result))
     }
 }
