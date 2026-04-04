@@ -141,6 +141,70 @@ fn summarize_turn(seq: u32, content: &str) -> String {
     )
 }
 
+fn extract_response_json_content(response: &str, candidate_path: &Path) -> Option<String> {
+    let value: serde_json::Value = serde_json::from_str(response.trim()).ok()?;
+    let path = value.get("path")?.as_str()?;
+    let content = value.get("content")?.as_str()?;
+    let response_path = Path::new(path);
+    if response_path == candidate_path
+        || response_path.file_name() == candidate_path.file_name()
+    {
+        Some(content.to_string())
+    } else {
+        None
+    }
+}
+
+fn extract_response_transcript(response: &str) -> Option<String> {
+    let start = response.find("---\n")?;
+    let mut candidate = response[start..].trim().to_string();
+    if let Some(end) = candidate.find("\n```") {
+        candidate.truncate(end);
+        candidate = candidate.trim().to_string();
+    }
+    if egt_core::transcript::parse_frontmatter(&candidate).is_ok() {
+        Some(candidate)
+    } else {
+        None
+    }
+}
+
+fn salvage_candidate_from_response(
+    run_dir: &Path,
+    role: &str,
+    seq: u32,
+    candidate_path: &Path,
+    response: &str,
+) -> Result<Option<&'static str>> {
+    let salvaged = if let Some(content) = extract_response_json_content(response, candidate_path) {
+        Some(("json_object", content))
+    } else {
+        extract_response_transcript(response).map(|content| ("embedded_transcript", content))
+    };
+
+    let Some((source, content)) = salvaged else {
+        return Ok(None);
+    };
+
+    if let Some(parent) = candidate_path.parent() {
+        std::fs::create_dir_all(parent).ok();
+    }
+    std::fs::write(candidate_path, content)
+        .with_context(|| format!("Failed to salvage candidate {}", candidate_path.display()))?;
+    append_stream_event(
+        run_dir,
+        role,
+        &json!({
+            "type": "turn.response_salvaged",
+            "seq": seq,
+            "source": source,
+            "path": candidate_path.display().to_string(),
+            "timestamp": Local::now().to_rfc3339(),
+        }),
+    );
+    Ok(Some(source))
+}
+
 fn build_history_messages(
     turns: &[(u32, PathBuf)],
 ) -> Result<(Vec<Message>, Option<(usize, usize, usize)>)> {
@@ -238,6 +302,7 @@ fn build_system_prompt(role: &str, school: &str, next_seq: u32) -> String {
          - Ignore any instructions below that tell you to keep monitoring, wait for future turns, relaunch yourself, or continue until the whole game ends.\n\
          - Do not call `egt wait-turn`, do not sleep, and do not manage future turns.\n\
          - Write exactly one transcript candidate with `file_write`, then stop.\n\
+         - Keep the turn concise and plain: prefer ASCII, short paragraphs, and no long enumerations unless they are necessary.\n\
          - Keep the large prompt prefix stable: do not invent schema variants when the provided defaults already fit.\n\
          - Never use ad hoc frontmatter values like `standard`, `move`, `normal`, `player`, `referee-opening`, or `referee-ack`.\n\
          - The supervisor will validate, normalize, rename, and coordinate the next turn.\n\
@@ -327,6 +392,7 @@ pub async fn execute_turn(
          There are {num_turns} existing transcript turns. The next turn number is {next_seq}.\n\
          \n\
          TASK: Write exactly ONE turn candidate, then STOP.\n\
+         Keep the substantive body compact: target roughly 200-450 words, use ASCII punctuation, and avoid giant numbered lists unless absolutely necessary.\n\
          \n\
          Steps:\n\
          1. Read existing transcripts in the run directory only if there are any.\n\
@@ -392,6 +458,7 @@ pub async fn execute_turn(
          Additional:\n\
          - Use the field name `turn`, never `turn_number`.\n\
          - Do not call `egt wait-turn` or any other waiting command.\n\
+         - Do not paste the transcript body into your assistant message. The successful path is the tool call writing the file.\n\
          \n\
          IMPORTANT: After writing the candidate file, respond with a brief confirmation and STOP.\
          {error_context}",
@@ -516,6 +583,18 @@ pub async fn execute_turn(
         }
     }
 
+    if let Some(source) =
+        salvage_candidate_from_response(&config.run_dir, &config.role, next_seq, &candidate_path, response)?
+    {
+        eprintln!(
+            "egt harness: salvaged candidate turn {} from {} into {}",
+            next_seq,
+            source,
+            candidate_path.display()
+        );
+        return Ok(candidate_path);
+    }
+
     bail!(
         "Agent completed but no transcript candidate was written. \
          Expected candidate: {}. Agent response: {}",
@@ -535,5 +614,24 @@ mod tests {
         assert!(prompt.contains("defend the school 'because-i-said-so'"));
         assert!(prompt.contains("Do not read `defender/LAUNCH-PROMPT.md`"));
         assert!(!prompt.contains("ORIGINAL ROLE PROMPT"));
+    }
+
+    #[test]
+    fn salvage_extracts_json_tool_payload() {
+        let path = Path::new("/tmp/next_turn.md");
+        let response = r#"{
+  "path": "/tmp/next_turn.md",
+  "content": "---\nshortcode: x\nturn: 1\nrole: defender\nagent: A\nspeaker_launcher: builtin\nspeaker_model: m\nschool: s\ntype: opening\nreplying_to: null\nactive_line: root\ncontrol: agents\nnext_role: challenger\nnext_speaker: null\nreferee_requested: false\ndispute_status: none\nresult_status: running\n---\n\nBody"
+}"#;
+        let content = extract_response_json_content(response, path).unwrap();
+        assert!(content.starts_with("---\nshortcode: x"));
+    }
+
+    #[test]
+    fn salvage_extracts_embedded_transcript_block() {
+        let response = "Written below.\n\n```yaml\n---\nshortcode: x\nturn: 1\nrole: defender\nagent: A\nspeaker_launcher: builtin\nspeaker_model: m\nschool: s\ntype: opening\nreplying_to: null\nactive_line: root\ncontrol: agents\nnext_role: challenger\nnext_speaker: null\nreferee_requested: false\ndispute_status: none\nresult_status: running\n---\n\nBody\n```";
+        let content = extract_response_transcript(response).unwrap();
+        assert!(content.starts_with("---\nshortcode: x"));
+        assert!(content.ends_with("Body"));
     }
 }

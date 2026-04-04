@@ -208,6 +208,18 @@ fn launcher_tag(name: &str) -> char {
         .unwrap_or('u')
 }
 
+fn normalize_launcher_name(name: &str) -> String {
+    let lower = name.to_ascii_lowercase();
+    match lower.as_str() {
+        "openai" | "anthropic" | "groq" | "moonshot" | "kimi-coding" => {
+            format!("builtin:{}", lower)
+        }
+        "zai" | "zai-coding" | "zai-openai" | "zhipu" => "builtin:zai-coding".to_string(),
+        "zai-anthropic" | "zai-claude" => "builtin:zai-anthropic".to_string(),
+        _ => name.to_string(),
+    }
+}
+
 /// Shell-escape a string (for RUN-CONFIG.env `NOTES=` value).
 fn shell_escape(s: &str) -> String {
     if s.is_empty() {
@@ -554,8 +566,12 @@ pub fn run(args: &CreateArgs) -> Result<()> {
     let default_ref_name = AGENT_NAMES[(base_index + 2) % count];
 
     // Resolve provider/model for each role
-    let def_provider = args.defender_provider.as_deref().unwrap_or(&args.provider);
-    let chal_provider = args.challenger_provider.as_deref().unwrap_or(&args.provider);
+    let def_provider = normalize_launcher_name(
+        args.defender_provider.as_deref().unwrap_or(&args.provider),
+    );
+    let chal_provider = normalize_launcher_name(
+        args.challenger_provider.as_deref().unwrap_or(&args.provider),
+    );
 
     let def_model = args
         .defender_model
@@ -594,7 +610,7 @@ pub fn run(args: &CreateArgs) -> Result<()> {
         bail!("Referee requires both --rp and --rm when any referee option is given");
     }
 
-    let ref_provider = args.referee_provider.as_deref().unwrap_or("");
+    let ref_provider = normalize_launcher_name(args.referee_provider.as_deref().unwrap_or(""));
     let ref_model = args.referee_model.as_deref().unwrap_or("");
     let referee_name = if referee_enabled {
         args.referee_name
@@ -625,10 +641,10 @@ pub fn run(args: &CreateArgs) -> Result<()> {
             p.clone()
         } else {
             let mut sig = String::new();
-            sig.push(launcher_tag(def_provider));
-            sig.push(launcher_tag(chal_provider));
+            sig.push(launcher_tag(&def_provider));
+            sig.push(launcher_tag(&chal_provider));
             if referee_enabled {
-                sig.push(launcher_tag(ref_provider));
+                sig.push(launcher_tag(&ref_provider));
             }
             format!("{}-{}", school_abbrev, sig)
         };
@@ -906,5 +922,14 @@ mod tests {
         );
 
         fs::remove_dir_all(root).ok();
+    }
+
+    #[test]
+    fn normalize_launcher_name_wraps_harness_providers() {
+        assert_eq!(normalize_launcher_name("groq"), "builtin:groq");
+        assert_eq!(normalize_launcher_name("moonshot"), "builtin:moonshot");
+        assert_eq!(normalize_launcher_name("zai-anthropic"), "builtin:zai-anthropic");
+        assert_eq!(normalize_launcher_name("opencode"), "opencode");
+        assert_eq!(normalize_launcher_name("builtin:groq"), "builtin:groq");
     }
 }
