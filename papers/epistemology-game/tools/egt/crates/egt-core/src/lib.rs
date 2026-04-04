@@ -6,7 +6,10 @@
 pub mod config;
 pub mod error;
 pub mod glob;
+pub mod kill;
 pub mod launcher;
+pub mod paths;
+pub mod results;
 pub mod supervisor;
 pub mod tmux;
 pub mod transcript;
