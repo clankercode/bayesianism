@@ -324,7 +324,7 @@ fn run_builtin_step(
             provider: provider.clone(),
             model: actual_model.clone(),
             api_key: None,
-            max_rounds: 24,
+            max_rounds: 8,
             error_context: error_context.clone(),
         };
 

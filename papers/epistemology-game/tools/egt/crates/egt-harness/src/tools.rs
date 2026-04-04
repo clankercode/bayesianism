@@ -25,6 +25,8 @@ fn short_path(p: &Path) -> String {
 pub enum ToolError {
     #[error("I/O error: {0}")]
     Io(#[from] std::io::Error),
+    #[error("Refusing to write empty file content to {path}")]
+    EmptyWrite { path: String },
     #[error("Command failed: {0}")]
     CommandFailed(String),
     #[error("Command timed out after {timeout_secs}s: {command}")]
@@ -231,6 +233,20 @@ impl Tool for FileWrite {
     async fn call(&self, args: Self::Args) -> Result<Self::Output, Self::Error> {
         let path = PathBuf::from(&args.path);
         self.sandbox.check_write(&path)?;
+
+        if args.content.trim().is_empty() {
+            let sp = short_path(&path);
+            eprintln!("  [tool] file_write rejected empty content: {}", sp);
+            self.sandbox.stream.write_event(&json!({
+                "type": "tool.file_write_rejected",
+                "path": sp,
+                "reason": "empty_content",
+                "ts": chrono::Local::now().to_rfc3339(),
+            }));
+            return Err(ToolError::EmptyWrite {
+                path: path.display().to_string(),
+            });
+        }
 
         // Create parent directories if needed
         if let Some(parent) = path.parent() {
@@ -511,6 +527,17 @@ impl Tool for ListFiles {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::time::SystemTime;
+
+    fn unique_temp_dir(prefix: &str) -> PathBuf {
+        let nanos = SystemTime::now()
+            .duration_since(SystemTime::UNIX_EPOCH)
+            .unwrap()
+            .as_nanos();
+        let dir = std::env::temp_dir().join(format!("{}-{}", prefix, nanos));
+        std::fs::create_dir_all(&dir).unwrap();
+        dir
+    }
 
     #[test]
     fn bash_output_is_not_truncated() {
@@ -572,5 +599,31 @@ PY"#
                 ..
             }
         ));
+    }
+
+    #[test]
+    fn file_write_rejects_empty_content() {
+        let root = unique_temp_dir("egt-file-write-test");
+        let file_write = FileWrite {
+            sandbox: Sandbox {
+                read_paths: vec![root.clone()],
+                write_paths: vec![root.clone()],
+                stream: StreamWriter::new(None),
+            },
+        };
+        let rt = tokio::runtime::Runtime::new().unwrap();
+        let path = root.join("tmp").join("next_turn.md");
+        std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+
+        let err = rt
+            .block_on(file_write.call(FileWriteArgs {
+                path: path.display().to_string(),
+                content: "   \n".to_string(),
+            }))
+            .unwrap_err();
+
+        assert!(matches!(err, ToolError::EmptyWrite { .. }));
+        assert!(!path.exists() || std::fs::read_to_string(&path).unwrap_or_default().is_empty());
+        std::fs::remove_dir_all(root).ok();
     }
 }

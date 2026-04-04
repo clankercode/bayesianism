@@ -34,7 +34,7 @@ pub struct HarnessArgs {
     pub api_key: Option<String>,
 
     /// Maximum tool-call rounds before giving up.
-    #[arg(long = "max-rounds", default_value = "24")]
+    #[arg(long = "max-rounds", default_value = "8")]
     pub max_rounds: usize,
 
     /// Enable MCP servers (web search + web reader via ZAI).

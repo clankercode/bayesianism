@@ -95,7 +95,15 @@ fn default_active_line(role: &str, next_seq: u32) -> String {
     format!("{}-turn-{:03}", role, next_seq)
 }
 
-fn build_system_prompt(launch_prompt: &str) -> String {
+fn build_system_prompt(launch_prompt: &str, next_seq: u32) -> String {
+    let turn1_override = if next_seq == 1 {
+        "\n\
+         - This is turn 1. Do not reread startup files from the original role prompt.\n\
+         - For turn 1, do not use `file_read`, `list_files`, or `bash` unless a validation retry explicitly says some required detail is missing.\n\
+         - The startup contract and transcript schema defaults are already provided in this harness prompt.\n"
+    } else {
+        ""
+    };
     format!(
         "EGT HARNESS SINGLE-TURN MODE\n\
          - You are running inside the built-in epistemology-game harness.\n\
@@ -106,6 +114,7 @@ fn build_system_prompt(launch_prompt: &str) -> String {
          - Keep the large prompt prefix stable: do not invent schema variants when the provided defaults already fit.\n\
          - Never use ad hoc frontmatter values like `standard`, `move`, `normal`, `player`, `referee-opening`, or `referee-ack`.\n\
          - The supervisor will validate, normalize, rename, and coordinate the next turn.\n\
+         {turn1_override}\
          \n\
          ORIGINAL ROLE PROMPT\n\
          --------------------\n\
@@ -138,7 +147,7 @@ pub async fn execute_turn(
     let prompt_path = config.run_dir.join(&config.role).join("LAUNCH-PROMPT.md");
     let launch_prompt = std::fs::read_to_string(&prompt_path)
         .with_context(|| format!("Failed to read launch prompt: {}", prompt_path.display()))?;
-    let system_prompt = build_system_prompt(&launch_prompt);
+    let system_prompt = build_system_prompt(&launch_prompt, next_seq);
 
     let mut chat_history: Vec<Message> = Vec::new();
     let mut last_non_ref_role: Option<String> = None;
@@ -200,12 +209,14 @@ pub async fn execute_turn(
          TASK: Write exactly ONE turn candidate, then STOP.\n\
          \n\
          Steps:\n\
-         1. Read existing transcripts in the run directory to understand the dialogue so far.\n\
+         1. Read existing transcripts in the run directory only if there are any.\n\
          2. Compose the next turn as the {role}.\n\
          3. Write a complete transcript candidate with YAML frontmatter to {candidate_path} using `file_write`.\n\
          4. STOP immediately after `file_write` succeeds. Do not move the file. Do not make any more tool calls.\n\
          \n\
          The supervisor will validate and install the canonical final file as {filename}.\n\
+         \n\
+         If there are zero existing transcript turns, skip file reads and shell commands unless a validation retry explicitly says they are needed.\n\
          \n\
          Use these exact defaults unless the dialogue state clearly requires a different valid value:\n\
          ```yaml\n\
