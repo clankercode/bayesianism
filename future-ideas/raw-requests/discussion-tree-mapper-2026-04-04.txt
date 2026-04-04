@@ -1,0 +1,1 @@
+User request for a discussion tree mapper system — a general-purpose tool for mapping publication-level scholarly debates as directed acyclic graphs. First test case: the Popper-induction debate. See global-debate-maps/ for implementation.
