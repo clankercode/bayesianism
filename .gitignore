@@ -8,6 +8,7 @@ __pycache__/
 
 # Rust build artifacts
 papers/epistemology-game/tools/agent-comms/rust/target/
+papers/epistemology-game/tools/egt/target/
 
 # Run logs and transient agent files
 papers/epistemology-game/runs/*/logs/*.log
