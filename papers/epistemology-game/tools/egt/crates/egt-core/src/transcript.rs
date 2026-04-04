@@ -131,4 +131,35 @@ mod tests {
         let content = "# Just a heading\n";
         assert!(parse_frontmatter(content).is_err());
     }
+
+    #[test]
+    fn test_parse_full_frontmatter() {
+        let content = r#"---
+shortcode: bay-zzz-001
+turn: 21
+timestamp: 2026-04-04T04:34:00+11:00
+role: defender
+agent: Ambrose
+speaker_launcher: opencode
+speaker_model: zai-coding-plan/glm-5-turbo
+school: bayesianism
+type: accept-end
+replying_to: 20
+active_line: "Ambrose accepts end."
+control: agents
+next_role: none
+next_speaker: null
+referee_requested: false
+dispute_status: none
+result_status: ended
+---
+
+Body text here.
+"#;
+        let meta = parse_frontmatter(content).unwrap();
+        assert_eq!(meta.seq, 21);
+        assert_eq!(meta.role.as_deref(), Some("defender"));
+        assert_eq!(meta.type_.as_deref(), Some("accept-end"));
+        assert_eq!(meta.result_status.as_deref(), Some("ended"));
+    }
 }

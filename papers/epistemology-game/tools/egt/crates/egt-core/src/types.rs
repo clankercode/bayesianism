@@ -26,10 +26,13 @@ impl fmt::Display for Role {
 /// Metadata extracted from a turn file's YAML frontmatter.
 ///
 /// Most fields are optional because not all frontmatter fields
-/// are present in every turn file.
+/// are present in every turn file. Uses `#[serde(flatten)]` to
+/// silently absorb any extra fields that don't match a named field.
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct TurnMeta {
     /// Sequence number (always present).
+    /// Accepts both "seq" and "turn" from YAML frontmatter.
+    #[serde(alias = "turn")]
     pub seq: u32,
     /// The role that authored this turn.
     pub role: Option<String>,
@@ -44,7 +47,52 @@ pub struct TurnMeta {
     /// Which role goes next.
     pub next_role: Option<String>,
     /// Whether a referee ruling was requested.
+    /// Accepts both string ("true") and bool (true) from YAML.
+    #[serde(default, deserialize_with = "deserialize_string_or_bool")]
     pub referee_requested: Option<String>,
+}
+
+fn deserialize_string_or_bool<'de, D>(deserializer: D) -> Result<Option<String>, D::Error>
+where
+    D: serde::Deserializer<'de>,
+{
+    use serde::de;
+
+    struct StringOrBool;
+
+    impl<'de> de::Visitor<'de> for StringOrBool {
+        type Value = Option<String>;
+
+        fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
+            formatter.write_str("a string, boolean, or null")
+        }
+
+        fn visit_str<E: de::Error>(self, v: &str) -> Result<Self::Value, E> {
+            Ok(Some(v.to_string()))
+        }
+
+        fn visit_string<E: de::Error>(self, v: String) -> Result<Self::Value, E> {
+            Ok(Some(v))
+        }
+
+        fn visit_bool<E: de::Error>(self, v: bool) -> Result<Self::Value, E> {
+            Ok(Some(v.to_string()))
+        }
+
+        fn visit_none<E: de::Error>(self) -> Result<Self::Value, E> {
+            Ok(None)
+        }
+
+        fn visit_unit<E: de::Error>(self) -> Result<Self::Value, E> {
+            Ok(None)
+        }
+
+        fn visit_some<D2: serde::Deserializer<'de>>(self, deserializer: D2) -> Result<Self::Value, D2::Error> {
+            deserializer.deserialize_any(StringOrBool)
+        }
+    }
+
+    deserializer.deserialize_any(StringOrBool)
 }
 
 /// Configuration parsed from a run's `RUN-CONFIG.env` file.

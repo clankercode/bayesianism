@@ -12,3 +12,4 @@ egt-core = { path = "../egt-core" }
 clap = { version = "4", features = ["derive", "env"] }
 clap_complete = "4"
 anyhow = "1"
+chrono = "0.4"

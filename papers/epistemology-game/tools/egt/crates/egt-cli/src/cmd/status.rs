@@ -1,11 +1,358 @@
-use anyhow::Result;
+use std::fs;
+use std::path::{Path, PathBuf};
+use std::time::SystemTime;
+
+use anyhow::{Context, Result};
 use clap::Args;
 
-/// Show status of all active runs.
-#[derive(Debug, Args)]
-pub struct StatusArgs {}
+use egt_core::config::read_run_config;
+use egt_core::tmux;
+use egt_core::transcript::{parse_frontmatter, scan_turns};
+use egt_core::types::RunConfig;
 
-pub fn run(_args: &StatusArgs) -> Result<()> {
-    eprintln!("egt status: not yet implemented");
-    std::process::exit(1);
+/// Show status of runs.
+#[derive(Debug, Args)]
+pub struct StatusArgs {
+    /// Path to a specific run directory. If omitted, scans all runs.
+    run_dir: Option<PathBuf>,
+}
+
+pub fn run(args: &StatusArgs) -> Result<()> {
+    match &args.run_dir {
+        Some(dir) => {
+            let dir = dir.canonicalize().with_context(|| {
+                format!("Run directory does not exist: {}", dir.display())
+            })?;
+            show_single_run(&dir)
+        }
+        None => show_all_runs(),
+    }
+}
+
+/// Find the standard runs directory by walking up from CWD looking for
+/// `papers/epistemology-game/runs/`.
+fn find_runs_dir() -> Option<PathBuf> {
+    let cwd = std::env::current_dir().ok()?;
+    let mut dir = cwd.as_path();
+
+    loop {
+        let candidate = dir.join("papers/epistemology-game/runs");
+        if candidate.is_dir() {
+            return Some(candidate);
+        }
+        dir = dir.parent()?;
+    }
+}
+
+/// Collect all run directories (directories containing RUN-CONFIG.env).
+fn collect_run_dirs(runs_dir: &Path) -> Vec<PathBuf> {
+    let mut dirs = Vec::new();
+    if let Ok(entries) = fs::read_dir(runs_dir) {
+        for entry in entries.flatten() {
+            let path = entry.path();
+            if path.is_dir() && path.join("RUN-CONFIG.env").exists() {
+                dirs.push(path);
+            }
+        }
+    }
+    dirs.sort();
+    dirs
+}
+
+struct RunStatus {
+    shortcode: String,
+    school: String,
+    turn_count: u32,
+    last_role: String,
+    last_type: String,
+    last_result_status: String,
+    age: String,
+    defender_alive: bool,
+    challenger_alive: bool,
+    referee_alive: bool,
+    watchdog_alive: bool,
+}
+
+fn human_duration(d: std::time::Duration) -> String {
+    let secs = d.as_secs();
+    if secs < 60 {
+        format!("{}s", secs)
+    } else if secs < 3600 {
+        format!("{}m", secs / 60)
+    } else if secs < 86400 {
+        let h = secs / 3600;
+        let m = (secs % 3600) / 60;
+        if m == 0 {
+            format!("{}h", h)
+        } else {
+            format!("{}h{}m", h, m)
+        }
+    } else {
+        let d = secs / 86400;
+        let h = (secs % 86400) / 3600;
+        if h == 0 {
+            format!("{}d", d)
+        } else {
+            format!("{}d{}h", d, h)
+        }
+    }
+}
+
+fn alive_char(alive: bool) -> &'static str {
+    if alive { "+" } else { "-" }
+}
+
+fn compute_run_status(run_dir: &Path) -> Option<RunStatus> {
+    let config = read_run_config(run_dir)?;
+    let shortcode = config.get("SHORTCODE")?.to_string();
+    let school = config.school()?.to_string();
+
+    let turns = scan_turns(run_dir, &school);
+    let turn_count = turns.len() as u32;
+
+    let (last_role, last_type, last_result_status, age) = if let Some((_, last_path)) = turns.last()
+    {
+        let mtime = fs::metadata(last_path)
+            .ok()
+            .and_then(|m| m.modified().ok())
+            .unwrap_or(SystemTime::UNIX_EPOCH);
+        let elapsed = SystemTime::now()
+            .duration_since(mtime)
+            .unwrap_or_default();
+        let age_str = human_duration(elapsed);
+
+        match fs::read_to_string(last_path).ok().and_then(|c| parse_frontmatter(&c).ok()) {
+            Some(meta) => (
+                meta.role.unwrap_or_else(|| "?".into()),
+                meta.type_.unwrap_or_else(|| "?".into()),
+                meta.result_status.unwrap_or_else(|| "?".into()),
+                age_str,
+            ),
+            None => ("?".into(), "?".into(), "?".into(), age_str),
+        }
+    } else {
+        ("none".into(), "none".into(), "no-turns".into(), "-".into())
+    };
+
+    let defender_alive = tmux::has_session(&tmux::session_name(&shortcode, "defender"));
+    let challenger_alive = tmux::has_session(&tmux::session_name(&shortcode, "challenger"));
+    let referee_alive = tmux::has_session(&tmux::session_name(&shortcode, "referee"));
+    let watchdog_alive = tmux::has_session(&tmux::session_name(&shortcode, "watchdog"));
+
+    Some(RunStatus {
+        shortcode,
+        school,
+        turn_count,
+        last_role,
+        last_type,
+        last_result_status,
+        age,
+        defender_alive,
+        challenger_alive,
+        referee_alive,
+        watchdog_alive,
+    })
+}
+
+fn show_all_runs() -> Result<()> {
+    let runs_dir =
+        find_runs_dir().context("Could not find papers/epistemology-game/runs/ directory. Run from within the repo or provide a RUN_DIR argument.")?;
+
+    let dirs = collect_run_dirs(&runs_dir);
+    if dirs.is_empty() {
+        eprintln!("No runs found in {}", runs_dir.display());
+        return Ok(());
+    }
+
+    let mut statuses: Vec<RunStatus> = Vec::new();
+    for dir in &dirs {
+        if let Some(status) = compute_run_status(dir) {
+            statuses.push(status);
+        }
+    }
+
+    if statuses.is_empty() {
+        eprintln!("No valid runs found.");
+        return Ok(());
+    }
+
+    // Print table header
+    println!(
+        "{:<16} {:<22} {:>5} {:<12} {:<12} {:<10} {:>6}  D C R W",
+        "SHORTCODE", "SCHOOL", "TURNS", "LAST_ROLE", "LAST_TYPE", "STATUS", "AGE"
+    );
+    println!("{}", "-".repeat(100));
+
+    for s in &statuses {
+        println!(
+            "{:<16} {:<22} {:>5} {:<12} {:<12} {:<10} {:>6}  {} {} {} {}",
+            s.shortcode,
+            truncate(&s.school, 22),
+            s.turn_count,
+            truncate(&s.last_role, 12),
+            truncate(&s.last_type, 12),
+            truncate(&s.last_result_status, 10),
+            s.age,
+            alive_char(s.defender_alive),
+            alive_char(s.challenger_alive),
+            alive_char(s.referee_alive),
+            alive_char(s.watchdog_alive),
+        );
+    }
+
+    // Summary
+    let active = statuses
+        .iter()
+        .filter(|s| s.last_result_status != "ended" && s.last_result_status != "recorded")
+        .count();
+    let ended = statuses.len() - active;
+    println!();
+    println!(
+        "{} runs total: {} active, {} ended/recorded",
+        statuses.len(),
+        active,
+        ended
+    );
+
+    Ok(())
+}
+
+fn truncate(s: &str, max: usize) -> String {
+    if s.len() <= max {
+        s.to_string()
+    } else {
+        format!("{}~", &s[..max - 1])
+    }
+}
+
+fn show_single_run(run_dir: &Path) -> Result<()> {
+    let config = read_run_config(run_dir)
+        .with_context(|| format!("Cannot read RUN-CONFIG.env in {}", run_dir.display()))?;
+
+    let shortcode = config
+        .get("SHORTCODE")
+        .unwrap_or("?")
+        .to_string();
+    let school = config.school().unwrap_or("?").to_string();
+
+    println!("Run:       {}", shortcode);
+    println!("School:    {}", school);
+    println!("Directory: {}", run_dir.display());
+    println!();
+
+    // Agent details
+    print_agent_detail(&config, "Defender");
+    print_agent_detail(&config, "Challenger");
+
+    let referee_enabled = config.get("REFEREE_ENABLED").unwrap_or("false");
+    if referee_enabled == "true" {
+        print_agent_detail(&config, "Referee");
+    } else {
+        println!("Referee:   disabled");
+    }
+    println!();
+
+    // Turn info
+    let turns = scan_turns(run_dir, &school);
+    println!("Turns: {}", turns.len());
+
+    if let Some((_, last_path)) = turns.last() {
+        if let Ok(content) = fs::read_to_string(last_path) {
+            if let Ok(meta) = parse_frontmatter(&content) {
+                println!(
+                    "Last turn: seq={}, role={}, type={}, result_status={}",
+                    meta.seq,
+                    meta.role.as_deref().unwrap_or("?"),
+                    meta.type_.as_deref().unwrap_or("?"),
+                    meta.result_status.as_deref().unwrap_or("?"),
+                );
+
+                if let Some(next) = &meta.next_role {
+                    println!("Next role: {}", next);
+                }
+            }
+        }
+
+        // Time since last turn
+        if let Ok(m) = fs::metadata(last_path) {
+            if let Ok(mtime) = m.modified() {
+                let elapsed = SystemTime::now()
+                    .duration_since(mtime)
+                    .unwrap_or_default();
+                println!("Last turn age: {}", human_duration(elapsed));
+            }
+        }
+    }
+    println!();
+
+    // Liveness
+    println!("Agent liveness:");
+    print_liveness(&shortcode, "defender");
+    print_liveness(&shortcode, "challenger");
+    print_liveness(&shortcode, "referee");
+    print_liveness(&shortcode, "watchdog");
+
+    // Check PID files too
+    let logs_dir = run_dir.join("logs");
+    if logs_dir.is_dir() {
+        println!();
+        println!("PID files:");
+        if let Ok(entries) = fs::read_dir(&logs_dir) {
+            let mut found_pid = false;
+            for entry in entries.flatten() {
+                let path = entry.path();
+                if path.extension().and_then(|e| e.to_str()) == Some("pid") {
+                    found_pid = true;
+                    let role_name = path
+                        .file_stem()
+                        .and_then(|s| s.to_str())
+                        .unwrap_or("?");
+                    if let Ok(contents) = fs::read_to_string(&path) {
+                        let pid_str = contents.trim();
+                        if let Ok(pid) = pid_str.parse::<u32>() {
+                            let alive = tmux::pid_is_alive(pid);
+                            println!(
+                                "  {}: PID {} ({})",
+                                role_name,
+                                pid,
+                                if alive { "alive" } else { "dead" }
+                            );
+                        } else {
+                            println!("  {}: invalid PID in file", role_name);
+                        }
+                    }
+                }
+            }
+            if !found_pid {
+                println!("  (none)");
+            }
+        }
+    }
+
+    Ok(())
+}
+
+fn print_agent_detail(config: &RunConfig, role: &str) {
+    let upper = role.to_uppercase();
+    let name = config.get(&format!("{}_NAME", upper)).unwrap_or("?");
+    let launcher = config.get(&format!("{}_LAUNCHER", upper)).unwrap_or("?");
+    let model = config.get(&format!("{}_MODEL", upper)).unwrap_or("?");
+    println!(
+        "{:<11} {} (launcher: {}, model: {})",
+        format!("{}:", role),
+        name,
+        launcher,
+        model
+    );
+}
+
+fn print_liveness(shortcode: &str, role: &str) {
+    let session = tmux::session_name(shortcode, role);
+    let alive = tmux::has_session(&session);
+    println!(
+        "  {:<12} {} (session: {})",
+        format!("{}:", role),
+        if alive { "ALIVE" } else { "dead" },
+        session
+    );
 }

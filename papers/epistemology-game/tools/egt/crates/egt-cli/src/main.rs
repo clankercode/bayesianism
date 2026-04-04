@@ -34,10 +34,10 @@ enum Commands {
     /// Create a new run directory (not yet implemented).
     Create(cmd::create::CreateArgs),
 
-    /// Kill a running agent process (not yet implemented).
+    /// Kill all agents in a run and write a force-end transcript.
     Kill(cmd::kill::KillArgs),
 
-    /// Show status of all active runs (not yet implemented).
+    /// Show status of runs (single run or all runs).
     Status(cmd::status::StatusArgs),
 
     /// Run a batch of dialogues (not yet implemented).
