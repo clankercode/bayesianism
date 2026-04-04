@@ -31,7 +31,7 @@ enum Commands {
     /// Launch a new run (not yet implemented).
     Launch(cmd::launch::LaunchArgs),
 
-    /// Create a new run directory (not yet implemented).
+    /// Create a new run directory with initial configuration.
     Create(cmd::create::CreateArgs),
 
     /// Kill all agents in a run and write a force-end transcript.
