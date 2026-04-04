@@ -183,6 +183,7 @@ impl Tool for McpToolWrapper {
     }
 
     async fn call(&self, args: Self::Args) -> Result<Self::Output, Self::Error> {
+        eprintln!("  [tool] mcp/{}: {}", self.server_name, self.name);
         let arguments = args.0.as_object().cloned();
 
         let params = CallToolRequestParams::new(self.name.clone())

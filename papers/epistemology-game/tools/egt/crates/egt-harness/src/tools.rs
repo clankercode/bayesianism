@@ -131,7 +131,9 @@ impl Tool for FileRead {
     async fn call(&self, args: Self::Args) -> Result<Self::Output, Self::Error> {
         let path = PathBuf::from(&args.path);
         self.sandbox.check_read(&path)?;
-        std::fs::read_to_string(&path).map_err(ToolError::Io)
+        let content = std::fs::read_to_string(&path).map_err(ToolError::Io)?;
+        eprintln!("  [tool] file_read: {} ({} bytes)", path.display(), content.len());
+        Ok(content)
     }
 }
 
@@ -187,6 +189,7 @@ impl Tool for FileWrite {
             std::fs::create_dir_all(parent).map_err(ToolError::Io)?;
         }
 
+        eprintln!("  [tool] file_write: {} ({} bytes)", path.display(), args.content.len());
         std::fs::write(&path, &args.content).map_err(ToolError::Io)?;
         Ok(format!("Wrote {} bytes to {}", args.content.len(), path.display()))
     }
@@ -239,6 +242,8 @@ impl Tool for FileAppend {
         use std::io::Write;
         let path = PathBuf::from(&args.path);
         self.sandbox.check_write(&path)?;
+
+        eprintln!("  [tool] file_append: {} ({} bytes)", path.display(), args.content.len());
 
         let mut file = std::fs::OpenOptions::new()
             .create(true)
@@ -332,6 +337,13 @@ impl Tool for Bash {
     }
 
     async fn call(&self, args: Self::Args) -> Result<Self::Output, Self::Error> {
+        let cmd_preview = if args.command.len() > 80 {
+            format!("{}...", &args.command[..77])
+        } else {
+            args.command.clone()
+        };
+        eprintln!("  [tool] bash: {}", cmd_preview);
+
         let cwd = args
             .cwd
             .as_deref()
@@ -417,6 +429,7 @@ impl Tool for ListFiles {
     async fn call(&self, args: Self::Args) -> Result<Self::Output, Self::Error> {
         let path = PathBuf::from(&args.path);
         self.sandbox.check_read(&path)?;
+        eprintln!("  [tool] list_files: {}", path.display());
 
         let mut entries = Vec::new();
         for entry in std::fs::read_dir(&path).map_err(ToolError::Io)? {

@@ -23,7 +23,7 @@ pub struct HarnessArgs {
     pub provider: Option<String>,
 
     /// Model shorthand or full identifier.
-    /// Shorthands: glm5t, glm51, glm47, kimi, opus, sonnet, haiku, gpt54, o3, groq120.
+    /// Shorthands: glm5t, glm51, glm5, glm47, kimi, opus, sonnet, haiku, gpt54, groq120.
     /// Or use full model IDs (e.g., glm-5-turbo, claude-opus-4-6).
     #[arg(short = 'm', long = "model")]
     pub model: String,

@@ -26,7 +26,6 @@ pub struct ModelSpec {
 /// | `kimi` | kimi-coding | kimi-for-coding | Kimi for Coding |
 /// | `gpt54` | openai | gpt-5.4 | OpenAI GPT-5.4 |
 /// | `gpt5m` | openai | gpt-5-mini | OpenAI GPT-5 Mini |
-/// | `o3` | openai | o3 | OpenAI o3 |
 /// | `opus` | anthropic | claude-opus-4-6 | Anthropic Claude Opus 4.6 |
 /// | `sonnet` | anthropic | claude-sonnet-4-6 | Anthropic Claude Sonnet 4.6 |
 /// | `haiku` | anthropic | claude-haiku-4-5-20251001 | Anthropic Claude Haiku 4.5 |
@@ -112,14 +111,6 @@ static KNOWN_MODELS: &[(&str, ModelSpec)] = &[
             provider: "openai",
             model: "gpt-5-mini",
             description: "OpenAI GPT-5 Mini",
-        },
-    ),
-    (
-        "o3",
-        ModelSpec {
-            provider: "openai",
-            model: "o3",
-            description: "OpenAI o3",
         },
     ),
     // Anthropic

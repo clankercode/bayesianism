@@ -164,7 +164,7 @@ impl MetricsCollector {
         let total_cached: u64 = records.iter().map(|r| r.cached_input_tokens).sum();
         let total_duration: u64 = records.iter().map(|r| r.duration_ms).sum();
         let overall_cache_rate = if total_input > 0 {
-            total_cached as f64 / total_input as f64
+            (total_cached as f64 / total_input as f64).min(1.0)
         } else {
             1.0
         };
