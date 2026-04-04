@@ -30,10 +30,35 @@
         <section id="events-panel" class="panel">
             <div class="tab-bar">
                 <button class="tab active" data-tab="game-events">Game Events</button>
-                <button class="tab" data-tab="supervisor-log">Supervisor Log</button>
+                <button class="tab" data-tab="dc-log">D/C</button>
+                <button class="tab" data-tab="defender-log">Defender</button>
+                <button class="tab" data-tab="challenger-log">Challenger</button>
+                <button class="tab" data-tab="referee-log">Referee</button>
+                <button class="tab" data-tab="supervisor-log">Supervisor</button>
             </div>
             <div id="game-events" class="tab-content active">
                 <div class="log-scroll" id="game-events-log"></div>
+            </div>
+            <div id="dc-log" class="tab-content">
+                <div class="log-split">
+                    <div class="log-column">
+                        <div class="log-column-header role-defender">Defender</div>
+                        <div class="log-scroll" id="dc-defender-log"></div>
+                    </div>
+                    <div class="log-column">
+                        <div class="log-column-header role-challenger">Challenger</div>
+                        <div class="log-scroll" id="dc-challenger-log"></div>
+                    </div>
+                </div>
+            </div>
+            <div id="defender-log" class="tab-content">
+                <div class="log-scroll" id="defender-log-content"></div>
+            </div>
+            <div id="challenger-log" class="tab-content">
+                <div class="log-scroll" id="challenger-log-content"></div>
+            </div>
+            <div id="referee-log" class="tab-content">
+                <div class="log-scroll" id="referee-log-content"></div>
             </div>
             <div id="supervisor-log" class="tab-content">
                 <div class="log-scroll" id="supervisor-log-content"></div>

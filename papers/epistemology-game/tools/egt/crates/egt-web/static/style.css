@@ -234,6 +234,7 @@ main {
 /* Tabs */
 .tab-bar {
     display: flex;
+    flex-wrap: wrap;
     gap: 2px;
     margin-bottom: 0.5rem;
 }
@@ -286,7 +287,7 @@ main {
 }
 
 .log-entry .ts {
-    color: var(--text-muted);
+    color: #666;
     margin-right: 0.5rem;
 }
 
@@ -304,6 +305,85 @@ main {
 
 .log-entry.result {
     color: var(--green);
+}
+
+.log-entry.tool-call {
+    padding-left: 1.5rem;
+    color: #82aaff;
+}
+
+.log-entry.tool-result {
+    padding-left: 1.5rem;
+    color: #9a86fd;
+}
+
+.log-entry.stream-start {
+    color: var(--accent-dim);
+    font-style: italic;
+}
+
+.log-entry.stream-chunk {
+    color: var(--text-muted);
+    padding-left: 1rem;
+}
+
+.log-entry.stream-end {
+    color: var(--accent-dim);
+    font-style: italic;
+}
+
+/* Role colors */
+.role-defender {
+    color: #7fdb7f;
+}
+
+.role-challenger {
+    color: #f0c674;
+}
+
+.role-referee {
+    color: #888;
+}
+
+/* D/C split view */
+.log-split {
+    display: flex;
+    gap: 0.5rem;
+    flex: 1;
+    overflow: hidden;
+}
+
+.log-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-width: 0;
+}
+
+.log-column-header {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.25rem 0.5rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 0.25rem;
+}
+
+.log-column .log-scroll {
+    flex: 1;
+}
+
+/* Tool call icon prefix */
+.log-entry.tool-call::before {
+    content: "\2692 ";
+    font-size: 0.9em;
+}
+
+.log-entry.tool-result::before {
+    content: "\21b3 ";
+    font-size: 0.9em;
 }
 
 /* Result panel */
@@ -365,5 +445,18 @@ footer {
     #turns-panel,
     #events-panel {
         max-height: 40vh;
+    }
+
+    .log-split {
+        flex-direction: column;
+    }
+
+    .log-column {
+        max-height: 50%;
+    }
+
+    .tab {
+        padding: 4px 8px;
+        font-size: 0.8rem;
     }
 }
