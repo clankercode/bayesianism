@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Debate Map: Popper and the Problem of Induction</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 2rem;
+      font-family: "Avenir Next", "Gill Sans", "Trebuchet MS", sans-serif;
+      background: #f4f1ea;
+      color: #1f2a33;
+    }
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+    .legend {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .legend-swatch {
+      width: 1.2rem;
+      height: 1.2rem;
+      border-radius: 4px;
+      border: 2px solid;
+    }
+    .swatch-leaf { border-color: #a63b24; background: #f6ddd6; }
+    .swatch-root { border-color: #0f766e; background: #d8f0eb; }
+    .swatch-stub { border-color: #888; background: #eee; border-style: dashed; }
+    .swatch-reply { border-color: #333; background: #fff; }
+    .swatch-extends { border-color: #333; background: #fff; border-style: dashed; }
+    .diagram-container {
+      background: #fffdf8;
+      border: 1px solid #d8d0c2;
+      border-radius: 12px;
+      padding: 2rem;
+      overflow-x: auto;
+    }
+    .mermaid {
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h1>Debate Map: Popper and the Problem of Induction</h1>
+  <div class="legend">
+    <div class="legend-item"><div class="legend-swatch swatch-leaf"></div> Leaf (unanswered)</div>
+    <div class="legend-item"><div class="legend-swatch swatch-root"></div> Root node</div>
+    <div class="legend-item"><div class="legend-swatch swatch-stub"></div> Stub (unverified)</div>
+    <div class="legend-item"><div class="legend-swatch swatch-reply"></div> &#8594; direct-reply</div>
+    <div class="legend-item"><div class="legend-swatch swatch-extends"></div> &#8674; extends</div>
+  </div>
+  <div class="diagram-container">
+    <pre class="mermaid">
+graph TD
+    %% Debate Map: Popper and the Problem of Induction
+
+    popper_1934["Popper (1934)"]
+    popper_1959["Popper (1959)"]
+    popper_1963["Popper (1963)"]
+    subgraph popper_1972_group["Popper (1972)"]
+        popper_1972["Popper (1972)"]
+        popper_1972_ch1["Popper (1972): Conjectural Knowledge: My Solution of th..."]
+    end
+    ayer_1956["Ayer (1956)"]
+    salmon_1967["Salmon (1967)"]
+    lakatos_1968["Lakatos (1968)"]
+    lakatos_musgrave_1970["Lakatos (1970)"]
+    putnam_1974["Putnam (1974)"]
+    miller_1994["Miller (1994)"]
+    watkins_1984["Watkins (1984)"]
+    bartley_1984["Bartley (1984)"]
+    howson_urbach_1989["Howson (1989)"]
+    deutsch_1997["Deutsch (1997)"]
+    deutsch_2011["Deutsch (2011)"]
+    stove_1982["Stove (1982)"]
+    maxwell_1972["Maxwell (1972)"]
+    temple_2021_cr_debate["Temple (2021)"]
+    popper_1974_replies["Popper (1974): Replies to My Critics"]
+
+    popper_1959 ==>|revision| popper_1934
+    popper_1963 -.->|extends| popper_1934
+    popper_1972 -.->|extends| popper_1934
+    ayer_1956 -->|direct-reply (ch.2)| popper_1934
+    salmon_1967 -->|direct-reply (ch.1)| popper_1934
+    lakatos_1968 -.->|extends| popper_1959
+    lakatos_musgrave_1970 -->|direct-reply| popper_1963
+    putnam_1974 -->|direct-reply| popper_1959
+    popper_1972_ch1 -->|direct-reply| salmon_1967
+    popper_1974_replies -->|direct-reply| putnam_1974
+    popper_1974_replies -->|direct-reply| lakatos_musgrave_1970
+    miller_1994 -.->|extends| popper_1959
+    watkins_1984 -.->|extends| popper_1959
+    bartley_1984 -.->|extends| popper_1963
+    howson_urbach_1989 -->|direct-reply| popper_1959
+    stove_1982 -->|direct-reply| popper_1959
+    deutsch_1997 -.->|extends (ch.3,ch.7)| popper_1963
+    deutsch_2011 -.->|extends| popper_1972
+    temple_2021_cr_debate -.->|extends| popper_1963
+
+    %% Style: leaf nodes (unanswered) get red border
+    style popper_1972 stroke:#a63b24,stroke-width:3px
+    style popper_1972_ch1 stroke:#a63b24,stroke-width:3px
+    style ayer_1956 stroke:#a63b24,stroke-width:3px
+    style lakatos_1968 stroke:#a63b24,stroke-width:3px
+    style miller_1994 stroke:#a63b24,stroke-width:3px
+    style watkins_1984 stroke:#a63b24,stroke-width:3px
+    style bartley_1984 stroke:#a63b24,stroke-width:3px
+    style howson_urbach_1989 stroke:#a63b24,stroke-width:3px
+    style deutsch_1997 stroke:#a63b24,stroke-width:3px
+    style deutsch_2011 stroke:#a63b24,stroke-width:3px
+    style stove_1982 stroke:#a63b24,stroke-width:3px
+    style maxwell_1972 stroke:#a63b24,stroke-width:3px
+    style temple_2021_cr_debate stroke:#a63b24,stroke-width:3px
+    style popper_1974_replies stroke:#a63b24,stroke-width:3px
+    %% Style: stub nodes get dashed border
+    style ayer_1956 stroke-dasharray: 5 5
+    style salmon_1967 stroke-dasharray: 5 5
+    style lakatos_1968 stroke-dasharray: 5 5
+    style lakatos_musgrave_1970 stroke-dasharray: 5 5
+    style putnam_1974 stroke-dasharray: 5 5
+    style miller_1994 stroke-dasharray: 5 5
+    style watkins_1984 stroke-dasharray: 5 5
+    style bartley_1984 stroke-dasharray: 5 5
+    style howson_urbach_1989 stroke-dasharray: 5 5
+    style stove_1982 stroke-dasharray: 5 5
+    style maxwell_1972 stroke-dasharray: 5 5
+    style popper_1974_replies stroke-dasharray: 5 5
+    %% Style: root nodes get bold blue border
+    style popper_1934 stroke:#0f766e,stroke-width:3px
+    style popper_1959 stroke:#0f766e,stroke-width:3px
+    style popper_1963 stroke:#0f766e,stroke-width:3px
+    style popper_1972 stroke:#0f766e,stroke-width:3px
+    style lakatos_1968 stroke:#0f766e,stroke-width:3px
+    style miller_1994 stroke:#0f766e,stroke-width:3px
+    style watkins_1984 stroke:#0f766e,stroke-width:3px
+    style bartley_1984 stroke:#0f766e,stroke-width:3px
+    style deutsch_1997 stroke:#0f766e,stroke-width:3px
+    style deutsch_2011 stroke:#0f766e,stroke-width:3px
+    style maxwell_1972 stroke:#0f766e,stroke-width:3px
+    style temple_2021_cr_debate stroke:#0f766e,stroke-width:3px
+    </pre>
+  </div>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true, theme: 'neutral', flowchart: { curve: 'basis' } });
+  </script>
+</body>
+</html>
