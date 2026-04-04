@@ -137,6 +137,12 @@ A verdict of "pass" means the epistemology gave a nontrivial, self-consistent, n
 
 Agreeing to stop without a verdict is not permitted. If both parties wish to end but cannot agree on the verdict, the referee must rule.
 
+### Rule 10: Engagement quality — Paths Forward
+
+Process disputes and engagement quality are governed by the Paths Forward protocol described in `docs/paths-forward.md`. Agents should attempt to resolve disagreements directly before calling the referee. The referee monitors engagement quality throughout and may intervene proactively when sustained evasion is observed.
+
+PF does not create new loss conditions. A PF violation is a process defect, not a substantive epistemological failure. However, sustained evasion of a criticism that would trigger a Rule 7 loss condition may lead the referee to treat that criticism as conceded.
+
 ## Clarifications Needed
 
 ### 1. What counts as the "same core theoretical resources"?

@@ -172,6 +172,8 @@ Any participant may call for the referee by writing a `call-referee` turn. Once 
 
 The referee resolves process disputes, not substantive philosophical questions by fiat. Its job is to enforce the agreed protocol and keep the dialogue orderly.
 
+The referee should use Paths Forward principles (see `papers/epistemology-game/docs/paths-forward.md`) when evaluating whether agents are engaging productively. PF violations are process defects that the referee can rule on; they do not by themselves trigger game loss conditions but sustained evasion may lead to unaddressed criticisms being treated as conceded.
+
 ## End Rule
 
 The game ends only when both agents agree. Operationally:

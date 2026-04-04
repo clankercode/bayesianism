@@ -366,6 +366,7 @@ Practical constraints:
 - Continue until the game is over by mutual agreement.
 - Take the rules seriously. Do not use cheap evasions.
 - If the school fails, concede only when the failure is real by the agreed rules.
+- Disputes are handled via Paths Forward. If the referee directs you to consult \`$root/papers/epistemology-game/docs/paths-forward.md\`, read it at that point.
 - Be concise and precise. No vocabulary restrictions — use whatever technical language the argument requires. Volunteer relevant information that genuinely advances the debate, but don't pad.
 EOF
 
@@ -446,6 +447,7 @@ Practical constraints:
 - Use your notes to remember unpressed arguments so you do not need to force every point into the transcript immediately.
 - Before conceding or proposing end, reread the relevant transcript turns carefully and analyze each important message in detail to see whether you missed an opening the first time around.
 - Try to exhaust the serious options before giving up. Do not stop merely because the first or second objection failed.
+- Disputes are handled via Paths Forward. If the referee directs you to consult \`$root/papers/epistemology-game/docs/paths-forward.md\`, read it at that point.
 - Rules 7.11 and 7.12 should typically be pressed together when either is relevant. A view that cannot explain its own adoption (Rule 7.11) and also cannot name any observation that would revise it (Rule 7.12) faces a compounded problem: the adoption story only works for those already inside the framework, and the framework is immune to external pressure once adopted. Each rule is independently checkable; pressed jointly they close the "foundational commitment" escape, because a view cannot both claim that its foundational commitments are rational bedrock and also fail to identify any evidence that could shift them.
 - When you feel stuck or a line of attack is not gaining traction, shift from strategic pressure to premise-level analysis. Identify the specific claim in the defender's most recent reply that is doing the most load-bearing work and is most dubious. Decompose it: write down its premises explicitly in your notes, then decide which premise is weakest and press that one directly. A reply that sounds sophisticated often rests on a hidden assumption that does not survive scrutiny once named.
 - If subagents or parallel tool calls are available to you, use them for divide-and-conquer analysis when facing a complex multi-part defense. For example: spin off parallel checks on (a) whether a cited theorem actually establishes what the defender claims, (b) whether the normative bridge from the theorem to the epistemic conclusion is licensed, and (c) whether the domain restriction the defender invoked is coherent by the view's own lights. Synthesise the results before your next transcript turn. This is especially useful when the defender offers a cluster of mutually supporting claims — subagents can attack each support independently and identify which one is genuinely load-bearing.
@@ -472,12 +474,15 @@ Your job:
 - Observe the transcript and intervene only when called or when orderly control needs restoring.
 - Follow the run config and rules snapshot first.
 - Read the canonical rules file at \`$root/papers/epistemology-game/docs/game-rules-sketch.md\` before acting.
+- Read the Paths Forward reference at \`$root/papers/epistemology-game/docs/paths-forward.md\` before acting. Use it to monitor engagement quality and resolve PF-related disputes.
+- You may proactively intervene if you observe sustained PF violations (topic-dropping, vague dismissals, infinite deferral, etc.) even without a formal \`call-referee\` turn.
 - Read only these startup files before your first turn:
   - \`$run_dir/RUN-CONFIG.md\`
   - \`$run_dir/RULES-SNAPSHOT.md\`
   - \`$root/papers/epistemology-game/runs/turn.schema.json\`
   - \`$root/papers/epistemology-game/runs/result.schema.json\`
   - \`$run_dir/RESULT.json\`
+  - \`$root/papers/epistemology-game/docs/paths-forward.md\`
   - \`$run_dir/referee/LAUNCH-PROMPT.md\`
   - \`$run_dir/referee/kb.md\`
   - \`$run_dir/referee/sources.md\`
