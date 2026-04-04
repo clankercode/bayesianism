@@ -8,7 +8,9 @@ use clap::Args;
 use egt_core::config::read_run_config;
 use egt_core::launcher::LauncherKind;
 use egt_core::tmux;
-use egt_core::transcript::scan_turns;
+use egt_core::transcript::{
+    agent_name_for_role, finalize_turn_file, scan_turns, FinalizeTurnRequest,
+};
 use egt_core::watcher::FileWatcher;
 
 /// Execute exactly one game turn for a given role, then exit.
@@ -121,20 +123,21 @@ pub fn run(args: &StepArgs) -> Result<()> {
 
     // Check for built-in harness mode
     #[cfg(feature = "harness")]
-    if launcher_str == "builtin" {
+    if launcher_str.starts_with("builtin") {
         return run_builtin_step(
             &run_dir,
             &role,
             &school,
-            &shortcode,
+            &cfg,
             &model,
+            launcher_str,
             args,
             current_max_seq,
         );
     }
 
     #[cfg(not(feature = "harness"))]
-    if launcher_str == "builtin" {
+    if launcher_str.starts_with("builtin") {
         bail!(
             "Built-in harness not available. Rebuild with: cargo build --features harness"
         );
@@ -212,19 +215,24 @@ pub fn run(args: &StepArgs) -> Result<()> {
 
     loop {
         // Check for new turns
-        let new_turns = scan_turns(&run_dir, &school);
-        if let Some((new_seq, new_path)) = new_turns.last() {
-            if *new_seq > current_max_seq {
-                eprintln!(
-                    "egt step: new turn detected: seq {} ({})",
-                    new_seq,
-                    new_path.display()
-                );
-                // Print the filename to stdout for scripting
-                println!("{}", new_path.display());
-                return Ok(());
-                // _guard drops here, killing the session
-            }
+        if let Some(candidate_path) = detect_single_new_turn(&run_dir, &school, current_max_seq)? {
+            let finalized = finalize_role_turn(
+                &run_dir,
+                &cfg,
+                &school,
+                current_max_seq + 1,
+                &role,
+                launcher_str,
+                &model,
+                &candidate_path,
+            )?;
+            eprintln!(
+                "egt step: accepted new turn {} ({})",
+                current_max_seq + 1,
+                finalized.display()
+            );
+            println!("{}", finalized.display());
+            return Ok(());
         }
 
         // Check if the tmux session is still alive
@@ -241,12 +249,11 @@ pub fn run(args: &StepArgs) -> Result<()> {
         // Check timeout
         let remaining = deadline.saturating_duration_since(Instant::now());
         if remaining.is_zero() {
-            eprintln!(
-                "egt step: timeout after {}s waiting for seq > {}",
-                args.timeout, current_max_seq
+            bail!(
+                "egt step: timeout after {}s waiting for turn {}",
+                args.timeout,
+                current_max_seq + 1
             );
-            // _guard drops here, killing the session
-            std::process::exit(1);
         }
 
         // Wait for a filesystem event or poll interval, whichever is shorter
@@ -260,8 +267,9 @@ fn run_builtin_step(
     run_dir: &std::path::Path,
     role: &str,
     school: &str,
-    shortcode: &str,
+    cfg: &egt_core::types::RunConfig,
     model: &str,
+    launcher_str: &str,
     args: &StepArgs,
     current_max_seq: u32,
 ) -> Result<()> {
@@ -277,14 +285,12 @@ fn run_builtin_step(
         return Ok(());
     }
 
-    // The harness provider is parsed from the model string.
-    // Format: "provider/model" (e.g., "groq/gpt-oss-120b") or just "model"
-    // (defaults to "openai").
-    let (provider, actual_model) = if let Some((p, m)) = model.split_once('/') {
-        (p.to_string(), m.to_string())
-    } else {
-        ("openai".to_string(), model.to_string())
-    };
+    let shortcode = cfg
+        .get("SHORTCODE")
+        .context("SHORTCODE not set in RUN-CONFIG.env")?
+        .to_string();
+
+    let (provider, actual_model) = resolve_builtin_runtime(launcher_str, model)?;
 
     let turn_config = egt_harness::agent_loop::TurnConfig {
         run_dir: run_dir.to_path_buf(),
@@ -299,7 +305,90 @@ fn run_builtin_step(
 
     let rt = tokio::runtime::Runtime::new().context("Failed to create tokio runtime")?;
     let result_path = rt.block_on(egt_harness::agent_loop::execute_turn(&turn_config, vec![]))?;
+    let finalized = finalize_role_turn(
+        run_dir,
+        cfg,
+        school,
+        current_max_seq + 1,
+        role,
+        "builtin",
+        &actual_model,
+        &result_path,
+    )?;
 
-    println!("{}", result_path.display());
+    println!("{}", finalized.display());
     Ok(())
+}
+
+fn detect_single_new_turn(
+    run_dir: &std::path::Path,
+    school: &str,
+    current_max_seq: u32,
+) -> Result<Option<PathBuf>> {
+    let new_turns: Vec<_> = scan_turns(run_dir, school)
+        .into_iter()
+        .filter(|(seq, _)| *seq > current_max_seq)
+        .collect();
+
+    match new_turns.len() {
+        0 => Ok(None),
+        1 => Ok(Some(new_turns[0].1.clone())),
+        _ => {
+            let paths = new_turns
+                .iter()
+                .map(|(_, path)| path.display().to_string())
+                .collect::<Vec<_>>()
+                .join(", ");
+            bail!(
+                "Multiple new turns appeared while waiting for turn {}: {}",
+                current_max_seq + 1,
+                paths
+            );
+        }
+    }
+}
+
+fn finalize_role_turn(
+    run_dir: &std::path::Path,
+    cfg: &egt_core::types::RunConfig,
+    school: &str,
+    expected_seq: u32,
+    role: &str,
+    speaker_launcher: &str,
+    speaker_model: &str,
+    candidate_path: &std::path::Path,
+) -> Result<PathBuf> {
+    let agent = agent_name_for_role(cfg, role)
+        .with_context(|| format!("No configured agent name for role '{}'", role))?;
+    let request = FinalizeTurnRequest {
+        run_dir,
+        school,
+        expected_seq,
+        role,
+        agent: &agent,
+        speaker_launcher,
+        speaker_model,
+        candidate_path,
+    };
+    finalize_turn_file(&request, cfg)
+}
+
+#[cfg(feature = "harness")]
+fn resolve_builtin_runtime(launcher_str: &str, model: &str) -> Result<(String, String)> {
+    if let Some((provider, actual_model)) = egt_harness::models::resolve_model(model) {
+        return Ok((provider.to_string(), actual_model.to_string()));
+    }
+
+    if let Some((provider, actual_model)) = model.split_once('/') {
+        return Ok((provider.to_string(), actual_model.to_string()));
+    }
+
+    let launcher = LauncherKind::from_str_loose(launcher_str)
+        .with_context(|| format!("Unknown launcher '{}'", launcher_str))?;
+    let provider = match launcher {
+        LauncherKind::Builtin { provider } => provider,
+        _ => bail!("Launcher '{}' is not a builtin harness launcher", launcher_str),
+    };
+
+    Ok((provider, model.to_string()))
 }

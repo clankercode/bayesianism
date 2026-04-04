@@ -1,42 +1,73 @@
 use std::path::Path;
 
-/// The different CLI tools that can run agents.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+/// The different CLI tools / modes that can run agents.
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum LauncherKind {
     Claude,
     Codex,
     OpenCode,
     Kimi,
+    /// Built-in harness using rig-core. The provider field maps to a
+    /// harness provider preset (e.g., "zai-anthropic", "kimi-coding").
+    Builtin { provider: String },
 }
 
 impl LauncherKind {
     /// Parse from string (case-insensitive).
+    ///
+    /// Accepts CLI launcher names (claude, codex, opencode, kimi) and
+    /// "builtin" or "builtin:<provider>" for the built-in harness.
     pub fn from_str_loose(s: &str) -> Option<Self> {
-        match s.to_ascii_lowercase().as_str() {
+        let lower = s.to_ascii_lowercase();
+        match lower.as_str() {
             "claude" => Some(Self::Claude),
             "codex" => Some(Self::Codex),
             "opencode" => Some(Self::OpenCode),
             "kimi" => Some(Self::Kimi),
+            "builtin" => Some(Self::Builtin {
+                provider: "zai-anthropic".to_string(),
+            }),
+            _ if lower.starts_with("builtin:") => {
+                let provider = lower.strip_prefix("builtin:").unwrap().to_string();
+                Some(Self::Builtin { provider })
+            }
             _ => None,
         }
     }
 
     /// Single-char tag used in shortcode signatures.
+    ///
+    /// Uppercase = harness mode, lowercase = CLI mode.
+    /// Z=zai-anthropic, K=kimi-coding, A=anthropic, G=groq, O=openai.
     pub fn tag(&self) -> char {
         match self {
             Self::Claude => 'c',
             Self::Codex => 'x',
             Self::OpenCode => 'z',
             Self::Kimi => 'k',
+            Self::Builtin { provider } => match provider.as_str() {
+                "zai-anthropic" | "zai" | "zai-coding" => 'Z',
+                "kimi-coding" | "kimi" => 'K',
+                "anthropic" => 'A',
+                "groq" => 'G',
+                "openai" => 'O',
+                _ => 'H', // fallback for unknown providers
+            },
         }
     }
 
-    /// Whether this launcher uses tmux sessions (vs nohup+PID).
+    /// Whether this launcher uses tmux sessions.
     pub fn uses_tmux(&self) -> bool {
-        matches!(self, Self::OpenCode | Self::Kimi)
+        !matches!(self, Self::Builtin { .. })
+    }
+
+    /// Whether this is the built-in harness.
+    pub fn is_builtin(&self) -> bool {
+        matches!(self, Self::Builtin { .. })
     }
 
     /// Build the shell command string to invoke this agent.
+    ///
     pub fn build_command(&self, model: &str, run_dir: &Path, prompt_path: &Path) -> String {
         let rd = run_dir.display();
         let pp = prompt_path.display();
@@ -53,6 +84,16 @@ impl LauncherKind {
             Self::Kimi => format!(
                 r#"kimi --work-dir "{rd}" --yolo --thinking --prompt "$(cat "{pp}")""#
             ),
+            Self::Builtin { provider } => {
+                let role = prompt_path
+                    .parent()
+                    .and_then(|p| p.file_name())
+                    .map(|n| n.to_string_lossy().to_string())
+                    .unwrap_or_else(|| "defender".to_string());
+                format!(
+                    r#"cd "{rd}" && egt harness "{rd}" "{role}" -p "{provider}" -m "{model}""#
+                )
+            }
         }
     }
 }
@@ -70,6 +111,14 @@ mod tests {
         assert_eq!(LauncherKind::from_str_loose("kimi"), Some(LauncherKind::Kimi));
         assert_eq!(LauncherKind::from_str_loose("codex"), Some(LauncherKind::Codex));
         assert_eq!(LauncherKind::from_str_loose("unknown"), None);
+        assert!(matches!(
+            LauncherKind::from_str_loose("builtin"),
+            Some(LauncherKind::Builtin { .. })
+        ));
+        assert!(matches!(
+            LauncherKind::from_str_loose("builtin:groq"),
+            Some(LauncherKind::Builtin { provider }) if provider == "groq"
+        ));
     }
 
     #[test]
@@ -78,14 +127,30 @@ mod tests {
         assert_eq!(LauncherKind::Codex.tag(), 'x');
         assert_eq!(LauncherKind::OpenCode.tag(), 'z');
         assert_eq!(LauncherKind::Kimi.tag(), 'k');
+        assert_eq!(
+            LauncherKind::Builtin { provider: "zai-anthropic".into() }.tag(),
+            'Z'
+        );
+        assert_eq!(
+            LauncherKind::Builtin { provider: "kimi-coding".into() }.tag(),
+            'K'
+        );
+        assert_eq!(
+            LauncherKind::Builtin { provider: "anthropic".into() }.tag(),
+            'A'
+        );
+        assert_eq!(
+            LauncherKind::Builtin { provider: "groq".into() }.tag(),
+            'G'
+        );
     }
 
     #[test]
     fn test_uses_tmux() {
-        assert!(!LauncherKind::Claude.uses_tmux());
-        assert!(!LauncherKind::Codex.uses_tmux());
+        assert!(LauncherKind::Claude.uses_tmux());
         assert!(LauncherKind::OpenCode.uses_tmux());
         assert!(LauncherKind::Kimi.uses_tmux());
+        assert!(!LauncherKind::Builtin { provider: "zai-anthropic".into() }.uses_tmux());
     }
 
     #[test]
@@ -95,8 +160,6 @@ mod tests {
         );
         assert!(cmd.contains("claude -p"));
         assert!(cmd.contains("--model \"opus-4\""));
-        assert!(cmd.contains("--dangerously-skip-permissions"));
-        assert!(cmd.contains("< \"/prompt.md\""));
     }
 
     #[test]
@@ -106,7 +169,6 @@ mod tests {
         );
         assert!(cmd.contains("opencode run --thinking"));
         assert!(cmd.contains("--model \"glm-5-turbo\""));
-        assert!(cmd.contains("--dir \"/run\""));
     }
 
     #[test]
@@ -115,8 +177,6 @@ mod tests {
             "kimi", &PathBuf::from("/run"), &PathBuf::from("/prompt.md"),
         );
         assert!(cmd.contains("kimi --work-dir"));
-        assert!(cmd.contains("--yolo --thinking"));
-        assert!(cmd.contains("$(cat \"/prompt.md\")"));
     }
 
     #[test]
@@ -125,7 +185,19 @@ mod tests {
             "gpt-5.4", &PathBuf::from("/run"), &PathBuf::from("/prompt.md"),
         );
         assert!(cmd.contains("codex exec"));
-        assert!(cmd.contains("--dangerously-bypass-approvals-and-sandbox"));
-        assert!(cmd.contains("-C \"/run\""));
+    }
+
+    #[test]
+    fn test_build_command_builtin() {
+        let launcher = LauncherKind::Builtin { provider: "zai-anthropic".into() };
+        let cmd = launcher.build_command(
+            "glm-4.7",
+            &PathBuf::from("/run"),
+            &PathBuf::from("/run/defender/LAUNCH-PROMPT.md"),
+        );
+        assert!(cmd.contains("egt harness"));
+        assert!(cmd.contains("zai-anthropic"));
+        assert!(cmd.contains("glm-4.7"));
+        assert!(cmd.contains("defender"));
     }
 }

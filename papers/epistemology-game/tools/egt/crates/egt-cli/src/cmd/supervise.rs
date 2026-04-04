@@ -344,5 +344,5 @@ fn relaunch_role(
         .get(role)
         .with_context(|| format!("No launch configuration for role '{}'", role))?;
 
-    launch::launch_role_fresh(run_dir, shortcode, role, config.launcher, &config.model)
+    launch::launch_role_fresh(run_dir, shortcode, role, config.launcher.clone(), &config.model)
 }

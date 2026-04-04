@@ -140,6 +140,13 @@ fn resolve_role_launch_info(
 
     let launcher = LauncherKind::from_str_loose(launcher_str)
         .with_context(|| format!("Unknown launcher '{}' for role '{}'", launcher_str, role))?;
+    if launcher.is_builtin() {
+        bail!(
+            "Launcher '{}' for role '{}' must be run with `egt create` plus `egt supervise`, not `egt launch`.",
+            launcher_str,
+            role
+        );
+    }
 
     let model = model_override
         .or_else(|| cfg.get(&model_key))
